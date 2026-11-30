@@ -1,0 +1,6 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://prototypes/esqueleto_2d/prova.gd" id="1"]
+
+[node name="ProvaEsqueleto2D" type="Node2D"]
+script = ExtResource("1")

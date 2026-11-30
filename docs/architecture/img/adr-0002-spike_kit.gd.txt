@@ -1,0 +1,195 @@
+extends SceneTree
+## Spike descartável do Diretor Técnico: prova do "kit modular projetado pela
+## engine". Piso = textura vista de cima que se repete; paredes e bordas =
+## textura vista de frente que se repete; a engine projeta tudo em 2:1.
+## Mostra o resultado em 1:1 (sem escala de tela) em três posições de câmera.
+
+const AX: Vector2 = Vector2(45.2548, 22.6274)
+const SIZE: Vector2 = Vector2(36.0, 26.0)
+const WALL_H: float = 256.0
+const EDGE_H: float = 160.0
+const CAP_U: float = 0.75
+
+var _camera: Camera2D = null
+var _frame: int = 0
+var _shots: Array[Vector2] = []
+
+
+func to_screen(g: Vector2) -> Vector2:
+	return Vector2((g.x - g.y) * AX.x, (g.x + g.y) * AX.y)
+
+
+func _initialize() -> void:
+	root.content_scale_mode = Window.CONTENT_SCALE_MODE_DISABLED
+	RenderingServer.set_default_clear_color(Color("0b0f2a"))
+	var backdrop: CanvasLayer = CanvasLayer.new()
+	backdrop.layer = -10
+	root.add_child(backdrop)
+	var far: Sprite2D = Sprite2D.new()
+	far.texture = load("res://assets/art/environment/env_fundo_torre_longe_1920x1080.png")
+	far.centered = false
+	backdrop.add_child(far)
+	var gear_tex: Texture2D = load("res://assets/art/environment/env_engrenagem_grande_512.png")
+	for spec: Array in [[Vector2(250, 520), 1.6, 0.35], [Vector2(1050, 150), 1.1, 0.45]]:
+		var gear: Sprite2D = Sprite2D.new()
+		gear.texture = gear_tex
+		gear.position = spec[0]
+		gear.scale = Vector2.ONE * float(spec[1])
+		gear.modulate = Color(1, 1, 1, float(spec[2]))
+		backdrop.add_child(gear)
+
+	var world: Node2D = Node2D.new()
+	root.add_child(world)
+	var floor_tex: ImageTexture = _slab_texture()
+	var wall_tex: ImageTexture = _wall_texture()
+	var top: Vector2 = to_screen(Vector2.ZERO)
+	var right: Vector2 = to_screen(Vector2(SIZE.x, 0))
+	var bottom: Vector2 = to_screen(SIZE)
+	var left: Vector2 = to_screen(Vector2(0, SIZE.y))
+	var up: Vector2 = Vector2(0, -WALL_H)
+	var down: Vector2 = Vector2(0, EDGE_H)
+	var w: float = SIZE.x * 64.0
+	var d: float = SIZE.y * 64.0
+	# Bordas da plataforma (faces da frente), atrás do piso.
+	world.add_child(_quad([left, bottom, bottom + down, left + down],
+			[Vector2(0, 0), Vector2(w, 0), Vector2(w, EDGE_H), Vector2(0, EDGE_H)], wall_tex, Color(0.9, 0.9, 1.0)))
+	world.add_child(_quad([bottom, right, right + down, bottom + down],
+			[Vector2(0, 0), Vector2(d, 0), Vector2(d, EDGE_H), Vector2(0, EDGE_H)], wall_tex, Color(0.45, 0.45, 0.6)))
+	# Paredes do fundo: a mesma textura, a engine escurece a da esquerda.
+	world.add_child(_quad([left, top, top + up, left + up],
+			[Vector2(d, WALL_H), Vector2(0, WALL_H), Vector2(0, 0), Vector2(d, 0)], wall_tex, Color(0.5, 0.52, 0.7)))
+	world.add_child(_quad([top, right, right + up, top + up],
+			[Vector2(0, WALL_H), Vector2(w, WALL_H), Vector2(w, 0), Vector2(0, 0)], wall_tex, Color(1, 1, 1)))
+	# Piso: um polígono só, textura repetida, qualquer tamanho de sala.
+	world.add_child(_quad([top, right, bottom, left],
+			[Vector2(0, 0), Vector2(w, 0), Vector2(w, d), Vector2(0, d)], floor_tex, Color.WHITE))
+	# Topo das paredes (capa de latão), projetado como o piso, erguido WALL_H.
+	var cap: float = CAP_U
+	world.add_child(_quad(
+			[to_screen(Vector2(-cap, -cap)) + up, to_screen(Vector2(SIZE.x, -cap)) + up,
+			to_screen(Vector2(SIZE.x, 0)) + up, to_screen(Vector2(0, 0)) + up],
+			[Vector2(0, 0), Vector2(w, 0), Vector2(w, 48), Vector2(0, 48)], floor_tex, Color(1.9, 1.35, 0.6)))
+	world.add_child(_quad(
+			[to_screen(Vector2(-cap, -cap)) + up, to_screen(Vector2(0, 0)) + up,
+			to_screen(Vector2(0, SIZE.y)) + up, to_screen(Vector2(-cap, SIZE.y)) + up],
+			[Vector2(0, 0), Vector2(48, 0), Vector2(48, d), Vector2(0, d)], floor_tex, Color(1.5, 1.05, 0.5)))
+	# Decalque de chão: arte vista de cima, deitada pela engine.
+	var decal_tex: ImageTexture = _medallion_texture()
+	for g: Vector2 in [Vector2(18, 13), Vector2(8, 6), Vector2(28, 20)]:
+		var decal: Sprite2D = Sprite2D.new()
+		decal.texture = decal_tex
+		decal.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS_ANISOTROPIC
+		decal.transform = Transform2D(Vector2(AX.x, AX.y) / 64.0, Vector2(-AX.x, AX.y) / 64.0, to_screen(g))
+		world.add_child(decal)
+	# Herói de verdade, para a escala.
+	var hero_tex: Texture2D = load("res://assets/art/characters/char_heroi_idle_se_256.png")
+	for g: Vector2 in [Vector2(18, 15), Vector2(3, 3), Vector2(33, 23.5)]:
+		var hero: Sprite2D = Sprite2D.new()
+		hero.texture = hero_tex
+		hero.region_enabled = true
+		hero.region_rect = Rect2(0, 0, 256, 256)
+		hero.centered = false
+		hero.offset = Vector2(-128, -224)
+		hero.position = to_screen(g)
+		world.add_child(hero)
+
+	_camera = Camera2D.new()
+	world.add_child(_camera)
+	_camera.make_current()
+	# Posições com fração de pixel de propósito: é onde emenda apareceria.
+	_shots = [to_screen(Vector2(18, 15)) + Vector2(0.37, -60.61),
+			to_screen(Vector2(3, 3)) + Vector2(100.5, -150.25),
+			to_screen(Vector2(33, 23.5)) + Vector2(-120.33, 80.7)]
+	_camera.position = _shots[0]
+
+
+func _process(_delta: float) -> bool:
+	_frame += 1
+	_camera.position = _shots[mini(_frame / 2, _shots.size() - 1)]
+	if _frame == 5:
+		print("SPIKE draw_calls=%d objects=%d video_mem_mb=%.1f" % [
+			int(Performance.get_monitor(Performance.RENDER_TOTAL_DRAW_CALLS_IN_FRAME)),
+			int(Performance.get_monitor(Performance.RENDER_TOTAL_OBJECTS_IN_FRAME)),
+			Performance.get_monitor(Performance.RENDER_VIDEO_MEM_USED) / 1048576.0])
+	return false
+
+
+func _quad(points: Array, uvs: Array, texture: Texture2D, tint: Color) -> Polygon2D:
+	var poly: Polygon2D = Polygon2D.new()
+	poly.polygon = PackedVector2Array(points)
+	poly.uv = PackedVector2Array(uvs)
+	poly.texture = texture
+	poly.color = tint
+	poly.texture_repeat = CanvasItem.TEXTURE_REPEAT_ENABLED
+	poly.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS_ANISOTROPIC
+	return poly
+
+
+func _finish(image: Image) -> ImageTexture:
+	image.generate_mipmaps()
+	return ImageTexture.create_from_image(image)
+
+
+# Laje vista de cima, 512x512 (8x8 U), que emenda nos quatro lados.
+func _slab_texture() -> ImageTexture:
+	var image: Image = Image.create(512, 512, false, Image.FORMAT_RGBA8)
+	var random: RandomNumberGenerator = RandomNumberGenerator.new()
+	random.seed = 7
+	for row: int in 4:
+		for col: int in 4:
+			var shade: float = random.randf_range(-0.03, 0.03)
+			var x: int = col * 128 + (64 if row % 2 == 1 else 0)
+			var color: Color = Color(0.17 + shade, 0.2 + shade, 0.42 + shade)
+			image.fill_rect(Rect2i(x, row * 128, 128, 128), color)
+			if x + 128 > 512:
+				image.fill_rect(Rect2i(0, row * 128, x + 128 - 512, 128), color)
+	var ink: Color = Color(0.04, 0.05, 0.1)
+	var light: Color = Color(0.27, 0.31, 0.56)
+	for row: int in 4:
+		image.fill_rect(Rect2i(0, row * 128, 512, 3), ink)
+		image.fill_rect(Rect2i(0, row * 128 + 3, 512, 1), light)
+		for col: int in 4:
+			var x: int = (col * 128 + (64 if row % 2 == 1 else 0)) % 512
+			image.fill_rect(Rect2i(x, row * 128, 3, 128), ink)
+			image.fill_rect(Rect2i((x + 3) % 512, row * 128 + 3, 1, 125), light)
+	return _finish(image)
+
+
+# Parede vista de frente, 512x256 (8 U x altura), que emenda na horizontal.
+func _wall_texture() -> ImageTexture:
+	var image: Image = Image.create(512, 256, false, Image.FORMAT_RGBA8)
+	var random: RandomNumberGenerator = RandomNumberGenerator.new()
+	random.seed = 11
+	var ink: Color = Color(0.05, 0.06, 0.13)
+	for row: int in 4:
+		for col: int in 4:
+			var shade: float = random.randf_range(-0.03, 0.03)
+			var x: int = col * 128 + (64 if row % 2 == 1 else 0)
+			var color: Color = Color(0.2 + shade, 0.25 + shade, 0.5 + shade)
+			image.fill_rect(Rect2i(x, row * 64, 128, 64), color)
+			if x + 128 > 512:
+				image.fill_rect(Rect2i(0, row * 64, x + 128 - 512, 64), color)
+	for row: int in 4:
+		image.fill_rect(Rect2i(0, row * 64, 512, 3), ink)
+		for col: int in 4:
+			var x: int = (col * 128 + (64 if row % 2 == 1 else 0)) % 512
+			image.fill_rect(Rect2i(x, row * 64, 3, 64), ink)
+	image.fill_rect(Rect2i(0, 236, 512, 20), Color(0.72, 0.52, 0.2))
+	image.fill_rect(Rect2i(0, 233, 512, 3), ink)
+	return _finish(image)
+
+
+# Medalhão de latão visto de cima, 256x256.
+func _medallion_texture() -> ImageTexture:
+	var image: Image = Image.create(256, 256, false, Image.FORMAT_RGBA8)
+	var center: Vector2 = Vector2(128, 128)
+	for y: int in 256:
+		for x: int in 256:
+			var offset: Vector2 = Vector2(x, y) - center
+			var r: float = offset.length()
+			var teeth: float = 112.0 + (10.0 if fmod(offset.angle() + TAU, TAU / 12.0) < TAU / 24.0 else 0.0)
+			if r <= teeth and r > 60.0:
+				image.set_pixel(x, y, Color(0.05, 0.05, 0.1) if (r > teeth - 4.0 or r < 64.0) else Color(0.78, 0.56, 0.2))
+			elif r < 26.0:
+				image.set_pixel(x, y, Color(0.78, 0.56, 0.2))
+	return _finish(image)

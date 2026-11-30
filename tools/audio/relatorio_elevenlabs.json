@@ -1,0 +1,18 @@
+{
+ "amb_salao_engrenagem_loop": {
+  "origem": "engrenagem_laco_b.mp3",
+  "mono": true,
+  "achatar_k": 0.25,
+  "rms_alvo_dbfs": -20.5,
+  "pico_antes_do_limitador_dbfs": -3.1,
+  "maior_reducao_do_limitador_db": -0.0
+ },
+ "amb_elevador_subida_loop": {
+  "origem": "elevador_laco_a.mp3",
+  "mono": false,
+  "achatar_k": 0.65,
+  "rms_alvo_dbfs": -18.0,
+  "pico_antes_do_limitador_dbfs": 3.1,
+  "maior_reducao_do_limitador_db": 5.1
+ }
+}

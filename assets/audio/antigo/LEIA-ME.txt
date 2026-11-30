@@ -1,0 +1,5 @@
+Lote 1 (30/11/2026): sons sintetizados por codigo, trocados no lote 1b por gravacoes e amostras reais CC0.
+Guardados aqui sem apagar. A Godot ignora esta pasta (.gdignore). Para gerar de novo: python tools/audio/gerar_sons_salao.py
+(com AUDIO_OUT apontando para outra pasta, para nao sobrescrever o lote 1b).
+
+Laços de engrenagem e elevador do lote 1b (30/11/2026): a versão de catraca/caldeira, trocada pela da ElevenLabs, está em amb_lote1b/.

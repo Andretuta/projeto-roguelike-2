@@ -1,0 +1,52 @@
+{
+  "_comment": "Como a arte de cada personagem entra (design/direcao-de-arte.md, secao 3). A chave e o nome do ator no codigo (heroi, ou o id do inimigo em combat_enemies.json). art = nome nos arquivos char_<art>_<animacao>_<se|ne>_<frame_px>.png de assets/art/characters/. Personagem sem a tira idle continua com o placeholder. Ver assets/data/README.md.",
+  "actors": {
+    "heroi": {
+      "art": "heroi",
+      "frame_px": 256,
+      "pivot_px": [128, 224],
+      "rim": {"color": "6fa8ff", "alpha": 0.5, "width_px": 2},
+      "lighting": {"enabled": true, "amount": 1.0, "ambient": "566cb2", "ambient_mix": 0.9, "light_gain": 2.0, "rim_gain": 3.8, "rim_dark": 0.45, "key_rim": 1.0, "ink": "0b0c16", "ink_mix": 0.65, "reach_scale": 2.2, "max_lights": 4, "body_center_px": 96, "map_tint": 0.3, "shade_contrast": 1.2, "shade_desat": 0.4, "light_band": [0.5, 0.85], "light_cap": 1.08, "head_px": [98, 110], "head_shade": 0.5, "shade_gain": 1.15, "signature": 1.0},
+      "animations": {
+        "idle": {"fps": 12, "loop": true},
+        "corrida": {"fps": 12, "loop": true},
+        "ataque1": {"phases": [1, 1, 2]},
+        "ataque2": {"phases": [1, 1, 2]},
+        "ataque3": {"phases": [2, 1, 3]},
+        "especial": {"phases": [2, 1, 3], "fallback": "ataque3"},
+        "esquiva": {},
+        "morte": {"seconds": 0.8}
+      }
+    },
+    "corda_curta": {
+      "art": "cordacurta",
+      "frame_px": 256,
+      "pivot_px": [128, 238],
+      "rim": {"color": "6fa8ff", "alpha": 0.35, "width_px": 2},
+      "animations": {
+        "idle": {"fps": 6, "loop": true},
+        "andar": {"fps": 8, "loop": true},
+        "aviso": {},
+        "ataque": {"phases": [0, 1, 3], "tail": 0.3},
+        "brecha": {"fps": 5, "loop": true},
+        "dano": {"fps": 12},
+        "morte": {"seconds": 0.6}
+      }
+    },
+    "atirador_ponteiros": {
+      "art": "atirador",
+      "frame_px": 256,
+      "pivot_px": [128, 226],
+      "rim": {"color": "6fa8ff", "alpha": 0.35, "width_px": 2},
+      "animations": {
+        "idle": {"fps": 6, "loop": true},
+        "andar": {"fps": 8, "loop": true},
+        "aviso": {},
+        "ataque": {"phases": [0, 1, 2], "tail": 0.3},
+        "brecha": {"fps": 5, "loop": true, "fallback": "idle"},
+        "dano": {"fps": 12},
+        "morte": {"seconds": 0.6}
+      }
+    }
+  }
+}

@@ -1,0 +1,201 @@
+{
+  "_comment": "Como cada kit de cenário entra na sala: peças, alturas, luz e quantidades (design/direcao-de-arte.md, seção 5). Medidas ao longo da parede e no chão em U (1 U = 64 px da textura); alturas em px acima do pé da parede. A posição de cada peça numa sala fica em combat_rooms.json, na chave scenery da sala. Ver assets/data/README.md.",
+  "screen": {"enabled": true, "contrast": 1.05, "saturation": 1.08, "shadow_tint": 0.1, "vignette": 0.3},
+  "shaft": {
+    "_comment": "Cena de subida (direcao-de-arte.md, secao 7). Parede do vao, trilhos, correntes, engrenagens e a placa do andar (camada atras do piso, fator 1,0); andares de baixo no vao (no fundo); grade do elevador (sobe no engate e desce na chegada). Px da tela base 1920x1080.",
+    "wall_piece": "parede_lisa_tile", "wall_brightness": 0.42,
+    "rail": "env_poco_trilho_tile", "rails_x_px": [300, 520, 1400, 1620], "rail_brightness": 0.85,
+    "chain_piece": "parede_corrente_tile", "chains_x_px": [410, 1510], "chain_brightness": 0.6,
+    "gear": "env_engrenagem_grande", "gear_period_px": 1024, "gear_size_px": 640, "gear_turn_seconds": 24, "gear_brightness": 0.5,
+    "side_px": 230, "side_brightness": 0.3,
+    "plaque": "env_poco_placa_andar", "plaque_x_px": 1420, "plaque_scale": 1.6, "plaque_text_px": 46, "plaque_text_color": "f2c94c",
+    "floors_below": {"factor": 0.14, "step": 0.62, "max": 6, "thickness_u": 2.2, "top": "2c3566", "side": "141a3c", "mist": "3b4a7a", "alpha": 0.9},
+    "grate": {"tile": "env_elevador_grade_tile", "post": "env_elevador_grade_poste", "rise_seconds": 0.6, "lower_seconds": 0.8, "inset_u": 0.1}
+  },
+  "kits": {
+    "torre01": {
+      "wall": {
+        "surface": "parede_alta_a_tile",
+        "surface_alt": "parede_alta_b_tile",
+        "rows": 2,
+        "row_shift_px": 576,
+        "darken_from_px": 560,
+        "darken_to_px": 1150,
+        "fade_px": 160,
+        "top_px": 1300,
+        "left_brightness": 0.78,
+        "end_cap_u": 1.0,
+        "end_pillar": true,
+        "relief_side_steps": 8,
+        "relief_sides": {
+          "_comment": "Cor da lateral (espessura) do WallRelief por material da borda da peça; cada parte ou enfeite diz o seu em \"side\". band: faixa do Blender (tools/blender/engrenagens_relevo.py), x = volta da peça, y = frente para trás; color: cor lisa, sem faixa. back_shade: brilho da cópia mais funda; light: quanto a luz pega na lateral. [2] Artista Técnico, 30/11/2026.",
+          "latao": {"band": "lateral_latao", "back_shade": 0.55, "light": 0.6},
+          "ferro": {"band": "lateral_ferro", "back_shade": 0.55, "light": 0.6},
+          "pedra": {"color": "1f2440", "back_shade": 0.6, "light": 0.4},
+          "tecido": {"color": "141830", "back_shade": 0.7, "light": 0.3}
+        },
+        "baseboard": "parede_rodape",
+        "trims": [],
+        "pilaster": "parede_pilastra_alta",
+        "pilaster_scale": 0.47,
+        "chain": "parede_corrente_tile",
+        "ornaments": {
+          "engrenagens": {
+            "base_px": 70,
+            "gears": [
+              {
+                "center_px": [-34, 100], "turn_seconds": 36,
+                "radius_px": 96, "teeth": 16, "tooth_px": 13, "rim_px": 15, "spokes": 8, "spoke_px": 6.5,
+                "depth_px": 36, "thickness_px": 14, "axle_px": 11, "hub_px": 19, "flange_px": 34
+              },
+              {
+                "mesh_with": 0, "mesh_angle_deg": -40,
+                "radius_px": 51.25, "teeth": 8, "tooth_px": 13, "rim_px": 11, "spokes": 4, "spoke_px": 5.5,
+                "depth_px": 36, "thickness_px": 14, "axle_px": 8, "hub_px": 12, "flange_px": 22
+              }
+            ]
+          },
+          "par_engrenagens": {
+            "base_px": 190,
+            "parts": [
+              {"piece": "mec_engrenagem_g_suporte", "side": "ferro", "at_px": [-50, 0], "depth_px": 4, "thickness_px": 4},
+              {"piece": "mec_engrenagem_p_suporte", "side": "ferro", "at_px": [52.85, 122.57], "depth_px": 4, "thickness_px": 4},
+              {"id": "g", "piece": "mec_engrenagem_g_coroa", "side": "latao", "normal": "mec_engrenagem_g_coroa_n", "at_px": [-50, 0], "depth_px": 36, "thickness_px": 14, "axle_px": 11, "teeth": 22, "turn_seconds": 44},
+              {"id": "p", "piece": "mec_engrenagem_p_coroa", "side": "latao", "normal": "mec_engrenagem_p_coroa_n", "at_px": [52.85, 122.57], "depth_px": 36, "thickness_px": 14, "axle_px": 7, "teeth": 10, "mesh_with": "g"},
+              {"piece": "mec_engrenagem_g_cubo", "side": "latao", "normal": "mec_engrenagem_g_cubo_n", "at_px": [-50, 0], "depth_px": 44, "thickness_px": 8, "over_px": 8, "turn_with": "g"},
+              {"piece": "mec_engrenagem_p_cubo", "side": "latao", "normal": "mec_engrenagem_p_cubo_n", "at_px": [52.85, 122.57], "depth_px": 44, "thickness_px": 8, "over_px": 8, "turn_with": "p"},
+              {"piece": "mec_engrenagem_g_eixo", "side": "ferro", "at_px": [-50, 0], "depth_px": 50, "thickness_px": 6, "over_px": 6, "turn_with": "g"},
+              {"piece": "mec_engrenagem_p_eixo", "side": "ferro", "at_px": [52.85, 122.57], "depth_px": 50, "thickness_px": 6, "over_px": 6, "turn_with": "p"}
+            ]
+          },
+          "trem_engrenagens": {
+            "base_px": 190,
+            "parts": [
+              {"piece": "mec_engrenagem_g_suporte", "side": "ferro", "at_px": [-63, 0], "depth_px": 4, "thickness_px": 4},
+              {"piece": "mec_engrenagem_m_suporte", "side": "ferro", "at_px": [59.13, 145.55], "depth_px": 4, "thickness_px": 4},
+              {"piece": "mec_engrenagem_p_suporte", "side": "ferro", "at_px": [124.13, 32.97], "depth_px": 4, "thickness_px": 4},
+              {"id": "g", "piece": "mec_engrenagem_g_coroa", "side": "latao", "normal": "mec_engrenagem_g_coroa_n", "at_px": [-63, 0], "depth_px": 36, "thickness_px": 14, "axle_px": 11, "teeth": 22, "turn_seconds": 44},
+              {"id": "m", "piece": "mec_engrenagem_m_coroa", "side": "latao", "normal": "mec_engrenagem_m_coroa_n", "at_px": [59.13, 145.55], "depth_px": 36, "thickness_px": 14, "axle_px": 9, "teeth": 16, "mesh_with": "g"},
+              {"id": "p", "piece": "mec_engrenagem_p_coroa", "side": "latao", "normal": "mec_engrenagem_p_coroa_n", "at_px": [124.13, 32.97], "depth_px": 36, "thickness_px": 14, "axle_px": 7, "teeth": 10, "mesh_with": "m"},
+              {"piece": "mec_engrenagem_g_cubo", "side": "latao", "normal": "mec_engrenagem_g_cubo_n", "at_px": [-63, 0], "depth_px": 44, "thickness_px": 8, "over_px": 8, "turn_with": "g"},
+              {"piece": "mec_engrenagem_m_cubo", "side": "latao", "normal": "mec_engrenagem_m_cubo_n", "at_px": [59.13, 145.55], "depth_px": 44, "thickness_px": 8, "over_px": 8, "turn_with": "m"},
+              {"piece": "mec_engrenagem_p_cubo", "side": "latao", "normal": "mec_engrenagem_p_cubo_n", "at_px": [124.13, 32.97], "depth_px": 44, "thickness_px": 8, "over_px": 8, "turn_with": "p"},
+              {"piece": "mec_engrenagem_g_eixo", "side": "ferro", "at_px": [-63, 0], "depth_px": 50, "thickness_px": 6, "over_px": 6, "turn_with": "g"},
+              {"piece": "mec_engrenagem_m_eixo", "side": "ferro", "at_px": [59.13, 145.55], "depth_px": 50, "thickness_px": 6, "over_px": 6, "turn_with": "m"},
+              {"piece": "mec_engrenagem_p_eixo", "side": "ferro", "at_px": [124.13, 32.97], "depth_px": 50, "thickness_px": 6, "over_px": 6, "turn_with": "p"}
+            ]
+          },
+          "guincho": {
+            "base_px": 270, "shift_px": -17,
+            "parts": [
+              {"piece": "mec_guincho_base", "side": "ferro", "pivot_px": [132.5, 33], "at_px": [0, 0], "depth_px": 10, "thickness_px": 10},
+              {"piece": "parede_corrente_tile", "at_px": [-34, -20], "depth_px": 40, "strip_px": [18, 120], "strip_scale": 0.6, "hang": true, "sway_seconds": 10, "sway_lift_px": 40},
+              {"piece": "mec_guincho_tambor_corrente_tile", "at_px": [0, 0], "depth_px": 40, "strip_px": [135, 94], "sway_seconds": 10, "sway_scroll_px": 40},
+              {"piece": "mec_guincho_tambor_moldura", "side": "latao", "shadow_piece": "mec_guincho_tambor", "at_px": [0, 0], "depth_px": 40, "thickness_px": 12},
+              {"piece": "mec_guincho_contrapeso", "side": "ferro", "pivot_px": [44.4, 18.7], "at_px": [-34, -140], "depth_px": 46, "thickness_px": 20, "sway_seconds": 10, "sway_lift_px": 40},
+              {"piece": "mec_guincho_manivela", "side": "latao", "pivot_px": [25.1, 80.8], "at_px": [88.5, 0], "depth_px": 58, "thickness_px": 10, "rest_deg": -75, "sway_seconds": 10, "sway_turn_deg": 49}
+            ]
+          },
+          "painel": {
+            "base_px": 250,
+            "parts": [
+              {"piece": "mec_painel_chapa", "side": "latao", "at_px": [0, 0], "depth_px": 8, "thickness_px": 8},
+              {"piece": "mec_painel_mostrador_g", "side": "latao", "at_px": [-0.5, 51.5], "depth_px": 20, "thickness_px": 12, "over_px": 12},
+              {"piece": "mec_painel_mostrador_p", "side": "latao", "at_px": [-32.5, -61.5], "depth_px": 20, "thickness_px": 12, "over_px": 12},
+              {"piece": "mec_painel_mostrador_p", "side": "latao", "at_px": [31.5, -61.5], "depth_px": 20, "thickness_px": 12, "over_px": 12},
+              {"piece": "mec_painel_ponteiro_g", "side": "ferro", "pivot_px": [9.6, 48.5], "at_px": [-0.5, 51.5], "depth_px": 24, "thickness_px": 2, "over_px": 4, "rest_deg": 25, "sway_seconds": 7.3, "sway_turn_deg": 22, "sway_jitter": 0.4},
+              {"piece": "mec_painel_ponteiro_p", "side": "ferro", "pivot_px": [6.6, 24.4], "at_px": [-32.5, -61.5], "depth_px": 24, "thickness_px": 2, "over_px": 4, "rest_deg": -40, "sway_seconds": 3.1, "sway_turn_deg": 30, "sway_jitter": 0.5},
+              {"piece": "mec_painel_ponteiro_p", "side": "ferro", "pivot_px": [6.6, 24.4], "at_px": [31.5, -61.5], "depth_px": 24, "thickness_px": 2, "over_px": 4, "rest_deg": 60, "sway_seconds": 4.7, "sway_turn_deg": 14, "sway_jitter": 0.5}
+            ]
+          },
+          "volante": {
+            "base_px": 430,
+            "parts": [
+              {"piece": "mec_painel_volante", "side": "latao", "at_px": [0, 0], "depth_px": 40, "thickness_px": 8, "axle_px": 7, "flange_px": 17, "sway_seconds": 13, "sway_turn_deg": 140}
+            ]
+          },
+          "mecanismo_a": {"piece": "parede_mecanismo_a", "side": "latao", "base_px": 70, "relief": {"depth_px": 22, "thickness_px": 12}},
+          "mecanismo_b": {"piece": "parede_mecanismo_b", "side": "latao", "base_px": 70, "relief": {"depth_px": 24, "thickness_px": 14}},
+          "janela": {"piece": "parede_janela_alta_moldura", "view_rect_px": [62, 56, 195, 481], "scale": 0.8, "base_px": 70},
+          "estandarte": {"piece": "parede_estandarte", "side": "tecido", "base_px": 200, "relief": {"depth_px": 9, "thickness_px": 2}},
+          "placa": {"piece": "parede_placa", "side": "latao", "base_px": 120, "relief": {"depth_px": 9, "thickness_px": 6}},
+          "porta": {"piece": "parede_porta", "side": "pedra", "base_px": 0, "relief": {"depth_px": 9, "thickness_px": 9}},
+          "portao_elevador": {"piece": "parede_portao_elevador", "side": "pedra", "base_px": 0, "relief": {"depth_px": 11, "thickness_px": 11}}
+        },
+        "relief_light": {"lamp_power": 0.55, "lamp_radius_px": 300, "parallax": 0.00016},
+        "lantern": {
+          "piece": "parede_lanterna", "scale": 0.8, "center_px": 300, "flame_offset_px": [42, 47],
+          "arm": "", "body": "", "arm_hang_px": [17, 64], "body_pivot_px": [34, 3],
+          "glass_below_px": 59, "sway_deg": 2.5, "sway_seconds": 3.4
+        },
+        "auto_step_u": 8
+      },
+      "floor": {
+        "base": "piso_laje_tile",
+        "worn": "piso_b_tile",
+        "inlay": "piso_c_tile",
+        "patch": "piso_madeira_tile",
+        "pad_surround": "piso_chapa_tile",
+        "wall_strip_u": 3,
+        "curb_u": 1,
+        "curb_brightness": 0.8,
+        "worn_patches": 6,
+        "core_u": [16, 12],
+        "pad_surround_u": 1.5
+      },
+      "decals": {
+        "pieces": ["decal_rachadura", "decal_oleo", "decal_azinhavre", "decal_arrasto", "decal_ralo"],
+        "count": 30,
+        "weights": {"decal_oleo": 0.5},
+        "same_piece_distance_u": 6,
+        "other_piece_distance_u": 2,
+        "steam_piece": "decal_ralo"
+      },
+      "medallion": {"piece": "decal_medalhao"},
+      "runner": {"piece": "decal_passadeira", "segments": 5},
+      "elevator_plate": {"piece": "decal_elevador"},
+      "pillar": {"file": "env_pilar_torre01", "pivot_px": [96, 416]},
+      "props": {
+        "braseiro": {"file": "env_braseiro_torre01", "pivot_up_px": 14, "solid_radius_u": 0.45, "fire_px": 96},
+        "caixote": {"file": "env_caixote_torre01", "pivot_up_px": 14, "solid_radius_u": 0.6},
+        "engrenagem_caida": {"file": "env_engrenagem_caida_torre01", "pivot_up_px": 14, "solid_radius_u": 0.5},
+        "contrapeso": {"file": "env_contrapeso_torre01", "pivot_up_px": 14, "solid_radius_u": 0.4},
+        "automato_sentado": {"file": "env_automato_sentado_torre01", "pivot_up_px": 14, "solid_radius_u": 0.5},
+        "automato_caido": {"file": "env_automato_caido_torre01", "pivot_up_px": 14, "solid_radius_u": 0.6}
+      },
+      "light": {
+        "pool_radius_u": 4.2,
+        "pool_alpha": 0.2,
+        "pool_inward_u": 1.6,
+        "fire_pool_radius_u": 2.6,
+        "window_patch_u": [2.2, 6.5],
+        "window_alpha": 0.16,
+        "window_sky": ["24336e", "6f8ad6"],
+        "wall_shadow": [[0.45, 0.5], [1.0, 0.25]],
+        "rim_alpha": 0.14,
+        "floor_shine_alpha": 0.1,
+        "cast_range_u": 12,
+        "cast_length_u": 1.3
+      },
+      "light_fx": {
+        "_comment": "Fachos das janelas e poças quentes da sala fechada (RoomLightFx, [2] Artista Técnico, aprovado pelo [2] Diretor de Arte em 30/11/2026). shaft: a mancha no chão (floor_strength, grade panes [colunas, linhas], bar_width, bar_dark, edge_soft, fade_start) e o feixe diagonal do vidro até a mancha (air_strength, air_fade_start, air_land, dust); half_u, reach_u, slant_u e start_u em U. pools: tint multiplica o piso (tira o azul), color soma a luz; força e tamanho por tipo de fonte (lantern, chandelier, fire); lantern_inward_u afasta a poça da parede.",
+        "shaft": {"color": "8fb8ff", "floor_strength": 0.45, "air_strength": 0.08, "panes": [3, 4], "bar_width": 0.09, "bar_dark": 0.75, "edge_soft": 0.18, "fade_start": 0.35, "air_fade_start": 0.4, "air_land": 0.75, "dust": 0.35, "half_u": 1.3, "reach_u": 6.0, "slant_u": 2.5, "start_u": 0.3},
+        "pools": {"color": "ffb35c", "tint": "ffd68c", "tint_amount": 1.6, "lantern_alpha": 0.34, "chandelier_alpha": 0.34, "fire_alpha": 0.36, "lantern_scale": 0.6, "chandelier_scale": 0.6, "fire_scale": 0.6, "lantern_inward_u": 1.2}
+      },
+      "particles": {"dust": 40, "steam_vents": 3, "sparks_per_fire": 6},
+      "interior": {
+        "_comment": "Sala fechada, por dentro do prédio (ADR-0002 revisão 1; TIME.md, 'Sala fechada'). Alturas em px acima do chão; distâncias no chão em U.",
+        "enabled": true,
+        "mass": {"piece": "massa_tile", "texture_alpha": 0.08, "side_px": 1400, "top_px": 800, "bottom_px": 1000},
+        "wall_extend_px": 800,
+        "front_wall": {"cut_px": 160, "cap_u": 1.5, "cap_piece": "tampo_blocos_tile", "cap_tone": 1.0, "cap_brightness": 0.62, "cap_color": "3a4478", "face_piece": "parede_frente_arcos_tile", "face_brightness": 1.0, "face_top_px": 0, "face_view_px": 100, "face_fade_px": 100, "extend_px": 800, "right_factor": 0.78, "appear_seconds": 0.25, "corner_piece": "quina", "corner_pivot_px": [64, 476]},
+        "holes": {"max": 8, "min_alpha": 0.22, "softness": 0.35, "pad_px": 24, "open_seconds": 0.12, "hero_size_px": [90, 150], "enemy_size_px": [90, 140], "projectile_size_px": [40, 40]},
+        "fog": {"color": "3b4a7a", "from_px": 380, "to_px": 900, "alpha": 0.28},
+        "windows": {"max": 6, "view_piece": "vista_tile", "view_fallback": "env_fundo_torre_longe", "view_scale": 1.0, "parallax": 0.08, "tint": "ffffff"},
+        "window_shaft": {"color": "8fb8ff", "floor_alpha": 0.16, "air_alpha": 0.07, "slant_u": 2.5, "reach_u": 9.0, "half_u": 1.4},
+        "light_map": {"px_per_u": 4, "rows_per_frame": 12, "ambient": 0.92, "ambient_color": "dfe4ff", "warm_color": "ffcf87", "cold_color": "8fb8ff", "lantern_radius_u": 4.6, "lantern_power": 0.7, "fire_radius_u": 3.0, "fire_power": 0.7, "chandelier_radius_u": 5.5, "chandelier_power": 0.75, "window_power": 0.45, "wall_ao": 0.42, "wall_ao_u": 1.6, "front_ao": 0.3, "front_ao_u": 1.2, "corner_ao": 0.25, "corner_ao_u": 4.0, "solid_ao": 0.4, "beam_every_u": 9.0, "beam_width_u": 1.8, "beam_alpha": 0.09, "beam_slant": 0.35, "actor_strength": 0.55, "flicker": 0.06},
+        "chandeliers": {"piece": "lustre", "hang_px": 300, "pivot_px": [141, 0], "sway_deg": 1.6, "sway_seconds": 5.2, "parallax": 0.0, "cover_alpha": 0.15, "cover_seconds": 0.12, "glow_alpha": 0.5}
+      }
+    }
+  }
+}
