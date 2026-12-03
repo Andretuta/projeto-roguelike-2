@@ -1,0 +1,334 @@
+{
+  "vista": "norte",
+  "fonte": "assets\\art\\concept\\brutos-ilustrador\\char_heroi_corrida_n_r2.png",
+  "sha256_fonte": "2d8376ea6c85d4baa6d8956c35212398efb1568aeaecd1687e3d5f700a7699ca",
+  "escala_fixa": 0.41,
+  "ancora_fivela": [
+    128,
+    139
+  ],
+  "ajuste_traco": "original",
+  "pivo": [
+    128,
+    224
+  ],
+  "passada_px": null,
+  "nota_passada": "Programador mede na sonda do jogo apos visto; nenhuma perna foi esticada.",
+  "quadros": [
+    {
+      "quadro": 0,
+      "caixa_bruta": [
+        77,
+        99,
+        279,
+        426
+      ],
+      "topo": 81,
+      "base": 224,
+      "cabeca_x_bruta": 165.9,
+      "fivela_bruta": [
+        159.6,
+        242.1
+      ],
+      "solas": [
+        {
+          "x": 5.0,
+          "x0": -8,
+          "x1": 10,
+          "y": 223,
+          "area": 234
+        }
+      ],
+      "apoio_previsto": true,
+      "apoio_confirmado": null,
+      "fator_perna": 1.1335
+    },
+    {
+      "quadro": 1,
+      "caixa_bruta": [
+        392,
+        100,
+        584,
+        426
+      ],
+      "topo": 82,
+      "base": 224,
+      "cabeca_x_bruta": 476.7,
+      "fivela_bruta": [
+        467.9,
+        240.7
+      ],
+      "solas": [
+        {
+          "x": 5.0,
+          "x0": -8,
+          "x1": 10,
+          "y": 223,
+          "area": 210
+        }
+      ],
+      "apoio_previsto": true,
+      "apoio_confirmado": null,
+      "fator_perna": 1.1246
+    },
+    {
+      "quadro": 2,
+      "caixa_bruta": [
+        691,
+        98,
+        883,
+        426
+      ],
+      "topo": 82,
+      "base": 224,
+      "cabeca_x_bruta": 774.7,
+      "fivela_bruta": [
+        765.7,
+        236.9
+      ],
+      "solas": [
+        {
+          "x": -1.0,
+          "x0": -7,
+          "x1": 3,
+          "y": 224,
+          "area": 156
+        }
+      ],
+      "apoio_previsto": true,
+      "apoio_confirmado": null,
+      "fator_perna": 1.1023
+    },
+    {
+      "quadro": 3,
+      "caixa_bruta": [
+        987,
+        97,
+        1188,
+        417
+      ],
+      "topo": 83,
+      "base": 213,
+      "cabeca_x_bruta": 1079.1,
+      "fivela_bruta": [
+        1070.1,
+        234.3
+      ],
+      "solas": [
+        {
+          "x": -9.0,
+          "x0": -11,
+          "x1": -3,
+          "y": 213,
+          "area": 77
+        }
+      ],
+      "apoio_previsto": false,
+      "apoio_confirmado": null,
+      "fator_perna": 1.0
+    },
+    {
+      "quadro": 4,
+      "caixa_bruta": [
+        1290,
+        98,
+        1489,
+        425
+      ],
+      "topo": 84,
+      "base": 217,
+      "cabeca_x_bruta": 1380.1,
+      "fivela_bruta": [
+        1371.6,
+        233.5
+      ],
+      "solas": [
+        {
+          "x": -3.0,
+          "x0": -8,
+          "x1": 1,
+          "y": 217,
+          "area": 147
+        },
+        {
+          "x": 9.0,
+          "x0": 3,
+          "x1": 11,
+          "y": 194,
+          "area": 60
+        }
+      ],
+      "apoio_previsto": false,
+      "apoio_confirmado": null,
+      "fator_perna": 1.0
+    },
+    {
+      "quadro": 5,
+      "caixa_bruta": [
+        68,
+        578,
+        281,
+        921
+      ],
+      "topo": 83,
+      "base": 224,
+      "cabeca_x_bruta": 166.8,
+      "fivela_bruta": [
+        159.5,
+        716.5
+      ],
+      "solas": [
+        {
+          "x": 5.8,
+          "x0": 0,
+          "x1": 11,
+          "y": 224,
+          "area": 180
+        },
+        {
+          "x": -11.0,
+          "x0": -11,
+          "x1": -1,
+          "y": 199,
+          "area": 77
+        }
+      ],
+      "apoio_previsto": true,
+      "apoio_confirmado": null,
+      "fator_perna": 1.0188
+    },
+    {
+      "quadro": 6,
+      "caixa_bruta": [
+        381,
+        580,
+        586,
+        922
+      ],
+      "topo": 82,
+      "base": 224,
+      "cabeca_x_bruta": 475.2,
+      "fivela_bruta": [
+        467.3,
+        720.2
+      ],
+      "solas": [
+        {
+          "x": 5.1,
+          "x0": -1,
+          "x1": 10,
+          "y": 224,
+          "area": 149
+        },
+        {
+          "x": -11.0,
+          "x0": -12,
+          "x1": -2,
+          "y": 201,
+          "area": 82
+        }
+      ],
+      "apoio_previsto": true,
+      "apoio_confirmado": null,
+      "fator_perna": 1.0325
+    },
+    {
+      "quadro": 7,
+      "caixa_bruta": [
+        674,
+        580,
+        884,
+        921
+      ],
+      "topo": 82,
+      "base": 224,
+      "cabeca_x_bruta": 773.8,
+      "fivela_bruta": [
+        764.9,
+        721.1
+      ],
+      "solas": [
+        {
+          "x": -14.0,
+          "x0": -14,
+          "x1": -5,
+          "y": 223,
+          "area": 105
+        },
+        {
+          "x": 8.0,
+          "x0": 0,
+          "x1": 11,
+          "y": 198,
+          "area": 74
+        }
+      ],
+      "apoio_previsto": true,
+      "apoio_confirmado": null,
+      "fator_perna": 1.0422
+    },
+    {
+      "quadro": 8,
+      "caixa_bruta": [
+        970,
+        577,
+        1192,
+        918
+      ],
+      "topo": 82,
+      "base": 221,
+      "cabeca_x_bruta": 1077.9,
+      "fivela_bruta": [
+        1067.0,
+        717.3
+      ],
+      "solas": [
+        {
+          "x": -5.5,
+          "x0": -13,
+          "x1": -5,
+          "y": 221,
+          "area": 93
+        }
+      ],
+      "apoio_previsto": false,
+      "apoio_confirmado": null,
+      "fator_perna": 1.0
+    },
+    {
+      "quadro": 9,
+      "caixa_bruta": [
+        1268,
+        578,
+        1491,
+        922
+      ],
+      "topo": 82,
+      "base": 222,
+      "cabeca_x_bruta": 1380.8,
+      "fivela_bruta": [
+        1366.5,
+        717.7
+      ],
+      "solas": [
+        {
+          "x": 9.0,
+          "x0": 1,
+          "x1": 13,
+          "y": 222,
+          "area": 165
+        },
+        {
+          "x": -9.0,
+          "x0": -11,
+          "x1": -1,
+          "y": 202,
+          "area": 78
+        }
+      ],
+      "apoio_previsto": false,
+      "apoio_confirmado": null,
+      "fator_perna": 1.0
+    }
+  ]
+}

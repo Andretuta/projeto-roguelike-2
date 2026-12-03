@@ -1,0 +1,368 @@
+[
+ {
+  "arquivo": "env_torre01_parede_alta_a_tile_1152x1152",
+  "feito": true,
+  "alvo": "parede",
+  "alvo_lch": [
+   27.0,
+   10.0,
+   228.0
+  ],
+  "pedra_pct": 95
+ },
+ {
+  "arquivo": "env_torre01_parede_alta_b_tile_1152x1152",
+  "feito": true,
+  "alvo": "parede",
+  "alvo_lch": [
+   27.0,
+   10.0,
+   228.0
+  ],
+  "pedra_pct": 94
+ },
+ {
+  "arquivo": "env_torre01_parede_lisa_tile_1152x256",
+  "feito": true,
+  "alvo": "parede",
+  "alvo_lch": [
+   27.0,
+   10.0,
+   228.0
+  ],
+  "pedra_pct": 100
+ },
+ {
+  "arquivo": "env_torre01_parede_rodape_512x46",
+  "feito": false,
+  "motivo": "pouca pedra azulada (13%): fica como esta"
+ },
+ {
+  "arquivo": "env_torre01_parede_friso_512x40",
+  "feito": true,
+  "alvo": "parede",
+  "alvo_lch": [
+   27.0,
+   10.0,
+   228.0
+  ],
+  "pedra_pct": 84
+ },
+ {
+  "arquivo": "env_torre01_parede_pilastra_alta_260x1152",
+  "feito": true,
+  "alvo": "parede",
+  "alvo_lch": [
+   27.0,
+   10.0,
+   228.0
+  ],
+  "pedra_pct": 57
+ },
+ {
+  "arquivo": "env_torre01_parede_pilastra_tile_84x978",
+  "feito": true,
+  "alvo": "parede",
+  "alvo_lch": [
+   27.0,
+   10.0,
+   228.0
+  ],
+  "pedra_pct": 91
+ },
+ {
+  "arquivo": "env_torre01_parede_janela_alta_moldura_320x588",
+  "feito": true,
+  "alvo": "parede",
+  "alvo_lch": [
+   27.0,
+   10.0,
+   228.0
+  ],
+  "pedra_pct": 62
+ },
+ {
+  "arquivo": "env_torre01_parede_janela_alta_320x588",
+  "feito": true,
+  "alvo": "parede",
+  "alvo_lch": [
+   27.0,
+   10.0,
+   228.0
+  ],
+  "pedra_pct": 79
+ },
+ {
+  "arquivo": "env_torre01_parede_porta_264x338",
+  "feito": true,
+  "alvo": "parede",
+  "alvo_lch": [
+   27.0,
+   10.0,
+   228.0
+  ],
+  "pedra_pct": 44
+ },
+ {
+  "arquivo": "env_torre01_parede_portao_elevador_416x398",
+  "feito": true,
+  "alvo": "parede",
+  "alvo_lch": [
+   27.0,
+   10.0,
+   228.0
+  ],
+  "pedra_pct": 55
+ },
+ {
+  "arquivo": "env_torre01_parede_placa_124x230",
+  "feito": false,
+  "motivo": "pouca pedra azulada (17%): fica como esta"
+ },
+ {
+  "arquivo": "env_torre01_parede_estandarte_150x272",
+  "feito": true,
+  "alvo": "parede",
+  "alvo_lch": [
+   27.0,
+   10.0,
+   228.0
+  ],
+  "pedra_pct": 72
+ },
+ {
+  "arquivo": "env_torre01_parede_mecanismo_a_256",
+  "feito": false,
+  "motivo": "pouca pedra azulada (19%): fica como esta"
+ },
+ {
+  "arquivo": "env_torre01_parede_mecanismo_b_256",
+  "feito": true,
+  "alvo": "parede",
+  "alvo_lch": [
+   27.0,
+   10.0,
+   228.0
+  ],
+  "pedra_pct": 59
+ },
+ {
+  "arquivo": "env_torre01_massa_tile_512",
+  "feito": true,
+  "alvo": "parede",
+  "alvo_lch": [
+   27.0,
+   10.0,
+   228.0
+  ],
+  "pedra_pct": 100
+ },
+ {
+  "arquivo": "env_torre01_tampo_blocos_tile_1024x96",
+  "feito": true,
+  "alvo": "parede",
+  "alvo_lch": [
+   27.0,
+   10.0,
+   228.0
+  ],
+  "pedra_pct": 92
+ },
+ {
+  "arquivo": "env_torre01_parede_frente_arcos_tile_768x448",
+  "feito": true,
+  "alvo": "parede",
+  "alvo_lch": [
+   27.0,
+   10.0,
+   228.0
+  ],
+  "pedra_pct": 95
+ },
+ {
+  "arquivo": "env_torre01_quina_128x488",
+  "feito": true,
+  "alvo": "parede",
+  "alvo_lch": [
+   27.0,
+   10.0,
+   228.0
+  ],
+  "pedra_pct": 70
+ },
+ {
+  "arquivo": "env_pilar_torre01_192x448",
+  "feito": true,
+  "alvo": "parede",
+  "alvo_lch": [
+   27.0,
+   10.0,
+   228.0
+  ],
+  "pedra_pct": 79
+ },
+ {
+  "arquivo": "env_torre01_piso_tile_1024",
+  "feito": true,
+  "alvo": "piso",
+  "alvo_lch": [
+   21.0,
+   8.0,
+   232.0
+  ],
+  "pedra_pct": 100
+ },
+ {
+  "arquivo": "env_torre01_piso_b_tile_1024",
+  "feito": true,
+  "alvo": "piso",
+  "alvo_lch": [
+   21.0,
+   8.0,
+   232.0
+  ],
+  "pedra_pct": 100
+ },
+ {
+  "arquivo": "env_torre01_piso_c_tile_1024",
+  "feito": true,
+  "alvo": "piso",
+  "alvo_lch": [
+   21.0,
+   8.0,
+   232.0
+  ],
+  "pedra_pct": 98
+ },
+ {
+  "arquivo": "env_torre01_piso_laje_tile_1024",
+  "feito": true,
+  "alvo": "piso",
+  "alvo_lch": [
+   21.0,
+   8.0,
+   232.0
+  ],
+  "pedra_pct": 100
+ },
+ {
+  "arquivo": "env_torre01_piso_chapa_tile_1024",
+  "feito": true,
+  "alvo": "piso",
+  "alvo_lch": [
+   21.0,
+   8.0,
+   232.0
+  ],
+  "pedra_pct": 96
+ },
+ {
+  "arquivo": "env_torre01_piso_madeira_tile_1024",
+  "feito": true,
+  "alvo": "piso",
+  "alvo_lch": [
+   21.0,
+   8.0,
+   232.0
+  ],
+  "pedra_pct": 99
+ },
+ {
+  "arquivo": "env_torre01_teto_viga_tile_1024x256",
+  "feito": true,
+  "alvo": "parede",
+  "alvo_lch": [
+   27.0,
+   10.0,
+   228.0
+  ],
+  "pedra_pct": 81
+ },
+ {
+  "arquivo": "env_torre01_decal_medalhao_640",
+  "feito": true,
+  "alvo": "piso",
+  "alvo_lch": [
+   21.0,
+   8.0,
+   232.0
+  ],
+  "pedra_pct": 83
+ },
+ {
+  "arquivo": "env_torre01_decal_elevador_512",
+  "feito": true,
+  "alvo": "piso",
+  "alvo_lch": [
+   21.0,
+   8.0,
+   232.0
+  ],
+  "pedra_pct": 68
+ },
+ {
+  "arquivo": "env_torre01_decal_ralo_a_128",
+  "feito": false,
+  "motivo": "pouca pedra azulada (29%): fica como esta"
+ },
+ {
+  "arquivo": "env_caixote_torre01_106x118",
+  "feito": true,
+  "alvo": "parede",
+  "alvo_lch": [
+   27.0,
+   10.0,
+   228.0
+  ],
+  "pedra_pct": 31
+ },
+ {
+  "arquivo": "env_contrapeso_torre01_94x120",
+  "feito": true,
+  "alvo": "parede",
+  "alvo_lch": [
+   27.0,
+   10.0,
+   228.0
+  ],
+  "pedra_pct": 95
+ },
+ {
+  "arquivo": "env_poco_pendulo_512x1536",
+  "feito": false,
+  "motivo": "pouca pedra azulada (20%): fica como esta"
+ },
+ {
+  "arquivo": "env_poco_trilho_tile_64x192",
+  "feito": true,
+  "alvo": "parede",
+  "alvo_lch": [
+   27.0,
+   10.0,
+   228.0
+  ],
+  "pedra_pct": 86
+ },
+ {
+  "arquivo": "env_torre01_lateral_ferro_512x32",
+  "feito": true,
+  "alvo": "parede",
+  "alvo_lch": [
+   27.0,
+   10.0,
+   228.0
+  ],
+  "pedra_pct": 100
+ },
+ {
+  "arquivo": "env_torre01_vista_tile_512",
+  "feito": true,
+  "alvo": "vista",
+  "alvo_lch": [
+   36.0,
+   9.0,
+   232.0
+  ],
+  "pedra_pct": 100
+ }
+]

@@ -1,0 +1,9 @@
+{
+ "quadros_medidos": 8552,
+ "media_ms": 7.48,
+ "mediana_ms": 6.1,
+ "pior_ms": 1873,
+ "p95_ms": 12.2,
+ "fps_medio": 133.7,
+ "nota": "headless com SwiftShader (CPU): nao representa placa real"
+}

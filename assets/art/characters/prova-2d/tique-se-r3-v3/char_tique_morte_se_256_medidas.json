@@ -1,0 +1,122 @@
+{
+  "fonte": "assets\\art\\concept\\brutos-ilustrador\\char_tique_morte_se_r3.png",
+  "sha256_fonte": "be5d8efe14aeb4e288acbdd69f35c2958b7e7b06177108f570fa91a56b871ec1",
+  "tira": "char_tique_morte_se_256.png",
+  "pivo": [
+    128,
+    224
+  ],
+  "alvo_altura_px": 40,
+  "ajuste_nitidez": "sigma=0.4 ganho=0",
+  "variacao_casco_px": 8,
+  "quadros": [
+    {
+      "quadro": 1,
+      "caixa_bruto": [
+        86,
+        65,
+        449,
+        442
+      ],
+      "altura_bruto_px": 377,
+      "casco_bruto_altura_px": 226,
+      "casco_bruto_largura_px": 315,
+      "escala": 0.129241,
+      "altura_final_px": 49,
+      "casco_final_px": 23,
+      "casco_final_largura_px": 32,
+      "linha_contato_y": 224,
+      "margem_px": 31
+    },
+    {
+      "quadro": 2,
+      "caixa_bruto": [
+        80,
+        72,
+        411,
+        417
+      ],
+      "altura_bruto_px": 345,
+      "casco_bruto_altura_px": 207,
+      "casco_bruto_largura_px": 275,
+      "escala": 0.129241,
+      "altura_final_px": 45,
+      "casco_final_px": 24,
+      "casco_final_largura_px": 28,
+      "linha_contato_y": 224,
+      "margem_px": 31
+    },
+    {
+      "quadro": 3,
+      "caixa_bruto": [
+        109,
+        72,
+        418,
+        391
+      ],
+      "altura_bruto_px": 319,
+      "casco_bruto_altura_px": 190,
+      "casco_bruto_largura_px": 287,
+      "escala": 0.129241,
+      "altura_final_px": 42,
+      "casco_final_px": 17,
+      "casco_final_largura_px": 33,
+      "linha_contato_y": 224,
+      "margem_px": 31
+    },
+    {
+      "quadro": 4,
+      "caixa_bruto": [
+        97,
+        86,
+        422,
+        386
+      ],
+      "altura_bruto_px": 300,
+      "casco_bruto_altura_px": 180,
+      "casco_bruto_largura_px": 310,
+      "escala": 0.129241,
+      "altura_final_px": 39,
+      "casco_final_px": 16,
+      "casco_final_largura_px": 37,
+      "linha_contato_y": 224,
+      "margem_px": 31
+    },
+    {
+      "quadro": 5,
+      "caixa_bruto": [
+        73,
+        126,
+        418,
+        385
+      ],
+      "altura_bruto_px": 259,
+      "casco_bruto_altura_px": 156,
+      "casco_bruto_largura_px": 330,
+      "escala": 0.129241,
+      "altura_final_px": 34,
+      "casco_final_px": 18,
+      "casco_final_largura_px": 36,
+      "linha_contato_y": 224,
+      "margem_px": 31
+    },
+    {
+      "quadro": 6,
+      "caixa_bruto": [
+        64,
+        147,
+        420,
+        385
+      ],
+      "altura_bruto_px": 238,
+      "casco_bruto_altura_px": 143,
+      "casco_bruto_largura_px": 343,
+      "escala": 0.129241,
+      "altura_final_px": 31,
+      "casco_final_px": 17,
+      "casco_final_largura_px": 38,
+      "linha_contato_y": 224,
+      "margem_px": 31
+    }
+  ]
+}

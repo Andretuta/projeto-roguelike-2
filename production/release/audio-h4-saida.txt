@@ -1,0 +1,18 @@
+{
+ "modo": "stream",
+ "url": "http://127.0.0.1:8782/index.html?audio=stream",
+ "contexto_estado": "running",
+ "pico_maximo_no_analisador": 0.8895,
+ "pico_maximo_dBFS": -1.02,
+ "amostras_acima_de_0dBFS": 0,
+ "fontes_de_amostra_iniciadas": 0,
+ "fontes_simultaneas_maximo": 0,
+ "fontes_ainda_ativas_no_fim": 0,
+ "badalada_rms_antes": 0.05080996730452201,
+ "badalada_rms_depois": 0.1183099862207243,
+ "badalada_queda_dB": 7.34,
+ "contagem_erros_pagina": 0,
+ "contagem_erros_console": 0,
+ "base_mais_saida_ms": 58.0
+}
+erros pagina: [] | console: []

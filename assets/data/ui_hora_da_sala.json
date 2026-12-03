@@ -1,0 +1,20 @@
+{
+  "_comment": "A Hora da Sala na tela ([2] Programador de UI e HUD, 02/12/2026). faixa: aparece ao chegar na sala com Hora (entrada_s, dura_s, saida_s em segundos; topo_px, largura_px (centrada, para não cobrir as vagas de carta nem andar/onda) e altura_px na tela de 1920 x 1080; nome_px e regra_px o corpo das letras; icone_px o ícone do naipe; linha_px a espessura do fio na cor do naipe). linha: a linha pequena do HUD, abaixo do relógio (px e topo_px). Os textos vêm de locales/ui.csv: hora.<id>.nome e hora.<id>.regra.",
+  "faixa": {
+    "entrada_s": 0.25,
+    "dura_s": 2.6,
+    "saida_s": 0.5,
+    "topo_px": 300,
+    "largura_px": 1000,
+    "altura_px": 124,
+    "fundo_alfa": 0.74,
+    "nome_px": 46,
+    "regra_px": 26,
+    "icone_px": 52,
+    "linha_px": 3
+  },
+  "linha": {
+    "px": 22,
+    "topo_px": 160
+  }
+}

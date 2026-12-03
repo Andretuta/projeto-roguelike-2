@@ -50,3 +50,33 @@ static func map_tint(sprite_id: String) -> float:
 	if not bool(block.get("enabled", false)) or not block.has("map_tint"):
 		return -1.0
 	return clampf(float(block["map_tint"]), 0.0, 1.0)
+
+
+# Fontes da sala guardadas para os inimigos: a lista é juntada uma vez por sala
+# (id da instância do cenário), não uma vez por inimigo a cada quadro.
+static var _shared_room_id: int = -1
+static var _shared_sources: Array[Dictionary] = []
+
+
+## Luz da sala no desenho de um inimigo com bloco "lighting" ligado (01/12/2026,
+## Tique 3D): a mesma conta do herói (ActorSprite.set_lights), com a lista de
+## fontes da sala lida uma vez por sala e dividida entre todos. Sem o bloco, nada.
+static func light(sprite: ActorSprite, scenery: RoomScenery, ground: Vector2) -> void:
+	if sprite == null or not sprite.is_lit():
+		return
+	var room_id: int = scenery.get_instance_id() if scenery != null else 0
+	if room_id != _shared_room_id:
+		_shared_room_id = room_id
+		_shared_sources = collect(scenery)
+	sprite.set_lights(_shared_sources, ground)
+
+
+## O "map_tint" do bloco "lighting" de um desenho já montado (o mesmo de
+## map_tint(), pelo ActorSprite): -1 sem desenho, sem o bloco ou sem a chave.
+static func map_tint_of(sprite: ActorSprite) -> float:
+	if sprite == null or not sprite.is_lit():
+		return -1.0
+	var block: Dictionary = sprite._lighting
+	if not block.has("map_tint"):
+		return -1.0
+	return clampf(float(block["map_tint"]), 0.0, 1.0)

@@ -1,0 +1,47 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+OpenGL API 3.3.0 NVIDIA 617.14 - Compatibility - Using Device: NVIDIA - NVIDIA GeForce RTX 3060
+
+[bot] modo=fight salas=1 esquiva=0.60 elevador=true fotos=true até_o_fim=false
+[bot] foto C:/Users/andre/OpenBot/Shared/projeto-roguelike-2/production/release/variantes-tabela-2026-12-01/salao-fotos-C/00-titulo.png: ok
+[bot] sala 1 começou (andar 1)
+[bot] título: clique aceito em 1.7 s, partida começando
+[bot] mira do mouse conferida: o cursor do jogo chegou ao alvo
+[bot] foto C:/Users/andre/OpenBot/Shared/projeto-roguelike-2/production/release/variantes-tabela-2026-12-01/salao-fotos-C/01-inicio.png: ok
+[bot] foto C:/Users/andre/OpenBot/Shared/projeto-roguelike-2/production/release/variantes-tabela-2026-12-01/salao-fotos-C/02-anuncio.png: ok
+[bot] foto C:/Users/andre/OpenBot/Shared/projeto-roguelike-2/production/release/variantes-tabela-2026-12-01/salao-fotos-C/inimigo-corda_curta-1-aviso.png: ok
+[bot] foto C:/Users/andre/OpenBot/Shared/projeto-roguelike-2/production/release/variantes-tabela-2026-12-01/salao-fotos-C/inimigo-corda_curta-2-ataque.png: ok
+[bot] foto C:/Users/andre/OpenBot/Shared/projeto-roguelike-2/production/release/variantes-tabela-2026-12-01/salao-fotos-C/inimigo-corda_curta-3-brecha.png: ok
+[bot] foto C:/Users/andre/OpenBot/Shared/projeto-roguelike-2/production/release/variantes-tabela-2026-12-01/salao-fotos-C/inimigo-corda_curta-4-dano.png: ok
+[bot] foto C:/Users/andre/OpenBot/Shared/projeto-roguelike-2/production/release/variantes-tabela-2026-12-01/salao-fotos-C/inimigo-corda_curta-5-morte.png: ok
+[bot] foto C:/Users/andre/OpenBot/Shared/projeto-roguelike-2/production/release/variantes-tabela-2026-12-01/salao-fotos-C/20-sala-1.png: ok
+[bot] foto C:/Users/andre/OpenBot/Shared/projeto-roguelike-2/production/release/variantes-tabela-2026-12-01/salao-fotos-C/05a-aviso-de-surgimento.png: ok
+[bot] foto C:/Users/andre/OpenBot/Shared/projeto-roguelike-2/production/release/variantes-tabela-2026-12-01/salao-fotos-C/04b-esquiva-recarregando.png: ok
+[bot] foto C:/Users/andre/OpenBot/Shared/projeto-roguelike-2/production/release/variantes-tabela-2026-12-01/salao-fotos-C/05b-onda2.png: ok
+[bot] foto C:/Users/andre/OpenBot/Shared/projeto-roguelike-2/production/release/variantes-tabela-2026-12-01/salao-fotos-C/03-combate.png: ok
+[bot] foto C:/Users/andre/OpenBot/Shared/projeto-roguelike-2/production/release/variantes-tabela-2026-12-01/salao-fotos-C/inimigo-atirador_ponteiros-1-aviso.png: ok
+[bot] foto C:/Users/andre/OpenBot/Shared/projeto-roguelike-2/production/release/variantes-tabela-2026-12-01/salao-fotos-C/inimigo-atirador_ponteiros-2-ataque.png: ok
+[bot] foto C:/Users/andre/OpenBot/Shared/projeto-roguelike-2/production/release/variantes-tabela-2026-12-01/salao-fotos-C/inimigo-atirador_ponteiros-3-brecha.png: ok
+[bot] foto C:/Users/andre/OpenBot/Shared/projeto-roguelike-2/production/release/variantes-tabela-2026-12-01/salao-fotos-C/inimigo-atirador_ponteiros-4-dano.png: ok
+[bot] foto C:/Users/andre/OpenBot/Shared/projeto-roguelike-2/production/release/variantes-tabela-2026-12-01/salao-fotos-C/inimigo-atirador_ponteiros-5-morte.png: ok
+[bot] foto C:/Users/andre/OpenBot/Shared/projeto-roguelike-2/production/release/variantes-tabela-2026-12-01/salao-fotos-C/05c-onda3.png: ok
+[bot] foto C:/Users/andre/OpenBot/Shared/projeto-roguelike-2/production/release/variantes-tabela-2026-12-01/salao-fotos-C/04-badalada.png: ok
+[bot] foto C:/Users/andre/OpenBot/Shared/projeto-roguelike-2/production/release/variantes-tabela-2026-12-01/salao-fotos-C/04c-badalada-recarregando.png: ok
+[bot] sala 1 (andar 1): VITORIA  tempo=33.4 s  vida_perdida=36  onda=3
+[bot] foto C:/Users/andre/OpenBot/Shared/projeto-roguelike-2/production/release/variantes-tabela-2026-12-01/salao-fotos-C/06-vitoria.png: ok
+[bot] foto C:/Users/andre/OpenBot/Shared/projeto-roguelike-2/production/release/variantes-tabela-2026-12-01/salao-fotos-C/08-elevador-aceso.png: ok
+[bot] subida 1: do andar 1 para o 2, vida 64
+[bot] foto C:/Users/andre/OpenBot/Shared/projeto-roguelike-2/production/release/variantes-tabela-2026-12-01/salao-fotos-C/09-subida-sala-descendo.png: ok
+[bot] foto C:/Users/andre/OpenBot/Shared/projeto-roguelike-2/production/release/variantes-tabela-2026-12-01/salao-fotos-C/10-subida-poco.png: ok
+[bot] sala 2 começou (andar 2)
+[bot] foto C:/Users/andre/OpenBot/Shared/projeto-roguelike-2/production/release/variantes-tabela-2026-12-01/salao-fotos-C/11-subida-chegando.png: ok
+[bot] chegada ao andar 2: a subida durou 4.97 s, vida 64 -> 84, herói fora do piso em 0 quadros, maior salto do herói na tela 0.0 px, montar a sala custou 7.96 ms
+[bot] foto C:/Users/andre/OpenBot/Shared/projeto-roguelike-2/production/release/variantes-tabela-2026-12-01/salao-fotos-C/12-andar-de-cima.png: ok
+[bot] FIM: OK  salas=1  vitorias=1  subidas=1  mira_ok=true
+[bot] quadro: média 7.09 ms, pior 244.1 ms, 9 de 6264 acima de 20 ms  chamadas de desenho (máximo): 269  (27 quadros do robô, das fotos, fora da conta)
+[bot] custo medido pela engine: desenho na GPU média 2.43 ms (pior 22.44), desenho na CPU média 2.17 ms
+[bot] memória de textura na GPU no fim: 134.8 MB
+[bot] texturas carregadas por grupo (conta pelo tamanho e formato): kit 49.5 MB, subida 16.1 MB, personagens 39.3 MB, interface 0.1 MB, resto 7.7 MB
+[bot] câmera: herói fora da tela em 0 e fora da caixa central em 589 de 6292 quadros; a câmera andou até 1014 px do começo
+[bot] dano recebido por tipo de golpe (todas as salas): enemy_melee 35, enemy_projectile 8
+[bot] média das vitórias no andar 1 (1 salas): tempo=33.4 s  vida_perdida=36
+run_hidden: saida=0 janelas_na_tela=0 pegou_foco=nao

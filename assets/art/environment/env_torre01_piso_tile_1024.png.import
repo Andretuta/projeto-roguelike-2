@@ -3,20 +3,19 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://b7aen73jlbkql"
-path.bptc="res://.godot/imported/env_torre01_piso_tile_1024.png-1da0c94e1ef3cf5763db3f504f97bd3a.bptc.ctex"
+path="res://.godot/imported/env_torre01_piso_tile_1024.png-1da0c94e1ef3cf5763db3f504f97bd3a.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
-"vram_texture": true
+"vram_texture": false
 }
 
 [deps]
 
 source_file="res://assets/art/environment/env_torre01_piso_tile_1024.png"
-dest_files=["res://.godot/imported/env_torre01_piso_tile_1024.png-1da0c94e1ef3cf5763db3f504f97bd3a.bptc.ctex"]
+dest_files=["res://.godot/imported/env_torre01_piso_tile_1024.png-1da0c94e1ef3cf5763db3f504f97bd3a.ctex"]
 
 [params]
 
-compress/mode=2
+compress/mode=1
 compress/high_quality=true
 compress/lossy_quality=0.7
 compress/uastc_level=0

@@ -1,0 +1,14 @@
+azul_px_total 0 L_max 72.2 L_max_ferro(luz) 72.2
+andar_ne: Lmed 30.6 p10 19.6 latao 8.2% azul 0
+andar_se: Lmed 31.0 p10 18.0 latao 9.9% azul 0
+ataque_ne: Lmed 30.3 p10 19.3 latao 7.9% azul 0
+ataque_se: Lmed 31.1 p10 18.1 latao 8.9% azul 0
+aviso_ne: Lmed 30.4 p10 19.1 latao 7.9% azul 0
+aviso_se: Lmed 31.0 p10 18.2 latao 9.5% azul 0
+dano_ne: Lmed 30.5 p10 19.0 latao 7.4% azul 0
+dano_se: Lmed 31.2 p10 17.8 latao 9.5% azul 0
+idle_ne: Lmed 30.4 p10 19.4 latao 8.4% azul 0
+idle_se: Lmed 31.0 p10 17.8 latao 9.9% azul 0
+morte_ne: Lmed 31.6 p10 19.8 latao 8.2% azul 0
+morte_se: Lmed 30.1 p10 17.8 latao 7.9% azul 0
+render se: max 72.2 >47.8: 7.7% >60: 1.17% | ne: max 70.2 >47.8: 1.5% >60: 0.16%

@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "_sobre": "Números dos estados do inimigo (src/ai/enemy_status.gd). Uma tabela só, não uma por carta. Fonte: design/cartas-pacote-2.md §3 e design/versao-jam-dados.md §6 (conferido pelo Game Designer em 02/12/2026). Cada carta passa só o que é dela (segundos de Parado, pilhas, dano por pilha); o que é regra do estado mora aqui.",
+  "parado": {
+    "_sobre": "Parado não acumula (vale o maior restante). Ao acabar, 'immune_after' segundos em que não pode ser parado de novo (compartilhada por Badalada Muda e Golpe Arrastado). Elite e guardião (Vigia): duração x 'tough_scale'.",
+    "immune_after": 2.0,
+    "tough_scale": 0.4
+  },
+  "lento": {
+    "_sobre": "Vale a maior lentidão e a maior duração. Elite e guardião: 100% (tough_scale 1,0 = sem redução e sem imunidade).",
+    "tough_scale": 1.0
+  },
+  "ferrugem": {
+    "_sobre": "Até 'max_stacks' pilhas; cada pilha nova renova para 'stack_duration' segundos; um pulso a cada 'pulse_interval' segundos com dano = dano por pilha por segundo (o maior entre as cartas de Ferrugem equipadas) x pilhas x 'pulse_interval'.",
+    "max_stacks": 5,
+    "stack_duration": 4.0,
+    "pulse_interval": 0.5
+  }
+}

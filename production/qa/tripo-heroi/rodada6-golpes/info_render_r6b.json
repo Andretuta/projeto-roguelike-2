@@ -1,0 +1,745 @@
+{
+ "fatores": {
+  "cabeca": 1.28,
+  "tronco": 0.96,
+  "perna": 0.94,
+  "braco": 0.94,
+  "mao": 1.18,
+  "pe": 1.16
+ },
+ "taa": 16,
+ "filter_size": 1.5,
+ "anims": {
+  "ataque1": {
+   "quadros": 8,
+   "dirs": {
+    "se": {
+     "dz": 0.0474,
+     "alturas_px": [
+      143.5,
+      139.6,
+      132.3,
+      129.2,
+      125.7,
+      128.2,
+      133.6,
+      144.8
+     ]
+    },
+    "ne": {
+     "dz": 0.2562,
+     "alturas_px": [
+      145.5,
+      143.3,
+      145.0,
+      147.2,
+      148.4,
+      152.3,
+      146.2,
+      149.6
+     ]
+    }
+   }
+  }
+ },
+ "pesos_limpos": {
+  "casaco_cinto": 14643,
+  "luvas": 0
+ },
+ "fator": 1.5934577173039108,
+ "alto_guarda_raw_px": 89.74194824695587,
+ "r6b": {
+  "acao": "1H_Melee_Attack_Slice_Diagonal",
+  "a1_fonte": [
+   2.0,
+   5.0,
+   10.0,
+   10.5,
+   11.25,
+   13.0,
+   17.0,
+   22.0
+  ],
+  "queda": 0.05,
+  "kh": 0.2,
+  "atraso": 0.3,
+  "idle_w": [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.2,
+   0.45,
+   0.75
+  ],
+  "drop": [
+   0.0,
+   0.5,
+   1.0,
+   1.0,
+   1.1,
+   1.1,
+   0.7,
+   0.2
+  ],
+  "recolhe": [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.5,
+   1.0
+  ],
+  "handslot_desvio_max_graus": 26.361,
+  "r_perna": 1.2258395824941322,
+  "pe_da_frente_no_idle": "L",
+  "roll_mao_R": -77.8,
+  "roll_mao_L": 78.7,
+  "espada_encaixe_erro": 6.143906154658885e-08,
+  "diag_ataque1": [
+   {
+    "k": 0,
+    "giro": 30.0,
+    "fonte_f": 2.0,
+    "t": 0.0,
+    "idle_w": 0.0,
+    "bola_L_mundo_jogo": [
+     0.144,
+     0.1584,
+     0.0792
+    ],
+    "bola_R_mundo_jogo": [
+     -0.1589,
+     -0.1911,
+     0.1381
+    ],
+    "erro_ik": {
+     "L": 0.0,
+     "R": 0.0
+    },
+    "calcanhar_graus": {
+     "L": 0.0,
+     "R": 0.0
+    },
+    "dist_quadril_bola": {
+     "L": 0.5167,
+     "R": 0.4883
+    },
+    "perna_mais_pe": {
+     "L": 0.5492,
+     "R": 0.5492
+    },
+    "lamina_tela_px": 99.4,
+    "lamina_total_px": 99.5,
+    "ponta_espada_mundo": [
+     0.7056,
+     -0.0472,
+     1.4768
+    ]
+   },
+   {
+    "k": 1,
+    "giro": 30.0,
+    "fonte_f": 5.0,
+    "t": 0.035,
+    "idle_w": 0.0,
+    "bola_L_mundo_jogo": [
+     0.2129,
+     0.1186,
+     0.1092
+    ],
+    "bola_R_mundo_jogo": [
+     -0.1589,
+     -0.1911,
+     0.1381
+    ],
+    "erro_ik": {
+     "L": 0.0,
+     "R": 0.0
+    },
+    "calcanhar_graus": {
+     "L": 0.0,
+     "R": 0.0
+    },
+    "dist_quadril_bola": {
+     "L": 0.4979,
+     "R": 0.4716
+    },
+    "perna_mais_pe": {
+     "L": 0.5492,
+     "R": 0.5492
+    },
+    "lamina_tela_px": 84.2,
+    "lamina_total_px": 99.5,
+    "ponta_espada_mundo": [
+     0.1648,
+     0.5343,
+     1.4223
+    ]
+   },
+   {
+    "k": 2,
+    "giro": 30.0,
+    "fonte_f": 10.0,
+    "t": 0.07,
+    "idle_w": 0.0,
+    "bola_L_mundo_jogo": [
+     0.2818,
+     0.0788,
+     0.0792
+    ],
+    "bola_R_mundo_jogo": [
+     -0.1589,
+     -0.1911,
+     0.1381
+    ],
+    "erro_ik": {
+     "L": 0.0,
+     "R": 0.0
+    },
+    "calcanhar_graus": {
+     "L": 0.0,
+     "R": 0.0
+    },
+    "dist_quadril_bola": {
+     "L": 0.4799,
+     "R": 0.461
+    },
+    "perna_mais_pe": {
+     "L": 0.5492,
+     "R": 0.5492
+    },
+    "lamina_tela_px": 91.2,
+    "lamina_total_px": 99.5,
+    "ponta_espada_mundo": [
+     0.6175,
+     -0.8802,
+     0.8569
+    ]
+   },
+   {
+    "k": 3,
+    "giro": 30.0,
+    "fonte_f": 10.5,
+    "t": 0.11,
+    "idle_w": 0.0,
+    "bola_L_mundo_jogo": [
+     0.2818,
+     0.0788,
+     0.0792
+    ],
+    "bola_R_mundo_jogo": [
+     -0.1589,
+     -0.1911,
+     0.1381
+    ],
+    "erro_ik": {
+     "L": 0.0,
+     "R": 0.0
+    },
+    "calcanhar_graus": {
+     "L": 0.0,
+     "R": 0.0
+    },
+    "dist_quadril_bola": {
+     "L": 0.4613,
+     "R": 0.4747
+    },
+    "perna_mais_pe": {
+     "L": 0.5492,
+     "R": 0.5492
+    },
+    "lamina_tela_px": 77.1,
+    "lamina_total_px": 99.5,
+    "ponta_espada_mundo": [
+     0.0686,
+     -1.1715,
+     0.7028
+    ]
+   },
+   {
+    "k": 4,
+    "giro": 30.0,
+    "fonte_f": 11.25,
+    "t": 0.15,
+    "idle_w": 0.0,
+    "bola_L_mundo_jogo": [
+     0.2818,
+     0.0788,
+     0.0792
+    ],
+    "bola_R_mundo_jogo": [
+     -0.1589,
+     -0.1911,
+     0.1381
+    ],
+    "erro_ik": {
+     "L": 0.0,
+     "R": 0.0
+    },
+    "calcanhar_graus": {
+     "L": 0.0,
+     "R": 0.0
+    },
+    "dist_quadril_bola": {
+     "L": 0.4463,
+     "R": 0.4863
+    },
+    "perna_mais_pe": {
+     "L": 0.5492,
+     "R": 0.5492
+    },
+    "lamina_tela_px": 76.5,
+    "lamina_total_px": 99.5,
+    "ponta_espada_mundo": [
+     -0.2882,
+     -1.1919,
+     0.6294
+    ]
+   },
+   {
+    "k": 5,
+    "giro": 30.0,
+    "fonte_f": 13.0,
+    "t": 0.1875,
+    "idle_w": 0.2,
+    "bola_L_mundo_jogo": [
+     0.2818,
+     0.0788,
+     0.0792
+    ],
+    "bola_R_mundo_jogo": [
+     -0.1589,
+     -0.1911,
+     0.1381
+    ],
+    "erro_ik": {
+     "L": 0.0,
+     "R": 0.0
+    },
+    "calcanhar_graus": {
+     "L": 0.0,
+     "R": 0.0
+    },
+    "dist_quadril_bola": {
+     "L": 0.4597,
+     "R": 0.494
+    },
+    "perna_mais_pe": {
+     "L": 0.5492,
+     "R": 0.5492
+    },
+    "lamina_tela_px": 79.5,
+    "lamina_total_px": 99.5,
+    "ponta_espada_mundo": [
+     0.0819,
+     -1.1478,
+     0.632
+    ]
+   },
+   {
+    "k": 6,
+    "giro": 30.0,
+    "fonte_f": 17.0,
+    "t": 0.225,
+    "idle_w": 0.45,
+    "bola_L_mundo_jogo": [
+     0.2818,
+     0.0788,
+     0.0792
+    ],
+    "bola_R_mundo_jogo": [
+     -0.09,
+     -0.2309,
+     0.1681
+    ],
+    "erro_ik": {
+     "L": 0.0,
+     "R": 0.0
+    },
+    "calcanhar_graus": {
+     "L": 0.0,
+     "R": 0.0
+    },
+    "dist_quadril_bola": {
+     "L": 0.4893,
+     "R": 0.4563
+    },
+    "perna_mais_pe": {
+     "L": 0.5492,
+     "R": 0.5492
+    },
+    "lamina_tela_px": 86.2,
+    "lamina_total_px": 99.5,
+    "ponta_espada_mundo": [
+     0.5405,
+     -0.8749,
+     0.9398
+    ]
+   },
+   {
+    "k": 7,
+    "giro": 30.0,
+    "fonte_f": 22.0,
+    "t": 0.2625,
+    "idle_w": 0.75,
+    "bola_L_mundo_jogo": [
+     0.2818,
+     0.0788,
+     0.0792
+    ],
+    "bola_R_mundo_jogo": [
+     -0.0211,
+     -0.2706,
+     0.1381
+    ],
+    "erro_ik": {
+     "L": 0.0,
+     "R": 0.0
+    },
+    "calcanhar_graus": {
+     "L": 0.0,
+     "R": 0.0
+    },
+    "dist_quadril_bola": {
+     "L": 0.5088,
+     "R": 0.4766
+    },
+    "perna_mais_pe": {
+     "L": 0.5492,
+     "R": 0.5492
+    },
+    "lamina_tela_px": 91.1,
+    "lamina_total_px": 99.5,
+    "ponta_espada_mundo": [
+     0.6185,
+     -0.5773,
+     1.39
+    ]
+   },
+   {
+    "k": 0,
+    "giro": 0.0,
+    "fonte_f": 2.0,
+    "t": 0.0,
+    "idle_w": 0.0,
+    "bola_L_mundo_jogo": [
+     0.144,
+     0.1584,
+     0.0792
+    ],
+    "bola_R_mundo_jogo": [
+     -0.1589,
+     -0.1911,
+     0.1381
+    ],
+    "erro_ik": {
+     "L": 0.0,
+     "R": 0.0
+    },
+    "calcanhar_graus": {
+     "L": 0.0,
+     "R": 0.0
+    },
+    "dist_quadril_bola": {
+     "L": 0.5167,
+     "R": 0.4883
+    },
+    "perna_mais_pe": {
+     "L": 0.5492,
+     "R": 0.5492
+    },
+    "lamina_tela_px": 92.4,
+    "lamina_total_px": 99.5,
+    "ponta_espada_mundo": [
+     0.3937,
+     0.5875,
+     1.4768
+    ]
+   },
+   {
+    "k": 1,
+    "giro": 0.0,
+    "fonte_f": 5.0,
+    "t": 0.035,
+    "idle_w": 0.0,
+    "bola_L_mundo_jogo": [
+     0.2236,
+     0.1584,
+     0.1092
+    ],
+    "bola_R_mundo_jogo": [
+     -0.1589,
+     -0.1911,
+     0.1381
+    ],
+    "erro_ik": {
+     "L": 0.0,
+     "R": 0.0
+    },
+    "calcanhar_graus": {
+     "L": 0.0,
+     "R": 0.0
+    },
+    "dist_quadril_bola": {
+     "L": 0.5071,
+     "R": 0.4772
+    },
+    "perna_mais_pe": {
+     "L": 0.5492,
+     "R": 0.5492
+    },
+    "lamina_tela_px": 99.2,
+    "lamina_total_px": 99.5,
+    "ponta_espada_mundo": [
+     -0.3757,
+     0.4018,
+     1.4223
+    ]
+   },
+   {
+    "k": 2,
+    "giro": 0.0,
+    "fonte_f": 10.0,
+    "t": 0.07,
+    "idle_w": 0.0,
+    "bola_L_mundo_jogo": [
+     0.3031,
+     0.1584,
+     0.0792
+    ],
+    "bola_R_mundo_jogo": [
+     -0.1589,
+     -0.1911,
+     0.1381
+    ],
+    "erro_ik": {
+     "L": 0.0,
+     "R": 0.0
+    },
+    "calcanhar_graus": {
+     "L": 0.0,
+     "R": 0.0
+    },
+    "dist_quadril_bola": {
+     "L": 0.4948,
+     "R": 0.4718
+    },
+    "perna_mais_pe": {
+     "L": 0.5492,
+     "R": 0.5492
+    },
+    "lamina_tela_px": 88.0,
+    "lamina_total_px": 99.5,
+    "ponta_espada_mundo": [
+     1.0803,
+     0.0786,
+     0.8569
+    ]
+   },
+   {
+    "k": 3,
+    "giro": 0.0,
+    "fonte_f": 10.5,
+    "t": 0.11,
+    "idle_w": 0.0,
+    "bola_L_mundo_jogo": [
+     0.3031,
+     0.1584,
+     0.0792
+    ],
+    "bola_R_mundo_jogo": [
+     -0.1589,
+     -0.1911,
+     0.1381
+    ],
+    "erro_ik": {
+     "L": 0.0,
+     "R": 0.0
+    },
+    "calcanhar_graus": {
+     "L": 0.0,
+     "R": 0.0
+    },
+    "dist_quadril_bola": {
+     "L": 0.4719,
+     "R": 0.4913
+    },
+    "perna_mais_pe": {
+     "L": 0.5492,
+     "R": 0.5492
+    },
+    "lamina_tela_px": 99.4,
+    "lamina_total_px": 99.5,
+    "ponta_espada_mundo": [
+     1.0634,
+     -0.5516,
+     0.7028
+    ]
+   },
+   {
+    "k": 4,
+    "giro": 0.0,
+    "fonte_f": 11.25,
+    "t": 0.15,
+    "idle_w": 0.0,
+    "bola_L_mundo_jogo": [
+     0.3031,
+     0.1584,
+     0.0792
+    ],
+    "bola_R_mundo_jogo": [
+     -0.1589,
+     -0.1911,
+     0.1381
+    ],
+    "erro_ik": {
+     "L": 0.0,
+     "R": 0.0
+    },
+    "calcanhar_graus": {
+     "L": 0.0,
+     "R": 0.0
+    },
+    "dist_quadril_bola": {
+     "L": 0.4529,
+     "R": 0.5085
+    },
+    "perna_mais_pe": {
+     "L": 0.5492,
+     "R": 0.5492
+    },
+    "lamina_tela_px": 97.3,
+    "lamina_total_px": 99.5,
+    "ponta_espada_mundo": [
+     0.908,
+     -0.88,
+     0.6294
+    ]
+   },
+   {
+    "k": 5,
+    "giro": 0.0,
+    "fonte_f": 13.0,
+    "t": 0.1875,
+    "idle_w": 0.2,
+    "bola_L_mundo_jogo": [
+     0.3031,
+     0.1584,
+     0.0792
+    ],
+    "bola_R_mundo_jogo": [
+     -0.1589,
+     -0.1911,
+     0.1381
+    ],
+    "erro_ik": {
+     "L": 0.0,
+     "R": 0.0
+    },
+    "calcanhar_graus": {
+     "L": 0.0,
+     "R": -12.0
+    },
+    "dist_quadril_bola": {
+     "L": 0.465,
+     "R": 0.5174
+    },
+    "perna_mais_pe": {
+     "L": 0.5492,
+     "R": 0.5492
+    },
+    "lamina_tela_px": 99.0,
+    "lamina_total_px": 99.5,
+    "ponta_espada_mundo": [
+     1.0509,
+     -0.5305,
+     0.632
+    ]
+   },
+   {
+    "k": 6,
+    "giro": 0.0,
+    "fonte_f": 17.0,
+    "t": 0.225,
+    "idle_w": 0.45,
+    "bola_L_mundo_jogo": [
+     0.3031,
+     0.1584,
+     0.0792
+    ],
+    "bola_R_mundo_jogo": [
+     -0.0793,
+     -0.1911,
+     0.1681
+    ],
+    "erro_ik": {
+     "L": 0.0,
+     "R": 0.0
+    },
+    "calcanhar_graus": {
+     "L": 0.0,
+     "R": 0.0
+    },
+    "dist_quadril_bola": {
+     "L": 0.4928,
+     "R": 0.4674
+    },
+    "perna_mais_pe": {
+     "L": 0.5492,
+     "R": 0.5492
+    },
+    "lamina_tela_px": 92.7,
+    "lamina_total_px": 99.5,
+    "ponta_espada_mundo": [
+     1.0389,
+     0.0117,
+     0.9398
+    ]
+   },
+   {
+    "k": 7,
+    "giro": 0.0,
+    "fonte_f": 22.0,
+    "t": 0.2625,
+    "idle_w": 0.75,
+    "bola_L_mundo_jogo": [
+     0.3031,
+     0.1584,
+     0.0792
+    ],
+    "bola_R_mundo_jogo": [
+     0.0002,
+     -0.1911,
+     0.1381
+    ],
+    "erro_ik": {
+     "L": 0.0,
+     "R": 0.0
+    },
+    "calcanhar_graus": {
+     "L": 0.0,
+     "R": 0.0
+    },
+    "dist_quadril_bola": {
+     "L": 0.5104,
+     "R": 0.4743
+    },
+    "perna_mais_pe": {
+     "L": 0.5492,
+     "R": 0.5492
+    },
+    "lamina_tela_px": 95.3,
+    "lamina_total_px": 99.5,
+    "ponta_espada_mundo": [
+     0.8142,
+     0.2384,
+     1.39
+    ]
+   }
+  ]
+ }
+}

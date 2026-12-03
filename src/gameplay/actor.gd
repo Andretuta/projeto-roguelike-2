@@ -19,6 +19,13 @@ var world: CombatWorld = null
 var body_radius: float = 0.4
 var max_health: float = 1.0
 var health: float = 1.0
+## Piso de vida: enquanto for maior que zero, o dano não leva a vida abaixo dele (mas nunca cura: se a vida já está abaixo, fica onde está).
+## A sala vencida põe 1 no herói (dano residual não mata depois da vitória); 0 = sem piso, o normal.
+var health_floor: float = 0.0
+## Multiplica todo dano que o ator leva. No herói do jam é a misericórdia
+## escondida (1 − 0,07 × mortes, até 3 mortes; assets/data/jam.json); nunca
+## aparece na tela. 1 = sem mudança.
+var damage_taken_scale: float = 1.0
 ## Para onde o ator olha, no chão.
 var facing: Vector2 = Vector2(1.0, 1.0).normalized()
 ## Posição no chão, em U.
@@ -52,7 +59,7 @@ func draw_ground(_canvas: CanvasItem) -> void:
 func take_hit(strike: Strike) -> bool:
 	if not is_alive() or not _can_be_hit(strike):
 		return false
-	health = maxf(0.0, health - strike.damage)
+	health = maxf(minf(health, health_floor), health - strike.damage * damage_taken_scale)
 	_flash_left = _feel("flash_time")
 	health_changed.emit(health, max_health)
 	damaged.emit(self, strike)

@@ -1,12 +1,18 @@
 {
   "_doc": "Eventos de áudio do lote 1 (Salão). Dono: [2] Diretor de Áudio. Regras: design/direcao-de-audio.md. Formato combinado com o [2] Programador Líder em 30/11/2026. volume_db em dB; pitch_jitter é fração (0.05 = ±5%); max_distance_px em px de tela 1920x1080 (só posicionais); cooldown_s é o intervalo mínimo entre dois disparos do mesmo evento; files com mais de um item são sorteados sem repetir o último. 'signal' usa nomes de sinais do código; os marcados em 'new_signals' ainda não existem.",
-  "_lote": "1b: gravações e amostras reais CC0 (ver production/CREDITOS.md). volume_db reajustado nos eventos cuja sonoridade mudou mais de 1,5 dB em relação ao lote 1 sintetizado. Nenhum evento passa de 0 dB, exceto elevator_ascent (+6 dB, mas no barramento Ambience de −12 dB; o laço da ElevenLabs sai uns 3 dB mais baixo que o do lote 1b). Laços amb_gear e elevator_ascent: gerados na ElevenLabs (CREDITOS.md).",
+  "_lote": "1b: gravações e amostras reais CC0 (ver production/CREDITOS.md). volume_db reajustado nos eventos cuja sonoridade mudou mais de 1,5 dB em relação ao lote 1 sintetizado. Nenhum evento passa de 0 dB, exceto elevator_ascent (+4 dB, mas no barramento Ambience de −12 dB; é o valor do lote 1). Versão do jam (01/12/2026): eventos novos de time_stop_*, enemy_tique_*, boss_vigia_*, ui_death_bell, ui_day_counter, ui_final_bell, ui_click e ui_start (montar_jam.py, CC0); os laços amb_gear e elevator_ascent voltaram ao CC0 do lote 1b (a ElevenLabs está em assets/audio/antigo/amb_elevenlabs/).",
   "version": 1,
+  "enemy_keys": {
+    "_note": "Acrescentado pelo Programador Líder em 30/11/2026: o id do inimigo em combat_enemies.json -> o pedaço do nome dos eventos (enemy_<chave>_telegraph, _strike, _shot, _death). Inimigo sem chave não toca nada.",
+    "corda_curta": "cordacurta",
+    "atirador_ponteiros": "atirador",
+    "tique": "tique"
+  },
   "buses": {
     "Master": {
-      "volume_db": 0.0,
+      "volume_db": -4.0,
       "limiter_ceiling_db": -1.0,
-      "_note": "AudioEffectHardLimiter no fim do Master."
+      "_note": "AudioEffectHardLimiter no fim do Master (o limitador vem ANTES do volume do barramento, então o teto real do stream fica em -4 dBFS). volume_db -3,0 posto em 01/12/2026 para dar 3 dB de folga à soma das vozes de AMOSTRA, que não passam por limitador: a luta de 60 s em amostra deu +0,9 dBFS (3 amostras acima de 0) contra -1,0 do stream; com -3 dB a conta dá uns -2,1 dBFS. O espelho de amostra da Godot Web aplica o volume do barramento às vozes (Programador Líder), então o Master abaixa efeitos, música e ambiente juntos e o equilíbrio fica igual. Se a amostra não passar na medida, voltar a 0,0 (o stream já tem o limitador). Em 02/12/2026 passou para -4,0: com os acertos novos o Release Manager mediu pico -1,04 dBFS na luta de 60 s em amostra (limite -1,0), 0 clipes; -4,0 dá 1 dB de folga."
     },
     "Music": {
       "volume_db": -10.0,
@@ -25,7 +31,7 @@
     "Warnings": {
       "volume_db": 0.0,
       "send": "SFX",
-      "_note": "Nunca é abaixado nem filtrado: os avisos de perigo sempre passam. Vai para o barramento SFX (e não direto ao Master) para o compressor de Music e Ambience, que escuta o SFX, também abaixar a música durante um anúncio."
+      "_note": "Nunca é abaixado nem filtrado: os avisos de perigo sempre passam. Vai para o barramento SFX (e não direto ao Master). O abaixamento da música durante um anúncio é por código (duck_by_code), pelo evento do aviso."
     },
     "UI": {
       "volume_db": -4.0,
@@ -33,12 +39,70 @@
     }
   },
   "ducking": {
-    "_note": "AudioEffectCompressor em Music e Ambience com sidechain no barramento SFX. Alvo: uns 4 dB a menos durante golpes e acertos.",
+    "_note": "DESCONTINUADO em 01/12/2026 (o abaixamento é por código, web_audio.duck_by_code; este bloco e o campo duck_by dos barramentos não são mais lidos). Era: AudioEffectCompressor em Music e Ambience com sidechain no barramento SFX. Alvo: uns 4 dB a menos durante golpes e acertos. Ajustado em 30/11/2026: ratio 3,0 -> 2,0, porque no jogo medido a Badalada abaixava a música 5,5 dB; com 2,0 baixa 4,1 a 4,5 dB (tools/audio/medir_mixagem.gd).",
     "threshold_db": -18.0,
-    "ratio": 3.0,
+    "ratio": 2.0,
     "attack_us": 10000,
     "release_ms": 250.0
   },
+    "web_audio": {
+      "_note": "Web (Godot 4.7.2, exportação sem threads). Efeitos curtos tocam como AMOSTRA (atraso baixo e estável: 20 a 56 ms medido), música e ambiente como STREAM (efeitos de barramento valem). Quando um som toca como amostra o motor ignora os efeitos de barramento (compressor, filtro, limitador), mas aplica o volume do barramento: por isso cada evento 'sample' traz sample_volume_db, que é volume_db + folga (headroom_db), sem o termo do barramento, e o abaixamento da música é feito por código (duck_by_code). O abaixamento por código vale no jogo todo, web ou não (um caminho só, decisão de 01/12/2026); o compressor do bloco ducking foi tirado do AudioBuses.",
+      "regra": "playback 'sample': AudioStreamPlayer(2D).playback_type = PLAYBACK_TYPE_SAMPLE e volume_db = sample_volume_db. playback 'stream': playback_type = PLAYBACK_TYPE_STREAM e volume_db = volume_db, no barramento do evento.",
+      "bus_ignorado_no_sample_db": {
+        "_note": "Corrigido em 01/12/2026: o espelho de barramentos de amostra da Godot Web APLICA o volume, o mudo, o solo e o envio do barramento às vozes (só os EFEITOS e o limitador são ignorados). Por isso o termo do barramento é 0 para todos e sample_volume_db = volume_db + folga. O nome do campo ficou, por ser lido pelo AudioDirector e pelo audio_check.",
+        "SFX": 0.0,
+        "Warnings": 0.0,
+        "UI": 0.0
+      },
+      "headroom_db": {
+        "_note": "Folga de projeto em amostra (sem limitador a soma estoura): SFX e UI -3, Warnings 0 (o aviso nunca perde nível). Em 01/12/2026 o analisador do Release Manager mediu a amostra 3 dB (x1,414) acima do stream; uma compensação de -3 dB foi posta e RETIRADA no mesmo dia: o Programador Líder mostrou que o fator é exatamente o do rebaixamento de 6 canais para mono do AnalyserNode (espelho de barramento de amostra com 6 canais), ou seja, provável artefato da medida e não do som. Falta a conferência com um tap de 2 canais antes do analisador; se ela mostrar 3 dB reais, voltar a SFX e UI -6 e Warnings -3.",
+        "SFX": -3.0,
+        "Warnings": 0.0,
+        "UI": -3.0
+      },
+      "latency_comp_s": 0.0,
+    "latency_comp_nota": "Só para eventos Warnings em amostra: tocar com play(latency_comp_s), isto é, pular os primeiros ms do arquivo para o clique da trava cair no instante certo. Fica em 0.0 até o atraso do navegador ser medido com a rotina do plano (design/direcao-de-audio.md, seção 10); depois valer o p50 medido, no máximo 0.06.",
+    "max_vozes_amostra_total": 16,
+    "max_vozes_amostra_nota": "Teto de vozes de amostra tocando ao mesmo tempo (as mais velhas saem): sem o limitador do Master, muitas vozes somam e estouram.",
+    "pre_registrar": "no carregamento, chamar AudioServer.register_stream_as_sample(stream) para cada arquivo de evento 'sample' (espalhado em quadros: pode dar tranco em build sem threads)",
+      "duck_by_code": {
+        "_note": "Música e Ambiente abaixam por código (volume do barramento, que ainda vale em stream) enquanto um evento da lista toca; vale o MAIOR abaixamento ativo, não a soma. Warnings nunca é abaixado nem filtrado.",
+        "alvos": [
+          "Music",
+          "Ambience"
+        ],
+        "ataque_s": 0.02,
+        "soltura_s": 0.3,
+        "segura_s": 0.25,
+        "padrao_db": 0.0,
+        "eventos": {
+          "hero_special": -4.5,
+          "hero_hit_enemy_heavy": -3.0,
+          "hero_hit_enemy": -1.5,
+          "hero_hurt": -3.5,
+          "hero_death": -6.0,
+          "enemy_cordacurta_telegraph": -1.5,
+          "enemy_atirador_telegraph": -1.5,
+          "enemy_tique_telegraph": -1.0,
+          "enemy_spawn_warning": -2.0,
+          "time_stop_start": -4.0,
+          "time_stop_estalo": -5.0,
+          "time_stop_end": -2.0,
+          "boss_vigia_telegraph_sweep": -1.5,
+          "boss_vigia_telegraph_pendulum": -1.5,
+          "boss_vigia_telegraph_bell": -2.0,
+          "boss_vigia_bell": -5.0,
+          "boss_vigia_ring": -2.0,
+          "boss_vigia_phase2": -3.0,
+          "boss_vigia_fall": -6.0,
+          "boss_vigia_entrance": -3.0,
+          "ui_death_bell": -6.0,
+          "ui_final_bell": -4.0,
+          "ui_room_cleared": -3.0,
+          "elevator_arrival": -3.0
+        }
+      }
+    },
   "time_effects": {
     "_note": "Ainda não existe no código; ligar quando as cartas de Pausa e o tempo lento existirem. Warnings nunca recebe estes efeitos.",
     "slow": {
@@ -73,7 +137,26 @@
     "elevator.gate_closed",
     "cards.offer_shown",
     "cards.card_focused",
-    "cards.card_chosen(suit)"
+    "cards.card_chosen(suit)",
+    "time_stop.started",
+    "time_stop.marked(inimigo)",
+    "time_stop.estalo_started",
+    "time_stop.estalo_hit(inimigo)",
+    "time_stop.ended",
+    "time_stop.corda_full",
+    "time_stop.denied",
+    "boss.telegraph_started(golpe A|B|C|D)",
+    "boss.telegraph_cancelled",
+    "boss.struck(golpe)",
+    "boss.ring_spawned",
+    "boss.phase_changed(fase)",
+    "boss.entered",
+    "boss.defeated",
+    "run.hero_defeated",
+    "run.day_changed",
+    "run.victory_screen",
+    "ui.clicked",
+    "ui.title_clicked"
   ],
   "events": {
     "hero_attack_light": {
@@ -84,6 +167,8 @@
       ],
       "bus": "SFX",
       "volume_db": -4.0,
+      "playback": "sample",
+      "sample_volume_db": -7.0,
       "pitch_jitter": 0.05,
       "max_voices": 3,
       "cooldown_s": 0.03,
@@ -93,10 +178,12 @@
     },
     "hero_attack_heavy": {
       "files": [
-        "res://assets/audio/sfx/sfx_heroi_golpe_forte.wav"
+        "res://assets/audio/sfx/sfx_heroi_golpe_forte_v2.wav"
       ],
       "bus": "SFX",
-      "volume_db": -4.0,
+      "volume_db": -3.0,
+      "playback": "sample",
+      "sample_volume_db": -6.0,
       "pitch_jitter": 0.03,
       "max_voices": 2,
       "positional": false,
@@ -105,12 +192,14 @@
     },
     "hero_hit_enemy": {
       "files": [
-        "res://assets/audio/sfx/sfx_heroi_acerto_01.wav",
-        "res://assets/audio/sfx/sfx_heroi_acerto_02.wav",
-        "res://assets/audio/sfx/sfx_heroi_acerto_03.wav"
+        "res://assets/audio/sfx/sfx_heroi_acerto_v2_01.wav",
+        "res://assets/audio/sfx/sfx_heroi_acerto_v2_02.wav",
+        "res://assets/audio/sfx/sfx_heroi_acerto_v2_03.wav"
       ],
       "bus": "SFX",
-      "volume_db": -1.0,
+      "volume_db": 0.0,
+      "playback": "sample",
+      "sample_volume_db": -3.0,
       "pitch_jitter": 0.06,
       "max_voices": 4,
       "cooldown_s": 0.03,
@@ -120,10 +209,12 @@
     },
     "hero_hit_enemy_heavy": {
       "files": [
-        "res://assets/audio/sfx/sfx_heroi_acerto_pesado.wav"
+        "res://assets/audio/sfx/sfx_heroi_acerto_pesado_v2.wav"
       ],
       "bus": "SFX",
-      "volume_db": -3.0,
+      "volume_db": 0.0,
+      "playback": "sample",
+      "sample_volume_db": -3.0,
       "pitch_jitter": 0.04,
       "max_voices": 2,
       "cooldown_s": 0.05,
@@ -137,6 +228,8 @@
       ],
       "bus": "SFX",
       "volume_db": 0.0,
+      "playback": "sample",
+      "sample_volume_db": -3.0,
       "pitch_jitter": 0.02,
       "max_voices": 2,
       "positional": false,
@@ -149,6 +242,8 @@
       ],
       "bus": "UI",
       "volume_db": -6.0,
+      "playback": "sample",
+      "sample_volume_db": -9.0,
       "pitch_jitter": 0.0,
       "max_voices": 1,
       "positional": false,
@@ -161,6 +256,8 @@
       ],
       "bus": "SFX",
       "volume_db": -4.0,
+      "playback": "sample",
+      "sample_volume_db": -7.0,
       "pitch_jitter": 0.05,
       "max_voices": 2,
       "positional": false,
@@ -169,10 +266,12 @@
     },
     "hero_hurt": {
       "files": [
-        "res://assets/audio/sfx/sfx_heroi_dano.wav"
+        "res://assets/audio/sfx/sfx_heroi_dano_v2.wav"
       ],
       "bus": "SFX",
       "volume_db": 0.0,
+      "playback": "sample",
+      "sample_volume_db": -3.0,
       "pitch_jitter": 0.04,
       "max_voices": 1,
       "cooldown_s": 0.1,
@@ -186,6 +285,8 @@
       ],
       "bus": "SFX",
       "volume_db": 0.0,
+      "playback": "sample",
+      "sample_volume_db": -3.0,
       "pitch_jitter": 0.0,
       "max_voices": 1,
       "positional": false,
@@ -199,12 +300,15 @@
       ],
       "bus": "Warnings",
       "volume_db": 0.0,
+      "playback": "sample",
+      "sample_volume_db": 0.0,
       "pitch_jitter": 0.0,
       "max_voices": 3,
       "positional": true,
       "max_distance_px": 1400,
       "signal": "enemy.telegraph_started",
       "sync": "Dura 0,6 s = telegraph; o clique da trava cai em 0,45 s. Sem pitch_jitter (mudaria o tempo). Se telegraph mudar, avisar o Diretor de Áudio.",
+      "sync_check": {"enemy": "corda_curta", "duration_s": 0.6, "lock_click_s": 0.45},
       "stop_on": "enemy.telegraph_cancelled ou enemy.died",
       "priority": 1
     },
@@ -214,6 +318,8 @@
       ],
       "bus": "SFX",
       "volume_db": -6.0,
+      "playback": "sample",
+      "sample_volume_db": -9.0,
       "pitch_jitter": 0.05,
       "max_voices": 3,
       "positional": true,
@@ -223,10 +329,12 @@
     },
     "enemy_cordacurta_death": {
       "files": [
-        "res://assets/audio/sfx/sfx_cordacurta_morte.wav"
+        "res://assets/audio/sfx/sfx_cordacurta_morte_v2.wav"
       ],
       "bus": "SFX",
       "volume_db": -7.0,
+      "playback": "sample",
+      "sample_volume_db": -10.0,
       "pitch_jitter": 0.06,
       "max_voices": 3,
       "cooldown_s": 0.05,
@@ -241,12 +349,15 @@
       ],
       "bus": "Warnings",
       "volume_db": 0.0,
+      "playback": "sample",
+      "sample_volume_db": 0.0,
       "pitch_jitter": 0.0,
       "max_voices": 3,
       "positional": true,
       "max_distance_px": 1600,
       "signal": "enemy.telegraph_started",
       "sync": "Dura 0,8 s = telegraph; o clique da trava cai em 0,6 s (aim_lock 0,2 s antes do tiro). Sem pitch_jitter.",
+      "sync_check": {"enemy": "atirador_ponteiros", "duration_s": 0.8, "lock_click_s": 0.6},
       "stop_on": "enemy.telegraph_cancelled ou enemy.died",
       "priority": 1
     },
@@ -256,6 +367,8 @@
       ],
       "bus": "SFX",
       "volume_db": -2.5,
+      "playback": "sample",
+      "sample_volume_db": -5.5,
       "pitch_jitter": 0.05,
       "max_voices": 3,
       "positional": true,
@@ -269,6 +382,7 @@
       ],
       "bus": "SFX",
       "volume_db": -16.0,
+      "playback": "stream",
       "pitch_jitter": 0.05,
       "max_voices": 6,
       "positional": true,
@@ -279,10 +393,12 @@
     },
     "enemy_atirador_death": {
       "files": [
-        "res://assets/audio/sfx/sfx_atirador_morte.wav"
+        "res://assets/audio/sfx/sfx_atirador_morte_v2.wav"
       ],
       "bus": "SFX",
       "volume_db": -5.0,
+      "playback": "sample",
+      "sample_volume_db": -8.0,
       "pitch_jitter": 0.06,
       "max_voices": 3,
       "cooldown_s": 0.05,
@@ -296,14 +412,17 @@
         "res://assets/audio/sfx/sfx_inimigo_surgimento.wav"
       ],
       "bus": "Warnings",
-      "volume_db": -5.0,
-      "pitch_jitter": 0.03,
+      "volume_db": 0.0,
+      "playback": "sample",
+      "sample_volume_db": 0.0,
+      "pitch_jitter": 0.0,
       "max_voices": 3,
       "cooldown_s": 0.12,
       "positional": true,
       "max_distance_px": 2200,
       "signal": "room.spawn_warning_started",
       "sync": "O 'tum' cai em 0,8 s = spawn.warning; tocar no início do aviso.",
+      "sync_check": {"thump_s": 0.8},
       "priority": 2
     },
     "enemy_telegraph_cancelled": {
@@ -312,6 +431,8 @@
       ],
       "bus": "SFX",
       "volume_db": -4.0,
+      "playback": "sample",
+      "sample_volume_db": -7.0,
       "pitch_jitter": 0.05,
       "max_voices": 2,
       "positional": true,
@@ -325,6 +446,7 @@
       ],
       "bus": "Ambience",
       "volume_db": -2.0,
+      "playback": "stream",
       "loop": true,
       "positional": false,
       "signal": "main.room_started (fade 1 s)",
@@ -336,6 +458,7 @@
       ],
       "bus": "Ambience",
       "volume_db": -6.0,
+      "playback": "stream",
       "volume_db_with_music": -80.0,
       "fade_s": 1.0,
       "loop": true,
@@ -348,7 +471,8 @@
         "res://assets/audio/amb/amb_salao_engrenagem_loop.ogg"
       ],
       "bus": "Ambience",
-      "volume_db": -2.0,
+      "volume_db": -4.0,
+      "playback": "stream",
       "pitch_jitter": 0.08,
       "max_voices": 3,
       "loop": true,
@@ -363,6 +487,7 @@
       ],
       "bus": "Ambience",
       "volume_db": -4.0,
+      "playback": "stream",
       "pitch_jitter": 0.05,
       "max_voices": 2,
       "loop": true,
@@ -377,11 +502,12 @@
       ],
       "bus": "Ambience",
       "volume_db": -8.0,
+      "playback": "stream",
       "pitch_jitter": 0.1,
       "max_voices": 4,
       "loop": true,
       "positional": true,
-      "max_distance_px": 420,
+      "max_distance_px": 1100,
       "signal": "um por lanterna; os 4 mais próximos",
       "priority": 3
     },
@@ -391,6 +517,7 @@
       ],
       "bus": "Ambience",
       "volume_db": -3.0,
+      "playback": "stream",
       "pitch_jitter": 0.08,
       "max_voices": 3,
       "loop": true,
@@ -406,6 +533,7 @@
       ],
       "bus": "Ambience",
       "volume_db": -6.0,
+      "playback": "stream",
       "pitch_jitter": 0.08,
       "max_voices": 2,
       "positional": true,
@@ -423,6 +551,7 @@
       ],
       "bus": "Ambience",
       "volume_db": -4.5,
+      "playback": "stream",
       "pitch_jitter": 0.04,
       "max_voices": 2,
       "positional": true,
@@ -436,6 +565,8 @@
       ],
       "bus": "SFX",
       "volume_db": -4.0,
+      "playback": "sample",
+      "sample_volume_db": -7.0,
       "max_voices": 1,
       "positional": true,
       "max_distance_px": 2400,
@@ -447,7 +578,8 @@
         "res://assets/audio/amb/amb_elevador_subida_loop.ogg"
       ],
       "bus": "Ambience",
-      "volume_db": 6.0,
+      "volume_db": 4.0,
+      "playback": "stream",
       "loop": true,
       "positional": false,
       "fade_in_s": 0.4,
@@ -461,6 +593,8 @@
       ],
       "bus": "SFX",
       "volume_db": 0.0,
+      "playback": "sample",
+      "sample_volume_db": -3.0,
       "max_voices": 1,
       "positional": false,
       "signal": "run.ascent_finished",
@@ -472,6 +606,8 @@
       ],
       "bus": "UI",
       "volume_db": 0.0,
+      "playback": "sample",
+      "sample_volume_db": -3.0,
       "max_voices": 1,
       "signal": "cards.offer_shown",
       "priority": 2
@@ -482,6 +618,8 @@
       ],
       "bus": "UI",
       "volume_db": -13.5,
+      "playback": "sample",
+      "sample_volume_db": -16.5,
       "pitch_jitter": 0.04,
       "max_voices": 2,
       "cooldown_s": 0.04,
@@ -494,6 +632,8 @@
       ],
       "bus": "UI",
       "volume_db": -3.0,
+      "playback": "sample",
+      "sample_volume_db": -6.0,
       "max_voices": 1,
       "signal": "cards.card_chosen",
       "with_layer": "ui_card_suit_<naipe>",
@@ -505,6 +645,8 @@
       ],
       "bus": "UI",
       "volume_db": -9.5,
+      "playback": "sample",
+      "sample_volume_db": -12.5,
       "max_voices": 1,
       "signal": "cards.card_chosen(suit = pressa), junto com ui_card_pick",
       "priority": 2
@@ -515,6 +657,8 @@
       ],
       "bus": "UI",
       "volume_db": -2.5,
+      "playback": "sample",
+      "sample_volume_db": -5.5,
       "max_voices": 1,
       "signal": "cards.card_chosen(suit = pausa), junto com ui_card_pick",
       "priority": 2
@@ -525,6 +669,8 @@
       ],
       "bus": "UI",
       "volume_db": -9.0,
+      "playback": "sample",
+      "sample_volume_db": -12.0,
       "max_voices": 1,
       "signal": "cards.card_chosen(suit = eco), junto com ui_card_pick",
       "priority": 2
@@ -535,6 +681,8 @@
       ],
       "bus": "UI",
       "volume_db": -4.5,
+      "playback": "sample",
+      "sample_volume_db": -7.5,
       "max_voices": 1,
       "signal": "cards.card_chosen(suit = ferrugem), junto com ui_card_pick",
       "priority": 2
@@ -545,6 +693,8 @@
       ],
       "bus": "UI",
       "volume_db": -1.0,
+      "playback": "sample",
+      "sample_volume_db": -4.0,
       "max_voices": 1,
       "signal": "room.wave_started (só da onda 2 em diante; a onda 1 já está na sala)",
       "priority": 1
@@ -555,9 +705,981 @@
       ],
       "bus": "UI",
       "volume_db": -2.0,
+      "playback": "sample",
+      "sample_volume_db": -5.0,
       "max_voices": 1,
       "signal": "room.room_cleared",
       "priority": 1
+    },
+    "time_stop_start": {
+      "files": [
+        "res://assets/audio/sfx/sfx_hora_parada_ligar.wav"
+      ],
+      "bus": "SFX",
+      "volume_db": -2.0,
+      "playback": "sample",
+      "sample_volume_db": -5.0,
+      "max_voices": 1,
+      "positional": false,
+      "signal": "time_stop.started (aperta Q com a Corda cheia)",
+      "sync": "2,4 s com a cauda. O 'pum' surdo cai em 0,6 s. Quem liga os efeitos de tempo (música e ambiente abafados) pode usar time_effects.frozen.",
+      "priority": 1
+    },
+    "time_stop_mark": {
+      "files": [
+        "res://assets/audio/sfx/sfx_hora_parada_marca_01.wav",
+        "res://assets/audio/sfx/sfx_hora_parada_marca_02.wav",
+        "res://assets/audio/sfx/sfx_hora_parada_marca_03.wav"
+      ],
+      "bus": "SFX",
+      "volume_db": -9.0,
+      "playback": "sample",
+      "sample_volume_db": -12.0,
+      "pitch_jitter": 0.03,
+      "max_voices": 4,
+      "cooldown_s": 0.05,
+      "positional": true,
+      "max_distance_px": 1600,
+      "signal": "time_stop.marked(inimigo) (golpe do herói no tempo parado, sem dano)",
+      "priority": 2
+    },
+    "time_stop_estalo_pulse": {
+      "files": [
+        "res://assets/audio/sfx/sfx_hora_parada_estalo_pulso.wav"
+      ],
+      "bus": "SFX",
+      "volume_db": -8.0,
+      "playback": "sample",
+      "sample_volume_db": -11.0,
+      "pitch_jitter": 0.05,
+      "max_voices": 8,
+      "positional": true,
+      "max_distance_px": 1800,
+      "signal": "time_stop.estalo_hit(inimigo) (um por inimigo marcado, 0,05 s entre eles)",
+      "priority": 2
+    },
+    "time_stop_estalo": {
+      "files": [
+        "res://assets/audio/sfx/sfx_hora_parada_estalo.wav"
+      ],
+      "bus": "SFX",
+      "volume_db": -1.0,
+      "playback": "sample",
+      "sample_volume_db": -4.0,
+      "max_voices": 1,
+      "positional": false,
+      "signal": "time_stop.estalo_started (começa o raio; tocar junto com o primeiro pulso)",
+      "sync": "O estilhaço cai em 0,4 s; o sino sustenta até 1,9 s. Se o Estalo for mais curto que 0,6 s, tocar mesmo assim.",
+      "priority": 1
+    },
+    "time_stop_end": {
+      "files": [
+        "res://assets/audio/sfx/sfx_hora_parada_fim.wav"
+      ],
+      "bus": "SFX",
+      "volume_db": -6.0,
+      "playback": "sample",
+      "sample_volume_db": -9.0,
+      "max_voices": 1,
+      "positional": false,
+      "signal": "time_stop.ended (tempo volta a andar, com ou sem Estalo)",
+      "priority": 2
+    },
+    "time_stop_ready": {
+      "files": [
+        "res://assets/audio/sfx/sfx_hora_parada_pronta.wav"
+      ],
+      "bus": "UI",
+      "volume_db": -6.0,
+      "playback": "sample",
+      "sample_volume_db": -9.0,
+      "max_voices": 1,
+      "positional": false,
+      "signal": "time_stop.corda_full (a Corda chega a 100)",
+      "priority": 2
+    },
+    "time_stop_denied": {
+      "files": [
+        "res://assets/audio/sfx/sfx_hora_parada_negada.wav"
+      ],
+      "bus": "UI",
+      "volume_db": -8.0,
+      "playback": "sample",
+      "sample_volume_db": -11.0,
+      "max_voices": 1,
+      "cooldown_s": 0.3,
+      "positional": false,
+      "signal": "time_stop.denied (aperta Q sem a Corda cheia)",
+      "priority": 3
+    },
+    "enemy_tique_telegraph": {
+      "files": [
+        "res://assets/audio/sfx/sfx_tique_anuncio.wav"
+      ],
+      "bus": "Warnings",
+      "volume_db": -3.0,
+      "playback": "sample",
+      "sample_volume_db": -3.0,
+      "pitch_jitter": 0.0,
+      "max_voices": 3,
+      "cooldown_s": 0.06,
+      "positional": true,
+      "max_distance_px": 1200,
+      "sync": "Aviso de 0,5 s (design/versao-jam-dados.md); o clique da trava cai em 0,375 s (75%). Sem pitch_jitter (mudaria o tempo). Se o aviso mudar, avisar o Diretor de Áudio.",
+      "stop_on": "enemy.telegraph_cancelled ou enemy.died",
+      "priority": 1
+    },
+    "enemy_tique_strike": {
+      "files": [
+        "res://assets/audio/sfx/sfx_tique_mordida.wav"
+      ],
+      "bus": "SFX",
+      "volume_db": -9.0,
+      "playback": "sample",
+      "sample_volume_db": -12.0,
+      "pitch_jitter": 0.06,
+      "max_voices": 3,
+      "cooldown_s": 0.05,
+      "positional": true,
+      "max_distance_px": 1200,
+      "signal": "fim do aviso do Tique (início da mordida)",
+      "priority": 3
+    },
+    "enemy_tique_death": {
+      "files": [
+        "res://assets/audio/sfx/sfx_tique_morte_v2_01.wav",
+        "res://assets/audio/sfx/sfx_tique_morte_v2_02.wav"
+      ],
+      "bus": "SFX",
+      "volume_db": -10.0,
+      "playback": "sample",
+      "sample_volume_db": -13.0,
+      "pitch_jitter": 0.06,
+      "max_voices": 3,
+      "cooldown_s": 0.04,
+      "positional": true,
+      "max_distance_px": 1200,
+      "signal": "world.enemy_died (Tique)",
+      "priority": 3
+    },
+    "boss_vigia_telegraph_sweep": {
+      "files": [
+        "res://assets/audio/sfx/sfx_vigia_anuncio_varredura.wav"
+      ],
+      "bus": "Warnings",
+      "volume_db": 0.0,
+      "playback": "sample",
+      "sample_volume_db": 0.0,
+      "pitch_jitter": 0.0,
+      "max_voices": 1,
+      "positional": false,
+      "sync": "A. Varredura: aviso de 1,0 s; a trava cai em 0,75 s (nos últimos 0,25 s). Sem pitch_jitter.",
+      "stop_on": "boss.telegraph_cancelled ou boss.died",
+      "priority": 1
+    },
+    "boss_vigia_telegraph_pendulum": {
+      "files": [
+        "res://assets/audio/sfx/sfx_vigia_anuncio_pendulo.wav"
+      ],
+      "bus": "Warnings",
+      "volume_db": 0.0,
+      "playback": "sample",
+      "sample_volume_db": 0.0,
+      "pitch_jitter": 0.0,
+      "max_voices": 1,
+      "positional": false,
+      "sync": "B. Pêndulo: aviso de 1,1 s; a trava cai em 0,80 s (nos últimos 0,3 s). Sem pitch_jitter.",
+      "stop_on": "boss.telegraph_cancelled ou boss.died",
+      "priority": 1
+    },
+    "boss_vigia_telegraph_bell": {
+      "files": [
+        "res://assets/audio/sfx/sfx_vigia_anuncio_badalada.wav"
+      ],
+      "bus": "Warnings",
+      "volume_db": 0.0,
+      "playback": "sample",
+      "sample_volume_db": 0.0,
+      "pitch_jitter": 0.0,
+      "max_voices": 1,
+      "positional": false,
+      "sync": "C. Badalada: aviso de 1,2 s (a cabeça incha, o círculo pulsa); a trava cai em 0,90 s. Sem pitch_jitter.",
+      "stop_on": "boss.telegraph_cancelled ou boss.died",
+      "priority": 1
+    },
+    "boss_vigia_telegraph_stab": {
+      "files": [
+        "res://assets/audio/sfx/sfx_vigia_anuncio_estocada.wav"
+      ],
+      "bus": "Warnings",
+      "volume_db": -3.0,
+      "playback": "sample",
+      "sample_volume_db": -3.0,
+      "pitch_jitter": 0.0,
+      "max_voices": 5,
+      "positional": false,
+      "sync": "D. Estocada: um aviso de 0,9 s por círculo (5 círculos, um a cada 0,4 s, cada um começa o seu som); a trava cai em 0,65 s (0,25 s antes de bater). Sem pitch_jitter.",
+      "stop_on": "boss.telegraph_cancelled ou boss.died",
+      "priority": 1
+    },
+    "boss_vigia_sweep": {
+      "files": [
+        "res://assets/audio/sfx/sfx_vigia_golpe_varredura.wav"
+      ],
+      "bus": "SFX",
+      "volume_db": -3.0,
+      "playback": "sample",
+      "sample_volume_db": -6.0,
+      "max_voices": 1,
+      "positional": false,
+      "signal": "boss.struck(A) (fim do aviso da Varredura)",
+      "priority": 2
+    },
+    "boss_vigia_pendulum": {
+      "files": [
+        "res://assets/audio/sfx/sfx_vigia_golpe_pendulo.wav"
+      ],
+      "bus": "SFX",
+      "volume_db": -3.0,
+      "playback": "sample",
+      "sample_volume_db": -6.0,
+      "max_voices": 1,
+      "positional": false,
+      "signal": "boss.struck(B) (fim do aviso do Pêndulo)",
+      "sync": "O arquivo tem a ida em 0,0 s e a volta em 0,9 s (a volta do golpe B vem 0,9 s depois da ida). Tocar uma vez, no começo da ida.",
+      "priority": 2
+    },
+    "boss_vigia_stab": {
+      "files": [
+        "res://assets/audio/sfx/sfx_vigia_golpe_estocada.wav"
+      ],
+      "bus": "SFX",
+      "volume_db": -6.0,
+      "playback": "sample",
+      "sample_volume_db": -9.0,
+      "pitch_jitter": 0.04,
+      "max_voices": 5,
+      "cooldown_s": 0.1,
+      "positional": false,
+      "signal": "boss.struck(D) (cada círculo da Estocada, quando bate)",
+      "priority": 2
+    },
+    "boss_vigia_bell": {
+      "files": [
+        "res://assets/audio/sfx/sfx_vigia_badalada.wav"
+      ],
+      "bus": "SFX",
+      "volume_db": 0.0,
+      "playback": "sample",
+      "sample_volume_db": -3.0,
+      "max_voices": 1,
+      "positional": false,
+      "signal": "boss.struck(C) (fim do aviso da Badalada: a cabeça bate)",
+      "priority": 1
+    },
+    "boss_vigia_ring": {
+      "files": [
+        "res://assets/audio/sfx/sfx_vigia_anel.wav"
+      ],
+      "bus": "SFX",
+      "volume_db": -4.0,
+      "playback": "sample",
+      "sample_volume_db": -7.0,
+      "max_voices": 1,
+      "positional": false,
+      "signal": "boss.ring_spawned (o anel sai do corpo a 7 U/s até 18 U; dura uns 2,6 s)",
+      "sync": "O arquivo tem 4,0 s com a cauda; o sopro sobe de grave a brilho ao longo de ~2,6 s, como o anel que se abre.",
+      "priority": 2
+    },
+    "boss_vigia_phase2": {
+      "files": [
+        "res://assets/audio/sfx/sfx_vigia_fase2.wav"
+      ],
+      "bus": "SFX",
+      "volume_db": -2.0,
+      "playback": "sample",
+      "sample_volume_db": -5.0,
+      "max_voices": 1,
+      "positional": false,
+      "signal": "boss.phase_changed(2) (o vidro trinca; ele se encolhe 2,0 s sem agir)",
+      "sync": "O arquivo tem 2,4 s: quatro trincas do vidro e engrenagens que rangem, cobrindo os 2,0 s de pausa.",
+      "priority": 1
+    },
+    "boss_vigia_fall": {
+      "files": [
+        "res://assets/audio/sfx/sfx_vigia_queda.wav"
+      ],
+      "bus": "SFX",
+      "volume_db": 0.0,
+      "playback": "sample",
+      "sample_volume_db": -3.0,
+      "max_voices": 1,
+      "positional": false,
+      "signal": "boss.defeated (o vidro estilhaça e o corpo desaba)",
+      "sync": "4,1 s. O sino do final (ui_final_bell) entra 2,5 s depois do começo da queda, quando o corpo já parou.",
+      "priority": 1
+    },
+    "boss_vigia_entrance": {
+      "files": [
+        "res://assets/audio/sfx/sfx_vigia_entrada.wav"
+      ],
+      "bus": "SFX",
+      "volume_db": -2.0,
+      "playback": "sample",
+      "sample_volume_db": -5.0,
+      "max_voices": 1,
+      "positional": false,
+      "signal": "boss.entered (letreiro 'O Vigia da Quarta Hora' aparece)",
+      "sync": "Quatro batidas graves, uma a cada 0,75 s (a quarta hora); 5,9 s com a cauda.",
+      "priority": 1
+    },
+    "ui_death_bell": {
+      "files": [
+        "res://assets/audio/sfx/sfx_ui_sino_morte.wav"
+      ],
+      "bus": "UI",
+      "volume_db": -2.0,
+      "playback": "sample",
+      "sample_volume_db": -5.0,
+      "max_voices": 1,
+      "positional": false,
+      "signal": "run.hero_defeated (tela escura, antes do 'Dia {n}.')",
+      "sync": "Um toque grave e abafado; o 'tac' seco cai em 2,7 s (o relógio parou). Corta o som do combate (a música já se despede em 0,3 s).",
+      "priority": 1
+    },
+    "ui_day_counter": {
+      "files": [
+        "res://assets/audio/sfx/sfx_ui_dia_contador.wav"
+      ],
+      "bus": "UI",
+      "volume_db": -6.0,
+      "playback": "sample",
+      "sample_volume_db": -9.0,
+      "max_voices": 1,
+      "positional": false,
+      "signal": "run.day_changed (o número do dia gira e sobe 1)",
+      "priority": 2
+    },
+    "ui_final_bell": {
+      "files": [
+        "res://assets/audio/sfx/sfx_ui_sino_final.wav"
+      ],
+      "bus": "UI",
+      "volume_db": -1.0,
+      "playback": "sample",
+      "sample_volume_db": -4.0,
+      "max_voices": 1,
+      "positional": false,
+      "signal": "run.victory_screen (tela 'Continua.')",
+      "sync": "Uma batida só, em Ré, de timbre das doze (sem 13ª batida). Cauda de 7,6 s.",
+      "priority": 1
+    },
+    "ui_click": {
+      "files": [
+        "res://assets/audio/sfx/sfx_ui_clique.wav"
+      ],
+      "bus": "UI",
+      "volume_db": -8.0,
+      "playback": "sample",
+      "sample_volume_db": -11.0,
+      "max_voices": 2,
+      "cooldown_s": 0.05,
+      "positional": false,
+      "signal": "ui.clicked (botão, mudo, volume)",
+      "priority": 3
+    },
+    "ui_start": {
+      "files": [
+        "res://assets/audio/sfx/sfx_ui_comecar.wav"
+      ],
+      "bus": "UI",
+      "volume_db": -3.0,
+      "playback": "sample",
+      "sample_volume_db": -6.0,
+      "max_voices": 1,
+      "positional": false,
+      "signal": "ui.title_clicked ('Clique para começar'; no navegador este clique também destrava o som, então tocar DEPOIS de destravar)",
+      "priority": 1
+    },
+    "card_mao_ligeira_fio": {
+      "files": [
+        "res://assets/audio/sfx/sfx_carta_mao_ligeira_fio_01.wav",
+        "res://assets/audio/sfx/sfx_carta_mao_ligeira_fio_02.wav"
+      ],
+      "bus": "SFX",
+      "volume_db": -2.0,
+      "playback": "sample",
+      "sample_volume_db": -5.0,
+      "pitch_jitter": 0.03,
+      "max_voices": 2,
+      "positional": false,
+      "signal": "hero.attack_started com a carta Mão Ligeira equipada (audio_director._on_hero_attack_started)",
+      "priority": 1,
+      "_note": "Um fio de ar e metal a cada golpe do combo mais rápido (Pressa)."
+    },
+    "card_passo_duplo_segundo": {
+      "files": [
+        "res://assets/audio/sfx/sfx_carta_passo_duplo_segundo.wav"
+      ],
+      "bus": "SFX",
+      "volume_db": -5.0,
+      "playback": "sample",
+      "sample_volume_db": -8.0,
+      "max_voices": 1,
+      "positional": false,
+      "signal": "hero.dodged com Passo Duplo, da 2ª esquiva em diante (audio_director._on_hero_dodged)",
+      "priority": 1,
+      "_note": "Segunda esquiva: sopro duplo e dois cliques."
+    },
+    "card_passo_duplo_carga": {
+      "files": [
+        "res://assets/audio/sfx/sfx_carta_passo_duplo_carga.wav"
+      ],
+      "bus": "UI",
+      "volume_db": -6.0,
+      "playback": "sample",
+      "sample_volume_db": -9.0,
+      "max_voices": 1,
+      "positional": false,
+      "signal": "uma carga de esquiva volta com Passo Duplo (audio_director._watch_dodge_charges)",
+      "priority": 1,
+      "_note": "Uma carga de esquiva recarregou."
+    },
+    "card_badalada_dupla_eco": {
+      "files": [
+        "res://assets/audio/sfx/sfx_carta_badalada_dupla_eco.wav"
+      ],
+      "bus": "SFX",
+      "volume_db": -7.0,
+      "playback": "sample",
+      "sample_volume_db": -10.0,
+      "max_voices": 1,
+      "positional": false,
+      "signal": "Hero.card_effect eco_cai da Badalada Dupla (audio_director._on_card_effect)",
+      "priority": 1,
+      "_note": "Sino fino atrasado, com vibrato e cauda. Sai 0,8 s depois da Badalada."
+    },
+    "card_lamina_corroida_pulso": {
+      "files": [
+        "res://assets/audio/sfx/sfx_carta_lamina_corroida_pulso_01.wav",
+        "res://assets/audio/sfx/sfx_carta_lamina_corroida_pulso_02.wav",
+        "res://assets/audio/sfx/sfx_carta_lamina_corroida_pulso_03.wav"
+      ],
+      "bus": "SFX",
+      "volume_db": -8.0,
+      "playback": "sample",
+      "sample_volume_db": -11.0,
+      "max_voices": 3,
+      "cooldown_s": 0.08,
+      "positional": true,
+      "max_distance_px": 1000,
+      "signal": "EnemyStatus.pulsed, um por pulso de ferrugem (audio_director._on_rust_pulsed; limite de vozes e cooldown do manifesto)",
+      "priority": 1,
+      "_note": "Rangido e tique de metal a cada pulso; é posicional (no inimigo) e sai baixo para não cobrir o aviso."
+    },
+    "card_lamina_corroida_pega": {
+      "files": [
+        "res://assets/audio/sfx/sfx_carta_lamina_corroida_pega.wav"
+      ],
+      "bus": "SFX",
+      "volume_db": -8.0,
+      "playback": "sample",
+      "sample_volume_db": -11.0,
+      "max_voices": 1,
+      "positional": true,
+      "max_distance_px": 1000,
+      "signal": "EnemyStatus.changed FERRUGEM com a 1ª pilha no inimigo (audio_director._on_status_changed)",
+      "priority": 1,
+      "_note": "Raspão longo quando a ferrugem pega."
+    },
+    "card_badalada_muda_para": {
+      "files": [
+        "res://assets/audio/sfx/sfx_carta_badalada_muda_para.wav"
+      ],
+      "bus": "SFX",
+      "volume_db": -9.0,
+      "playback": "sample",
+      "sample_volume_db": -12.0,
+      "max_voices": 2,
+      "positional": true,
+      "max_distance_px": 1400,
+      "signal": "EnemyStatus.changed PARADO começa (audio_director._on_status_changed)",
+      "priority": 1,
+      "_note": "Inimigo para: pancada abafada, vidro de gelo e três tiques que param."
+    },
+    "card_badalada_muda_solta": {
+      "files": [
+        "res://assets/audio/sfx/sfx_carta_badalada_muda_solta.wav"
+      ],
+      "bus": "SFX",
+      "volume_db": -3.0,
+      "playback": "sample",
+      "sample_volume_db": -6.0,
+      "max_voices": 2,
+      "positional": true,
+      "max_distance_px": 1400,
+      "signal": "EnemyStatus.changed PARADO acaba, com o inimigo vivo (audio_director._on_status_changed)",
+      "priority": 1,
+      "_note": "Inimigo volta a andar: mola solta e dois tiques."
+    },
+    "ui_card_sobe_nivel": {
+      "files": [
+        "res://assets/audio/sfx/sfx_ui_carta_sobe_nivel.wav"
+      ],
+      "bus": "UI",
+      "volume_db": -3.0,
+      "playback": "sample",
+      "sample_volume_db": -6.0,
+      "max_voices": 1,
+      "positional": false,
+      "while_paused": true,
+      "signal": "CardOfferScreen.card_picked com leveled_up (audio_director.bind_offer)",
+      "priority": 1,
+      "_note": "Três sinos subindo: a carta ganhou um nível."
+    },
+    "ui_card_na_hora": {
+      "files": [
+        "res://assets/audio/sfx/sfx_ui_carta_na_hora.wav"
+      ],
+      "bus": "UI",
+      "volume_db": -3.0,
+      "playback": "sample",
+      "sample_volume_db": -6.0,
+      "max_voices": 1,
+      "positional": false,
+      "while_paused": true,
+      "signal": "CardOfferScreen.offer_shown com on_time (audio_director.bind_offer)",
+      "priority": 1,
+      "_note": "'Na hora': dois tiques, a trava e um acorde de sinos."
+    },
+    "ui_card_troca": {
+      "files": [
+        "res://assets/audio/sfx/sfx_ui_carta_troca.wav"
+      ],
+      "bus": "UI",
+      "volume_db": -3.0,
+      "playback": "sample",
+      "sample_volume_db": -6.0,
+      "max_voices": 1,
+      "positional": false,
+      "while_paused": true,
+      "signal": "CardOfferScreen.card_picked com kind troca (audio_director.bind_offer)",
+      "priority": 1,
+      "_note": "Folha que desliza e dois cliques quando uma carta sai de uma vaga."
+    },
+    "ui_vaga_acende": {
+      "files": [
+        "res://assets/audio/sfx/sfx_ui_vaga_acende_01.wav",
+        "res://assets/audio/sfx/sfx_ui_vaga_acende_02.wav"
+      ],
+      "bus": "UI",
+      "volume_db": -6.0,
+      "playback": "sample",
+      "sample_volume_db": -9.0,
+      "max_voices": 1,
+      "positional": false,
+      "signal": "CardSlots.slot_lit (audio_director.bind_card_slots)",
+      "priority": 1,
+      "_note": "Trava e um 'ting' curto; alterna duas alturas."
+    },
+    "enemy_cordacurta_recover": {
+      "files": [
+        "res://assets/audio/sfx/sfx_cordacurta_solta.wav"
+      ],
+      "bus": "SFX",
+      "volume_db": -10.0,
+      "playback": "sample",
+      "sample_volume_db": -13.0,
+      "pitch_jitter": 0.05,
+      "max_voices": 2,
+      "positional": true,
+      "max_distance_px": 1400,
+      "signal": "Director._watch_recover: o inimigo golpeou (Enemy.struck) e entrou na brecha (State.RECOVERING); uma vez por brecha",
+      "priority": 1,
+      "_note": "Corda soltando devagar: cliques de catraca que espaçam e perdem tom, chiado e rangido. 0,9 s = a brecha."
+    },
+    "enemy_atirador_projectile_stick": {
+      "files": [
+        "res://assets/audio/sfx/sfx_atirador_ponteiro_crava.wav"
+      ],
+      "bus": "SFX",
+      "volume_db": -6.0,
+      "playback": "sample",
+      "sample_volume_db": -9.0,
+      "pitch_jitter": 0.05,
+      "max_voices": 3,
+      "positional": true,
+      "max_distance_px": 1400,
+      "signal": "Projectile.stuck (o laço enemy_atirador_projectile para em stuck e em landed, com fade de 0,05 s)",
+      "priority": 1,
+      "_note": "Pancada seca de pedra, o ponteiro vibrando e caindo no chão (a queda sai em 0,55 s)."
+    },
+    "boss_vigia_stab_land": {
+      "files": [
+        "res://assets/audio/sfx/sfx_vigia_estocada_crava.wav"
+      ],
+      "bus": "SFX",
+      "volume_db": -7.0,
+      "playback": "sample",
+      "sample_volume_db": -10.0,
+      "pitch_jitter": 0.04,
+      "max_voices": 5,
+      "cooldown_s": 0.1,
+      "positional": false,
+      "signal": "Vigia.circle_stab_falling (1 por círculo da Estocada, stab_fall_s antes do circle_struck)",
+      "priority": 1,
+      "_note": "Grave e curto com anel de metal. Complementa boss_vigia_stab (o golpe que fere), não o substitui."
+    },
+    "hero_dodge_close": {
+      "files": [
+        "res://assets/audio/sfx/sfx_heroi_esquiva_certa.wav"
+      ],
+      "bus": "SFX",
+      "volume_db": -3.0,
+      "playback": "sample",
+      "sample_volume_db": -6.0,
+      "max_voices": 1,
+      "cooldown_s": 0.15,
+      "positional": false,
+      "signal": "Hero.hit_avoided (um golpe atravessa o herói invencível); a faísca e a pausa de 0,03 s do item E1 são do herói, não do som",
+      "priority": 1,
+      "_note": "Sopro agudo rente, tique de vidro e um sino curto: a esquiva no tempo certo."
+    },
+    "card_golpe_arrastado": {
+      "files": [
+        "res://assets/audio/sfx/sfx_carta_golpe_arrastado_01.wav",
+        "res://assets/audio/sfx/sfx_carta_golpe_arrastado_02.wav"
+      ],
+      "bus": "SFX",
+      "volume_db": -4.5,
+      "playback": "sample",
+      "sample_volume_db": -7.5,
+      "max_voices": 2,
+      "positional": false,
+      "signal": "Hero.attack_started com pausa_ataque equipada (combo_index 0 e 1)",
+      "priority": 1,
+      "_note": "Pausa: corte grave e arrastado e um tique seco."
+    },
+    "card_golpe_arrastado_trava": {
+      "files": [
+        "res://assets/audio/sfx/sfx_carta_golpe_arrastado_trava.wav"
+      ],
+      "bus": "SFX",
+      "volume_db": 0.0,
+      "playback": "sample",
+      "sample_volume_db": -3.0,
+      "max_voices": 1,
+      "positional": false,
+      "signal": "Hero.attack_started com pausa_ataque equipada, no 3º golpe do combo (combo_index 2), no lugar do card_golpe_arrastado",
+      "priority": 1,
+      "_note": "Pausa: o mesmo corte e um tranco de relógio no fim."
+    },
+    "card_golpe_eco_fantasma": {
+      "files": [
+        "res://assets/audio/sfx/sfx_carta_golpe_eco_fantasma.wav"
+      ],
+      "bus": "SFX",
+      "volume_db": -6.5,
+      "playback": "sample",
+      "sample_volume_db": -9.5,
+      "max_voices": 2,
+      "cooldown_s": 0.1,
+      "positional": false,
+      "signal": "Hero.card_effect eco_cai de eco_ataque",
+      "priority": 1,
+      "_note": "Eco: corte oco com eco metálico, abaixo do corte normal."
+    },
+    "card_badalada_rapida_faisca": {
+      "files": [
+        "res://assets/audio/sfx/sfx_carta_badalada_rapida_faisca_01.wav",
+        "res://assets/audio/sfx/sfx_carta_badalada_rapida_faisca_02.wav",
+        "res://assets/audio/sfx/sfx_carta_badalada_rapida_faisca_03.wav"
+      ],
+      "bus": "SFX",
+      "volume_db": -6.5,
+      "playback": "sample",
+      "sample_volume_db": -9.5,
+      "max_voices": 2,
+      "cooldown_s": 0.05,
+      "pick": "por_progresso",
+      "positional": false,
+      "signal": "Hero.card_effect recarga de pressa_especial (só com o Especial em recarga); arquivo pelo progresso da barra (special_cooldown_ratio)",
+      "priority": 1,
+      "_note": "Pressa: toque curto de bronze e catraca, mais agudo perto de encher (3 alturas, nesta ordem)."
+    },
+    "card_badalada_rapida_pronta": {
+      "files": [
+        "res://assets/audio/sfx/sfx_carta_badalada_rapida_pronta.wav"
+      ],
+      "bus": "SFX",
+      "volume_db": -9.5,
+      "playback": "sample",
+      "sample_volume_db": -12.5,
+      "max_voices": 1,
+      "positional": false,
+      "signal": "Hero.card_effect recarga de pressa_especial com cooldown_left 0 (junto com hero_special_ready)",
+      "priority": 1,
+      "_note": "Pressa: trava e sino brilhante, curto."
+    },
+    "card_badalada_oxidante_anel": {
+      "files": [
+        "res://assets/audio/sfx/sfx_carta_badalada_oxidante_anel.wav"
+      ],
+      "bus": "SFX",
+      "volume_db": -8.0,
+      "playback": "sample",
+      "sample_volume_db": -11.0,
+      "max_voices": 1,
+      "positional": false,
+      "signal": "Hero.special_started com ferrugem_especial equipada, no lugar do hero_special",
+      "priority": 1,
+      "_note": "Ferrugem: sino abafado e rouco com estalos úmidos de metal."
+    },
+    "card_instante_perfeito": {
+      "files": [
+        "res://assets/audio/sfx/sfx_carta_instante_perfeito.wav"
+      ],
+      "bus": "SFX",
+      "volume_db": -3.0,
+      "playback": "sample",
+      "sample_volume_db": -6.0,
+      "max_voices": 1,
+      "cooldown_s": 0.2,
+      "positional": false,
+      "signal": "Hero.card_effect janela_armada de pausa_esquiva",
+      "priority": 1,
+      "_note": "Pausa: pêndulo que trava e afunda em 0,2 s."
+    },
+    "card_passo_eco_armar": {
+      "files": [
+        "res://assets/audio/sfx/sfx_carta_passo_eco_armar.wav"
+      ],
+      "bus": "SFX",
+      "volume_db": -11.0,
+      "playback": "sample",
+      "sample_volume_db": -14.0,
+      "max_voices": 1,
+      "positional": false,
+      "signal": "Hero.dodged com eco_esquiva equipada",
+      "priority": 1,
+      "_note": "Eco: zumbido curto subindo."
+    },
+    "card_passo_eco_explode": {
+      "files": [
+        "res://assets/audio/sfx/sfx_carta_passo_eco_explode.wav"
+      ],
+      "bus": "SFX",
+      "volume_db": -10.0,
+      "playback": "sample",
+      "sample_volume_db": -13.0,
+      "max_voices": 2,
+      "cooldown_s": 0.1,
+      "positional": false,
+      "signal": "Hero.card_effect eco_cai de eco_esquiva",
+      "priority": 1,
+      "_note": "Eco: estalo oco."
+    },
+    "card_rastro_ferrugem_arrasto": {
+      "files": [
+        "res://assets/audio/sfx/sfx_carta_rastro_ferrugem_arrasto.wav"
+      ],
+      "bus": "SFX",
+      "volume_db": -11.5,
+      "playback": "sample",
+      "sample_volume_db": -14.5,
+      "max_voices": 1,
+      "positional": false,
+      "signal": "Hero.card_effect faixa_nasce de ferrugem_esquiva",
+      "priority": 1,
+      "_note": "Ferrugem: arrasto metálico áspero de 0,3 s."
+    },
+    "card_rastro_ferrugem_chiado": {
+      "files": [
+        "res://assets/audio/sfx/sfx_carta_rastro_ferrugem_chiado.wav"
+      ],
+      "bus": "SFX",
+      "volume_db": -12.5,
+      "playback": "sample",
+      "sample_volume_db": -15.5,
+      "max_voices": 1,
+      "cooldown_s": 0.5,
+      "positional": true,
+      "max_distance_px": 1000,
+      "signal": "Hero.card_effect pilha de ferrugem_esquiva (o inimigo pisa no rastro; o cooldown_s limita a 1 a cada 0,5 s)",
+      "priority": 1,
+      "_note": "Ferrugem: chiado baixo."
+    },
+    "combo_estilhaco": {
+      "files": [
+        "res://assets/audio/sfx/sfx_combo_estilhaco.wav"
+      ],
+      "bus": "SFX",
+      "volume_db": -4.0,
+      "playback": "sample",
+      "sample_volume_db": -7.0,
+      "max_voices": 2,
+      "cooldown_s": 0.1,
+      "positional": false,
+      "signal": "Hero.card_effect combo de combo_estilhaco",
+      "priority": 1,
+      "_note": "Pausa+Ferrugem: vidro e metal quebrando juntos, seco."
+    },
+    "combo_tempo_guardado": {
+      "files": [
+        "res://assets/audio/sfx/sfx_combo_tempo_guardado.wav"
+      ],
+      "bus": "SFX",
+      "volume_db": -3.0,
+      "playback": "sample",
+      "sample_volume_db": -6.0,
+      "max_voices": 1,
+      "positional": false,
+      "signal": "Hero.card_effect combo de combo_tempo_guardado (a volta do dano guardado)",
+      "priority": 1,
+      "_note": "Pausa+Eco: mola segurada que dispara num estalo duplo."
+    },
+    "combo_pos_imagem_armar": {
+      "files": [
+        "res://assets/audio/sfx/sfx_combo_pos_imagem_armar.wav"
+      ],
+      "bus": "SFX",
+      "volume_db": -10.5,
+      "playback": "sample",
+      "sample_volume_db": -13.5,
+      "max_voices": 1,
+      "positional": false,
+      "signal": "Hero.card_effect janela_armada de combo_pos_imagem (a esquiva arma a janela)",
+      "priority": 1,
+      "_note": "Pressa+Eco: zumbido agudo curto."
+    },
+    "combo_pos_imagem_golpe": {
+      "files": [
+        "res://assets/audio/sfx/sfx_combo_pos_imagem_golpe.wav"
+      ],
+      "bus": "SFX",
+      "volume_db": -4.0,
+      "playback": "sample",
+      "sample_volume_db": -7.0,
+      "max_voices": 2,
+      "cooldown_s": 0.1,
+      "positional": false,
+      "signal": "Hero.card_effect eco_cai de combo_pos_imagem",
+      "priority": 1,
+      "_note": "Pressa+Eco: duplo golpe cortante."
+    },
+    "combo_friccao_pulso": {
+      "files": [
+        "res://assets/audio/sfx/sfx_combo_friccao_pulso.wav"
+      ],
+      "bus": "SFX",
+      "volume_db": -7.5,
+      "playback": "sample",
+      "sample_volume_db": -10.5,
+      "max_voices": 3,
+      "cooldown_s": 0.08,
+      "positional": true,
+      "max_distance_px": 1000,
+      "signal": "EnemyStatus.pulsed com combo_friccao ativo, no lugar do card_lamina_corroida_pulso",
+      "priority": 1,
+      "_note": "Pressa+Ferrugem: engrenagem raspando, mais curto que o pulso."
+    },
+    "ui_card_flip": {
+      "files": [
+        "res://assets/audio/sfx/sfx_ui_carta_vira_01.wav",
+        "res://assets/audio/sfx/sfx_ui_carta_vira_02.wav",
+        "res://assets/audio/sfx/sfx_ui_carta_vira_03.wav"
+      ],
+      "bus": "UI",
+      "volume_db": -6.0,
+      "playback": "sample",
+      "sample_volume_db": -9.0,
+      "pitch_jitter": 0.04,
+      "max_voices": 3,
+      "cooldown_s": 0.05,
+      "positional": false,
+      "while_paused": true,
+      "signal": "UI: a carta vira (3 toques seguidos, ~0,15 s); o diretor nunca repete o arquivo anterior, então o tom muda a cada toque",
+      "priority": 1,
+      "_note": "Papel que estala e um tique de madeira, 3 tons (-1, +2, +5 semitons)."
+    },
+    "ui_card_luz": {
+      "files": [
+        "res://assets/audio/sfx/sfx_ui_carta_luz.wav"
+      ],
+      "bus": "UI",
+      "volume_db": -5.0,
+      "playback": "sample",
+      "sample_volume_db": -8.0,
+      "max_voices": 1,
+      "positional": false,
+      "while_paused": true,
+      "signal": "UI: a carta escolhida vira luz e voa até o herói (~0,5 s)",
+      "priority": 1,
+      "_note": "Sopro que sobe, vidro e três notas subindo (Ré, Lá, Ré); termina onde a aura começa."
+    },
+    "ui_card_aura": {
+      "files": [
+        "res://assets/audio/sfx/sfx_ui_carta_aura.wav"
+      ],
+      "bus": "UI",
+      "volume_db": -4.0,
+      "playback": "sample",
+      "sample_volume_db": -7.0,
+      "max_voices": 1,
+      "positional": false,
+      "while_paused": true,
+      "signal": "UI: a luz chega no herói e a aura sobe; tocar junto com ui_card_suit_<naipe> para a cor do naipe (como no ui_card_pick)",
+      "priority": 1,
+      "_note": "Pancada grave suave, acorde de sinos em Ré e brilho que sobe, 1,6 s."
+    },
+    "ui_menu_move": {
+      "files": [
+        "res://assets/audio/sfx/sfx_ui_menu_move_01.wav",
+        "res://assets/audio/sfx/sfx_ui_menu_move_02.wav"
+      ],
+      "bus": "UI",
+      "volume_db": -9.0,
+      "playback": "sample",
+      "sample_volume_db": -12.0,
+      "pitch_jitter": 0.03,
+      "max_voices": 2,
+      "cooldown_s": 0.04,
+      "positional": false,
+      "while_paused": true,
+      "signal": "UI: o foco muda no menu (ui_click confirma)",
+      "priority": 1,
+      "_note": "Tique curto e seco, 2 variações."
+    },
+    "ui_loading_loop": {
+      "files": [
+        "res://assets/audio/amb/amb_carregando_loop.ogg"
+      ],
+      "bus": "UI",
+      "volume_db": -8.0,
+      "playback": "stream",
+      "loop": true,
+      "fade_in_s": 0.3,
+      "fade_out_s": 0.4,
+      "positional": false,
+      "while_paused": true,
+      "signal": "UI: laço enquanto carrega (começar com o laço, parar com fade ao terminar e tocar ui_loading_done)",
+      "priority": 1,
+      "_note": "Tique-taque baixo e catraca de engrenagem, laço de 4 s sem emenda."
+    },
+    "ui_loading_done": {
+      "files": [
+        "res://assets/audio/sfx/sfx_ui_carregado.wav"
+      ],
+      "bus": "UI",
+      "volume_db": -6.0,
+      "playback": "sample",
+      "sample_volume_db": -9.0,
+      "max_voices": 1,
+      "positional": false,
+      "while_paused": true,
+      "signal": "UI: o carregamento terminou",
+      "priority": 1,
+      "_note": "Trava e dois sinos curtos (Ré e Lá)."
     }
   },
   "music": {

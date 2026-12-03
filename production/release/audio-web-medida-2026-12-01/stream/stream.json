@@ -1,0 +1,55 @@
+{
+  "modo": "stream",
+  "url": "http://127.0.0.1:8776/audio-F/index.html?audio=stream",
+  "console_audio": [
+    "AudioDirector: modo de teste ?audio=stream (todos os efeitos curtos)"
+  ],
+  "erros": [],
+  "medidas": {
+    "latencia_contexto_ms": 74.0,
+    "contexto_estado": [
+      "running",
+      "suspended"
+    ],
+    "primeiro_som_depois_do_clique_ms": 9.4,
+    "golpes_com_som": "30 de 30",
+    "atraso_golpe_ms_todos_p50": -1.0,
+    "atraso_golpe_ms_todos_p95": 55.5,
+    "atraso_golpe_ms_todos_max": 58.3,
+    "atraso_golpe_ms_10s_p50": -1.0,
+    "atraso_golpe_ms_10s_p95": 53.3,
+    "atraso_golpe_ms_10s_max": 58.3,
+    "atrasos_brutos": [
+      -25.5,
+      9.7,
+      -4.3,
+      53.3,
+      -7.2,
+      -10.9,
+      35.2,
+      -1.2,
+      -7.5,
+      30.2,
+      -1.4,
+      4.5,
+      32.2,
+      -11.2,
+      -7.2,
+      58.3,
+      -6.6,
+      -0.8,
+      43.3,
+      2.6,
+      4.2,
+      34.7,
+      -15.0,
+      9.1,
+      48.5,
+      -67.5,
+      -14.4,
+      55.5,
+      -7.3,
+      -1.9
+    ]
+  }
+}

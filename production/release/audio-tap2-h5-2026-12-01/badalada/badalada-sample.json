@@ -1,0 +1,13 @@
+{
+  "modo": "sample",
+  "url": "http://127.0.0.1:8783/index.html?audio=sample",
+  "erros_pagina": [],
+  "erros_console": [],
+  "badalada_rms_antes": 0.041658640891472504,
+  "badalada_rms_depois": 0.08496838224280338,
+  "badalada_queda_dB": -6.19,
+  "pico_antes": 0.14,
+  "pico_depois": 0.2808,
+  "amostras_acima_de_0dBFS": 0,
+  "fontes_de_amostra_iniciadas": 3
+}

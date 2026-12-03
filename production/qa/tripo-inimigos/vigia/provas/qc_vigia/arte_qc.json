@@ -1,0 +1,68 @@
+{
+ "resumo": {
+  "personagem": {
+   "n": 1,
+   "contorno_px": 2.0,
+   "contorno_fecha_pct": 100.0,
+   "tinta_preto_puro_pct": 0.0,
+   "tinta_azul_menos_vermelho": 11.2,
+   "aureola_delta_L": -6.6,
+   "borda_clara_pct": 0.0,
+   "cores_95": 69.0,
+   "degrade_pct": 25.6,
+   "borda_dura_pct": 44.5,
+   "nitidez": 1311.7,
+   "b_medio": -1.9,
+   "claros_b": null,
+   "vermelho_perigo_pct": 0.2,
+   "ciano_tempo_pct": 0.0,
+   "margem_px": null
+  },
+  "_veredito": {
+   "arquivos": 1,
+   "reprovados": 0,
+   "por_grupo": {
+    "personagem": {
+     "total": 1,
+     "reprovados": 0
+    }
+   }
+  }
+ },
+ "arquivos": [
+  {
+   "arquivo": "char_vigia_atlas_unico.png",
+   "grupo": "personagem",
+   "largura": 3504,
+   "altura": 2868,
+   "modo": "RGBA",
+   "erros_nome": [],
+   "tem_transparencia": true,
+   "contorno_px": 2,
+   "contorno_fecha_pct": 100.0,
+   "borda_meia_pct": 5.55,
+   "aureola_delta_L": -6.6,
+   "borda_clara_pct": 0.0,
+   "tinta_pct": 10.7,
+   "tinta_rgb_media": [
+    14.1,
+    15.3,
+    25.4
+   ],
+   "tinta_preto_puro_pct": 0.0,
+   "tinta_azul_menos_vermelho": 11.2,
+   "cores_95": 69,
+   "cores_exatas": 85180,
+   "chapado_pct": 29.9,
+   "degrade_pct": 25.6,
+   "borda_dura_pct": 44.5,
+   "nitidez": 1311.7,
+   "L_medio": 35.8,
+   "a_medio": 1.8,
+   "b_medio": -1.9,
+   "vermelho_perigo_pct": 0.17,
+   "ciano_tempo_pct": 0.0,
+   "falhas": []
+  }
+ ]
+}

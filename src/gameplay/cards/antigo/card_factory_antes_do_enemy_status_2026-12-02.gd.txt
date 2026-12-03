@@ -1,0 +1,89 @@
+class_name CardFactory
+extends RefCounted
+## Dados e fábrica das cartas de poder (assets/data/cards.json). Nenhum número de carta
+## fica no código: quem precisa de um número pede aqui e lê o JSON.
+##
+## make(id, nível) devolve a subclasse da carta (mods/card_<nome>.gd) já com os números
+## do nível. Id desconhecido, ou carta sem script, dá push_error e null.
+
+const DATA_PATH: String = "res://assets/data/cards.json"
+const MODS_DIR: String = "res://src/gameplay/cards/mods/"
+
+static var _data: Dictionary = {}
+
+
+## Dados completos de cards.json (lidos uma vez).
+static func data() -> Dictionary:
+	if _data.is_empty():
+		_data = GameData.load_json(DATA_PATH)
+	return _data
+
+
+## Esquece o cache (testes que trocam o arquivo).
+static func reload() -> void:
+	_data = {}
+
+
+static func max_level() -> int:
+	return int(data().get("max_level", 3))
+
+
+static func offer_cfg() -> Dictionary:
+	return data().get("offer", {})
+
+
+## Ids de todas as cartas, em ordem alfabética (ordem estável para o sorteio).
+## Ordena pelo texto: StringName.sort() ordena pelo endereço na memória, que muda de uma
+## execução para a outra, e quebraria a semente (mesma semente, mesma oferta).
+static func ids() -> Array[StringName]:
+	var names: Array[String] = []
+	var cards: Dictionary = data().get("cards", {})
+	for key: Variant in cards.keys():
+		names.append(str(key))
+	names.sort()
+	var list: Array[StringName] = []
+	for name: String in names:
+		list.append(StringName(name))
+	return list
+
+
+## Dados de uma carta (dicionário vazio se o id não existe).
+static func card_cfg(id: StringName) -> Dictionary:
+	var cards: Dictionary = data().get("cards", {})
+	return cards.get(String(id), {})
+
+
+static func has_card(id: StringName) -> bool:
+	return not card_cfg(id).is_empty()
+
+
+## Vaga da engine da carta: CombatModifier.SLOT_ATTACK, SLOT_SPECIAL ou SLOT_DODGE.
+## Vaga desconhecida ou carta inexistente: &"".
+static func slot_of(id: StringName) -> StringName:
+	var cfg: Dictionary = card_cfg(id)
+	if cfg.is_empty():
+		return &""
+	var names: Dictionary = data().get("slot_names", {})
+	return StringName(names.get(str(cfg.get("slot", "")), ""))
+
+
+## Naipe da carta (pressa, ferrugem, eco, pausa), &"" se não existe.
+static func suit_of(id: StringName) -> StringName:
+	return StringName(card_cfg(id).get("suit", ""))
+
+
+## Monta a carta no nível dado (1 a max_level). Ver a classe no topo.
+static func make(id: StringName, level: int) -> CombatModifier:
+	var cfg: Dictionary = card_cfg(id)
+	if cfg.is_empty():
+		push_error("CardFactory: carta desconhecida '%s'." % id)
+		return null
+	var mod_name: String = str(cfg.get("mod", ""))
+	var path: String = MODS_DIR + mod_name + ".gd"
+	if mod_name == "" or not ResourceLoader.exists(path):
+		push_error("CardFactory: a carta '%s' ainda não tem script (%s)." % [id, path])
+		return null
+	var script: GDScript = load(path)
+	var modifier: Variant = script.new()  # subclasse, com setup(nível, cfg)
+	modifier.setup(clampi(level, 1, max_level()), cfg)
+	return modifier as CombatModifier

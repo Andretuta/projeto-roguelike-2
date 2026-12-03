@@ -1,0 +1,59 @@
+{
+  "schema_version": 1,
+  "max_level": 3,
+  "slot_names": {"ataque": "attack", "especial": "special", "esquiva": "dodge"},
+  "offer": {
+    "count": 3,
+    "weights": {"nova": 3, "melhoria": 2, "troca": 1},
+    "owned_suit_scale": 1.5,
+    "refused_scale": 0.5,
+    "max_troca": 1,
+    "max_same_suit": 2,
+    "first_offer": {"distinct_suits": 3, "min_attack": 1}
+  },
+  "cards": {
+    "pressa_ataque": {
+      "mod": "card_mao_ligeira",
+      "name_key": "card.mao_ligeira",
+      "suit": "pressa",
+      "slot": "ataque",
+      "attack_time_scale": [0.80, 0.73, 0.67]
+    },
+    "ferrugem_ataque": {
+      "mod": "card_lamina_corroida",
+      "name_key": "card.lamina_corroida",
+      "suit": "ferrugem",
+      "slot": "ataque",
+      "stacks_per_hit": 1,
+      "max_stacks": 5,
+      "stack_duration": 4.0,
+      "pulse_interval": 0.5,
+      "damage_per_stack_per_second": [4, 5, 6]
+    },
+    "eco_especial": {
+      "mod": "card_badalada_dupla",
+      "name_key": "card.badalada_dupla",
+      "suit": "eco",
+      "slot": "especial",
+      "repeat_delay": 0.8,
+      "repeat_damage_fraction": [0.60, 0.80, 1.00]
+    },
+    "pausa_especial": {
+      "mod": "card_badalada_muda",
+      "name_key": "card.badalada_muda",
+      "suit": "pausa",
+      "slot": "especial",
+      "stop_duration": [1.5, 2.0, 2.5],
+      "elite_and_guardian_scale": 0.4,
+      "immune_after": 2.0
+    },
+    "pressa_esquiva": {
+      "mod": "card_passo_duplo",
+      "name_key": "card.passo_duplo",
+      "suit": "pressa",
+      "slot": "esquiva",
+      "charges": [2, 2, 3],
+      "cooldown_per_charge": [0.9, 0.6, 0.6]
+    }
+  }
+}

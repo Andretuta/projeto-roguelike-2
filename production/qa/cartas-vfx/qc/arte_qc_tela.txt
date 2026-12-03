@@ -1,0 +1,33 @@
+# arte_qc --tela --nivel 1 --andar 1, 28 capturas COM carta (tela_0004 e tela_0052 de cada cena, nos 2 drivers), lote 4, 01/12
+# ordem: mao passo dupla lamina muda aviso aviso_passo; em cada uma opengl3 (0004, 0052) e opengl3_angle (0004, 0052)
+# fotos em E:/TIMERUSH-rascunhos-at/cartas-vfx/projeto-copia/fotos_cartas/<cena>_com_<driver>/
+passa     tela_0004.png {'arquivo': 'tela_0004.png', 'pedra_pct': np.float64(89.0), 'pedra_luz': 15.6, 'pedra_croma': 11.9, 'pedra_matiz': 260.0, 'claro_pct': np.float64(0.06), 'latao_pct': np.float64(4.5)} -> ok
+passa     tela_0052.png {'arquivo': 'tela_0052.png', 'pedra_pct': np.float64(88.7), 'pedra_luz': 15.6, 'pedra_croma': 12.0, 'pedra_matiz': 260.0, 'claro_pct': np.float64(0.09), 'latao_pct': np.float64(4.9)} -> ok
+passa     tela_0004.png {'arquivo': 'tela_0004.png', 'pedra_pct': np.float64(89.3), 'pedra_luz': 15.7, 'pedra_croma': 11.9, 'pedra_matiz': 260.0, 'claro_pct': np.float64(0.06), 'latao_pct': np.float64(4.5)} -> ok
+passa     tela_0052.png {'arquivo': 'tela_0052.png', 'pedra_pct': np.float64(88.9), 'pedra_luz': 15.7, 'pedra_croma': 12.0, 'pedra_matiz': 260.0, 'claro_pct': np.float64(0.09), 'latao_pct': np.float64(4.9)} -> ok
+passa     tela_0004.png {'arquivo': 'tela_0004.png', 'pedra_pct': np.float64(89.0), 'pedra_luz': 15.6, 'pedra_croma': 11.9, 'pedra_matiz': 260.0, 'claro_pct': np.float64(0.06), 'latao_pct': np.float64(4.5)} -> ok
+passa     tela_0052.png {'arquivo': 'tela_0052.png', 'pedra_pct': np.float64(88.9), 'pedra_luz': 15.4, 'pedra_croma': 12.0, 'pedra_matiz': 261.0, 'claro_pct': np.float64(0.06), 'latao_pct': np.float64(4.9)} -> ok
+passa     tela_0004.png {'arquivo': 'tela_0004.png', 'pedra_pct': np.float64(89.3), 'pedra_luz': 15.7, 'pedra_croma': 11.9, 'pedra_matiz': 260.0, 'claro_pct': np.float64(0.06), 'latao_pct': np.float64(4.5)} -> ok
+passa     tela_0052.png {'arquivo': 'tela_0052.png', 'pedra_pct': np.float64(89.1), 'pedra_luz': 15.5, 'pedra_croma': 12.0, 'pedra_matiz': 261.0, 'claro_pct': np.float64(0.06), 'latao_pct': np.float64(4.9)} -> ok
+passa     tela_0004.png {'arquivo': 'tela_0004.png', 'pedra_pct': np.float64(89.0), 'pedra_luz': 15.6, 'pedra_croma': 11.9, 'pedra_matiz': 260.0, 'claro_pct': np.float64(0.07), 'latao_pct': np.float64(4.5)} -> ok
+passa     tela_0052.png {'arquivo': 'tela_0052.png', 'pedra_pct': np.float64(88.8), 'pedra_luz': 15.6, 'pedra_croma': 11.9, 'pedra_matiz': 260.0, 'claro_pct': np.float64(0.08), 'latao_pct': np.float64(4.6)} -> ok
+passa     tela_0004.png {'arquivo': 'tela_0004.png', 'pedra_pct': np.float64(89.3), 'pedra_luz': 15.7, 'pedra_croma': 11.9, 'pedra_matiz': 260.0, 'claro_pct': np.float64(0.06), 'latao_pct': np.float64(4.4)} -> ok
+passa     tela_0052.png {'arquivo': 'tela_0052.png', 'pedra_pct': np.float64(89.0), 'pedra_luz': 15.7, 'pedra_croma': 11.9, 'pedra_matiz': 260.0, 'claro_pct': np.float64(0.08), 'latao_pct': np.float64(4.6)} -> ok
+passa     tela_0004.png {'arquivo': 'tela_0004.png', 'pedra_pct': np.float64(89.0), 'pedra_luz': 15.6, 'pedra_croma': 11.9, 'pedra_matiz': 260.0, 'claro_pct': np.float64(0.07), 'latao_pct': np.float64(4.5)} -> ok
+passa     tela_0052.png {'arquivo': 'tela_0052.png', 'pedra_pct': np.float64(88.9), 'pedra_luz': 15.6, 'pedra_croma': 11.9, 'pedra_matiz': 260.0, 'claro_pct': np.float64(0.09), 'latao_pct': np.float64(4.8)} -> ok
+passa     tela_0004.png {'arquivo': 'tela_0004.png', 'pedra_pct': np.float64(89.3), 'pedra_luz': 15.7, 'pedra_croma': 11.9, 'pedra_matiz': 260.0, 'claro_pct': np.float64(0.07), 'latao_pct': np.float64(4.5)} -> ok
+passa     tela_0052.png {'arquivo': 'tela_0052.png', 'pedra_pct': np.float64(89.1), 'pedra_luz': 15.7, 'pedra_croma': 11.9, 'pedra_matiz': 260.0, 'claro_pct': np.float64(0.1), 'latao_pct': np.float64(4.7)} -> ok
+passa     tela_0004.png {'arquivo': 'tela_0004.png', 'pedra_pct': np.float64(89.0), 'pedra_luz': 15.6, 'pedra_croma': 11.9, 'pedra_matiz': 260.0, 'claro_pct': np.float64(0.06), 'latao_pct': np.float64(4.5)} -> ok
+passa     tela_0052.png {'arquivo': 'tela_0052.png', 'pedra_pct': np.float64(89.0), 'pedra_luz': 15.6, 'pedra_croma': 11.9, 'pedra_matiz': 260.0, 'claro_pct': np.float64(0.1), 'latao_pct': np.float64(4.5)} -> ok
+passa     tela_0004.png {'arquivo': 'tela_0004.png', 'pedra_pct': np.float64(89.3), 'pedra_luz': 15.7, 'pedra_croma': 11.9, 'pedra_matiz': 260.0, 'claro_pct': np.float64(0.06), 'latao_pct': np.float64(4.4)} -> ok
+passa     tela_0052.png {'arquivo': 'tela_0052.png', 'pedra_pct': np.float64(89.2), 'pedra_luz': 15.7, 'pedra_croma': 11.9, 'pedra_matiz': 260.0, 'claro_pct': np.float64(0.1), 'latao_pct': np.float64(4.5)} -> ok
+passa     tela_0004.png {'arquivo': 'tela_0004.png', 'pedra_pct': np.float64(88.8), 'pedra_luz': 15.6, 'pedra_croma': 11.9, 'pedra_matiz': 260.0, 'claro_pct': np.float64(0.06), 'latao_pct': np.float64(4.4)} -> ok
+passa     tela_0052.png {'arquivo': 'tela_0052.png', 'pedra_pct': np.float64(88.8), 'pedra_luz': 15.6, 'pedra_croma': 11.9, 'pedra_matiz': 260.0, 'claro_pct': np.float64(0.1), 'latao_pct': np.float64(4.6)} -> ok
+passa     tela_0004.png {'arquivo': 'tela_0004.png', 'pedra_pct': np.float64(89.1), 'pedra_luz': 15.7, 'pedra_croma': 11.9, 'pedra_matiz': 260.0, 'claro_pct': np.float64(0.06), 'latao_pct': np.float64(4.4)} -> ok
+passa     tela_0052.png {'arquivo': 'tela_0052.png', 'pedra_pct': np.float64(89.0), 'pedra_luz': 15.7, 'pedra_croma': 11.9, 'pedra_matiz': 260.0, 'claro_pct': np.float64(0.1), 'latao_pct': np.float64(4.6)} -> ok
+passa     tela_0004.png {'arquivo': 'tela_0004.png', 'pedra_pct': np.float64(89.0), 'pedra_luz': 15.6, 'pedra_croma': 11.9, 'pedra_matiz': 260.0, 'claro_pct': np.float64(0.06), 'latao_pct': np.float64(4.5)} -> ok
+passa     tela_0052.png {'arquivo': 'tela_0052.png', 'pedra_pct': np.float64(88.9), 'pedra_luz': 15.7, 'pedra_croma': 11.9, 'pedra_matiz': 260.0, 'claro_pct': np.float64(0.06), 'latao_pct': np.float64(4.6)} -> ok
+passa     tela_0004.png {'arquivo': 'tela_0004.png', 'pedra_pct': np.float64(89.1), 'pedra_luz': 15.7, 'pedra_croma': 11.9, 'pedra_matiz': 260.0, 'claro_pct': np.float64(0.06), 'latao_pct': np.float64(4.5)} -> ok
+passa     tela_0052.png {'arquivo': 'tela_0052.png', 'pedra_pct': np.float64(89.0), 'pedra_luz': 15.7, 'pedra_croma': 11.9, 'pedra_matiz': 260.0, 'claro_pct': np.float64(0.04), 'latao_pct': np.float64(4.7)} -> ok
+
+28 capturas do nivel 1 (noite, andar 1 (noite)), 0 reprovadas

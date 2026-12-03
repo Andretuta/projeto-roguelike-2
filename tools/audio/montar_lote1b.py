@@ -8,9 +8,8 @@ as amostras reais entram nas posições e nos tempos que a regra pede.
 Uso (na raiz do projeto):
     python tools/audio/montar_lote1b.py            # monta tudo
     python tools/audio/montar_lote1b.py hero ui    # só algumas partes (hero enemies ambience elevator ui)
-  Atenção: depois de 30/11/2026 os laços amb_salao_engrenagem_loop e amb_elevador_subida_loop vêm da ElevenLabs
-  (tools/audio/montar_elevenlabs.py). Rodar "ambience" ou "elevator" aqui os sobrescreve com a catraca e a caldeira;
-  depois, rode montar_elevenlabs.py de novo.
+  Desde 01/12/2026 estes são os laços EM VIGOR de engrenagem e elevador (os da ElevenLabs saíram do jogo: termos de
+  uso comercial). montar_elevenlabs.py não deve mais ser rodado para a versão do jam.
 
 Fontes: as amostras originais usadas ficam em tools/audio/fontes/<pacote>/ (só CC0; a Godot não importa
 essa pasta, ela tem .gdignore). Na primeira vez o roteiro copia do diretório de downloads (variável BAIXADOS).

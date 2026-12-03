@@ -1,0 +1,553 @@
+{
+  "modo": "padrao",
+  "url": "http://127.0.0.1:8775/index.html?audio_teste=1&audio_evento=enemy_cordacurta_telegraph&audio_em=300,0",
+  "console": [],
+  "erros": [],
+  "conexoes_ao_destino": 2,
+  "estado_final": "pronto",
+  "tipo_de_voz": [
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2
+  ],
+  "contexto_sonda": {
+    "disponivel": true,
+    "estado": "running",
+    "taxa_hz": 48000,
+    "latencia_base_s": 0.01,
+    "latencia_saida_s": 0.064,
+    "tempo_s": 31.970666666666666,
+    "saida_contexto_s": 31.895388999999998,
+    "saida_relogio_ms": 38202.40000000596
+  },
+  "latencia_motor_s": 0.05266666412354,
+  "atrasos_de_quadro": 0,
+  "falhas": 0,
+  "plays_recebidos": 30,
+  "ctx_estado_tap": "running",
+  "latencia_contexto_ms": 74.0,
+  "golpes_com_som": "29 de 30",
+  "golpes_sem_som": 0,
+  "golpes_descartados_som_antes_do_play": 1,
+  "atraso_p50_ms": 10.6,
+  "atraso_p95_ms": 13.4,
+  "atraso_max_ms": 13.6,
+  "atrasos_brutos_ms": [
+    null,
+    13.4,
+    13.6,
+    13.3,
+    11.1,
+    10.9,
+    10.7,
+    10.7,
+    10.7,
+    10.1,
+    10.8,
+    10.6,
+    10.5,
+    10.7,
+    10.5,
+    10.5,
+    10.5,
+    10.7,
+    10.3,
+    10.6,
+    10.2,
+    10.5,
+    11.1,
+    10.1,
+    10.1,
+    9.9,
+    10.0,
+    9.9,
+    11,
+    9.6
+  ],
+  "picos_por_golpe_ate_proximo_play": [
+    0.3392,
+    0.3392,
+    0.3392,
+    0.3392,
+    0.3392,
+    0.3392,
+    0.3392,
+    0.3392,
+    0.3392,
+    0.3392,
+    0.3392,
+    0.3392,
+    0.3392,
+    0.3392,
+    0.3392,
+    0.3392,
+    0.3392,
+    0.3392,
+    0.3392,
+    0.3392,
+    0.3392,
+    0.3392,
+    0.3392,
+    0.3392,
+    0.3392,
+    0.3392,
+    0.3392,
+    0.3392,
+    0.3392
+  ],
+  "volume_db_da_voz": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "ganhos": [
+    {
+      "barramentos": [
+        {
+          "indice": 4,
+          "l": 0,
+          "r": 0,
+          "l_db": -200,
+          "r_db": -200,
+          "barramento_db": 0
+        }
+      ],
+      "master_db": -3.0000002493010487
+    },
+    {
+      "barramentos": [
+        {
+          "indice": 4,
+          "l": 0,
+          "r": 0,
+          "l_db": -200,
+          "r_db": -200,
+          "barramento_db": 0
+        }
+      ],
+      "master_db": -3.0000002493010487
+    },
+    {
+      "barramentos": [
+        {
+          "indice": 4,
+          "l": 0,
+          "r": 0,
+          "l_db": -200,
+          "r_db": -200,
+          "barramento_db": 0
+        }
+      ],
+      "master_db": -3.0000002493010487
+    },
+    {
+      "barramentos": [
+        {
+          "indice": 4,
+          "l": 0,
+          "r": 0,
+          "l_db": -200,
+          "r_db": -200,
+          "barramento_db": 0
+        }
+      ],
+      "master_db": -3.0000002493010487
+    },
+    {
+      "barramentos": [
+        {
+          "indice": 4,
+          "l": 0,
+          "r": 0,
+          "l_db": -200,
+          "r_db": -200,
+          "barramento_db": 0
+        }
+      ],
+      "master_db": -3.0000002493010487
+    },
+    {
+      "barramentos": [
+        {
+          "indice": 4,
+          "l": 0,
+          "r": 0,
+          "l_db": -200,
+          "r_db": -200,
+          "barramento_db": 0
+        }
+      ],
+      "master_db": -3.0000002493010487
+    },
+    {
+      "barramentos": [
+        {
+          "indice": 4,
+          "l": 0,
+          "r": 0,
+          "l_db": -200,
+          "r_db": -200,
+          "barramento_db": 0
+        }
+      ],
+      "master_db": -3.0000002493010487
+    },
+    {
+      "barramentos": [
+        {
+          "indice": 4,
+          "l": 0,
+          "r": 0,
+          "l_db": -200,
+          "r_db": -200,
+          "barramento_db": 0
+        }
+      ],
+      "master_db": -3.0000002493010487
+    },
+    {
+      "barramentos": [
+        {
+          "indice": 4,
+          "l": 0,
+          "r": 0,
+          "l_db": -200,
+          "r_db": -200,
+          "barramento_db": 0
+        }
+      ],
+      "master_db": -3.0000002493010487
+    },
+    {
+      "barramentos": [
+        {
+          "indice": 4,
+          "l": 0,
+          "r": 0,
+          "l_db": -200,
+          "r_db": -200,
+          "barramento_db": 0
+        }
+      ],
+      "master_db": -3.0000002493010487
+    },
+    {
+      "barramentos": [
+        {
+          "indice": 4,
+          "l": 0,
+          "r": 0,
+          "l_db": -200,
+          "r_db": -200,
+          "barramento_db": 0
+        }
+      ],
+      "master_db": -3.0000002493010487
+    },
+    {
+      "barramentos": [
+        {
+          "indice": 4,
+          "l": 0,
+          "r": 0,
+          "l_db": -200,
+          "r_db": -200,
+          "barramento_db": 0
+        }
+      ],
+      "master_db": -3.0000002493010487
+    },
+    {
+      "barramentos": [
+        {
+          "indice": 4,
+          "l": 0,
+          "r": 0,
+          "l_db": -200,
+          "r_db": -200,
+          "barramento_db": 0
+        }
+      ],
+      "master_db": -3.0000002493010487
+    },
+    {
+      "barramentos": [
+        {
+          "indice": 4,
+          "l": 0,
+          "r": 0,
+          "l_db": -200,
+          "r_db": -200,
+          "barramento_db": 0
+        }
+      ],
+      "master_db": -3.0000002493010487
+    },
+    {
+      "barramentos": [
+        {
+          "indice": 4,
+          "l": 0,
+          "r": 0,
+          "l_db": -200,
+          "r_db": -200,
+          "barramento_db": 0
+        }
+      ],
+      "master_db": -3.0000002493010487
+    },
+    {
+      "barramentos": [
+        {
+          "indice": 4,
+          "l": 0,
+          "r": 0,
+          "l_db": -200,
+          "r_db": -200,
+          "barramento_db": 0
+        }
+      ],
+      "master_db": -3.0000002493010487
+    },
+    {
+      "barramentos": [
+        {
+          "indice": 4,
+          "l": 0,
+          "r": 0,
+          "l_db": -200,
+          "r_db": -200,
+          "barramento_db": 0
+        }
+      ],
+      "master_db": -3.0000002493010487
+    },
+    {
+      "barramentos": [
+        {
+          "indice": 4,
+          "l": 0,
+          "r": 0,
+          "l_db": -200,
+          "r_db": -200,
+          "barramento_db": 0
+        }
+      ],
+      "master_db": -3.0000002493010487
+    },
+    {
+      "barramentos": [
+        {
+          "indice": 4,
+          "l": 0,
+          "r": 0,
+          "l_db": -200,
+          "r_db": -200,
+          "barramento_db": 0
+        }
+      ],
+      "master_db": -3.0000002493010487
+    },
+    {
+      "barramentos": [
+        {
+          "indice": 4,
+          "l": 0,
+          "r": 0,
+          "l_db": -200,
+          "r_db": -200,
+          "barramento_db": 0
+        }
+      ],
+      "master_db": -3.0000002493010487
+    },
+    {
+      "barramentos": [
+        {
+          "indice": 4,
+          "l": 0,
+          "r": 0,
+          "l_db": -200,
+          "r_db": -200,
+          "barramento_db": 0
+        }
+      ],
+      "master_db": -3.0000002493010487
+    },
+    {
+      "barramentos": [
+        {
+          "indice": 4,
+          "l": 0,
+          "r": 0,
+          "l_db": -200,
+          "r_db": -200,
+          "barramento_db": 0
+        }
+      ],
+      "master_db": -3.0000002493010487
+    },
+    {
+      "barramentos": [
+        {
+          "indice": 4,
+          "l": 0,
+          "r": 0,
+          "l_db": -200,
+          "r_db": -200,
+          "barramento_db": 0
+        }
+      ],
+      "master_db": -3.0000002493010487
+    },
+    {
+      "barramentos": [
+        {
+          "indice": 4,
+          "l": 0,
+          "r": 0,
+          "l_db": -200,
+          "r_db": -200,
+          "barramento_db": 0
+        }
+      ],
+      "master_db": -3.0000002493010487
+    },
+    {
+      "barramentos": [
+        {
+          "indice": 4,
+          "l": 0,
+          "r": 0,
+          "l_db": -200,
+          "r_db": -200,
+          "barramento_db": 0
+        }
+      ],
+      "master_db": -3.0000002493010487
+    },
+    {
+      "barramentos": [
+        {
+          "indice": 4,
+          "l": 0,
+          "r": 0,
+          "l_db": -200,
+          "r_db": -200,
+          "barramento_db": 0
+        }
+      ],
+      "master_db": -3.0000002493010487
+    },
+    {
+      "barramentos": [
+        {
+          "indice": 4,
+          "l": 0,
+          "r": 0,
+          "l_db": -200,
+          "r_db": -200,
+          "barramento_db": 0
+        }
+      ],
+      "master_db": -3.0000002493010487
+    },
+    {
+      "barramentos": [
+        {
+          "indice": 4,
+          "l": 0,
+          "r": 0,
+          "l_db": -200,
+          "r_db": -200,
+          "barramento_db": 0
+        }
+      ],
+      "master_db": -3.0000002493010487
+    },
+    {
+      "barramentos": [
+        {
+          "indice": 4,
+          "l": 0,
+          "r": 0,
+          "l_db": -200,
+          "r_db": -200,
+          "barramento_db": 0
+        }
+      ],
+      "master_db": -3.0000002493010487
+    },
+    {
+      "barramentos": [
+        {
+          "indice": 4,
+          "l": 0,
+          "r": 0,
+          "l_db": -200,
+          "r_db": -200,
+          "barramento_db": 0
+        }
+      ],
+      "master_db": -3.0000002493010487
+    }
+  ],
+  "volume_pedido_db": null,
+  "audio_vol_usado": null,
+  "pico_mediano_por_golpe": 0.3392,
+  "pico_maximo_no_analisador": 0.33924
+}

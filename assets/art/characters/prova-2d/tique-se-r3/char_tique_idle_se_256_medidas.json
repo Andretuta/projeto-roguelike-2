@@ -1,0 +1,77 @@
+{
+  "fonte": "assets\\art\\concept\\brutos-ilustrador\\char_tique_idle_se_r3.png",
+  "sha256_fonte": "92879d76134c0fb25309bca71998064e9f628eae1e2efa61f5874e9f6d66d1e5",
+  "tira": "char_tique_idle_se_256.png",
+  "pivo": [
+    128,
+    224
+  ],
+  "alvo_altura_px": 40,
+  "variacao_casco_px": 7,
+  "quadros": [
+    {
+      "quadro": 1,
+      "caixa_bruto": [
+        65,
+        76,
+        455,
+        447
+      ],
+      "altura_bruto_px": 371,
+      "casco_bruto_px": 95,
+      "escala": 0.098264,
+      "altura_final_px": 36,
+      "casco_final_px": 23,
+      "linha_contato_y": 223,
+      "margem_px": 32
+    },
+    {
+      "quadro": 2,
+      "caixa_bruto": [
+        65,
+        51,
+        456,
+        447
+      ],
+      "altura_bruto_px": 396,
+      "casco_bruto_px": 71,
+      "escala": 0.13148,
+      "altura_final_px": 53,
+      "casco_final_px": 20,
+      "linha_contato_y": 224,
+      "margem_px": 31
+    },
+    {
+      "quadro": 3,
+      "caixa_bruto": [
+        64,
+        48,
+        457,
+        447
+      ],
+      "altura_bruto_px": 399,
+      "casco_bruto_px": 87,
+      "escala": 0.1073,
+      "altura_final_px": 43,
+      "casco_final_px": 16,
+      "linha_contato_y": 224,
+      "margem_px": 31
+    },
+    {
+      "quadro": 4,
+      "caixa_bruto": [
+        65,
+        79,
+        455,
+        445
+      ],
+      "altura_bruto_px": 366,
+      "casco_bruto_px": 92,
+      "escala": 0.101468,
+      "altura_final_px": 38,
+      "casco_final_px": 17,
+      "linha_contato_y": 224,
+      "margem_px": 31
+    }
+  ]
+}

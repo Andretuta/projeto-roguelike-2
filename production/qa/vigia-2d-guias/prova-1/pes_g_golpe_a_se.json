@@ -1,0 +1,99 @@
+{
+ "anim": "g_golpe_a",
+ "clip": "Sword_Heavy_Combo",
+ "frames_clipe": [
+  10,
+  12,
+  14,
+  16,
+  19,
+  22
+ ],
+ "quadros": {
+  "0": {
+   "quadro_clipe": 10,
+   "contato_D": true,
+   "contato_E": false,
+   "pe_de_apoio": "D",
+   "tornozelo_D_px": [
+    255.4,
+    429.7
+   ],
+   "tornozelo_E_px": [
+    230.0,
+    350.5
+   ]
+  },
+  "1": {
+   "quadro_clipe": 12,
+   "contato_D": false,
+   "contato_E": true,
+   "pe_de_apoio": "E",
+   "tornozelo_D_px": [
+    261.4,
+    419.0
+   ],
+   "tornozelo_E_px": [
+    351.6,
+    432.5
+   ]
+  },
+  "2": {
+   "quadro_clipe": 14,
+   "contato_D": false,
+   "contato_E": false,
+   "pe_de_apoio": "E",
+   "tornozelo_D_px": [
+    197.7,
+    388.8
+   ],
+   "tornozelo_E_px": [
+    316.4,
+    427.4
+   ]
+  },
+  "3": {
+   "quadro_clipe": 16,
+   "contato_D": false,
+   "contato_E": false,
+   "pe_de_apoio": "E",
+   "tornozelo_D_px": [
+    188.4,
+    384.9
+   ],
+   "tornozelo_E_px": [
+    306.3,
+    422.9
+   ]
+  },
+  "4": {
+   "quadro_clipe": 19,
+   "contato_D": false,
+   "contato_E": false,
+   "pe_de_apoio": "E",
+   "tornozelo_D_px": [
+    196.0,
+    385.7
+   ],
+   "tornozelo_E_px": [
+    305.8,
+    414.0
+   ]
+  },
+  "5": {
+   "quadro_clipe": 22,
+   "contato_D": false,
+   "contato_E": false,
+   "pe_de_apoio": "E",
+   "tornozelo_D_px": [
+    207.1,
+    386.3
+   ],
+   "tornozelo_E_px": [
+    315.9,
+    407.2
+   ]
+  }
+ },
+ "recuo_pe_apoio_px_por_quadro_amostrado": []
+}

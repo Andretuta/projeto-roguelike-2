@@ -1,0 +1,21 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+OpenGL API 3.3.0 NVIDIA 617.14 - Compatibility - Using Device: NVIDIA - NVIDIA GeForce RTX 3060
+
+[bot] modo=casa salas=1 esquiva=0.60 elevador=true fotos=true até_o_fim=false
+[bot] sala 1 começou (andar 1)
+[bot] título: clique aceito em 1.7 s, partida começando
+[bot] casa: sala vazia com 3 inimigo(s) na tela
+[bot] foto C:/Users/andre/OpenBot/Shared/projeto-roguelike-2/production/release/variantes-tabela-2026-12-01/casa-fotos-B/01-sala-com-3-na-tela.png: ok
+[bot] casa: junto da parede em (20.8, 3.9), câmera em (537.0, 495.0)
+[bot] mira do mouse conferida: o cursor do jogo chegou ao alvo
+[bot] foto C:/Users/andre/OpenBot/Shared/projeto-roguelike-2/production/release/variantes-tabela-2026-12-01/casa-fotos-B/02-parede-vigas-e-riscos.png: ok
+[bot] casa: luta com 2 inimigo(s) a 5 U e 6 na tela
+[bot] foto C:/Users/andre/OpenBot/Shared/projeto-roguelike-2/production/release/variantes-tabela-2026-12-01/casa-fotos-B/03-luta.png: ok
+[bot] FIM: OK  salas=0  vitorias=0  subidas=0  mira_ok=true
+[bot] quadro: média 6.47 ms, pior 70.7 ms, 4 de 1728 acima de 20 ms  chamadas de desenho (máximo): 227  (3 quadros do robô, das fotos, fora da conta)
+[bot] custo medido pela engine: desenho na GPU média 1.94 ms (pior 14.93), desenho na CPU média 1.76 ms
+[bot] memória de textura na GPU no fim: 125.1 MB
+[bot] texturas carregadas por grupo (conta pelo tamanho e formato): kit 49.5 MB, subida 16.1 MB, personagens 30.5 MB, interface 0.0 MB, resto 7.7 MB
+[bot] câmera: herói fora da tela em 0 e fora da caixa central em 0 de 1732 quadros; a câmera andou até 586 px do começo
+[bot] dano recebido por tipo de golpe (todas as salas): enemy_melee 14
+run_hidden: saida=0 janelas_na_tela=0 pegou_foco=nao

@@ -1,0 +1,134 @@
+{
+ "1": {
+  "nome": "Casa dos Pesos",
+  "hora": "madrugada",
+  "piso": "#24353C",
+  "piso_lch": [
+   21.0,
+   8.2,
+   234
+  ],
+  "parede": "#2C434B",
+  "parede_lch": [
+   26.9,
+   10.1,
+   230
+  ],
+  "apoio": "#4C3A2C",
+  "luz": "#A9BDD8",
+  "luz2": "#E6D5A0",
+  "sombra": "#0E1320",
+  "ambiente_heroi": "#4E7D9D",
+  "heroi_lado_sombra": "#5C7F8B"
+ },
+ "2": {
+  "nome": "Casa das Molas",
+  "hora": "manhã e fornalha",
+  "piso": "#332D2B",
+  "piso_lch": [
+   19.0,
+   3.2,
+   45
+  ],
+  "parede": "#564031",
+  "parede_lch": [
+   29.1,
+   14.8,
+   61
+  ],
+  "apoio": "#814D23",
+  "luz": "#F8D198",
+  "luz2": "#E39A6B",
+  "sombra": "#14131C",
+  "ambiente_heroi": "#826B63",
+  "heroi_lado_sombra": "#887060"
+ },
+ "3": {
+  "nome": "Casa dos Sinos",
+  "hora": "XII · meio-dia",
+  "piso": "#413D36",
+  "piso_lch": [
+   25.9,
+   4.9,
+   87
+  ],
+  "parede": "#857B6D",
+  "parede_lch": [
+   52.1,
+   9.1,
+   82
+  ],
+  "apoio": "#7E5625",
+  "luz": "#FFF1D2",
+  "luz2": "#BFD4EC",
+  "sombra": "#2A3040",
+  "ambiente_heroi": "#908377",
+  "heroi_lado_sombra": "#94846F"
+ },
+ "4": {
+  "nome": "Oficina dos Autômatos",
+  "hora": "tarde",
+  "piso": "#312E28",
+  "piso_lch": [
+   19.1,
+   4.4,
+   89
+  ],
+  "parede": "#5D4E39",
+  "parede_lch": [
+   34.1,
+   15.0,
+   79
+  ],
+  "apoio": "#6E4A36",
+  "luz": "#D9B771",
+  "luz2": "#C3A869",
+  "sombra": "#1B1620",
+  "ambiente_heroi": "#7B6E5F",
+  "heroi_lado_sombra": "#82725D"
+ },
+ "5": {
+  "nome": "Câmara do Pêndulo",
+  "hora": "crepúsculo",
+  "piso": "#332D45",
+  "piso_lch": [
+   20.1,
+   16.6,
+   302
+  ],
+  "parede": "#433859",
+  "parede_lch": [
+   26.0,
+   22.1,
+   305
+  ],
+  "apoio": "#383B44",
+  "luz": "#B8A6E0",
+  "luz2": "#D98A4A",
+  "sombra": "#120E22",
+  "ambiente_heroi": "#746F9B",
+  "heroi_lado_sombra": "#7C738A"
+ },
+ "6": {
+  "nome": "Salão da Meia-Noite",
+  "hora": "meia-noite",
+  "piso": "#192D47",
+  "piso_lch": [
+   18.1,
+   18.7,
+   274
+  ],
+  "parede": "#1D3651",
+  "parede_lch": [
+   21.9,
+   19.4,
+   270
+  ],
+  "apoio": "#A27F23",
+  "luz": "#C9D8FF",
+  "luz2": "#FFE2A8",
+  "sombra": "#0B0C16",
+  "ambiente_heroi": "#5A6CAE",
+  "heroi_lado_sombra": "#667198"
+ }
+}

@@ -1,0 +1,37 @@
+{
+  "aquecer": false,
+  "driver": "opengl3",
+  "hdr_2d": false,
+  "hud_layer": [
+    "/root/DebugMenu/CanvasLayer layer=128",
+    "/root/LimboConsole layer=9999",
+    "/root/ManekiProbe/Main/Run/Fade layer=40",
+    "/root/ManekiProbe/Main/Run/CombatRoom/World/Backdrop layer=-10",
+    "/root/ManekiProbe/Main/Run/CombatRoom/World/Shaft/WallLayer layer=-5",
+    "/root/ManekiProbe/Main/Run/CombatRoom/World/Shaft/BeamLayer layer=5",
+    "/root/ManekiProbe/Main/ScreenGrade layer=8",
+    "/root/ManekiProbe/Main/CombatHud layer=20"
+  ],
+  "pontos": {
+    "hit_spark_2d": [
+      567.468688964844,
+      359.999450683594
+    ],
+    "shockwave_2d": [
+      512.002075195313,
+      407.999450683594
+    ],
+    "slash_smear_2d": [
+      512.002075195313,
+      359.999450683594
+    ]
+  },
+  "sinais": [
+    "hit_spark_2d cue 'hit' em 0.005 s",
+    "hit_spark_2d hit_stop em 0.062 s: 0.080 s",
+    "hit_spark_2d shake em 0.062 s: amplitude 15.4, 0.30 s",
+    "shockwave_2d cue 'release' em 0.038 s",
+    "shockwave_2d shake em 0.038 s: amplitude 13.2, 0.30 s",
+    "shockwave_2d hit_stop em 0.068 s: 0.050 s"
+  ]
+}

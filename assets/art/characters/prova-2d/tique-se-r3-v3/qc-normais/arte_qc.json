@@ -1,0 +1,94 @@
+{
+ "resumo": {
+  "mapa de normais": {
+   "n": 6,
+   "contorno_px": null,
+   "contorno_fecha_pct": null,
+   "tinta_preto_puro_pct": null,
+   "tinta_azul_menos_vermelho": null,
+   "aureola_delta_L": null,
+   "borda_clara_pct": null,
+   "cores_95": null,
+   "degrade_pct": null,
+   "borda_dura_pct": null,
+   "nitidez": null,
+   "b_medio": null,
+   "claros_b": null,
+   "vermelho_perigo_pct": null,
+   "ciano_tempo_pct": null,
+   "margem_px": null
+  },
+  "_veredito": {
+   "arquivos": 6,
+   "reprovados": 0,
+   "por_grupo": {
+    "mapa de normais": {
+     "total": 6,
+     "reprovados": 0
+    }
+   }
+  }
+ },
+ "arquivos": [
+  {
+   "arquivo": "char_tique_idle_se_n_256.png",
+   "grupo": "mapa de normais",
+   "largura": 1024,
+   "altura": 256,
+   "erros_nome": [],
+   "fundo_reto_pct": 100.0,
+   "vetor_ok_pct": 100.0,
+   "falhas": []
+  },
+  {
+   "arquivo": "char_tique_andar_se_n_256.png",
+   "grupo": "mapa de normais",
+   "largura": 1536,
+   "altura": 256,
+   "erros_nome": [],
+   "fundo_reto_pct": 100.0,
+   "vetor_ok_pct": 100.0,
+   "falhas": []
+  },
+  {
+   "arquivo": "char_tique_aviso_se_n_256.png",
+   "grupo": "mapa de normais",
+   "largura": 1024,
+   "altura": 256,
+   "erros_nome": [],
+   "fundo_reto_pct": 100.0,
+   "vetor_ok_pct": 100.0,
+   "falhas": []
+  },
+  {
+   "arquivo": "char_tique_ataque_se_n_256.png",
+   "grupo": "mapa de normais",
+   "largura": 1536,
+   "altura": 256,
+   "erros_nome": [],
+   "fundo_reto_pct": 100.0,
+   "vetor_ok_pct": 100.0,
+   "falhas": []
+  },
+  {
+   "arquivo": "char_tique_dano_se_n_256.png",
+   "grupo": "mapa de normais",
+   "largura": 512,
+   "altura": 256,
+   "erros_nome": [],
+   "fundo_reto_pct": 100.0,
+   "vetor_ok_pct": 100.0,
+   "falhas": []
+  },
+  {
+   "arquivo": "char_tique_morte_se_n_256.png",
+   "grupo": "mapa de normais",
+   "largura": 1536,
+   "altura": 256,
+   "erros_nome": [],
+   "fundo_reto_pct": 100.0,
+   "vetor_ok_pct": 100.0,
+   "falhas": []
+  }
+ ]
+}

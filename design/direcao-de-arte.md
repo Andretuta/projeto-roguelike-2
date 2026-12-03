@@ -11,7 +11,7 @@ Estado: **estilo aprovado em 29/11/2026** (decisão passada pelo chefe): o quadr
 **Frase-guia:** gravura a tinta pintada à mão, com volume de escultura. No quadro aprovado isso quer dizer: contorno grosso de pincel, sombras em manchas sólidas de tinta, cor chapada em dois ou três tons de borda dura, e a frente da sala aberta, sem mureta na frente dos personagens.
 
 - **Traço:** desenho à mão, linha com peso variável (grossa por fora, fina por dentro). Nada de linha vetorial uniforme.
-- **Contorno:** tinta azul-preta `#0B0C16`, nunca preto puro. Personagens: 4 a 5 px por fora e 2 px por dentro. Cenário: 2 a 3 px e menos contraste, para os personagens saltarem.
+- **Contorno:** tinta azul-preta `#0B0C16`, nunca preto puro. **Uma caneta só: 2 px no tamanho final (1x, 1080p), em personagens, peças de esqueleto e cenário, de qualquer tamanho de figura** (do Tique ao Mestre do Pêndulo: a grossura da caneta não cresce com o boneco, senão a tela mistura "pixels" de tamanhos diferentes). Dentro da figura, linhas de detalhe de 1 px. O cenário tem o mesmo 2 px, com menos contraste, para os personagens saltarem. **Esclarecimento de 30/11/2026 (item 6 do controle de qualidade):** a primeira versão deste guia dizia "4 a 5 px por fora" para personagens. Isso vale para a imagem **gerada** a cerca de 2,2 vezes a altura final (regra de gerar grande e reduzir, seção 8): reduzida para a altura final, dá os 2 px. O que o `tools/arte_qc.py` mede é o tamanho final, e o herói, o Atirador e o cenário já medem 2 px.
 - **Como nasce o "efeito 3D bem definido":**
   1. **Três valores por superfície** (luz, base, sombra) com borda dura, mais **manchas de tinta** sólidas nas dobras e por baixo (25 a 35% da figura). Sem degradê suave.
   2. **Uma luz só, sempre igual:** luz principal quente (`#FFE2A8`) vinda de cima e da frente-esquerda. Nos personagens, a luz é pintada quase de cima (cabeça, ombros e topo dos braços claros), para o sprite poder ser espelhado sem a luz "trocar de lado".
@@ -25,9 +25,27 @@ Estado: **estilo aprovado em 29/11/2026** (decisão passada pelo chefe): o quadr
 
 **Contorno em tinta azul-escura, nunca preto puro (30/11/2026, medição do [2] Artista Técnico, aceita pelo Diretor de Arte).** O traço do herói tem a mesma grossura do cenário (2 px); o que pesava era o preto puro. Toda arte nova de personagem e de peça de esqueleto pede contorno na tinta do jogo `#0B0C16` (azul quase preto), sem preto `#000000` e sem auréola clara. Na engine, o shader de ator já troca o preto da arte por essa tinta (`lighting.ink` e `ink_mix` em `assets/data/actor_sprites.json`); a regra vale para a arte nascer certa. Ajuste de luz do herói no salão (30/11/2026): ambiente `5a6cae` com mistura 0,9 (o casaco no lado escuro fica em torno de `#646E96`, cinza-azulado), `light_gain` 2,0 (2,6 estourava o casaco em branco perto de qualquer luz), `rim_gain` 3,8 e `key_rim` 1,0 (a luz quente marca a borda, não o corpo), `rim_dark` 0,3.
 
+### 1.1 Acabamento único dos bonecos (30/11/2026, fechado pelo [2] Diretor de Arte)
+
+Do controle de qualidade (`production/FERRAMENTAS.md`, seção 10): três bonecos tinham três acabamentos (herói com preto puro, Corda-Curta com 3 px, mole e marrom, Atirador duro). **Valem para todo boneco novo, antes de os 14 inimigos novos serem desenhados.** A régua é o herói (`idle`) e os números abaixo estão em `REGRAS` do `tools/arte_qc.py`; a arte nova que não passa não entra no jogo nem vai ao usuário.
+
+| Medida (programa) | Valor que vale | Alvo | Medido hoje (depois do conserto de bancada) |
+|---|---|---|---|
+| Contorno (`contorno_px`) | **2 px, exato**, fecha a figura em ≥ 95% | 2 px | herói, Atirador e Corda-Curta: 2 px |
+| Preto puro na tinta | ≤ 5% | 0% | herói 0 a 2%, Corda-Curta 0% |
+| Tinta, azul menos vermelho | ≥ +3 (a `#0B0C16` dá +11; marrom dá negativo) | +6 a +8 | 3,6 a 7,9 |
+| Nitidez (`nitidez`) | 1300 a 2900 | 1500 a 2500 | herói 1460 a 2360, Corda-Curta 1740 a 2210, Atirador 2280 a 2770 |
+| Degradê suave | ≤ 40% | 15 a 30% | 15 a 31% |
+| Borda dura | ≥ 38% | 45 a 80% | 41 a 83% |
+| Margem de cada quadro | ≥ 2 px transparentes | — | 9 a 27 px |
+
+Textura do sombreado (decisão): **três valores por superfície em manchas de borda dura, sem granulado fino e sem textura de foto**. É o granulado fino que deixa a figura mole, e é o que o programa pega pela nitidez e pelo degradê. Rebites, painéis e costuras do **objeto** (o barril do Corda-Curta) são detalhe de desenho e valem; o que não vale é o sombreado "areado". Com essa régua o Corda-Curta antigo (nitidez 650 a 1030) era mole, e o herói da corrida (nitidez 2940 e 3370) era duro.
+
+Como se aplica: o herói e o Corda-Curta atuais ganharam um conserto de bancada (`tools/arte_conserta.py`, que nunca sobrescreve: grava em `production/qa/arte-qc/consertos/` e quem aplica, o [2] Artista Técnico, move o original para `antigo/`); a arte nova nasce já assim, e o pedido ao Ilustrador leva as três linhas do acabamento (contorno, tinta, nada de granulado). O que o programa **não** vê continua sendo olho: direção da luz, anatomia, silhueta de longe.
+
 ## 2. Paleta e o papel de cada cor
 
-Proporção na tela: cerca de 60% azul-noite, 30% latão, 10% acentos. Mudança sobre o palpite do brief: **o latão é acento do cenário, não a base**. Piso e paredes são de pedra azul-noite com trilhos, engrenagens e incrustações de latão; um piso todo dourado engoliria os inimigos e a interface.
+Proporção na tela: **azul-noite de 60 a 75%, latão de 6 a 12%, o resto acentos** (madeira, tapete, luz quente, janelas). **Correção de 30/11/2026:** o "60% azul e 30% latão" do primeiro rascunho nunca foi o que o quadro aprovado mostra (o quadro B mede 86% de azul e 4% de latão; o alvo do Salão por dentro, 74% e 8,5%). A régua é o alvo, e o que se mede é a **pedra**: mediana de croma Lab de 14 a 21 e de luz L de 16 a 22. O jogo estava em croma 30 a 33 e luz 8 a 13 (azul quase o dobro de saturado e metade da luz); `python -I tools/arte_qc.py --tela captura.png` confere (croma ≤ 26, luz ≥ 14, latão ≥ 6%). Mudança sobre o palpite do brief: **o latão é acento do cenário, não a base**. Piso e paredes são de pedra azul-noite com trilhos, engrenagens e incrustações de latão; um piso todo dourado engoliria os inimigos e a interface.
 
 | Papel | Cores | Regra |
 |---|---|---|
@@ -39,7 +57,7 @@ Proporção na tela: cerca de 60% azul-noite, 30% latão, 10% acentos. Mudança 
 | Tempo | ciano `#3FE0E8`, brilho `#C9FBFF` | Só para poder de tempo: rastro da esquiva, câmera lenta, efeito de carta. |
 | Golpes do herói | branco-marfim `#F4EAD5` com fio ciano | Corte do ataque, anel da Badalada e rastro da esquiva. Quando há carta na vaga (Ataque, Especial ou Esquiva), o efeito daquela vaga ganha a cor do naipe da carta. |
 | Cartas (naipes) | Pressa `#FF9F1C` · Pausa `#3FE0E8` · Eco `#9B6BFF` · Ferrugem `#5FBF7A` (azinhavre, a ferrugem verde do latão) | Cada naipe tem cor **e** ícone de forma própria; nunca só a cor. A Ferrugem é verde de propósito: laranja se confundiria com Pressa e com o perigo. |
-| UI | painel `#0E1430` a 88%, borda latão `#B8862F`, texto marfim `#F4EAD5`, vida `#E5383B` | Texto mínimo de 22 px em 1080p. Fontes sugeridas (grátis, licença a confirmar ao baixar): Cinzel nos títulos, Alegreya Sans no texto. |
+| UI | painel `#0E1430` a 88%, borda latão `#B8862F`, texto marfim `#F4EAD5`, vida `#E5383B` | Texto mínimo de 22 px em 1080p. **Fontes decididas em 30/11/2026:** Cinzel (Bold) nos títulos e nos números do HUD ("Andar 1", vida, título da carta) e Alegreya Sans (Regular e Bold) no texto corrido. As duas são SIL Open Font License 1.1 (conferido no repositório `google/fonts`: `ofl/cinzel/OFL.txt` e `ofl/alegreyasans/OFL.txt`; uso comercial livre, vale embutir no jogo, o crédito vai em `production/CREDITOS.md`; a OFL só proíbe vender a fonte sozinha). Arquivos no mesmo repositório: `ofl/cinzel/Cinzel[wght].ttf`, `ofl/alegreyasans/AlegreyaSans-Regular.ttf` e `-Bold.ttf`, para `assets/fonts/`. Quem baixa e liga no tema da interface é o [2] Programador Líder (`assets/fonts/` está vazia hoje e o HUD usa a fonte padrão da engine). |
 
 ## 3. Câmera e medidas
 
@@ -289,17 +307,19 @@ Limites conhecidos destas partes: (1) o guincho não fecha como máquina de verd
 
 ## 6. Identidade de torre
 
-**Imagem-guia:** a torre é um relógio oco e gigantesco. No meio fica o **vão**, por onde passa o mecanismo inteiro: correntes com contrapesos, o trem de engrenagens e um pêndulo do tamanho de um prédio. Cada sala é uma plataforma presa por dentro da torre, pendurada sobre o vão. O jogador não vê uma sala com enfeite de relógio: vê que está dentro da máquina, e que ela continua para cima e para baixo.
+**Imagem-guia:** a torre é um relógio oco e gigantesco. No meio fica o **vão**, por onde passa o mecanismo inteiro: correntes com contrapesos, o trem de engrenagens e um pêndulo do tamanho de um prédio. Cada sala é **fechada** (decisão do usuário de 30/11/2026: piso até as paredes, nada flutuando): uma casa da máquina dentro da torre, e o vão só aparece pelas janelas e na subida de elevador. No nível 5 o pêndulo passa por uma fenda no chão e no teto de uma sala fechada e comprida. Quando o dia volta, as casas de cada nível giram como o tambor de uma caixinha de música e cada porta passa a dar em outra sala (`design/narrativa.md`). O jogador não vê uma sala com enfeite de relógio: vê que está dentro da máquina, e que ela continua para cima e para baixo.
 
 O que faz sentir a torre:
 1. **Vertical em toda tela.** Paredes que sobem até sumir no escuro; correntes e trilhos que atravessam a tela de cima a baixo; nunca um teto.
-2. **O vão sempre à vista.** As duas bordas da frente são abertas. Lá embaixo aparecem os andares já subidos, cada vez menores e mais azuis: um a mais a cada subida. É o medidor de altura do jogo.
+2. **O vão à vista nas janelas e na subida** (as bordas da frente são parapeito fechado, não abertas). Lá embaixo aparecem os andares já subidos, cada vez menores e mais azuis: um a mais a cada subida. É o medidor de altura do jogo.
 3. **A máquina nunca para.** Em toda sala alguma coisa grande se move devagar no fundo: engrenagens, o pêndulo cruzando, contrapesos subindo e descendo. Movimento lento e regular, no ritmo de um tique-taque (a combinar com o [2] Diretor de Áudio). Nada que pisque ou dispute atenção com os avisos.
 4. **Cada andar é uma hora.** A cor da luz e da névoa muda de andar para andar, o número do andar aparece em algarismo romano na parede do vão e no HUD, e o ponteiro da torre avança uma hora a cada subida.
 5. **O mecanismo muda conforme sobe,** na ordem de um relógio de torre de verdade: o pêndulo embaixo, depois pesos e correntes, depois o trem de engrenagens, e no alto o mostrador visto por dentro.
 6. **Janelas altas e estreitas** nas paredes do fundo, com o vão aceso na cor do céu daquela hora e um facho de luz chapado descendo pelo piso (forma da engine, mistura aditiva fraca). Mostram que existe um lado de fora, cada vez mais longe.
 
-**Progressão do primeiro bloco** (Antecâmara, 3 andares de 3 salas e Mostrador):
+**Atenção (30/11/2026): a tabela abaixo é a proposta antiga de um bloco de 5 lugares, e fica só como histórico.** Os seis níveis que valem (Casa dos Pesos, Casa das Molas, Casa dos Sinos, A Oficina, Câmara do Pêndulo, Salão da Meia-Noite), com cor, luz e lista de arte, estão em `design/niveis-visual.md`. A arena do Vigia, no pé da torre, é redonda, com um mostrador no piso e o IV marcado, **sem** vidro gigante nem "bloco lá embaixo"; o relógio grande visto por dentro é só do nível 6.
+
+**Progressão do primeiro bloco, proposta antiga** (Antecâmara, 3 andares de 3 salas e Mostrador):
 
 | Lugar | Hora | Tema e mecanismo | Luz do cenário (`modulate`) | Névoa do fundo | No vão |
 |---|---|---|---|---|---|
@@ -307,7 +327,7 @@ O que faz sentir a torre:
 | Andar 1, kit `torre01` | I | Casa dos pesos: correntes, contrapesos e guinchos (as bobinas que já existem nas paredes) | fria, `#DCE6FF` | `#1E2A55` | 1 andar embaixo; a haste do pêndulo |
 | Andar 2, kit `torre02` | II | Trem de engrenagens: engrenagens gigantes rentes à plataforma, e outras girando encostadas nas paredes | lilás, `#E8DCFF` | `#2A2A66` | 2 andares; engrenagens maiores e mais perto |
 | Andar 3, kit `torre03` | III | Escape: a âncora que bate e solta a roda, o tique-taque à vista; as primeiras frestas de luz vindo do alto | rosada, `#FFE9DC` | `#3B4A7A` | 3 andares; luz descendo de cima |
-| Mostrador (guardião) | IV, o primeiro clarão | Atrás do mostrador: o vidro gigante do relógio aceso por trás, com os números ao contrário; a sombra dos ponteiros varre o piso, que também é um mostrador | dourada pálida, `#FFF0D0` | `#4A5A8A`, com clarão `#FFE2A8` atrás do vidro | o bloco inteiro lá embaixo |
+| Mostrador (guardião; **corrigido em 30/11/2026**) | IV, o primeiro clarão | Arena redonda no pé da torre, com o mostrador no piso e o IV marcado; a sombra dos ponteiros varre o piso. **Sem** vidro gigante e **sem** "bloco lá embaixo" (isso é do nível 6) | dourada pálida, `#FFF0D0` | `#4A5A8A`, com clarão `#FFE2A8` na janela | só pelas janelas |
 
 Regras da progressão:
 - A base azul-noite e a proporção 60/30/10 da seção 2 não mudam. A cor da hora é um tom leve aplicado só ao cenário; herói, inimigos, avisos e HUD não recebem esse tom.
@@ -408,6 +428,9 @@ Personagens: cada animação sai numa folha com todos os quadros numa fileira, m
 | 23 | As 12 ilustrações das cartas | I | o passo 2 usa 6 |
 | 24 | Textura própria para `torre02` e `torre03`; Pêndulo e Cuco-Bomba | I | por último |
 | 25 | Salão por dentro de um prédio: parede alta, janela com vista, tampo, massa, quina, pilastra alta, lanterna de parede, lustre, vigas do teto, 3 pisos novos e passadeira | I (Higgsfield, aprovado pelo usuário) | **prontos** em 30/11/2026, 13 imagens, 26 de 50 créditos; ver a seção 5 e `production/CREDITOS.md` |
+| 26 | Bonecos novos (14 inimigos, Cuco-Bomba, Pêndulo e 6 guardiões): revisão de silhueta, famílias, visual da Hora Parada, ordem e pedidos | I (ainda não pedido) | **texto pronto** em 30/11/2026: `design/bonecos-visual.md`. Nada gerado nem enviado; depende da ordem do chefe e do teste do Tripo |
+| 27 | Seis níveis: paletas, luz, 23 desenhos novos, regras `arte_qc.py --nivel`, pedido de desenho para o Tripo e tira de amostras | I (ainda não pedido) + B (troca de cor) | **texto e tira prontos** em 30/11/2026: `design/niveis-visual.md`. Nada gerado nem enviado. O vidro do mostrador (linha 22) vale só para o nível 6 |
+| 28 | Torre de 3 níveis (Casa dos Pesos, Casa das Molas, Salão): análise das salas, luz por andar, 31 peças trocadas de cor por nível, duas prévias e plano do Higgsfield (12 imagens, 24 créditos, teto 48) | I (Higgsfield, **só com o limite do usuário**) + B | **texto, peças trocadas e prévias prontos** em 30/11/2026: `design/niveis-visual.md` seção 8 e `production/higgsfield-plano-3-niveis.md`. Nada gerado, nada enviado, nenhum crédito gasto |
 
 **O que dá e o que não dá sem imagem nova.**
 - **Dá, e está pronto:** o Salão e a Galeria montados no tamanho novo (piso, paredes da base, bordas, porta, lanterna, engrenagem de chão), o fundo em camadas com engrenagens girando e os andares de baixo, a luz por andar, a parede que sobe no escuro, a Antecâmara e boa parte da cena de subida (vigas, laje, troca de luz, pêndulo em silhueta).
@@ -418,3 +441,21 @@ Personagens: cada animação sai numa folha com todos os quadros numa fileira, m
 **Placeholders dos personagens** (enquanto as tiras não chegam): herói, cápsula marfim de 48×144 com a metade de baixo azul-marinho e um triângulo ciano apontando para onde ele olha; Corda-Curta, gota cobre `#A5522A` de 72×112; Atirador de Ponteiros, retângulo fino ferro `#4A4F5C` de 48×136; os dois com um ponto vermelho no lugar do olho; projétil, traço vermelho de 56×16. Aviso de golpe: forma vermelha no chão, do tamanho do golpe, que enche até ele sair. Corda-Curta na brecha: cor mais apagada. Dano recebido: piscar branco de 80 ms. Corte, Badalada e rastro da esquiva: formas em marfim com borda ciano. Sombra de contato sob todos. O placeholder não pode quebrar a leitura do aviso vermelho, o herói como figura mais clara e os tamanhos da seção 3.
 
 **Feito até aqui:** quadro de estilo (B aprovado, na escala do C; o A fica arquivado; os três em `assets/art/concept/`); herói `idle` e `ataque1` em `se`; a sala de 20×12 U, hoje Antecâmara, com fundo e engrenagem; moldura das cartas, com ícones e verso; o kit provisório do `torre01` e a primeira prova do Salão; o kit definitivo do `torre01` (33 arquivos, lotes 1 a 3 do Ilustrador) e a prova nova do Salão.
+
+## 9. Polimento de efeitos, cartas, menu, carregamento e HUD (02/12/2026, pedido do usuário, prioridade 1)
+
+Fonte de verdade das 5 a 8 linhas de direção que o Diretor de Arte mandou a cada programador. Quem muda estas regras é o Diretor de Arte; ninguém inventa estilo.
+
+**Linguagem comum.** Torre das Horas: azul-noite `#0E1430`/`#1E2A55`, latão `#B8862F` (brilhos em ouro `#F2C94C`, só brilho), marfim `#F4EAD5` para luz de golpe e do herói, ciano `#3FE0E8` só para poder de tempo, naipes `#FF9F1C` Pressa, `#3FE0E8` Pausa, `#9B6BFF` Eco, `#5FBF7A` Ferrugem. Vermelho `#E5383B` só para perigo e dano. Contorno de tinta `#0B0C16`. Fontes: Cinzel Bold (títulos e números), Alegreya Sans (texto). Luz quente `#FFE2A8` de cima e da frente-esquerda. Evitar em tudo: neon, vidro fosco, gradiente roxo "de app", branco chapado que apaga o desenho, vermelho fora de perigo, piscar acima de 3 vezes por segundo, texto menor que 22 px.
+
+**Ritmo.** Entradas: 0,25 a 0,40 s, saída suave (ease-out), no máximo 12% de "mola". Saídas e voos: 0,35 a 0,50 s, entrada suave (ease-in). Escalonar itens em 80 a 100 ms. Da escolha de carta até a luz chegar no herói: no máximo 0,9 s (jogo de ação). Repouso: movimento lento (engrenagem de 60 a 90 s por volta), nunca competindo com a luta.
+
+**Cartas.** Três cartas entram viradas (verso `ui_carta_verso_480x720.png`, que já existe e vale), em leque, e viram uma a uma (escala em x de 1 a 0 a 1 em 0,28 s, sem perspectiva forte; a face troca no ponto zero; lampejo marfim de 60 ms e faíscas na cor do naipe). Escolhida: halo aditivo do naipe, vira esfera de luz (núcleo `#F4EAD5`, rastro do naipe) que voa em curva até o herói, as outras duas escurecem a 35% e descem. Aura no herói: cor do naipe, atrás do corpo, quase parada.
+
+**Impacto.** O golpe "pesa" com: parada de quadro (hit-stop) de 50 a 80 ms (100 ms no golpe 3, no máximo 120), tremor de câmera de 4 a 6 px por 0,12 s (8 px e 0,18 s ao apanhar), lascas e poeira, o inimigo achatando 8% por 2 quadros, flash branco de 1 quadro. Efeito nunca mente sobre o alcance e nunca estoura o casaco do herói (corpo do herói sempre a mais de +20% de luz acima do normal é falha).
+
+**Menu e carregamento.** Fundo em 4 camadas de paralaxe (céu, torre, vigas, frente), engrenagens girando por código, ponteiros em tique de 1 s, 12 a 20 faíscas douradas subindo (20 a 35% de opacidade). Título Cinzel Bold em ouro `#F2C94C`, contorno de tinta 6 px, brilho que passa 1 vez a cada 6 a 8 s. Botões: painel `#0E1430` a 88%, borda latão 3 px; passar o mouse = borda de ouro e sobe 4 px; clique afunda 2 px. Carregamento: mostrador no centro, ponteiro de minuto = progresso real, engrenagens engatadas, "Carregando" em Cinzel; nada de barra genérica.
+
+**HUD.** Mais claro, não mais poluído: moldura de latão em volta das barras que já existem (as barras não mudam de lugar nem de tamanho), vermelho só na vida, rastro do dano em marfim por 0,4 s, ciano só no especial e nas cargas, nada de texto novo. Vida abaixo de 25%: pulso lento do contorno (1,2 s), sem piscar rápido.
+
+**Peças de arte pedidas ao Ilustrador (02/12):** `ui_menu_fundo_{ceu,torre,vigas,frente}_2112x1188.png`, `ui_carga_mostrador_512.png`, `ui_carga_ponteiro_{minuto,hora}_512.png`, `ui_carga_engrenagem_{grande_384,media_256,pequena_160}.png`, `ui_hud_vida_moldura_480x56.png`, `ui_hud_especial_moldura_320x32.png`, `ui_hud_carga_{cheia,vazia}_32.png`, `ui_hud_vaga_moldura_96.png`. O verso da carta já existe e não se repete.

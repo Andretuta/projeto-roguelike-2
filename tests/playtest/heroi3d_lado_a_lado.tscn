@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://tests/playtest/heroi3d_lado_a_lado.gd" id="1"]
+
+[node name="Heroi3dLadoALado" type="Node"]
+script = ExtResource("1")

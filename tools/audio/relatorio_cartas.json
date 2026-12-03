@@ -1,0 +1,150 @@
+{
+ "fontes_usadas": {
+  "sfx_carta_mao_ligeira_fio_01": [
+   "metal_light1",
+   "spring01",
+   "spring09",
+   "swish7"
+  ],
+  "sfx_carta_mao_ligeira_fio_02": [
+   "metal_light0",
+   "swish9"
+  ],
+  "sfx_carta_passo_duplo_segundo": [
+   "swish12"
+  ],
+  "sfx_carta_passo_duplo_carga": [
+   "metallatch",
+   "tick1",
+   "vib1"
+  ],
+  "sfx_carta_badalada_dupla_eco": [
+   "bell3",
+   "vib1"
+  ],
+  "sfx_carta_lamina_corroida_pulso_01": [
+   "creak1",
+   "metal_light0",
+   "rattle1"
+  ],
+  "sfx_carta_lamina_corroida_pulso_02": [
+   "creak2",
+   "metal_light0",
+   "rattle1"
+  ],
+  "sfx_carta_lamina_corroida_pulso_03": [
+   "creak3",
+   "metal_light0",
+   "rattle1"
+  ],
+  "sfx_carta_lamina_corroida_pega": [
+   "chain1",
+   "creak3",
+   "steam2"
+  ],
+  "sfx_carta_badalada_muda_para": [
+   "int_glass5",
+   "kbell_h0",
+   "punch_h0",
+   "tick1",
+   "tick2",
+   "tick3"
+  ],
+  "sfx_carta_badalada_muda_solta": [
+   "int_glass3",
+   "mspring01",
+   "tick1",
+   "tick2"
+  ]
+ },
+ "medidas": [
+  {
+   "arquivo": "assets/audio/sfx/sfx_carta_badalada_dupla_eco.wav",
+   "tipo": "sfx",
+   "duracao_s": 2.0,
+   "canais": 1,
+   "pico_dbfs": -1.0,
+   "rms_dbfs": -13.7
+  },
+  {
+   "arquivo": "assets/audio/sfx/sfx_carta_badalada_muda_para.wav",
+   "tipo": "sfx",
+   "duracao_s": 0.895,
+   "canais": 1,
+   "pico_dbfs": -1.0,
+   "rms_dbfs": -16.6
+  },
+  {
+   "arquivo": "assets/audio/sfx/sfx_carta_badalada_muda_solta.wav",
+   "tipo": "sfx",
+   "duracao_s": 0.832,
+   "canais": 1,
+   "pico_dbfs": -1.0,
+   "rms_dbfs": -22.7
+  },
+  {
+   "arquivo": "assets/audio/sfx/sfx_carta_lamina_corroida_pega.wav",
+   "tipo": "sfx",
+   "duracao_s": 0.591,
+   "canais": 1,
+   "pico_dbfs": -1.0,
+   "rms_dbfs": -17.3
+  },
+  {
+   "arquivo": "assets/audio/sfx/sfx_carta_lamina_corroida_pulso_01.wav",
+   "tipo": "sfx",
+   "duracao_s": 0.394,
+   "canais": 1,
+   "pico_dbfs": -1.0,
+   "rms_dbfs": -19.4
+  },
+  {
+   "arquivo": "assets/audio/sfx/sfx_carta_lamina_corroida_pulso_02.wav",
+   "tipo": "sfx",
+   "duracao_s": 0.399,
+   "canais": 1,
+   "pico_dbfs": -1.0,
+   "rms_dbfs": -15.1
+  },
+  {
+   "arquivo": "assets/audio/sfx/sfx_carta_lamina_corroida_pulso_03.wav",
+   "tipo": "sfx",
+   "duracao_s": 0.432,
+   "canais": 1,
+   "pico_dbfs": -1.0,
+   "rms_dbfs": -15.1
+  },
+  {
+   "arquivo": "assets/audio/sfx/sfx_carta_mao_ligeira_fio_01.wav",
+   "tipo": "sfx",
+   "duracao_s": 0.286,
+   "canais": 1,
+   "pico_dbfs": -1.0,
+   "rms_dbfs": -22.9
+  },
+  {
+   "arquivo": "assets/audio/sfx/sfx_carta_mao_ligeira_fio_02.wav",
+   "tipo": "sfx",
+   "duracao_s": 0.289,
+   "canais": 1,
+   "pico_dbfs": -1.0,
+   "rms_dbfs": -22.2
+  },
+  {
+   "arquivo": "assets/audio/sfx/sfx_carta_passo_duplo_carga.wav",
+   "tipo": "sfx",
+   "duracao_s": 0.492,
+   "canais": 1,
+   "pico_dbfs": -1.0,
+   "rms_dbfs": -20.6
+  },
+  {
+   "arquivo": "assets/audio/sfx/sfx_carta_passo_duplo_segundo.wav",
+   "tipo": "sfx",
+   "duracao_s": 0.49,
+   "canais": 1,
+   "pico_dbfs": -1.0,
+   "rms_dbfs": -21.9
+  }
+ ]
+}

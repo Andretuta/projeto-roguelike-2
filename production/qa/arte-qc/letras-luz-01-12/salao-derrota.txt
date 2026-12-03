@@ -1,0 +1,7 @@
+passa     01-inicio.png {'arquivo': '01-inicio.png', 'tamanho': '1920x1080', 'azul_pct': np.float64(90.8), 'latao_pct': np.float64(4.39), 'pedra_luz': 14.8, 'pedra_croma': 25.0} -> ok
+passa     06-derrota.png {'arquivo': '06-derrota.png', 'tamanho': '1920x1080', 'azul_pct': np.float64(91.3), 'latao_pct': np.float64(4.34), 'pedra_luz': 14.3, 'pedra_croma': 24.7} -> ok
+passa     07-recomeco.png {'arquivo': '07-recomeco.png', 'tamanho': '1920x1080', 'azul_pct': np.float64(90.6), 'latao_pct': np.float64(4.28), 'pedra_luz': 14.8, 'pedra_croma': 25.0} -> ok
+passa     13-pausa.png {'arquivo': '13-pausa.png', 'tamanho': '1920x1080', 'azul_pct': np.float64(89.1), 'latao_pct': np.float64(5.04), 'pedra_luz': 15.0, 'pedra_croma': 25.1} -> ok
+
+4 capturas, 0 reprovadas
+media do latao do passeio: 4.51% (minimo 6%) -> REPROVADO

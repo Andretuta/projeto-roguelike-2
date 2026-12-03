@@ -113,7 +113,8 @@ class Wall extends Node2D:
 		draw_set_transform_matrix(Transform2D.IDENTITY)
 
 	# A placa do andar, presa na parede na altura dada: passa pelo meio da tela
-	# quando a altura na torre chega nela. O número é texto da engine, em ouro.
+	# quando a altura na torre chega nela. O número é texto da engine, em ouro, em
+	# Cinzel Bold (design/hud-letras.md).
 	func _draw_plaque() -> void:
 		if plaque == null or is_inf(plaque_height):
 			return
@@ -124,7 +125,7 @@ class Wall extends Node2D:
 		if middle.y < -size.y or middle.y > view.y + size.y:
 			return
 		draw_texture_rect(plaque, Rect2(middle - size * 0.5, size), false)
-		var font: Font = ThemeDB.fallback_font
+		var font: Font = UiFonts.title()
 		var font_px: int = int(GameData.num(cfg, "plaque_text_px", 46.0))
 		var ascent: float = font.get_ascent(font_px)
 		var descent: float = font.get_descent(font_px)

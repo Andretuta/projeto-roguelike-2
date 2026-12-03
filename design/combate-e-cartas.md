@@ -15,10 +15,10 @@ Base: `design/game-brief.md`. Cobre os passos 1 e 2 do Build order e adianta o p
 | 1 e 2 | 20 | 1,6 U | 120° | 0,07 | 0,08 | 0,15 |
 | 3 | 35 | 2,0 U | 160° | 0,14 | 0,10 | 0,31 |
 
-- O combo continua se o próximo comando chegar até 0,4 s depois do fim do golpe; senão volta ao golpe 1. Um comando dado até 0,15 s antes do fim fica guardado.
+- O combo continua se o próximo comando chegar até 0,4 s depois do fim do golpe; senão volta ao golpe 1. Um comando dado até 0,15 s antes do fim fica guardado. **O passo do combo só avança quando o golpe chega à fase ativa:** cancelar o preparo com esquiva não avança o passo nem renova a janela de 0,4 s; cancelar durante o ativo ou a recuperação mantém a janela normalmente (decisão A5, 01/12/2026).
 - Golpes 1 e 2 empurram 0,3 U; o golpe 3 empurra 1,5 U **e cancela o anúncio** de inimigos comuns.
 
-**Especial, "Badalada" (clique direito).** Círculo de raio 2,4 U em volta do herói: dano 40, empurra 2,5 U, cancela anúncios de comuns. Preparo 0,18 · ativo 0,10 · recuperação 0,27. Recarga 4,0 s, contada do uso. Papel: abrir espaço, enquanto o ataque é o dano em um alvo.
+**Especial, "Badalada" (clique direito).** Círculo de raio 2,4 U em volta do herói: dano 40, empurra 2,5 U, cancela anúncios de comuns. Preparo 0,18 · ativo 0,10 · recuperação 0,27. Recarga 4,0 s, contada do uso. Avança 0,4 U na direção da mira durante preparo e ativo (mesmo impulso do ataque, para acompanhar a animação sem o pé escorregar), mas **a caixa de acerto trava no ponto onde o ativo começa**, no mesmo centro do anel desenhado (decisão A6, 01/12/2026); a carta `Badalada Dupla` repete nesse mesmo centro. Papel: abrir espaço, enquanto o ataque é o dano em um alvo.
 
 **Esquiva (espaço).** 3,2 U em 0,22 s, na direção do movimento (parado: na do mouse). Invencível nos primeiros 0,18 s. Recarga 0,55 s, contada do fim; 1 carga. Atravessa inimigos e projéteis, não atravessa paredes. **Cancela qualquer fase** do ataque e do especial.
 
@@ -65,7 +65,7 @@ Os quatro naipes do brief ficam, com um ajuste: a lentidão passa a ser só do n
 | 5 | Badalada Muda (`pausa_especial`) | Pausa · Especial | O especial deixa Parado por 1,5/2,0/2,5 s quem ele acerta |
 | 6 | Passo Duplo (`pressa_esquiva`) | Pressa · Esquiva | 2 cargas de esquiva, 0,9 s por carga / recarga 0,6 s / 3 cargas |
 | 7 | Golpe em Eco (`eco_ataque`) | Eco · Ataque | Cada golpe se repete 0,6 s depois, no mesmo lugar, com 35/50/65% do dano |
-| 8 | Corda Cheia (`pressa_especial`) | Pressa · Especial | Cada golpe do ataque que acerta tira 0,4/0,55/0,7 s da recarga do especial |
+| 8 | Badalada Rápida (`pressa_especial`) | Pressa · Especial | Cada golpe do ataque que acerta tira 0,4/0,55/0,7 s da recarga do especial |
 | 9 | Badalada Oxidante (`ferrugem_especial`) | Ferrugem · Especial | O especial aplica 3/4/5 pilhas de Ferrugem |
 | 10 | Instante Perfeito (`pausa_esquiva`) | Pausa · Esquiva | Golpe que atravessa o herói invencível deixa todos Lentos 50% por 2,0/2,5/3,0 s; recarga 4 s |
 | 11 | Passo em Eco (`eco_esquiva`) | Eco · Esquiva | No ponto de partida, um eco golpeia 0,4 s depois: raio 1,8 U, dano 25/35/45 |
@@ -80,7 +80,7 @@ Combo é uma carta que liga dois naipes. Fica numa quarta vaga, **Combo**, que g
 | Combo | Naipes | Efeito |
 |---|---|---|
 | **Estilhaço** | Pausa + Ferrugem | Golpear um inimigo Lento ou Parado consome as pilhas de Ferrugem dele e causa 15 de dano por pilha, de uma vez |
-| **Tempo Guardado** | Pausa + Eco | Quando o Parado acaba, o inimigo sofre de novo 50% do dano que recebeu enquanto estava parado |
+| **Tempo Guardado** | Pausa + Eco | Quando o Parado acaba, o inimigo sofre de novo 50% do dano que recebeu enquanto estava parado. *Se a Hora Parada entrar (`bonecos-e-niveis.md` 2.4): o Estalo causa +25% de dano, e o efeito acima continua valendo só para o Parado de carta.* |
 | **Pós-imagem** | Pressa + Eco | Depois de esquivar, o próximo golpe do ataque em até 1,5 s se repete com 100% do dano |
 
 **Quando aparecem:** um combo só entra no sorteio enquanto o herói tem equipada pelo menos uma carta de cada um dos dois naipes. Aí, cada oferta tem 25% de chance de trazer um combo no lugar da terceira carta; depois de 3 ofertas seguidas sem combo, a quarta traz um. No máximo 1 combo por oferta. Se uma troca tirar um dos naipes, o combo fica apagado até o naipe voltar.
@@ -157,6 +157,8 @@ Teto de design: largura + fundo ≤ 90 U. Não é mais limite de textura (o piso
 
 ### 6.4 Torre
 
+> **Nota (30/11/2026):** o usuário pediu 5 a 6 níveis de 5 a 10 min e o poder de parar o tempo. O esboço `design/bonecos-e-niveis.md` troca este bloco por níveis de 2 andares de 3 salas, com cura e vida máxima novas (seção 5.4 de lá). **Vale o que o usuário aprovar;** até lá, esta seção segue como está.
+
 - **Bloco 1:** Antecâmara → 3 andares de 3 salas (2 Salões e 1 Galeria, em ordem sorteada; a sala 1 é sempre Salão) → Mostrador com o guardião. São 9 salas de combate e 9 escolhas de carta; elite na sala 5 (perto de 5 min), guardião perto de 10 min.
 - **Entre salas do mesmo andar:** porta e corte rápido, no máximo 1 s sem controle.
 - **Cena de subida:** acontece 4 vezes: da Antecâmara ao andar 1 (nos primeiros 10 s de jogo) e depois da terceira sala de cada andar. Um elevador de 8 × 8 U, encostado na parede do fundo, liga quando a sala está limpa e a carta foi escolhida; o herói sobe nele e aperta interagir.
@@ -179,7 +181,7 @@ Teto de design: largura + fundo ≤ 90 U. Não é mais limite de textura (o piso
 Chefe do bloco 1, na sala Mostrador (6.1), perto de 10 min. Será animado com **esqueleto 2D** (desenho cortado em partes, movido por ossos). Regras de perigo da seção 2 valem inteiras: área vermelha igual à área real, direção travada no fim do aviso, e todo golpe é esquivável.
 
 ### 7.1 Quem é
-- **Nome: o Vigia** (letreiro do chefe: "o Vigia da Quarta Hora"; o Mostrador é a hora IV da direção de arte). Definido pelo [2] Diretor de Narrativa (`design/narrativa.md`). Ligação: é o primeiro autômato a que o Relojoeiro deu corda, posto no Mostrador para que ninguém passe da quarta hora: quem chega até ali volta ao começo do dia. O vidro da cabeça trinca cada vez que o herói dobra o tempo diante dele, porque aquele mostrador só aguenta uma hora, a do Relojoeiro. (O Relojoeiro não parou o tempo: ele prendeu o dia.)
+- **Nome: o Vigia** (letreiro do chefe: "o Vigia da Quarta Hora"; o Mostrador é a hora IV da direção de arte). Definido pelo [2] Diretor de Narrativa (`design/narrativa.md`). Ligação: é o primeiro autômato a que o Relojoeiro deu corda, posto no Mostrador para que ninguém passe da quarta hora: guarda a quarta hora, a do primeiro clarão: a cada clarão ergue de novo os pesos que dão corda à torre. (Quem faz o dia voltar é o Relojoeiro, à meia-noite; correção do [2] Diretor de Narrativa, 30/11/2026.) O vidro da cabeça trinca cada vez que o herói dobra o tempo diante dele, porque aquele mostrador só aguenta uma hora, a do Relojoeiro. (O Relojoeiro não parou o tempo: ele prendeu o dia.)
 - **Aparência:** autômato de latão e aço escuro, ombros largos, corpo de caixa de engrenagens aberta, chave de corda gigante nas costas. Cabeça é um mostrador de relógio com vidro, os dois ponteiros são os olhos. Braço direito é um pêndulo; o esquerdo termina num cubo de onde saem dois ponteiros-lâmina.
 - **Tamanho:** 3 U de largura na base (colisão: círculo de raio 1,5 U), 5 U de altura (320 px) com os ponteiros recolhidos. Alcances abaixo são medidos do centro do corpo.
 

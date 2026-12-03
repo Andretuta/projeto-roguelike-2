@@ -1,0 +1,117 @@
+{
+ "tiras_grade": {
+  "idle_se": {
+   "quadros": 4,
+   "cols": 4,
+   "rows": 1,
+   "w": 1024,
+   "h": 256
+  },
+  "idle_ne": {
+   "quadros": 4,
+   "cols": 4,
+   "rows": 1,
+   "w": 1024,
+   "h": 256
+  },
+  "andar_se": {
+   "quadros": 4,
+   "cols": 4,
+   "rows": 1,
+   "w": 1024,
+   "h": 256
+  },
+  "andar_ne": {
+   "quadros": 4,
+   "cols": 4,
+   "rows": 1,
+   "w": 1024,
+   "h": 256
+  },
+  "aviso_se": {
+   "quadros": 4,
+   "cols": 4,
+   "rows": 1,
+   "w": 1024,
+   "h": 256
+  },
+  "aviso_ne": {
+   "quadros": 4,
+   "cols": 4,
+   "rows": 1,
+   "w": 1024,
+   "h": 256
+  },
+  "ataque_se": {
+   "quadros": 4,
+   "cols": 4,
+   "rows": 1,
+   "w": 1024,
+   "h": 256
+  },
+  "ataque_ne": {
+   "quadros": 4,
+   "cols": 4,
+   "rows": 1,
+   "w": 1024,
+   "h": 256
+  },
+  "brecha_se": {
+   "quadros": 3,
+   "cols": 3,
+   "rows": 1,
+   "w": 768,
+   "h": 256
+  },
+  "brecha_ne": {
+   "quadros": 3,
+   "cols": 3,
+   "rows": 1,
+   "w": 768,
+   "h": 256
+  },
+  "dano_se": {
+   "quadros": 2,
+   "cols": 2,
+   "rows": 1,
+   "w": 512,
+   "h": 256
+  },
+  "dano_ne": {
+   "quadros": 2,
+   "cols": 2,
+   "rows": 1,
+   "w": 512,
+   "h": 256
+  },
+  "morte_se": {
+   "quadros": 6,
+   "cols": 6,
+   "rows": 1,
+   "w": 1536,
+   "h": 256
+  },
+  "morte_ne": {
+   "quadros": 6,
+   "cols": 6,
+   "rows": 1,
+   "w": 1536,
+   "h": 256
+  }
+ },
+ "atlas_unico": {
+  "w": 764,
+  "h": 936,
+  "nw": 382,
+  "nh": 468,
+  "png_cor_kb": 784.5,
+  "png_n_kb": 198.7,
+  "png_total_mb": 0.96,
+  "vram_mb": 3.41,
+  "vram_com_mipmaps_mb": 4.55
+ },
+ "totais": {
+  "quadros_se_ne": 54,
+  "atlas_unico_vram_mb": 3.41
+ }
+}

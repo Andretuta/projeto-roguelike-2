@@ -1,0 +1,242 @@
+# ------------------------------------------------------------------ chao da prova 3 (lajes de verdade)
+import mathutils.noise as mnoise  # noqa: E402
+
+
+def _area(poly):
+    return 0.5 * sum(poly[i][0] * poly[(i + 1) % len(poly)][1] - poly[(i + 1) % len(poly)][0] * poly[i][1]
+                     for i in range(len(poly)))
+
+
+def _corta(poly, nx, ny, d):
+    """Mantem a parte do poligono convexo com nx*x + ny*y <= d (Sutherland-Hodgman)."""
+    out = []
+    n = len(poly)
+    for i in range(n):
+        a, b = poly[i], poly[(i + 1) % n]
+        da = nx * a[0] + ny * a[1] - d
+        db = nx * b[0] + ny * b[1] - d
+        if da <= 0:
+            out.append(a)
+        if (da < 0 < db) or (db < 0 < da):
+            t = da / (da - db)
+            out.append((a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t))
+    return out
+
+
+def particao(rnd, W, H, lado_min, lado_max, passo=0.25, parar=0.35):
+    """Divide o retangulo W x H (U) em lajes irregulares (guilhotina). As bordas do tile coincidem: emenda."""
+    saida = []
+
+    def rec(x, y, w, h):
+        grande = w > lado_max or h > lado_max
+        if not grande and (w < 2 * lado_min and h < 2 * lado_min or rnd.random() < parar):
+            saida.append((x, y, w, h))
+            return
+        if w >= h * (1.0 + rnd.uniform(-0.25, 0.25)):
+            if w - lado_min < lado_min:
+                saida.append((x, y, w, h))
+                return
+            c = round(rnd.uniform(lado_min, w - lado_min) / passo) * passo
+            c = min(max(c, lado_min), w - lado_min)
+            rec(x, y, c, h)
+            rec(x + c, y, w - c, h)
+        else:
+            if h - lado_min < lado_min:
+                saida.append((x, y, w, h))
+                return
+            c = round(rnd.uniform(lado_min, h - lado_min) / passo) * passo
+            c = min(max(c, lado_min), h - lado_min)
+            rec(x, y, w, c)
+            rec(x, y + c, w, h - c)
+
+    rec(0.0, 0.0, W, H)
+    return saida
+
+
+def _prisma_fino(nome, kind, poly, ztop, zbase, lim, disp, parent=None, bevel=0.018):
+    """Prisma convexo (poly em BU, mundo x,y) com o topo subdividido e deslocado por disp(x, y) -> dz."""
+    if _area(poly) < 0:
+        poly = poly[::-1]
+    bm = bmesh.new()
+    top = [bm.verts.new((x, y, ztop)) for x, y in poly]
+    bot = [bm.verts.new((x, y, zbase)) for x, y in poly]
+    n = len(poly)
+    bm.faces.new(top)
+    bm.faces.new(bot[::-1])
+    for i in range(n):
+        j = (i + 1) % n
+        bm.faces.new([top[i], bot[i], bot[j], top[j]][::-1])
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    bmesh.ops.triangulate(bm, faces=bm.faces[:])
+    for _ in range(7):
+        longos = [e for e in bm.edges if e.calc_length() > lim and all(v.co.z > ztop - 1e-6 for v in e.verts)]
+        if not longos:
+            break
+        bmesh.ops.subdivide_edges(bm, edges=longos, cuts=1, use_grid_fill=True)
+        bmesh.ops.triangulate(bm, faces=bm.faces[:])
+    for v in bm.verts:
+        if v.co.z > ztop - 1e-6:
+            v.co.z = ztop + disp(v.co.x, v.co.y)
+    bm.normal_update()
+    return _obj_from_bm(bm, nome, kind, parent, bevel, 1)
+
+
+# variantes do chao: tile em U, lados min e max das lajes, folga da junta (U), chance de rachadura, gasto
+CHAO_VAR = {
+    "chao": dict(U=32, lmin=1.0, lmax=4.5, junta=0.11, rach=0.30, gasto=1.0, semente=101, parar=0.30,
+                 tons=(("pedra", 0.58), ("pedra2", 0.14), ("pedra3", 0.08), ("pedra4", 0.10), ("pedra5", 0.10))),
+    "chao_b": dict(U=16, lmin=0.75, lmax=2.0, junta=0.08, rach=0.18, gasto=1.5, semente=203, parar=0.55,
+                   tons=(("pedra", 0.50), ("pedra2", 0.22), ("pedra3", 0.06), ("pedra4", 0.14), ("pedra5", 0.08))),
+    "chao_c": dict(U=16, lmin=1.25, lmax=3.5, junta=0.10, rach=0.22, gasto=0.8, semente=307, parar=0.30,
+                   tons=(("pedra", 0.62), ("pedra2", 0.10), ("pedra3", 0.12), ("pedra4", 0.06), ("pedra5", 0.10))),
+}
+
+
+def _escolhe(rnd, tons):
+    r = rnd.random()
+    acc = 0.0
+    for k, p in tons:
+        acc += p
+        if r < acc:
+            return k
+    return tons[0][0]
+
+
+def laje_corpo(retang, cfg, rnd):
+    """Descreve uma laje (retangulo em U) como fragmentos {poly, kind, z, disp}; coordenadas locais (x, gy) em BU."""
+    x, y, w, h = retang
+    gap = cfg["junta"] * U / 2
+    cx, cy = (x + w / 2) * U, (y + h / 2) * U
+    hw, hh = w * U / 2 - gap, h * U / 2 - gap
+    base_poly = [(-hw, -hh), (hw, -hh), (hw, hh), (-hw, hh)]
+    kind = _escolhe(rnd, cfg["tons"])
+    ztop = 0.060 + rnd.gauss(0, 0.012)
+    sorte = rnd.random()
+    if sorte < 0.07:
+        ztop -= 0.030
+    elif sorte < 0.14:
+        ztop += 0.022
+    off = Vector((rnd.uniform(0, 500), rnd.uniform(0, 500), rnd.uniform(0, 500)))
+    g = cfg["gasto"]
+    chips = []
+    for sx in (-1, 1):
+        for sy in (-1, 1):
+            if rnd.random() < 0.34 * g and min(hw, hh) > 0.25:
+                chips.append((sx * hw, sy * hh, rnd.uniform(0.10, 0.34) * min(1.0, min(hw, hh) * 2.2),
+                              rnd.uniform(0.020, 0.042)))
+    bordas = []
+    for lado in range(4):
+        if rnd.random() < 0.28 * g:
+            bordas.append((lado, rnd.uniform(0.04, 0.12), rnd.uniform(0.012, 0.028)))
+    covas = []
+    if rnd.random() < 0.18 * g and min(hw, hh) > 0.3:
+        covas.append((rnd.uniform(-hw * 0.6, hw * 0.6), rnd.uniform(-hh * 0.6, hh * 0.6),
+                      rnd.uniform(0.12, 0.30), rnd.uniform(0.012, 0.024)))
+    tilt_max = math.radians(3.2)
+    polys = [base_poly]
+    if rnd.random() < cfg["rach"] and min(hw, hh) > 0.28:
+        for ncr in range(1 + (rnd.random() < 0.25)):
+            novos = []
+            for p in polys:
+                if _area(p) < 0.06 or (ncr == 1 and rnd.random() < 0.3):
+                    novos.append(p)
+                    continue
+                ang = rnd.uniform(0, math.pi)
+                nx, ny = math.cos(ang), math.sin(ang)
+                d0 = rnd.uniform(-0.3, 0.3) * min(hw, hh)
+                gc = rnd.uniform(0.012, 0.030)
+                a = _corta(p, nx, ny, d0 - gc)
+                b = _corta(p, -nx, -ny, -d0 - gc)
+                if len(a) >= 3 and len(b) >= 3 and abs(_area(a)) > 0.01 and abs(_area(b)) > 0.01:
+                    novos += [a, b]
+                else:
+                    novos.append(p)
+            polys = novos
+    frags = []
+    for poly in polys:
+        zf = ztop + (rnd.uniform(-0.014, 0.010) if len(polys) > 1 else 0.0)
+        kf = kind if (rnd.random() > 0.15 or len(polys) == 1) else _escolhe(rnd, cfg["tons"])
+        ax = rnd.gauss(0, tilt_max * 0.55)
+        ay = rnd.gauss(0, tilt_max * 0.55)
+        if rnd.random() < 0.12:
+            ax = rnd.choice([-1, 1]) * rnd.uniform(1.8, 4.0) * math.pi / 180
+        frags.append({"poly": poly, "kind": kf, "z": zf, "ax": ax, "ay": ay})
+
+    def faz_disp(frag):
+        def disp(lx, lgy):
+            d = 0.0
+            p = Vector((lx * 3.4 + off.x, lgy * 3.4 + off.y, off.z))
+            d += 0.0042 * mnoise.noise(p) + 0.0022 * mnoise.noise(p * 2.7)
+            for (qx, qy, r, dep) in chips:
+                dist = math.hypot(lx - qx, lgy - qy)
+                rr = r * (0.8 + 0.3 * mnoise.noise(Vector((lx * 9 + off.x, lgy * 9, 1.7))))
+                if dist < rr:
+                    d -= dep * (0.7 + 0.3 * (1 - dist / rr))
+            for (lado, larg, dep) in bordas:
+                dist = (lx + hw, hw - lx, lgy + hh, hh - lgy)[lado]
+                lw = larg * (0.6 + 0.8 * (mnoise.noise(Vector((lx * 5 + off.x, lgy * 5 + off.y, 4.1))) * 0.5 + 0.5))
+                if dist < lw:
+                    d -= dep * (1 - dist / lw) ** 0.7
+            for (qx, qy, r, dep) in covas:
+                dist = math.hypot(lx - qx, lgy - qy)
+                if dist < r:
+                    d -= dep * (1 - (dist / r) ** 2)
+            return d + frag["ax"] * lx + frag["ay"] * lgy
+        return disp
+
+    for f in frags:
+        f["disp"] = faz_disp(f)
+    return {"cx": cx, "cy": cy, "hw": hw, "hh": hh, "frags": frags}
+
+
+def peca_chao(variante):
+    """Lajes de verdade: guilhotina irregular, junta funda, tilt, cantos quebrados, rachaduras, tiras de latao."""
+    cfg = CHAO_VAR[variante]
+    T_U = cfg["U"]
+    T = T_U * U
+    rnd = random.Random(cfg["semente"])
+    lajes = particao(rnd, T_U, T_U, cfg["lmin"], cfg["lmax"], parar=cfg["parar"])
+    descr = [laje_corpo(r, cfg, random.Random(cfg["semente"] * 1000 + i)) for i, r in enumerate(lajes)]
+    bm = bmesh.new()
+    bmesh.ops.create_grid(bm, x_segments=1, y_segments=1, size=T * 1.6)
+    bmesh.ops.translate(bm, vec=Vector((T / 2, -T / 2, -0.035)), verts=bm.verts)
+    _obj_from_bm(bm, "junta", "junta")
+    marg = 0.9
+    for cxx in (-1, 0, 1):
+        for cyy in (-1, 0, 1):
+            ox, oy = cxx * T, cyy * T
+            for i, d in enumerate(descr):
+                gx, gy = d["cx"] + ox, d["cy"] + oy
+                ext = max(d["hw"], d["hh"]) + 0.1
+                if not (-marg - ext < gx < T + marg + ext and -marg - ext < gy < T + marg + ext):
+                    continue
+                for fi, f in enumerate(d["frags"]):
+                    poly = [(gx + px, -(gy + py)) for (px, py) in f["poly"]]
+
+                    def disp(wx, wy, f=f, gx=gx, gy=gy):
+                        return f["disp"](wx - gx, -wy - gy)
+                    _prisma_fino(f"laje_{cxx}_{cyy}_{i}_{fi}", f["kind"], poly, f["z"], -0.02, 0.075, disp)
+    # tiras de latao embutidas em algumas juntas (como na pintura de hoje)
+    rt = random.Random(cfg["semente"] + 5)
+    if variante != "chao_b":
+        for k in range(int(T_U * 0.45)):
+            d = descr[rt.randrange(len(descr))]
+            lado = rt.randrange(4)
+            L = rt.uniform(0.8, 2.2) * U
+            for cxx in (-1, 0, 1):
+                for cyy in (-1, 0, 1):
+                    gx, gy = d["cx"] + cxx * T, d["cy"] + cyy * T
+                    if not (-marg < gx < T + marg and -marg < gy < T + marg):
+                        continue
+                    hw, hh = d["hw"] + cfg["junta"] * U / 2, d["hh"] + cfg["junta"] * U / 2
+                    if lado < 2:
+                        px, py = gx + (-hw if lado == 0 else hw), gy
+                        tam = (0.018 * U * 2, min(L, 2 * hh), 0.020)
+                    else:
+                        px, py = gx, gy + (-hh if lado == 2 else hh)
+                        tam = (min(L, 2 * hw), 0.018 * U * 2, 0.020)
+                    caixa(f"latao_{k}_{cxx}_{cyy}", "latao", Vector((px, -py, 0.0)), tam, bevel=0.004)
+    return {"tipo": "chao", "tam": (T_U * 64, T_U * 64), "camera": ("cima", T / 2, -T / 2, T), "linhas_alfa": 0.7,
+            "luz": Vector((-0.35, -1.0, 1.1)), "lajes": len(lajes)}
+
+

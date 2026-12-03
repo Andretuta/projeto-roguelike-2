@@ -1,0 +1,9 @@
+grupo | n | contorno_px | contorno_fecha_pct | tinta_preto_puro_pct | tinta_azul_menos_vermelho | aureola_delta_L | borda_clara_pct | cores_95 | degrade_pct | borda_dura_pct | nitidez | b_medio | claros_b | vermelho_perigo_pct | ciano_tempo_pct | margem_px
+mapa de normais | 16 | None | None | None | None | None | None | None | None | None | None | None | None | None | None | None
+personagem | 16 | 2.0 | 100.0 | 0.0 | 11.0 | None | None | 80.5 | 20.8 | 39.5 | 2085.3 | 20.3 | 63.0 | 0.0 | 0.0 | 17.0
+
+VEREDITO
+
+32 arquivos, 32 passam, 0 reprovados
+  mapa de normais: 16 de 16 passam
+  personagem: 16 de 16 passam

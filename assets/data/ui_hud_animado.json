@@ -1,0 +1,78 @@
+{
+  "_sobre": "O HUD de combate em movimento (src/ui/hud_motion.gd; [2] Programador de UI e HUD, 02/12/2026, pedido do usuário). Cada bloco tem a chave ligado: desligada, aquela parte volta a desenhar do jeito de antes (barra simples, sem efeito). Nenhum número daqui muda regra de jogo: só o que aparece. Cores: vermelho só da vida, rastro marfim, ciano só nas cargas (design/direcao-de-arte.md, 9).",
+  "vida": {
+    "ligado": true,
+    "moldura": true,
+    "espera_s": 0.2,
+    "escorre_s": 0.4,
+    "tranco_px": 7,
+    "tranco_s": 0.28,
+    "clarao_s": 0.14,
+    "clarao_alfa": 0.55,
+    "baixa_abaixo": 0.25,
+    "pulso_s": 1.2,
+    "pulso_alfa": 0.85
+  },
+  "especial": {
+    "ligado": true,
+    "moldura": true,
+    "esvazia_s": 0.25,
+    "varredura_s": 0.45,
+    "brilho_alfa": 0.55,
+    "pulso_s": 1.6
+  },
+  "cargas": {
+    "ligado": true,
+    "icones": true,
+    "enche_por_s": 5.0,
+    "pop_s": 0.28,
+    "pop_escala": 1.3,
+    "brilho_s": 0.45,
+    "espaco_px": 36
+  },
+  "vagas": {
+    "ligado": true,
+    "dura_s": 0.35,
+    "escalona_s": 0.08,
+    "desliza_px": 44
+  },
+  "relogio": {
+    "_sobre": "O HUD em forma de relógio de bolso (design/hud-relogio-espec.md, Diretor de Arte): a Badalada é o ponteiro do minuto e a cunha de ouro no mostrador, a vida é o arco em volta (o canal), a Hora Parada é o ponteiro da hora e as cargas da Esquiva são rebites grandes no aro. Desligado (ligado: false) volta ao HUD de barras retas. As chaves de vida e especial (espera, rastro, tranco, clarão, pulso, esvazia) também valem aqui.",
+    "ligado": true,
+    "centro": [136, 124],
+    "raio_caixa": 96,
+    "raio_canal_interno": 64,
+    "raio_canal_externo": 84,
+    "raio_mostrador": 64,
+    "largura_arco": 16,
+    "escala_ponteiro": 0.2,
+    "raio_cunha": 55,
+    "cunha_alfa": 0.38,
+    "cunha_pronta_min": 0.30,
+    "cunha_pronta_max": 0.42,
+    "pronta_brilho_s": 0.45,
+    "pronta_pulso_s": 1.6,
+    "pronta_tranco_graus": 3,
+    "pronta_tranco_s": 0.12,
+    "volta_s": 0.25,
+    "cargas_no_aro": true,
+    "raio_cargas": 112,
+    "passo_cargas_graus": 20,
+    "passo_cargas_muitas_graus": 16,
+    "vagas_descem_px": 24,
+    "titulo_em": [252, 48],
+    "numero_em": [252, 88],
+    "badalada_em": [252, 140],
+    "esquiva_em": [270, 178]
+  },
+  "texturas": {
+    "vida": "res://assets/art/ui/ui_hud_vida_moldura_480x56.png",
+    "especial": "res://assets/art/ui/ui_hud_especial_moldura_320x32.png",
+    "carga_cheia": "res://assets/art/ui/ui_hud_carga_cheia_32.png",
+    "carga_vazia": "res://assets/art/ui/ui_hud_carga_vazia_32.png",
+    "relogio_caixa": "res://assets/art/ui/ui_hud_relogio_caixa_384.png",
+    "relogio_mostrador": "res://assets/art/ui/ui_carga_mostrador_512.png",
+    "ponteiro_minuto": "res://assets/art/ui/ui_carga_ponteiro_minuto_512.png",
+    "ponteiro_hora": "res://assets/art/ui/ui_carga_ponteiro_hora_512.png"
+  }
+}

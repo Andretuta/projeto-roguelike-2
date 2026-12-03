@@ -1,0 +1,32 @@
+{
+  "_comment": "Regras do jam TIMERUSH (design/versao-jam-dados.md, parte 7, do [2] Game Designer; falas da tela de morte em design/narrativa.md, 'Textos de tela do jam', do [2] Diretor de Narrativa). Lido por GameData.jam(); usado por JamSave e pelas telas de src/ui/run_screens.gd. Os textos ficam em locales/ (chaves abaixo), nunca aqui.",
+  "start_day": 4381,
+  "day_per_death": 1,
+  "save_file": "user://timerush.cfg",
+  "save_key": "timerush_mortes",
+  "wins_key": "timerush_vitorias",
+  "muted_key": "som_mudo",
+  "mercy_per_death": 0.07,
+  "mercy_max_deaths": 3,
+  "restart_after_death_seconds": 3.0,
+  "_restart_note": "O tempo do recomeço é restart_delay da sala (2,45) + tower.restart.fade_out (0,25) + fade_in (0,3); o teste de fumaça confere que a soma dá restart_after_death_seconds.",
+  "death_screen_fade": 0.25,
+  "opening_seconds": 3.0,
+  "opening_line": "hist.abertura",
+  "day_line": "hist.dia",
+  "death_lines": [
+    { "from": 1, "key": "hist.morte.01" },
+    { "from": 2, "key": "hist.morte.02" },
+    { "from": 3, "key": "hist.morte.03" },
+    { "from": 5, "key": "hist.morte.05" },
+    { "from": 8, "key": "hist.morte.08" },
+    { "from": 12, "key": "hist.morte.12" },
+    { "from": 20, "key": "hist.morte.20" }
+  ],
+  "death_line_boss": "hist.morte.vigia",
+  "death_line_after_win": "hist.morte.depois",
+  "final_title": "fim.continua",
+  "final_day": "hist.dia",
+  "_final_note": "Na fatia 1 a tela final mostra Continua. e Dia {n}. (sem o Vigia). Quando o Vigia entrar, final_day passa a fim.dia (Dia {n}. A quarta hora passou.).",
+  "final_button": "fim.jogar_de_novo"
+}

@@ -1,0 +1,123 @@
+{
+  "animacao": "golpe_a",
+  "quadros": 6,
+  "pivo": [
+    256,
+    468
+  ],
+  "altura_em_pe_alvo_px": 300,
+  "ajuste_nitidez": "sigma=0 ganho=0.45 > original",
+  "impacto_q": 4,
+  "ponteiros_vermelhos_px": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "quadros_detalhe": [
+    {
+      "quadro": 1,
+      "fonte": "assets\\art\\concept\\brutos-ilustrador\\char_vigia_golpe_a_se_r1.png",
+      "fonte_quadro": 1,
+      "sha256_fonte": "7e726f24e58191715e732c7dd0ccfc7fbb45f0b9e3bbfd629405fd7cbd03eaaf",
+      "escala": 0.716846,
+      "caixa": [
+        131,
+        168,
+        382,
+        469
+      ],
+      "altura_px": 301,
+      "sola_y": 468,
+      "margem_px": 43,
+      "alfa_parcial_px": 0
+    },
+    {
+      "quadro": 2,
+      "fonte": "assets\\art\\concept\\brutos-ilustrador\\char_vigia_golpe_a_se_r1.png",
+      "fonte_quadro": 2,
+      "sha256_fonte": "7e726f24e58191715e732c7dd0ccfc7fbb45f0b9e3bbfd629405fd7cbd03eaaf",
+      "escala": 0.716846,
+      "caixa": [
+        117,
+        168,
+        396,
+        469
+      ],
+      "altura_px": 301,
+      "sola_y": 468,
+      "margem_px": 43,
+      "alfa_parcial_px": 0
+    },
+    {
+      "quadro": 3,
+      "fonte": "assets\\art\\concept\\brutos-ilustrador\\char_vigia_golpe_a_se_r1.png",
+      "fonte_quadro": 3,
+      "sha256_fonte": "7e726f24e58191715e732c7dd0ccfc7fbb45f0b9e3bbfd629405fd7cbd03eaaf",
+      "escala": 0.716846,
+      "caixa": [
+        116,
+        173,
+        397,
+        469
+      ],
+      "altura_px": 296,
+      "sola_y": 468,
+      "margem_px": 43,
+      "alfa_parcial_px": 0
+    },
+    {
+      "quadro": 4,
+      "fonte": "assets\\art\\concept\\brutos-ilustrador\\char_vigia_golpe_a_se_r1.png",
+      "fonte_quadro": 4,
+      "sha256_fonte": "7e726f24e58191715e732c7dd0ccfc7fbb45f0b9e3bbfd629405fd7cbd03eaaf",
+      "escala": 0.716846,
+      "caixa": [
+        120,
+        180,
+        393,
+        469
+      ],
+      "altura_px": 289,
+      "sola_y": 468,
+      "margem_px": 43,
+      "alfa_parcial_px": 0
+    },
+    {
+      "quadro": 5,
+      "fonte": "assets\\art\\concept\\brutos-ilustrador\\char_vigia_golpe_a_se_r1.png",
+      "fonte_quadro": 5,
+      "sha256_fonte": "7e726f24e58191715e732c7dd0ccfc7fbb45f0b9e3bbfd629405fd7cbd03eaaf",
+      "escala": 0.716846,
+      "caixa": [
+        112,
+        170,
+        401,
+        469
+      ],
+      "altura_px": 299,
+      "sola_y": 468,
+      "margem_px": 43,
+      "alfa_parcial_px": 0
+    },
+    {
+      "quadro": 6,
+      "fonte": "assets\\art\\concept\\brutos-ilustrador\\char_vigia_golpe_a_se_r1.png",
+      "fonte_quadro": 6,
+      "sha256_fonte": "7e726f24e58191715e732c7dd0ccfc7fbb45f0b9e3bbfd629405fd7cbd03eaaf",
+      "escala": 0.716846,
+      "caixa": [
+        127,
+        168,
+        386,
+        469
+      ],
+      "altura_px": 301,
+      "sola_y": 468,
+      "margem_px": 43,
+      "alfa_parcial_px": 0
+    }
+  ]
+}

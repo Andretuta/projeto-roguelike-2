@@ -1,0 +1,157 @@
+{
+ "fatores": {
+  "cabeca": 1.28,
+  "tronco": 0.96,
+  "perna": 0.94,
+  "braco": 0.94,
+  "mao": 1.18,
+  "pe": 1.16
+ },
+ "taa": 16,
+ "filter_size": 1.5,
+ "anims": {
+  "idle": {
+   "quadros": 12,
+   "dirs": {
+    "se": {
+     "dz": 0.0291,
+     "alturas_px": [
+      144.8
+     ]
+    },
+    "ne": {
+     "dz": 0.123,
+     "alturas_px": [
+      153.8
+     ]
+    }
+   }
+  },
+  "corrida": {
+   "quadros": 10,
+   "dirs": {
+    "se": {
+     "dz": 0.1037,
+     "alturas_px": [
+      139.0,
+      144.7
+     ]
+    },
+    "ne": {
+     "dz": 0.2424,
+     "alturas_px": [
+      140.9,
+      138.2
+     ]
+    }
+   }
+  },
+  "ataque1": {
+   "quadros": 8,
+   "dirs": {
+    "se": {
+     "dz": 0.1501,
+     "alturas_px": [
+      148.6,
+      128.9,
+      124.0
+     ]
+    },
+    "ne": {
+     "dz": 0.3534,
+     "alturas_px": [
+      161.2,
+      150.9,
+      159.9
+     ]
+    }
+   }
+  },
+  "ataque2": {
+   "quadros": 8,
+   "dirs": {
+    "se": {
+     "dz": 0.2481,
+     "alturas_px": [
+      139.2,
+      148.2
+     ]
+    },
+    "ne": {
+     "dz": 0.2993,
+     "alturas_px": [
+      156.5,
+      156.2
+     ]
+    }
+   }
+  },
+  "ataque3": {
+   "quadros": 14,
+   "dirs": {
+    "se": {
+     "dz": 0.2085,
+     "alturas_px": [
+      124.5,
+      143.1,
+      148.3,
+      148.4
+     ]
+    },
+    "ne": {
+     "dz": 0.1841,
+     "alturas_px": [
+      143.6,
+      154.7,
+      148.5,
+      147.9
+     ]
+    }
+   }
+  },
+  "esquiva": {
+   "quadros": 6,
+   "dirs": {
+    "se": {
+     "dz": 0.2937,
+     "alturas_px": [
+      117.4
+     ]
+    },
+    "ne": {
+     "dz": 0.3702,
+     "alturas_px": [
+      133.5
+     ]
+    }
+   }
+  },
+  "morte": {
+   "quadros": 20,
+   "dirs": {
+    "se": {
+     "dz": 0.1486,
+     "alturas_px": [
+      140.3,
+      68.2,
+      92.3
+     ]
+    },
+    "ne": {
+     "dz": 0.2854,
+     "alturas_px": [
+      149.5,
+      82.5,
+      88.0
+     ]
+    }
+   }
+  }
+ },
+ "pesos_limpos": {
+  "casaco_cinto": 14643,
+  "luvas": 0
+ },
+ "fator": 1.5934577173039108,
+ "alto_guarda_raw_px": 89.74194824695587
+}

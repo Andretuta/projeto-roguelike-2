@@ -1,0 +1,71 @@
+{
+ "anim": "g_golpe_b_rec",
+ "clip": "Melee_Hook_Rec",
+ "frames_clipe": [
+  0,
+  4,
+  8,
+  14
+ ],
+ "quadros": {
+  "0": {
+   "quadro_clipe": 0,
+   "contato_D": false,
+   "contato_E": true,
+   "pe_de_apoio": "E",
+   "tornozelo_D_px": [
+    169.2,
+    416.9
+   ],
+   "tornozelo_E_px": [
+    300.9,
+    450.7
+   ]
+  },
+  "1": {
+   "quadro_clipe": 4,
+   "contato_D": false,
+   "contato_E": true,
+   "pe_de_apoio": "E",
+   "tornozelo_D_px": [
+    167.1,
+    418.2
+   ],
+   "tornozelo_E_px": [
+    306.9,
+    451.0
+   ]
+  },
+  "2": {
+   "quadro_clipe": 8,
+   "contato_D": false,
+   "contato_E": false,
+   "pe_de_apoio": "E",
+   "tornozelo_D_px": [
+    167.0,
+    422.2
+   ],
+   "tornozelo_E_px": [
+    284.6,
+    441.1
+   ]
+  },
+  "3": {
+   "quadro_clipe": 14,
+   "contato_D": false,
+   "contato_E": false,
+   "pe_de_apoio": "D",
+   "tornozelo_D_px": [
+    169.2,
+    431.4
+   ],
+   "tornozelo_E_px": [
+    255.8,
+    428.0
+   ]
+  }
+ },
+ "recuo_pe_apoio_px_por_quadro_amostrado": [
+  6.0
+ ]
+}

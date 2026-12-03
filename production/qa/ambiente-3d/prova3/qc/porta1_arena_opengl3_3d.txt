@@ -1,0 +1,8 @@
+passa     e_arena_chegada_1_normal.png {'arquivo': 'e_arena_chegada_1_normal.png', 'pedra_pct': np.float64(86.2), 'pedra_luz': 15.8, 'pedra_croma': 12.1, 'pedra_matiz': 260.0, 'claro_pct': np.float64(0.09), 'latao_pct': np.float64(6.5)} -> ok
+passa     e_arena_chegada_2_perto.png {'arquivo': 'e_arena_chegada_2_perto.png', 'pedra_pct': np.float64(86.8), 'pedra_luz': 15.7, 'pedra_croma': 12.5, 'pedra_matiz': 260.0, 'claro_pct': np.float64(0.18), 'latao_pct': np.float64(10.4)} -> ok
+passa     f_arena_centro_1_normal.png {'arquivo': 'f_arena_centro_1_normal.png', 'pedra_pct': np.float64(86.2), 'pedra_luz': 15.9, 'pedra_croma': 12.2, 'pedra_matiz': 260.0, 'claro_pct': np.float64(0.09), 'latao_pct': np.float64(6.7)} -> ok
+passa     f_arena_centro_2_perto.png {'arquivo': 'f_arena_centro_2_perto.png', 'pedra_pct': np.float64(84.7), 'pedra_luz': 15.7, 'pedra_croma': 12.2, 'pedra_matiz': 261.0, 'claro_pct': np.float64(0.19), 'latao_pct': np.float64(10.4)} -> ok
+passa     g_arena_borda_1_normal.png {'arquivo': 'g_arena_borda_1_normal.png', 'pedra_pct': np.float64(87.7), 'pedra_luz': 15.7, 'pedra_croma': 11.9, 'pedra_matiz': 259.0, 'claro_pct': np.float64(0.09), 'latao_pct': np.float64(4.9)} -> ok
+passa     g_arena_borda_2_perto.png {'arquivo': 'g_arena_borda_2_perto.png', 'pedra_pct': np.float64(85.3), 'pedra_luz': 15.7, 'pedra_croma': 12.7, 'pedra_matiz': 261.0, 'claro_pct': np.float64(0.19), 'latao_pct': np.float64(7.7)} -> ok
+
+6 capturas do nivel 1 (noite, andar 1 (noite)), 0 reprovadas

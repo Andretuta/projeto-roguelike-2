@@ -1,0 +1,27 @@
+{
+  "variante": "final-B",
+  "erros": [],
+  "avisos": [
+    "The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. ",
+    "The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. ",
+    "The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. ",
+    "The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. "
+  ],
+  "medidas": {
+    "contextos_antes_do_clique": [
+      "suspended"
+    ],
+    "contextos": [
+      "running"
+    ],
+    "pico_master_dbfs": -15.8,
+    "clique_ate_primeiro_som_ms": 335,
+    "golpe_ate_som_ms": [
+      1502,
+      787,
+      73
+    ],
+    "musica_antes_badalada_db": -27.3,
+    "depois_badalada_db": -27.7
+  }
+}

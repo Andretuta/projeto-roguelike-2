@@ -1,0 +1,114 @@
+{
+ "card_golpe_arrastado": {
+  "m100_arquivo": -13.6,
+  "sample_volume_db": -7.5,
+  "m100_no_jogo": -24.1,
+  "abaixo_da_base_db": -3.8,
+  "base": "golpe"
+ },
+ "card_golpe_arrastado_trava": {
+  "m100_arquivo": -18.6,
+  "sample_volume_db": -1.5,
+  "m100_no_jogo": -23.1,
+  "abaixo_da_base_db": -2.8,
+  "base": "golpe"
+ },
+ "card_golpe_eco_fantasma": {
+  "m100_arquivo": -12.6,
+  "sample_volume_db": -9.5,
+  "m100_no_jogo": -25.1,
+  "abaixo_da_base_db": -4.8,
+  "base": "golpe"
+ },
+ "card_badalada_rapida_faisca": {
+  "m100_arquivo": -12.6,
+  "sample_volume_db": -9.5,
+  "m100_no_jogo": -25.1,
+  "abaixo_da_base_db": -4.8,
+  "base": "golpe"
+ },
+ "card_badalada_rapida_pronta": {
+  "m100_arquivo": -11.3,
+  "sample_volume_db": -12.5,
+  "m100_no_jogo": -26.8,
+  "abaixo_da_base_db": -6.1,
+  "base": "esp"
+ },
+ "card_badalada_oxidante_anel": {
+  "m100_arquivo": -10.9,
+  "sample_volume_db": -11.0,
+  "m100_no_jogo": -24.9,
+  "abaixo_da_base_db": -4.2,
+  "base": "esp"
+ },
+ "card_instante_perfeito": {
+  "m100_arquivo": -16.1,
+  "sample_volume_db": -6.0,
+  "m100_no_jogo": -25.1,
+  "abaixo_da_base_db": -2.8,
+  "base": "esq"
+ },
+ "card_passo_eco_armar": {
+  "m100_arquivo": -10.2,
+  "sample_volume_db": -14.0,
+  "m100_no_jogo": -27.2,
+  "abaixo_da_base_db": -4.9,
+  "base": "esq"
+ },
+ "card_passo_eco_explode": {
+  "m100_arquivo": -9.3,
+  "sample_volume_db": -13.0,
+  "m100_no_jogo": -25.3,
+  "abaixo_da_base_db": -3.0,
+  "base": "esq"
+ },
+ "card_rastro_ferrugem_arrasto": {
+  "m100_arquivo": -9.8,
+  "sample_volume_db": -14.5,
+  "m100_no_jogo": -27.3,
+  "abaixo_da_base_db": -5.0,
+  "base": "esq"
+ },
+ "card_rastro_ferrugem_chiado": {
+  "m100_arquivo": -13.7,
+  "sample_volume_db": -15.5,
+  "m100_no_jogo": -32.2,
+  "abaixo_da_base_db": -9.9,
+  "base": "esq"
+ },
+ "combo_estilhaco": {
+  "m100_arquivo": -13.1,
+  "sample_volume_db": -7.0,
+  "m100_no_jogo": -23.1,
+  "abaixo_da_base_db": -2.8,
+  "base": "golpe"
+ },
+ "combo_tempo_guardado": {
+  "m100_arquivo": -16.7,
+  "sample_volume_db": -6.0,
+  "m100_no_jogo": -25.7,
+  "abaixo_da_base_db": -5.0,
+  "base": "esp"
+ },
+ "combo_pos_imagem_armar": {
+  "m100_arquivo": -11.9,
+  "sample_volume_db": -13.5,
+  "m100_no_jogo": -28.4,
+  "abaixo_da_base_db": -6.1,
+  "base": "esq"
+ },
+ "combo_pos_imagem_golpe": {
+  "m100_arquivo": -14.3,
+  "sample_volume_db": -7.0,
+  "m100_no_jogo": -24.3,
+  "abaixo_da_base_db": -4.0,
+  "base": "golpe"
+ },
+ "combo_friccao_pulso": {
+  "m100_arquivo": -13.8,
+  "sample_volume_db": -10.5,
+  "m100_no_jogo": -27.3,
+  "abaixo_da_base_db": -7.0,
+  "base": "golpe"
+ }
+}

@@ -1,0 +1,5324 @@
+{
+ "fatores": {
+  "cabeca": 1.28,
+  "tronco": 0.96,
+  "perna": 0.94,
+  "braco": 0.94,
+  "mao": 1.18,
+  "pe": 1.16
+ },
+ "taa": 16,
+ "filter_size": 1.5,
+ "anims": {
+  "idle": {
+   "quadros": 12,
+   "dirs": {
+    "se": {
+     "dz": 0.0291,
+     "alturas_px": [
+      144.8,
+      144.7,
+      144.8,
+      144.9,
+      144.9,
+      145.0,
+      145.1,
+      145.0,
+      144.9,
+      144.9,
+      144.8,
+      144.7
+     ]
+    },
+    "ne": {
+     "dz": 0.123,
+     "alturas_px": [
+      153.8,
+      153.8,
+      154.0,
+      154.0,
+      154.0,
+      154.0,
+      154.0,
+      154.0,
+      154.0,
+      154.0,
+      154.0,
+      153.8
+     ]
+    }
+   }
+  },
+  "corrida": {
+   "quadros": 10,
+   "dirs": {
+    "se": {
+     "dz": 0.1037,
+     "alturas_px": [
+      139.0,
+      135.9,
+      148.1,
+      132.9,
+      148.4,
+      144.7,
+      136.2,
+      149.1,
+      134.8,
+      147.4
+     ]
+    },
+    "ne": {
+     "dz": 0.2424,
+     "alturas_px": [
+      140.9,
+      154.3,
+      143.8,
+      143.2,
+      153.9,
+      138.2,
+      154.0,
+      144.9,
+      142.5,
+      153.4
+     ]
+    }
+   }
+  },
+  "ataque1": {
+   "quadros": 8,
+   "dirs": {
+    "se": {
+     "dz": 0.0474,
+     "alturas_px": [
+      143.5,
+      138.9,
+      127.5,
+      124.1,
+      122.5,
+      125.8,
+      132.8,
+      144.8
+     ]
+    },
+    "ne": {
+     "dz": 0.265,
+     "alturas_px": [
+      146.5,
+      147.6,
+      150.3,
+      152.0,
+      152.5,
+      153.8,
+      147.3,
+      150.5
+     ]
+    }
+   }
+  },
+  "ataque2": {
+   "quadros": 8,
+   "dirs": {
+    "se": {
+     "dz": 0.0474,
+     "alturas_px": [
+      141.3,
+      136.1,
+      130.8,
+      130.6,
+      128.9,
+      130.7,
+      135.4,
+      145.4
+     ]
+    },
+    "ne": {
+     "dz": 0.2299,
+     "alturas_px": [
+      146.8,
+      145.3,
+      148.7,
+      150.1,
+      146.3,
+      147.7,
+      145.1,
+      149.2
+     ]
+    }
+   }
+  },
+  "ataque3": {
+   "quadros": 14,
+   "dirs": {
+    "se": {
+     "dz": 0.0479,
+     "alturas_px": [
+      145.0,
+      140.8,
+      138.7,
+      136.0,
+      128.8,
+      123.4,
+      121.5,
+      121.3,
+      122.8,
+      126.0,
+      129.6,
+      134.9,
+      141.7,
+      145.3
+     ]
+    },
+    "ne": {
+     "dz": 0.2399,
+     "alturas_px": [
+      147.4,
+      144.6,
+      143.0,
+      141.3,
+      147.8,
+      145.4,
+      145.2,
+      145.6,
+      146.0,
+      148.0,
+      152.1,
+      149.6,
+      150.7,
+      152.6
+     ]
+    }
+   }
+  },
+  "esquiva": {
+   "quadros": 6,
+   "dirs": {
+    "se": {
+     "dz": 0.2937,
+     "alturas_px": [
+      131.0,
+      124.6,
+      117.4,
+      129.5,
+      139.4,
+      150.9
+     ]
+    },
+    "ne": {
+     "dz": 0.3702,
+     "alturas_px": [
+      153.9,
+      145.2,
+      133.5,
+      151.4,
+      160.3,
+      163.7
+     ]
+    }
+   }
+  },
+  "esquivak": {
+   "quadros": 6,
+   "dirs": {
+    "se": {
+     "dz": 0.0462,
+     "alturas_px": [
+      152.5,
+      118.3,
+      104.2,
+      110.3,
+      121.6,
+      127.3
+     ]
+    },
+    "ne": {
+     "dz": 0.0684,
+     "alturas_px": [
+      147.4,
+      129.5,
+      121.1,
+      130.2,
+      132.5,
+      139.5
+     ]
+    }
+   }
+  },
+  "golpeado": {
+   "quadros": 6,
+   "dirs": {
+    "se": {
+     "dz": 0.0347,
+     "alturas_px": [
+      145.6,
+      144.6,
+      149.0,
+      153.1,
+      151.1,
+      147.7
+     ]
+    },
+    "ne": {
+     "dz": 0.1431,
+     "alturas_px": [
+      148.4,
+      145.1,
+      147.8,
+      144.3,
+      144.4,
+      147.7
+     ]
+    }
+   }
+  },
+  "morte": {
+   "quadros": 20,
+   "dirs": {
+    "se": {
+     "dz": 0.1486,
+     "alturas_px": [
+      141.4,
+      143.1,
+      146.2,
+      148.0,
+      147.1,
+      144.7,
+      140.3,
+      133.4,
+      126.4,
+      116.1,
+      103.2,
+      89.0,
+      68.2,
+      61.7,
+      66.9,
+      71.5,
+      86.5,
+      94.4,
+      90.7,
+      92.3
+     ]
+    },
+    "ne": {
+     "dz": 0.2854,
+     "alturas_px": [
+      138.6,
+      143.4,
+      149.0,
+      154.0,
+      154.2,
+      152.6,
+      149.5,
+      143.1,
+      134.9,
+      126.2,
+      115.7,
+      102.0,
+      82.5,
+      80.6,
+      75.4,
+      70.8,
+      80.3,
+      92.7,
+      89.2,
+      88.0
+     ]
+    }
+   }
+  }
+ },
+ "pesos_limpos": {
+  "casaco_cinto": 14643,
+  "luvas": 0
+ },
+ "fator": 1.5934577173039108,
+ "alto_guarda_raw_px": 89.74194824695587,
+ "e2": {
+  "ataque1": {
+   "acao": "1H_Melee_Attack_Slice_Diagonal",
+   "T": [
+    0.0,
+    0.035,
+    0.07,
+    0.11,
+    0.15,
+    0.1875,
+    0.225,
+    0.2625
+   ],
+   "lunge_t": 0.15,
+   "t_pouso": 0.07,
+   "fonte": [
+    2.0,
+    5.0,
+    10.0,
+    10.5,
+    11.25,
+    13.0,
+    17.0,
+    22.0
+   ],
+   "idle_w": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.2,
+    0.45,
+    0.75
+   ],
+   "drop": [
+    0.0,
+    0.5,
+    1.0,
+    1.0,
+    1.1,
+    1.3,
+    0.8,
+    0.2
+   ],
+   "recolhe": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.5,
+    1.0
+   ],
+   "queda": 0.05,
+   "kh": 0.2,
+   "atraso": 0.3,
+   "inclina": [
+    0.0,
+    0.3,
+    1.0,
+    1.0,
+    0.6,
+    0.3,
+    0.1,
+    0.0
+   ],
+   "inclina_graus": 12.0,
+   "cabeca": [
+    0.0,
+    0.3,
+    1.0,
+    1.0,
+    0.6,
+    0.3,
+    0.1,
+    0.0
+   ],
+   "duas_maos": false,
+   "reverso": false
+  },
+  "ataque2": {
+   "acao": "1H_Melee_Attack_Slice_Horizontal",
+   "T": [
+    0.0,
+    0.035,
+    0.07,
+    0.11,
+    0.15,
+    0.1875,
+    0.225,
+    0.2625
+   ],
+   "lunge_t": 0.15,
+   "t_pouso": 0.07,
+   "fonte": [
+    11.0,
+    11.5,
+    6.75,
+    6.0,
+    5.0,
+    4.0,
+    4.0,
+    3.0
+   ],
+   "idle_w": [
+    0.3,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.2,
+    0.45,
+    0.75
+   ],
+   "drop": [
+    0.3,
+    0.6,
+    1.0,
+    1.1,
+    1.5,
+    1.5,
+    0.8,
+    0.2
+   ],
+   "recolhe": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.5,
+    1.0
+   ],
+   "queda": 0.05,
+   "kh": 0.2,
+   "atraso": 0.6,
+   "inclina": [
+    0.0,
+    0.3,
+    1.0,
+    1.0,
+    0.6,
+    0.3,
+    0.1,
+    0.0
+   ],
+   "inclina_graus": 10.0,
+   "cabeca": [
+    0.0,
+    0.3,
+    1.0,
+    1.0,
+    0.6,
+    0.3,
+    0.1,
+    0.0
+   ],
+   "duas_maos": false,
+   "reverso": true
+  },
+  "ataque3": {
+   "acao": "2H_Melee_Attack_Chop",
+   "T": [
+    0.0,
+    0.035,
+    0.07,
+    0.105,
+    0.14,
+    0.17333,
+    0.20667,
+    0.24,
+    0.28428571428571425,
+    0.32857142857142857,
+    0.37285714285714283,
+    0.41714285714285715,
+    0.4614285714285714,
+    0.5057142857142857
+   ],
+   "lunge_t": 0.24,
+   "t_pouso": 0.14,
+   "fonte": [
+    2.0,
+    6.0,
+    10.0,
+    15.0,
+    20.0,
+    20.75,
+    21.5,
+    23.0,
+    25.0,
+    27.5,
+    30.0,
+    33.0,
+    36.0,
+    39.0
+   ],
+   "idle_w": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.1,
+    0.3,
+    0.55,
+    0.8,
+    1.0
+   ],
+   "drop": [
+    0.0,
+    0.3,
+    0.4,
+    0.5,
+    1.0,
+    1.2,
+    1.3,
+    1.3,
+    1.2,
+    1.1,
+    1.1,
+    0.6,
+    0.25,
+    0.0
+   ],
+   "recolhe": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.4,
+    0.8,
+    1.0
+   ],
+   "queda": 0.07,
+   "kh": 0.2,
+   "atraso": 0.3,
+   "inclina": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "inclina_graus": 0.0,
+   "cabeca": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.6,
+    0.6,
+    0.6,
+    0.4,
+    0.2,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "duas_maos": true,
+   "reverso": false
+  },
+  "handslot_desvio_graus": {
+   "1H_Melee_Attack_Slice_Diagonal": 26.36,
+   "Hit_A": 0.0,
+   "2H_Melee_Attack_Chop": 51.33,
+   "Dodge_Forward": 0.0,
+   "1H_Melee_Attack_Slice_Horizontal": 23.78
+  },
+  "r_perna": 1.2258395824941322,
+  "roll_mao_R": -77.8,
+  "roll_mao_L": 78.7,
+  "pomo_dist": 0.068,
+  "pe_da_frente_no_idle": "L",
+  "cadeia_mao_esquerda": [
+   "L_Hand",
+   "L_Forearm",
+   "L_Upperarm",
+   "L_Clavicle",
+   "Spine02",
+   "Spine01",
+   "Waist",
+   "Hip",
+   "BoneRoot"
+  ],
+  "espada_encaixe_erro": 6.664001874625056e-08,
+  "diag": {
+   "idle": [
+    {
+     "k": 0,
+     "giro": -16.0,
+     "lamina_tela_px": 81.4,
+     "lamina_total_px": 101.4,
+     "ponta_tela_y": 18.3,
+     "cabeca_px": [
+      130.0,
+      104.5
+     ],
+     "giro_punho_graus": [
+      0.0,
+      90.0,
+      0.0
+     ],
+     "_dir": "se",
+     "sola_tela_y": 0.0
+    },
+    {
+     "k": 1,
+     "giro": -16.0,
+     "lamina_tela_px": 80.7,
+     "lamina_total_px": 101.4,
+     "ponta_tela_y": 19.1,
+     "cabeca_px": [
+      130.1,
+      104.5
+     ],
+     "giro_punho_graus": [
+      0.0,
+      88.3,
+      0.0
+     ],
+     "_dir": "se",
+     "sola_tela_y": 0.1
+    },
+    {
+     "k": 2,
+     "giro": -16.0,
+     "lamina_tela_px": 80.1,
+     "lamina_total_px": 101.4,
+     "ponta_tela_y": 19.9,
+     "cabeca_px": [
+      130.2,
+      104.4
+     ],
+     "giro_punho_graus": [
+      0.0,
+      88.3,
+      0.0
+     ],
+     "_dir": "se",
+     "sola_tela_y": 0.0
+    },
+    {
+     "k": 3,
+     "giro": -16.0,
+     "lamina_tela_px": 79.9,
+     "lamina_total_px": 101.4,
+     "ponta_tela_y": 19.9,
+     "cabeca_px": [
+      130.3,
+      104.3
+     ],
+     "giro_punho_graus": [
+      0.0,
+      88.9,
+      0.0
+     ],
+     "_dir": "se",
+     "sola_tela_y": 0.1
+    },
+    {
+     "k": 4,
+     "giro": -16.0,
+     "lamina_tela_px": 80.1,
+     "lamina_total_px": 101.4,
+     "ponta_tela_y": 19.8,
+     "cabeca_px": [
+      130.2,
+      104.2
+     ],
+     "giro_punho_graus": [
+      0.0,
+      88.8,
+      0.0
+     ],
+     "_dir": "se",
+     "sola_tela_y": 0.1
+    },
+    {
+     "k": 5,
+     "giro": -16.0,
+     "lamina_tela_px": 80.7,
+     "lamina_total_px": 101.4,
+     "ponta_tela_y": 19.2,
+     "cabeca_px": [
+      130.1,
+      104.2
+     ],
+     "giro_punho_graus": [
+      0.0,
+      89.0,
+      0.0
+     ],
+     "_dir": "se",
+     "sola_tela_y": 0.0
+    },
+    {
+     "k": 6,
+     "giro": -16.0,
+     "lamina_tela_px": 81.4,
+     "lamina_total_px": 101.4,
+     "ponta_tela_y": 18.5,
+     "cabeca_px": [
+      130.1,
+      104.2
+     ],
+     "giro_punho_graus": [
+      0.0,
+      89.5,
+      0.0
+     ],
+     "_dir": "se",
+     "sola_tela_y": 0.0
+    },
+    {
+     "k": 7,
+     "giro": -16.0,
+     "lamina_tela_px": 82.2,
+     "lamina_total_px": 101.4,
+     "ponta_tela_y": 17.7,
+     "cabeca_px": [
+      130.1,
+      104.2
+     ],
+     "giro_punho_graus": [
+      0.0,
+      90.1,
+      0.0
+     ],
+     "_dir": "se",
+     "sola_tela_y": 0.0
+    },
+    {
+     "k": 8,
+     "giro": -16.0,
+     "lamina_tela_px": 82.7,
+     "lamina_total_px": 101.4,
+     "ponta_tela_y": 17.1,
+     "cabeca_px": [
+      130.2,
+      104.2
+     ],
+     "giro_punho_graus": [
+      0.0,
+      90.7,
+      0.0
+     ],
+     "_dir": "se",
+     "sola_tela_y": 0.1
+    },
+    {
+     "k": 9,
+     "giro": -16.0,
+     "lamina_tela_px": 82.9,
+     "lamina_total_px": 101.4,
+     "ponta_tela_y": 16.8,
+     "cabeca_px": [
+      130.3,
+      104.3
+     ],
+     "giro_punho_graus": [
+      0.0,
+      91.2,
+      0.0
+     ],
+     "_dir": "se",
+     "sola_tela_y": 0.1
+    },
+    {
+     "k": 10,
+     "giro": -16.0,
+     "lamina_tela_px": 82.7,
+     "lamina_total_px": 101.4,
+     "ponta_tela_y": 17.2,
+     "cabeca_px": [
+      130.2,
+      104.4
+     ],
+     "giro_punho_graus": [
+      0.0,
+      90.2,
+      0.0
+     ],
+     "_dir": "se",
+     "sola_tela_y": 0.0
+    },
+    {
+     "k": 11,
+     "giro": -16.0,
+     "lamina_tela_px": 82.2,
+     "lamina_total_px": 101.4,
+     "ponta_tela_y": 17.6,
+     "cabeca_px": [
+      130.1,
+      104.5
+     ],
+     "giro_punho_graus": [
+      0.0,
+      89.5,
+      0.0
+     ],
+     "_dir": "se",
+     "sola_tela_y": 0.1
+    },
+    {
+     "k": 0,
+     "giro": -8.0,
+     "lamina_tela_px": 99.8,
+     "lamina_total_px": 101.4,
+     "ponta_tela_y": 34.2,
+     "cabeca_px": [
+      131.8,
+      93.0
+     ],
+     "giro_punho_graus": [
+      0.0,
+      90.0,
+      0.0
+     ],
+     "_dir": "ne",
+     "sola_tela_y": 0.0
+    },
+    {
+     "k": 1,
+     "giro": -8.0,
+     "lamina_tela_px": 99.7,
+     "lamina_total_px": 101.4,
+     "ponta_tela_y": 34.8,
+     "cabeca_px": [
+      131.7,
+      93.0
+     ],
+     "giro_punho_graus": [
+      0.0,
+      88.3,
+      0.0
+     ],
+     "_dir": "ne",
+     "sola_tela_y": 0.0
+    },
+    {
+     "k": 2,
+     "giro": -8.0,
+     "lamina_tela_px": 99.5,
+     "lamina_total_px": 101.4,
+     "ponta_tela_y": 35.8,
+     "cabeca_px": [
+      131.8,
+      92.9
+     ],
+     "giro_punho_graus": [
+      0.0,
+      88.3,
+      0.0
+     ],
+     "_dir": "ne",
+     "sola_tela_y": 0.0
+    },
+    {
+     "k": 3,
+     "giro": -8.0,
+     "lamina_tela_px": 99.5,
+     "lamina_total_px": 101.4,
+     "ponta_tela_y": 36.3,
+     "cabeca_px": [
+      131.5,
+      92.8
+     ],
+     "giro_punho_graus": [
+      0.0,
+      88.9,
+      0.0
+     ],
+     "_dir": "ne",
+     "sola_tela_y": 0.0
+    },
+    {
+     "k": 4,
+     "giro": -8.0,
+     "lamina_tela_px": 99.5,
+     "lamina_total_px": 101.4,
+     "ponta_tela_y": 35.9,
+     "cabeca_px": [
+      131.4,
+      92.8
+     ],
+     "giro_punho_graus": [
+      0.0,
+      88.8,
+      0.0
+     ],
+     "_dir": "ne",
+     "sola_tela_y": 0.0
+    },
+    {
+     "k": 5,
+     "giro": -8.0,
+     "lamina_tela_px": 99.7,
+     "lamina_total_px": 101.4,
+     "ponta_tela_y": 35.1,
+     "cabeca_px": [
+      131.5,
+      92.9
+     ],
+     "giro_punho_graus": [
+      0.0,
+      89.0,
+      0.0
+     ],
+     "_dir": "ne",
+     "sola_tela_y": 0.0
+    },
+    {
+     "k": 6,
+     "giro": -8.0,
+     "lamina_tela_px": 99.8,
+     "lamina_total_px": 101.4,
+     "ponta_tela_y": 34.1,
+     "cabeca_px": [
+      131.4,
+      92.9
+     ],
+     "giro_punho_graus": [
+      0.0,
+      89.5,
+      0.0
+     ],
+     "_dir": "ne",
+     "sola_tela_y": 0.0
+    },
+    {
+     "k": 7,
+     "giro": -8.0,
+     "lamina_tela_px": 100.0,
+     "lamina_total_px": 101.4,
+     "ponta_tela_y": 33.2,
+     "cabeca_px": [
+      131.5,
+      92.9
+     ],
+     "giro_punho_graus": [
+      0.0,
+      90.1,
+      0.0
+     ],
+     "_dir": "ne",
+     "sola_tela_y": 0.0
+    },
+    {
+     "k": 8,
+     "giro": -8.0,
+     "lamina_tela_px": 100.1,
+     "lamina_total_px": 101.4,
+     "ponta_tela_y": 32.6,
+     "cabeca_px": [
+      131.4,
+      92.8
+     ],
+     "giro_punho_graus": [
+      0.0,
+      90.7,
+      0.0
+     ],
+     "_dir": "ne",
+     "sola_tela_y": 0.0
+    },
+    {
+     "k": 9,
+     "giro": -8.0,
+     "lamina_tela_px": 100.1,
+     "lamina_total_px": 101.4,
+     "ponta_tela_y": 32.5,
+     "cabeca_px": [
+      131.5,
+      92.8
+     ],
+     "giro_punho_graus": [
+      0.0,
+      91.2,
+      0.0
+     ],
+     "_dir": "ne",
+     "sola_tela_y": 0.0
+    },
+    {
+     "k": 10,
+     "giro": -8.0,
+     "lamina_tela_px": 100.1,
+     "lamina_total_px": 101.4,
+     "ponta_tela_y": 32.5,
+     "cabeca_px": [
+      131.8,
+      92.9
+     ],
+     "giro_punho_graus": [
+      0.0,
+      90.2,
+      0.0
+     ],
+     "_dir": "ne",
+     "sola_tela_y": 0.0
+    },
+    {
+     "k": 11,
+     "giro": -8.0,
+     "lamina_tela_px": 100.0,
+     "lamina_total_px": 101.4,
+     "ponta_tela_y": 32.9,
+     "cabeca_px": [
+      131.7,
+      93.0
+     ],
+     "giro_punho_graus": [
+      0.0,
+      89.5,
+      0.0
+     ],
+     "_dir": "ne",
+     "sola_tela_y": 0.0
+    }
+   ],
+   "corrida": [
+    {
+     "k": 0,
+     "giro": 0.0,
+     "lamina_tela_px": 106.3,
+     "lamina_total_px": 106.4,
+     "ponta_tela_y": 13.4,
+     "cabeca_px": [
+      137.8,
+      108.5
+     ],
+     "giro_punho_graus": [
+      0.0,
+      162.4,
+      0.0
+     ],
+     "_dir": "se",
+     "sola_tela_y": 2.0
+    },
+    {
+     "k": 1,
+     "giro": 0.0,
+     "lamina_tela_px": 106.0,
+     "lamina_total_px": 106.4,
+     "ponta_tela_y": 46.6,
+     "cabeca_px": [
+      130.8,
+      102.4
+     ],
+     "giro_punho_graus": [
+      0.0,
+      97.2,
+      0.0
+     ],
+     "_dir": "se",
+     "sola_tela_y": 11.6
+    },
+    {
+     "k": 2,
+     "giro": 0.0,
+     "lamina_tela_px": 105.5,
+     "lamina_total_px": 106.4,
+     "ponta_tela_y": 29.1,
+     "cabeca_px": [
+      132.2,
+      101.6
+     ],
+     "giro_punho_graus": [
+      0.0,
+      130.5,
+      0.0
+     ],
+     "_dir": "se",
+     "sola_tela_y": 0.2
+    },
+    {
+     "k": 3,
+     "giro": 0.0,
+     "lamina_tela_px": 105.5,
+     "lamina_total_px": 106.4,
+     "ponta_tela_y": 29.3,
+     "cabeca_px": [
+      128.6,
+      105.8
+     ],
+     "giro_punho_graus": [
+      0.0,
+      143.4,
+      0.0
+     ],
+     "_dir": "se",
+     "sola_tela_y": 10.7
+    },
+    {
+     "k": 4,
+     "giro": 0.0,
+     "lamina_tela_px": 106.0,
+     "lamina_total_px": 106.4,
+     "ponta_tela_y": 41.3,
+     "cabeca_px": [
+      129.5,
+      98.0
+     ],
+     "giro_punho_graus": [
+      0.0,
+      146.2,
+      0.0
+     ],
+     "_dir": "se",
+     "sola_tela_y": 3.3
+    },
+    {
+     "k": 5,
+     "giro": 0.0,
+     "lamina_tela_px": 106.3,
+     "lamina_total_px": 106.4,
+     "ponta_tela_y": 10.5,
+     "cabeca_px": [
+      132.2,
+      104.7
+     ],
+     "giro_punho_graus": [
+      0.0,
+      149.1,
+      0.0
+     ],
+     "_dir": "se",
+     "sola_tela_y": 0.0
+    },
+    {
+     "k": 6,
+     "giro": 0.0,
+     "lamina_tela_px": 106.3,
+     "lamina_total_px": 106.4,
+     "ponta_tela_y": 54.2,
+     "cabeca_px": [
+      131.2,
+      101.7
+     ],
+     "giro_punho_graus": [
+      0.0,
+      77.0,
+      0.0
+     ],
+     "_dir": "se",
+     "sola_tela_y": 11.9
+    },
+    {
+     "k": 7,
+     "giro": 0.0,
+     "lamina_tela_px": 106.2,
+     "lamina_total_px": 106.4,
+     "ponta_tela_y": 35.5,
+     "cabeca_px": [
+      133.2,
+      100.8
+     ],
+     "giro_punho_graus": [
+      0.0,
+      128.6,
+      0.0
+     ],
+     "_dir": "se",
+     "sola_tela_y": 0.0
+    },
+    {
+     "k": 8,
+     "giro": 0.0,
+     "lamina_tela_px": 106.2,
+     "lamina_total_px": 106.4,
+     "ponta_tela_y": 26.0,
+     "cabeca_px": [
+      131.5,
+      106.5
+     ],
+     "giro_punho_graus": [
+      0.0,
+      153.5,
+      0.0
+     ],
+     "_dir": "se",
+     "sola_tela_y": 8.1
+    },
+    {
+     "k": 9,
+     "giro": 0.0,
+     "lamina_tela_px": 106.3,
+     "lamina_total_px": 106.4,
+     "ponta_tela_y": 41.0,
+     "cabeca_px": [
+      132.7,
+      99.6
+     ],
+     "giro_punho_graus": [
+      0.0,
+      150.1,
+      0.0
+     ],
+     "_dir": "se",
+     "sola_tela_y": 2.7
+    },
+    {
+     "k": 0,
+     "giro": 0.0,
+     "lamina_tela_px": 93.3,
+     "lamina_total_px": 106.4,
+     "ponta_tela_y": 18.6,
+     "cabeca_px": [
+      139.0,
+      86.1
+     ],
+     "giro_punho_graus": [
+      0.0,
+      162.4,
+      0.0
+     ],
+     "_dir": "ne",
+     "sola_tela_y": 13.7
+    },
+    {
+     "k": 1,
+     "giro": 0.0,
+     "lamina_tela_px": 93.3,
+     "lamina_total_px": 106.4,
+     "ponta_tela_y": 54.5,
+     "cabeca_px": [
+      132.2,
+      86.9
+     ],
+     "giro_punho_graus": [
+      0.0,
+      97.2,
+      0.0
+     ],
+     "_dir": "ne",
+     "sola_tela_y": 0.0
+    },
+    {
+     "k": 2,
+     "giro": 0.0,
+     "lamina_tela_px": 93.4,
+     "lamina_total_px": 106.4,
+     "ponta_tela_y": 38.2,
+     "cabeca_px": [
+      135.1,
+      84.0
+     ],
+     "giro_punho_graus": [
+      0.0,
+      130.5,
+      0.0
+     ],
+     "_dir": "ne",
+     "sola_tela_y": 14.1
+    },
+    {
+     "k": 3,
+     "giro": 0.0,
+     "lamina_tela_px": 93.4,
+     "lamina_total_px": 106.4,
+     "ponta_tela_y": 3.4,
+     "cabeca_px": [
+      134.8,
+      90.1
+     ],
+     "giro_punho_graus": [
+      0.0,
+      143.4,
+      0.0
+     ],
+     "_dir": "ne",
+     "sola_tela_y": 7.7
+    },
+    {
+     "k": 4,
+     "giro": 0.0,
+     "lamina_tela_px": 93.3,
+     "lamina_total_px": 106.4,
+     "ponta_tela_y": 13.0,
+     "cabeca_px": [
+      129.3,
+      84.6
+     ],
+     "giro_punho_graus": [
+      0.0,
+      146.2,
+      0.0
+     ],
+     "_dir": "ne",
+     "sola_tela_y": 2.4
+    },
+    {
+     "k": 5,
+     "giro": 0.0,
+     "lamina_tela_px": 93.3,
+     "lamina_total_px": 106.4,
+     "ponta_tela_y": 18.5,
+     "cabeca_px": [
+      133.9,
+      87.6
+     ],
+     "giro_punho_graus": [
+      0.0,
+      149.1,
+      0.0
+     ],
+     "_dir": "ne",
+     "sola_tela_y": 14.8
+    },
+    {
+     "k": 6,
+     "giro": 0.0,
+     "lamina_tela_px": 93.3,
+     "lamina_total_px": 106.4,
+     "ponta_tela_y": 58.8,
+     "cabeca_px": [
+      131.9,
+      86.1
+     ],
+     "giro_punho_graus": [
+      0.0,
+      77.0,
+      0.0
+     ],
+     "_dir": "ne",
+     "sola_tela_y": 1.0
+    },
+    {
+     "k": 7,
+     "giro": 0.0,
+     "lamina_tela_px": 93.4,
+     "lamina_total_px": 106.4,
+     "ponta_tela_y": 40.3,
+     "cabeca_px": [
+      135.1,
+      82.7
+     ],
+     "giro_punho_graus": [
+      0.0,
+      128.6,
+      0.0
+     ],
+     "_dir": "ne",
+     "sola_tela_y": 14.2
+    },
+    {
+     "k": 8,
+     "giro": 0.0,
+     "lamina_tela_px": 93.4,
+     "lamina_total_px": 106.4,
+     "ponta_tela_y": 2.9,
+     "cabeca_px": [
+      136.4,
+      88.5
+     ],
+     "giro_punho_graus": [
+      0.0,
+      153.5,
+      0.0
+     ],
+     "_dir": "ne",
+     "sola_tela_y": 10.0
+    },
+    {
+     "k": 9,
+     "giro": 0.0,
+     "lamina_tela_px": 93.3,
+     "lamina_total_px": 106.4,
+     "ponta_tela_y": 13.4,
+     "cabeca_px": [
+      132.1,
+      83.2
+     ],
+     "giro_punho_graus": [
+      0.0,
+      150.1,
+      0.0
+     ],
+     "_dir": "ne",
+     "sola_tela_y": 4.3
+    }
+   ],
+   "ataque1": [
+    {
+     "k": 0,
+     "giro": 30.0,
+     "lamina_tela_px": 99.4,
+     "lamina_total_px": 99.5,
+     "ponta_tela_y": 129.6,
+     "cabeca_px": [
+      127.9,
+      101.1
+     ],
+     "fonte_f": 2.0,
+     "t": 0.0,
+     "idle_w": 0.0,
+     "bola_L_mundo_jogo": [
+      0.144,
+      0.1584,
+      0.0792
+     ],
+     "bola_R_mundo_jogo": [
+      -0.1589,
+      -0.1911,
+      0.1381
+     ],
+     "erro_ik": {
+      "L": 0.0,
+      "R": 0.0
+     },
+     "calcanhar_graus": {
+      "L": 0.0,
+      "R": 0.0
+     },
+     "erro_mao_esquerda": null,
+     "giro_cabeca_graus": 0.0,
+     "_dir": "se",
+     "sola_tela_y": 0.0
+    },
+    {
+     "k": 1,
+     "giro": 30.0,
+     "lamina_tela_px": 87.1,
+     "lamina_total_px": 99.5,
+     "ponta_tela_y": 154.6,
+     "cabeca_px": [
+      125.0,
+      105.0
+     ],
+     "fonte_f": 5.0,
+     "t": 0.035,
+     "idle_w": 0.0,
+     "bola_L_mundo_jogo": [
+      0.2129,
+      0.1186,
+      0.1092
+     ],
+     "bola_R_mundo_jogo": [
+      -0.1589,
+      -0.1911,
+      0.1381
+     ],
+     "erro_ik": {
+      "L": 0.0,
+      "R": 0.0
+     },
+     "calcanhar_graus": {
+      "L": 0.0,
+      "R": 0.0
+     },
+     "erro_mao_esquerda": null,
+     "giro_cabeca_graus": 11.9,
+     "_dir": "se",
+     "sola_tela_y": 2.1
+    },
+    {
+     "k": 2,
+     "giro": 30.0,
+     "lamina_tela_px": 95.3,
+     "lamina_total_px": 99.5,
+     "ponta_tela_y": 17.1,
+     "cabeca_px": [
+      138.5,
+      115.6
+     ],
+     "fonte_f": 10.0,
+     "t": 0.07,
+     "idle_w": 0.0,
+     "bola_L_mundo_jogo": [
+      0.2818,
+      0.0788,
+      0.0792
+     ],
+     "bola_R_mundo_jogo": [
+      -0.1589,
+      -0.1911,
+      0.1381
+     ],
+     "erro_ik": {
+      "L": 0.0,
+      "R": 0.0
+     },
+     "calcanhar_graus": {
+      "L": 0.0,
+      "R": 0.0
+     },
+     "erro_mao_esquerda": null,
+     "giro_cabeca_graus": 32.6,
+     "_dir": "se",
+     "sola_tela_y": 4.2
+    },
+    {
+     "k": 3,
+     "giro": 30.0,
+     "lamina_tela_px": 87.6,
+     "lamina_total_px": 99.5,
+     "ponta_tela_y": -9.5,
+     "cabeca_px": [
+      140.5,
+      116.5
+     ],
+     "fonte_f": 10.5,
+     "t": 0.11,
+     "idle_w": 0.0,
+     "bola_L_mundo_jogo": [
+      0.2818,
+      0.0788,
+      0.0792
+     ],
+     "bola_R_mundo_jogo": [
+      -0.1589,
+      -0.1911,
+      0.1381
+     ],
+     "erro_ik": {
+      "L": 0.0,
+      "R": 0.0
+     },
+     "calcanhar_graus": {
+      "L": 0.0,
+      "R": 0.0
+     },
+     "erro_mao_esquerda": null,
+     "giro_cabeca_graus": 32.2,
+     "_dir": "se",
+     "sola_tela_y": 6.6
+    },
+    {
+     "k": 4,
+     "giro": 30.0,
+     "lamina_tela_px": 83.3,
+     "lamina_total_px": 99.5,
+     "ponta_tela_y": -9.2,
+     "cabeca_px": [
+      140.1,
+      115.0
+     ],
+     "fonte_f": 11.25,
+     "t": 0.15,
+     "idle_w": 0.0,
+     "bola_L_mundo_jogo": [
+      0.2818,
+      0.0788,
+      0.0792
+     ],
+     "bola_R_mundo_jogo": [
+      -0.1589,
+      -0.1911,
+      0.1381
+     ],
+     "erro_ik": {
+      "L": 0.0,
+      "R": 0.0
+     },
+     "calcanhar_graus": {
+      "L": 0.0,
+      "R": 0.0
+     },
+     "erro_mao_esquerda": null,
+     "giro_cabeca_graus": 20.6,
+     "_dir": "se",
+     "sola_tela_y": 9.1
+    },
+    {
+     "k": 5,
+     "giro": 30.0,
+     "lamina_tela_px": 85.8,
+     "lamina_total_px": 99.5,
+     "ponta_tela_y": -13.6,
+     "cabeca_px": [
+      137.1,
+      112.1
+     ],
+     "fonte_f": 13.0,
+     "t": 0.1875,
+     "idle_w": 0.2,
+     "bola_L_mundo_jogo": [
+      0.2818,
+      0.0788,
+      0.0792
+     ],
+     "bola_R_mundo_jogo": [
+      -0.1589,
+      -0.1911,
+      0.1381
+     ],
+     "erro_ik": {
+      "L": 0.0,
+      "R": 0.0
+     },
+     "calcanhar_graus": {
+      "L": 0.0,
+      "R": 0.0
+     },
+     "erro_mao_esquerda": null,
+     "giro_cabeca_graus": 9.9,
+     "_dir": "se",
+     "sola_tela_y": 9.1
+    },
+    {
+     "k": 6,
+     "giro": 30.0,
+     "lamina_tela_px": 86.9,
+     "lamina_total_px": 99.5,
+     "ponta_tela_y": -4.7,
+     "cabeca_px": [
+      132.3,
+      105.7
+     ],
+     "fonte_f": 17.0,
+     "t": 0.225,
+     "idle_w": 0.45,
+     "bola_L_mundo_jogo": [
+      0.2818,
+      0.0788,
+      0.0792
+     ],
+     "bola_R_mundo_jogo": [
+      -0.09,
+      -0.2309,
+      0.1681
+     ],
+     "erro_ik": {
+      "L": 0.0,
+      "R": 0.0
+     },
+     "calcanhar_graus": {
+      "L": 0.0,
+      "R": 0.0
+     },
+     "erro_mao_esquerda": null,
+     "giro_cabeca_graus": 3.1,
+     "_dir": "se",
+     "sola_tela_y": 8.7
+    },
+    {
+     "k": 7,
+     "giro": 30.0,
+     "lamina_tela_px": 79.8,
+     "lamina_total_px": 99.5,
+     "ponta_tela_y": 7.1,
+     "cabeca_px": [
+      130.1,
+      102.8
+     ],
+     "fonte_f": 22.0,
+     "t": 0.2625,
+     "idle_w": 0.75,
+     "bola_L_mundo_jogo": [
+      0.2818,
+      0.0788,
+      0.0792
+     ],
+     "bola_R_mundo_jogo": [
+      -0.0211,
+      -0.2706,
+      0.1381
+     ],
+     "erro_ik": {
+      "L": 0.0,
+      "R": 0.0
+     },
+     "calcanhar_graus": {
+      "L": 0.0,
+      "R": 0.0
+     },
+     "erro_mao_esquerda": null,
+     "giro_cabeca_graus": 0.0,
+     "_dir": "se",
+     "sola_tela_y": 0.0
+    },
+    {
+     "k": 0,
+     "giro": -15.0,
+     "lamina_tela_px": 93.9,
+     "lamina_total_px": 99.5,
+     "ponta_tela_y": 174.1,
+     "cabeca_px": [
+      126.8,
+      82.5
+     ],
+     "fonte_f": 2.0,
+     "t": 0.0,
+     "idle_w": 0.0,
+     "bola_L_mundo_jogo": [
+      0.144,
+      0.1584,
+      0.0792
+     ],
+     "bola_R_mundo_jogo": [
+      -0.1589,
+      -0.1911,
+      0.1381
+     ],
+     "erro_ik": {
+      "L": 0.0,
+      "R": 0.0
+     },
+     "calcanhar_graus": {
+      "L": 0.0,
+      "R": 0.0
+     },
+     "erro_mao_esquerda": null,
+     "giro_cabeca_graus": 0.0,
+     "_dir": "ne",
+     "sola_tela_y": 10.8
+    },
+    {
+     "k": 1,
+     "giro": -15.0,
+     "lamina_tela_px": 96.6,
+     "lamina_total_px": 99.5,
+     "ponta_tela_y": 170.3,
+     "cabeca_px": [
+      124.5,
+      87.2
+     ],
+     "fonte_f": 5.0,
+     "t": 0.035,
+     "idle_w": 0.0,
+     "bola_L_mundo_jogo": [
+      0.2209,
+      0.1789,
+      0.1092
+     ],
+     "bola_R_mundo_jogo": [
+      -0.1589,
+      -0.1911,
+      0.1381
+     ],
+     "erro_ik": {
+      "L": 0.0,
+      "R": 0.0
+     },
+     "calcanhar_graus": {
+      "L": 0.0,
+      "R": 0.0
+     },
+     "erro_mao_esquerda": null,
+     "giro_cabeca_graus": 8.4,
+     "_dir": "ne",
+     "sola_tela_y": 8.7
+    },
+    {
+     "k": 2,
+     "giro": -15.0,
+     "lamina_tela_px": 93.4,
+     "lamina_total_px": 99.5,
+     "ponta_tela_y": 69.8,
+     "cabeca_px": [
+      139.8,
+      90.2
+     ],
+     "fonte_f": 10.0,
+     "t": 0.07,
+     "idle_w": 0.0,
+     "bola_L_mundo_jogo": [
+      0.2977,
+      0.1995,
+      0.0792
+     ],
+     "bola_R_mundo_jogo": [
+      -0.1589,
+      -0.1911,
+      0.1381
+     ],
+     "erro_ik": {
+      "L": 0.0,
+      "R": 0.0
+     },
+     "calcanhar_graus": {
+      "L": 0.0,
+      "R": 0.0
+     },
+     "erro_mao_esquerda": null,
+     "giro_cabeca_graus": 24.4,
+     "_dir": "ne",
+     "sola_tela_y": 6.6
+    },
+    {
+     "k": 3,
+     "giro": -15.0,
+     "lamina_tela_px": 98.5,
+     "lamina_total_px": 99.5,
+     "ponta_tela_y": 33.6,
+     "cabeca_px": [
+      142.5,
+      91.0
+     ],
+     "fonte_f": 10.5,
+     "t": 0.11,
+     "idle_w": 0.0,
+     "bola_L_mundo_jogo": [
+      0.2977,
+      0.1995,
+      0.0792
+     ],
+     "bola_R_mundo_jogo": [
+      -0.1589,
+      -0.1911,
+      0.1381
+     ],
+     "erro_ik": {
+      "L": 0.0,
+      "R": 0.0
+     },
+     "calcanhar_graus": {
+      "L": 0.0,
+      "R": 0.0
+     },
+     "erro_mao_esquerda": null,
+     "giro_cabeca_graus": 25.6,
+     "_dir": "ne",
+     "sola_tela_y": 4.2
+    },
+    {
+     "k": 4,
+     "giro": -15.0,
+     "lamina_tela_px": 92.2,
+     "lamina_total_px": 99.5,
+     "ponta_tela_y": 20.3,
+     "cabeca_px": [
+      141.7,
+      91.8
+     ],
+     "fonte_f": 11.25,
+     "t": 0.15,
+     "idle_w": 0.0,
+     "bola_L_mundo_jogo": [
+      0.2977,
+      0.1995,
+      0.0792
+     ],
+     "bola_R_mundo_jogo": [
+      -0.1589,
+      -0.1911,
+      0.1381
+     ],
+     "erro_ik": {
+      "L": 0.0,
+      "R": 0.0
+     },
+     "calcanhar_graus": {
+      "L": 0.0,
+      "R": -4.0
+     },
+     "erro_mao_esquerda": null,
+     "giro_cabeca_graus": 17.7,
+     "_dir": "ne",
+     "sola_tela_y": 1.4
+    },
+    {
+     "k": 5,
+     "giro": -15.0,
+     "lamina_tela_px": 96.8,
+     "lamina_total_px": 99.5,
+     "ponta_tela_y": 16.0,
+     "cabeca_px": [
+      137.8,
+      90.8
+     ],
+     "fonte_f": 13.0,
+     "t": 0.1875,
+     "idle_w": 0.2,
+     "bola_L_mundo_jogo": [
+      0.2977,
+      0.1995,
+      0.0792
+     ],
+     "bola_R_mundo_jogo": [
+      -0.1589,
+      -0.1911,
+      0.1381
+     ],
+     "erro_ik": {
+      "L": 0.0,
+      "R": 0.0
+     },
+     "calcanhar_graus": {
+      "L": 0.0,
+      "R": -18.0
+     },
+     "erro_mao_esquerda": null,
+     "giro_cabeca_graus": 8.6,
+     "_dir": "ne",
+     "sola_tela_y": 0.0
+    },
+    {
+     "k": 6,
+     "giro": -15.0,
+     "lamina_tela_px": 99.4,
+     "lamina_total_px": 99.5,
+     "ponta_tela_y": 33.4,
+     "cabeca_px": [
+      132.1,
+      86.5
+     ],
+     "fonte_f": 17.0,
+     "t": 0.225,
+     "idle_w": 0.45,
+     "bola_L_mundo_jogo": [
+      0.2977,
+      0.1995,
+      0.0792
+     ],
+     "bola_R_mundo_jogo": [
+      -0.082,
+      -0.1705,
+      0.1681
+     ],
+     "erro_ik": {
+      "L": 0.0,
+      "R": 0.0
+     },
+     "calcanhar_graus": {
+      "L": 0.0,
+      "R": 0.0
+     },
+     "erro_mao_esquerda": null,
+     "giro_cabeca_graus": 2.8,
+     "_dir": "ne",
+     "sola_tela_y": 10.5
+    },
+    {
+     "k": 7,
+     "giro": -15.0,
+     "lamina_tela_px": 99.0,
+     "lamina_total_px": 99.5,
+     "ponta_tela_y": 49.0,
+     "cabeca_px": [
+      129.8,
+      83.9
+     ],
+     "fonte_f": 22.0,
+     "t": 0.2625,
+     "idle_w": 0.75,
+     "bola_L_mundo_jogo": [
+      0.2977,
+      0.1995,
+      0.0792
+     ],
+     "bola_R_mundo_jogo": [
+      -0.0052,
+      -0.1499,
+      0.1381
+     ],
+     "erro_ik": {
+      "L": 0.0,
+      "R": 0.0
+     },
+     "calcanhar_graus": {
+      "L": 0.0,
+      "R": 0.0
+     },
+     "erro_mao_esquerda": null,
+     "giro_cabeca_graus": 0.0,
+     "_dir": "ne",
+     "sola_tela_y": 10.8
+    }
+   ],
+   "ataque2": [
+    {
+     "k": 0,
+     "giro": 30.0,
+     "lamina_tela_px": 58.7,
+     "lamina_total_px": 99.5,
+     "ponta_tela_y": 15.5,
+     "cabeca_px": [
+      131.9,
+      105.5
+     ],
+     "fonte_f": 11.0,
+     "t": 0.0,
+     "idle_w": 0.3,
+     "bola_L_mundo_jogo": [
+      0.144,
+      0.1584,
+      0.0792
+     ],
+     "bola_R_mundo_jogo": [
+      -0.1589,
+      -0.1911,
+      0.1381
+     ],
+     "erro_ik": {
+      "L": 0.0,
+      "R": 0.0
+     },
+     "calcanhar_graus": {
+      "L": 0.0,
+      "R": 0.0
+     },
+     "erro_mao_esquerda": null,
+     "giro_cabeca_graus": 0.0,
+     "_dir": "se",
+     "sola_tela_y": 0.0
+    },
+    {
+     "k": 1,
+     "giro": 30.0,
+     "lamina_tela_px": 51.7,
+     "lamina_total_px": 99.5,
+     "ponta_tela_y": 23.6,
+     "cabeca_px": [
+      131.2,
+      108.8
+     ],
+     "fonte_f": 11.5,
+     "t": 0.035,
+     "idle_w": 0.0,
+     "bola_L_mundo_jogo": [
+      0.2129,
+      0.1186,
+      0.1092
+     ],
+     "bola_R_mundo_jogo": [
+      -0.1589,
+      -0.1911,
+      0.1381
+     ],
+     "erro_ik": {
+      "L": 0.0,
+      "R": 0.0
+     },
+     "calcanhar_graus": {
+      "L": 0.0,
+      "R": 0.0
+     },
+     "erro_mao_esquerda": null,
+     "giro_cabeca_graus": 10.9,
+     "_dir": "se",
+     "sola_tela_y": 2.1
+    },
+    {
+     "k": 2,
+     "giro": 30.0,
+     "lamina_tela_px": 98.1,
+     "lamina_total_px": 99.5,
+     "ponta_tela_y": 31.1,
+     "cabeca_px": [
+      130.6,
+      111.9
+     ],
+     "fonte_f": 6.75,
+     "t": 0.07,
+     "idle_w": 0.0,
+     "bola_L_mundo_jogo": [
+      0.2818,
+      0.0788,
+      0.0792
+     ],
+     "bola_R_mundo_jogo": [
+      -0.1589,
+      -0.1911,
+      0.1381
+     ],
+     "erro_ik": {
+      "L": 0.0,
+      "R": 0.0
+     },
+     "calcanhar_graus": {
+      "L": 0.0,
+      "R": 0.0
+     },
+     "erro_mao_esquerda": null,
+     "giro_cabeca_graus": 34.5,
+     "_dir": "se",
+     "sola_tela_y": 4.2
+    },
+    {
+     "k": 3,
+     "giro": 30.0,
+     "lamina_tela_px": 89.7,
+     "lamina_total_px": 99.5,
+     "ponta_tela_y": 63.0,
+     "cabeca_px": [
+      126.7,
+      109.6
+     ],
+     "fonte_f": 6.0,
+     "t": 0.11,
+     "idle_w": 0.0,
+     "bola_L_mundo_jogo": [
+      0.2818,
+      0.0788,
+      0.0792
+     ],
+     "bola_R_mundo_jogo": [
+      -0.1589,
+      -0.1911,
+      0.1381
+     ],
+     "erro_ik": {
+      "L": 0.0,
+      "R": 0.0
+     },
+     "calcanhar_graus": {
+      "L": 0.0,
+      "R": 0.0
+     },
+     "erro_mao_esquerda": null,
+     "giro_cabeca_graus": 37.5,
+     "_dir": "se",
+     "sola_tela_y": 6.6
+    },
+    {
+     "k": 4,
+     "giro": 30.0,
+     "lamina_tela_px": 59.1,
+     "lamina_total_px": 99.5,
+     "ponta_tela_y": 101.8,
+     "cabeca_px": [
+      125.6,
+      108.8
+     ],
+     "fonte_f": 5.0,
+     "t": 0.15,
+     "idle_w": 0.0,
+     "bola_L_mundo_jogo": [
+      0.2818,
+      0.0788,
+      0.0792
+     ],
+     "bola_R_mundo_jogo": [
+      -0.1589,
+      -0.1911,
+      0.1381
+     ],
+     "erro_ik": {
+      "L": 0.0,
+      "R": 0.0
+     },
+     "calcanhar_graus": {
+      "L": 0.0,
+      "R": 0.0
+     },
+     "erro_mao_esquerda": null,
+     "giro_cabeca_graus": 25.1,
+     "_dir": "se",
+     "sola_tela_y": 9.1
+    },
+    {
+     "k": 5,
+     "giro": 30.0,
+     "lamina_tela_px": 88.6,
+     "lamina_total_px": 99.5,
+     "ponta_tela_y": 100.8,
+     "cabeca_px": [
+      126.6,
+      106.9
+     ],
+     "fonte_f": 4.0,
+     "t": 0.1875,
+     "idle_w": 0.2,
+     "bola_L_mundo_jogo": [
+      0.2818,
+      0.0788,
+      0.0792
+     ],
+     "bola_R_mundo_jogo": [
+      -0.1589,
+      -0.1911,
+      0.1381
+     ],
+     "erro_ik": {
+      "L": 0.0,
+      "R": 0.0
+     },
+     "calcanhar_graus": {
+      "L": 0.0,
+      "R": 0.0
+     },
+     "erro_mao_esquerda": null,
+     "giro_cabeca_graus": 11.6,
+     "_dir": "se",
+     "sola_tela_y": 9.1
+    },
+    {
+     "k": 6,
+     "giro": 30.0,
+     "lamina_tela_px": 99.3,
+     "lamina_total_px": 99.5,
+     "ponta_tela_y": 77.4,
+     "cabeca_px": [
+      127.7,
+      102.7
+     ],
+     "fonte_f": 4.0,
+     "t": 0.225,
+     "idle_w": 0.45,
+     "bola_L_mundo_jogo": [
+      0.2818,
+      0.0788,
+      0.0792
+     ],
+     "bola_R_mundo_jogo": [
+      -0.09,
+      -0.2309,
+      0.1681
+     ],
+     "erro_ik": {
+      "L": 0.0,
+      "R": 0.0
+     },
+     "calcanhar_graus": {
+      "L": 0.0,
+      "R": 0.0
+     },
+     "erro_mao_esquerda": null,
+     "giro_cabeca_graus": 3.4,
+     "_dir": "se",
+     "sola_tela_y": 8.7
+    },
+    {
+     "k": 7,
+     "giro": 30.0,
+     "lamina_tela_px": 80.8,
+     "lamina_total_px": 99.5,
+     "ponta_tela_y": 28.0,
+     "cabeca_px": [
+      129.5,
+      102.1
+     ],
+     "fonte_f": 3.0,
+     "t": 0.2625,
+     "idle_w": 0.75,
+     "bola_L_mundo_jogo": [
+      0.2818,
+      0.0788,
+      0.0792
+     ],
+     "bola_R_mundo_jogo": [
+      -0.0211,
+      -0.2706,
+      0.1381
+     ],
+     "erro_ik": {
+      "L": 0.0,
+      "R": 0.0
+     },
+     "calcanhar_graus": {
+      "L": 0.0,
+      "R": 0.0
+     },
+     "erro_mao_esquerda": null,
+     "giro_cabeca_graus": 0.0,
+     "_dir": "se",
+     "sola_tela_y": 0.0
+    },
+    {
+     "k": 0,
+     "giro": -30.0,
+     "lamina_tela_px": 73.4,
+     "lamina_total_px": 99.5,
+     "ponta_tela_y": 33.8,
+     "cabeca_px": [
+      132.7,
+      88.6
+     ],
+     "fonte_f": 11.0,
+     "t": 0.0,
+     "idle_w": 0.3,
+     "bola_L_mundo_jogo": [
+      0.144,
+      0.1584,
+      0.0792
+     ],
+     "bola_R_mundo_jogo": [
+      -0.1589,
+      -0.1911,
+      0.1381
+     ],
+     "erro_ik": {
+      "L": 0.0,
+      "R": 0.0
+     },
+     "calcanhar_graus": {
+      "L": 0.0,
+      "R": 0.0
+     },
+     "erro_mao_esquerda": null,
+     "giro_cabeca_graus": 0.0,
+     "_dir": "ne",
+     "sola_tela_y": 9.1
+    },
+    {
+     "k": 1,
+     "giro": -30.0,
+     "lamina_tela_px": 62.9,
+     "lamina_total_px": 99.5,
+     "ponta_tela_y": 43.8,
+     "cabeca_px": [
+      131.9,
+      92.4
+     ],
+     "fonte_f": 11.5,
+     "t": 0.035,
+     "idle_w": 0.0,
+     "bola_L_mundo_jogo": [
+      0.2129,
+      0.1981,
+      0.1092
+     ],
+     "bola_R_mundo_jogo": [
+      -0.1589,
+      -0.1911,
+      0.1381
+     ],
+     "erro_ik": {
+      "L": 0.0,
+      "R": 0.0
+     },
+     "calcanhar_graus": {
+      "L": 0.0,
+      "R": 0.0
+     },
+     "erro_mao_esquerda": null,
+     "giro_cabeca_graus": 11.7,
+     "_dir": "ne",
+     "sola_tela_y": 6.9
+    },
+    {
+     "k": 2,
+     "giro": -30.0,
+     "lamina_tela_px": 96.7,
+     "lamina_total_px": 99.5,
+     "ponta_tela_y": 76.9,
+     "cabeca_px": [
+      127.8,
+      94.9
+     ],
+     "fonte_f": 6.75,
+     "t": 0.07,
+     "idle_w": 0.0,
+     "bola_L_mundo_jogo": [
+      0.2818,
+      0.2379,
+      0.0792
+     ],
+     "bola_R_mundo_jogo": [
+      -0.1589,
+      -0.1911,
+      0.1381
+     ],
+     "erro_ik": {
+      "L": 0.0,
+      "R": 0.0
+     },
+     "calcanhar_graus": {
+      "L": 0.0,
+      "R": 0.0
+     },
+     "erro_mao_esquerda": null,
+     "giro_cabeca_graus": 33.7,
+     "_dir": "ne",
+     "sola_tela_y": 4.8
+    },
+    {
+     "k": 3,
+     "giro": -30.0,
+     "lamina_tela_px": 61.3,
+     "lamina_total_px": 99.5,
+     "ponta_tela_y": 95.5,
+     "cabeca_px": [
+      123.3,
+      95.9
+     ],
+     "fonte_f": 6.0,
+     "t": 0.11,
+     "idle_w": 0.0,
+     "bola_L_mundo_jogo": [
+      0.2818,
+      0.2379,
+      0.0792
+     ],
+     "bola_R_mundo_jogo": [
+      -0.1589,
+      -0.1911,
+      0.1381
+     ],
+     "erro_ik": {
+      "L": 0.0,
+      "R": 0.0
+     },
+     "calcanhar_graus": {
+      "L": 0.0,
+      "R": 0.0
+     },
+     "erro_mao_esquerda": null,
+     "giro_cabeca_graus": 35.3,
+     "_dir": "ne",
+     "sola_tela_y": 2.4
+    },
+    {
+     "k": 4,
+     "giro": -30.0,
+     "lamina_tela_px": 43.1,
+     "lamina_total_px": 99.5,
+     "ponta_tela_y": 117.7,
+     "cabeca_px": [
+      122.9,
+      99.3
+     ],
+     "fonte_f": 5.0,
+     "t": 0.15,
+     "idle_w": 0.0,
+     "bola_L_mundo_jogo": [
+      0.2818,
+      0.2379,
+      0.0792
+     ],
+     "bola_R_mundo_jogo": [
+      -0.1589,
+      -0.1911,
+      0.1381
+     ],
+     "erro_ik": {
+      "L": 0.0,
+      "R": 0.0
+     },
+     "calcanhar_graus": {
+      "L": 0.0,
+      "R": 0.0
+     },
+     "erro_mao_esquerda": null,
+     "giro_cabeca_graus": 20.8,
+     "_dir": "ne",
+     "sola_tela_y": 0.0
+    },
+    {
+     "k": 5,
+     "giro": -30.0,
+     "lamina_tela_px": 68.2,
+     "lamina_total_px": 99.5,
+     "ponta_tela_y": 131.2,
+     "cabeca_px": [
+      124.8,
+      96.8
+     ],
+     "fonte_f": 4.0,
+     "t": 0.1875,
+     "idle_w": 0.2,
+     "bola_L_mundo_jogo": [
+      0.2818,
+      0.2379,
+      0.0792
+     ],
+     "bola_R_mundo_jogo": [
+      -0.1589,
+      -0.1911,
+      0.1381
+     ],
+     "erro_ik": {
+      "L": 0.0,
+      "R": 0.0
+     },
+     "calcanhar_graus": {
+      "L": 0.0,
+      "R": 0.0
+     },
+     "erro_mao_esquerda": null,
+     "giro_cabeca_graus": 9.9,
+     "_dir": "ne",
+     "sola_tela_y": 0.0
+    },
+    {
+     "k": 6,
+     "giro": -30.0,
+     "lamina_tela_px": 92.8,
+     "lamina_total_px": 99.5,
+     "ponta_tela_y": 116.1,
+     "cabeca_px": [
+      126.7,
+      91.1
+     ],
+     "fonte_f": 4.0,
+     "t": 0.225,
+     "idle_w": 0.45,
+     "bola_L_mundo_jogo": [
+      0.2818,
+      0.2379,
+      0.0792
+     ],
+     "bola_R_mundo_jogo": [
+      -0.09,
+      -0.1513,
+      0.1681
+     ],
+     "erro_ik": {
+      "L": 0.0,
+      "R": 0.0
+     },
+     "calcanhar_graus": {
+      "L": 0.0,
+      "R": 0.0
+     },
+     "erro_mao_esquerda": null,
+     "giro_cabeca_graus": 3.1,
+     "_dir": "ne",
+     "sola_tela_y": 8.7
+    },
+    {
+     "k": 7,
+     "giro": -30.0,
+     "lamina_tela_px": 97.6,
+     "lamina_total_px": 99.5,
+     "ponta_tela_y": 61.4,
+     "cabeca_px": [
+      129.3,
+      87.9
+     ],
+     "fonte_f": 3.0,
+     "t": 0.2625,
+     "idle_w": 0.75,
+     "bola_L_mundo_jogo": [
+      0.2818,
+      0.2379,
+      0.0792
+     ],
+     "bola_R_mundo_jogo": [
+      -0.0211,
+      -0.1116,
+      0.1381
+     ],
+     "erro_ik": {
+      "L": 0.0,
+      "R": 0.0
+     },
+     "calcanhar_graus": {
+      "L": 0.0,
+      "R": 0.0
+     },
+     "erro_mao_esquerda": null,
+     "giro_cabeca_graus": 0.0,
+     "_dir": "ne",
+     "sola_tela_y": 9.1
+    }
+   ],
+   "ataque3": [
+    {
+     "k": 0,
+     "giro": 30.0,
+     "lamina_tela_px": 94.4,
+     "lamina_total_px": 100.4,
+     "ponta_tela_y": 149.7,
+     "cabeca_px": [
+      124.3,
+      99.8
+     ],
+     "fonte_f": 2.0,
+     "t": 0.0,
+     "idle_w": 0.0,
+     "bola_L_mundo_jogo": [
+      0.144,
+      0.1584,
+      0.0792
+     ],
+     "bola_R_mundo_jogo": [
+      -0.1589,
+      -0.1911,
+      0.1381
+     ],
+     "erro_ik": {
+      "L": 0.0,
+      "R": 0.0
+     },
+     "calcanhar_graus": {
+      "L": 0.0,
+      "R": 0.0
+     },
+     "erro_mao_esquerda": 0.0,
+     "giro_cabeca_graus": 0.0,
+     "_dir": "se",
+     "sola_tela_y": 0.0
+    },
+    {
+     "k": 1,
+     "giro": 30.0,
+     "lamina_tela_px": 96.0,
+     "lamina_total_px": 100.4,
+     "ponta_tela_y": 177.3,
+     "cabeca_px": [
+      120.9,
+      102.7
+     ],
+     "fonte_f": 6.0,
+     "t": 0.035,
+     "idle_w": 0.0,
+     "bola_L_mundo_jogo": [
+      0.1653,
+      0.146,
+      0.1004
+     ],
+     "bola_R_mundo_jogo": [
+      -0.1589,
+      -0.1911,
+      0.1381
+     ],
+     "erro_ik": {
+      "L": 0.0,
+      "R": 0.0
+     },
+     "calcanhar_graus": {
+      "L": 0.0,
+      "R": 0.0
+     },
+     "erro_mao_esquerda": 0.0,
+     "giro_cabeca_graus": 0.0,
+     "_dir": "se",
+     "sola_tela_y": 1.3
+    },
+    {
+     "k": 2,
+     "giro": 30.0,
+     "lamina_tela_px": 97.3,
+     "lamina_total_px": 100.4,
+     "ponta_tela_y": 179.2,
+     "cabeca_px": [
+      115.8,
+      102.8
+     ],
+     "fonte_f": 10.0,
+     "t": 0.07,
+     "idle_w": 0.0,
+     "bola_L_mundo_jogo": [
+      0.2122,
+      0.119,
+      0.1092
+     ],
+     "bola_R_mundo_jogo": [
+      -0.1589,
+      -0.1911,
+      0.1381
+     ],
+     "erro_ik": {
+      "L": 0.0,
+      "R": 0.0
+     },
+     "calcanhar_graus": {
+      "L": 0.0,
+      "R": 0.0
+     },
+     "erro_mao_esquerda": 0.0,
+     "giro_cabeca_graus": 0.0,
+     "_dir": "se",
+     "sola_tela_y": 2.6
+    },
+    {
+     "k": 3,
+     "giro": 30.0,
+     "lamina_tela_px": 95.2,
+     "lamina_total_px": 100.4,
+     "ponta_tela_y": 175.7,
+     "cabeca_px": [
+      110.9,
+      103.2
+     ],
+     "fonte_f": 15.0,
+     "t": 0.105,
+     "idle_w": 0.0,
+     "bola_L_mundo_jogo": [
+      0.2591,
+      0.0919,
+      0.1004
+     ],
+     "bola_R_mundo_jogo": [
+      -0.1589,
+      -0.1911,
+      0.1381
+     ],
+     "erro_ik": {
+      "L": 0.0,
+      "R": 0.0
+     },
+     "calcanhar_graus": {
+      "L": 0.0,
+      "R": 0.0
+     },
+     "erro_mao_esquerda": 0.0,
+     "giro_cabeca_graus": 0.0,
+     "_dir": "se",
+     "sola_tela_y": 4.0
+    },
+    {
+     "k": 4,
+     "giro": 30.0,
+     "lamina_tela_px": 98.2,
+     "lamina_total_px": 100.4,
+     "ponta_tela_y": 54.8,
+     "cabeca_px": [
+      143.5,
+      114.5
+     ],
+     "fonte_f": 20.0,
+     "t": 0.14,
+     "idle_w": 0.0,
+     "bola_L_mundo_jogo": [
+      0.2804,
+      0.0796,
+      0.0792
+     ],
+     "bola_R_mundo_jogo": [
+      -0.1589,
+      -0.1911,
+      0.1381
+     ],
+     "erro_ik": {
+      "L": 0.0,
+      "R": 0.0
+     },
+     "calcanhar_graus": {
+      "L": 0.0,
+      "R": 0.0
+     },
+     "erro_mao_esquerda": 0.0,
+     "giro_cabeca_graus": 18.6,
+     "_dir": "se",
+     "sola_tela_y": 5.3
+    },
+    {
+     "k": 5,
+     "giro": 30.0,
+     "lamina_tela_px": 96.4,
+     "lamina_total_px": 100.4,
+     "ponta_tela_y": 12.7,
+     "cabeca_px": [
+      146.1,
+      118.4
+     ],
+     "fonte_f": 20.75,
+     "t": 0.17333,
+     "idle_w": 0.0,
+     "bola_L_mundo_jogo": [
+      0.2804,
+      0.0796,
+      0.0792
+     ],
+     "bola_R_mundo_jogo": [
+      -0.1589,
+      -0.1911,
+      0.1381
+     ],
+     "erro_ik": {
+      "L": 0.0,
+      "R": 0.0
+     },
+     "calcanhar_graus": {
+      "L": 0.0,
+      "R": 0.0
+     },
+     "erro_mao_esquerda": 0.0,
+     "giro_cabeca_graus": 17.6,
+     "_dir": "se",
+     "sola_tela_y": 6.5
+    },
+    {
+     "k": 6,
+     "giro": 30.0,
+     "lamina_tela_px": 97.6,
+     "lamina_total_px": 100.4,
+     "ponta_tela_y": 10.3,
+     "cabeca_px": [
+      145.5,
+      119.1
+     ],
+     "fonte_f": 21.5,
+     "t": 0.20667,
+     "idle_w": 0.0,
+     "bola_L_mundo_jogo": [
+      0.2804,
+      0.0796,
+      0.0792
+     ],
+     "bola_R_mundo_jogo": [
+      -0.1589,
+      -0.1911,
+      0.1381
+     ],
+     "erro_ik": {
+      "L": 0.0,
+      "R": 0.0
+     },
+     "calcanhar_graus": {
+      "L": 0.0,
+      "R": 0.0
+     },
+     "erro_mao_esquerda": 0.0,
+     "giro_cabeca_graus": 17.9,
+     "_dir": "se",
+     "sola_tela_y": 7.8
+    },
+    {
+     "k": 7,
+     "giro": 30.0,
+     "lamina_tela_px": 99.1,
+     "lamina_total_px": 100.4,
+     "ponta_tela_y": 11.6,
+     "cabeca_px": [
+      144.2,
+      118.1
+     ],
+     "fonte_f": 23.0,
+     "t": 0.24,
+     "idle_w": 0.0,
+     "bola_L_mundo_jogo": [
+      0.2804,
+      0.0796,
+      0.0792
+     ],
+     "bola_R_mundo_jogo": [
+      -0.1589,
+      -0.1911,
+      0.1381
+     ],
+     "erro_ik": {
+      "L": 0.0,
+      "R": 0.0
+     },
+     "calcanhar_graus": {
+      "L": 0.0,
+      "R": 0.0
+     },
+     "erro_mao_esquerda": 0.0,
+     "giro_cabeca_graus": 12.4,
+     "_dir": "se",
+     "sola_tela_y": 9.1
+    },
+    {
+     "k": 8,
+     "giro": 30.0,
+     "lamina_tela_px": 99.8,
+     "lamina_total_px": 100.4,
+     "ponta_tela_y": 15.9,
+     "cabeca_px": [
+      143.0,
+      116.2
+     ],
+     "fonte_f": 25.0,
+     "t": 0.28428571428571425,
+     "idle_w": 0.0,
+     "bola_L_mundo_jogo": [
+      0.2804,
+      0.0796,
+      0.0792
+     ],
+     "bola_R_mundo_jogo": [
+      -0.1589,
+      -0.1911,
+      0.1381
+     ],
+     "erro_ik": {
+      "L": 0.0,
+      "R": 0.0
+     },
+     "calcanhar_graus": {
+      "L": 0.0,
+      "R": 0.0
+     },
+     "erro_mao_esquerda": 0.0,
+     "giro_cabeca_graus": 6.5,
+     "_dir": "se",
+     "sola_tela_y": 9.1
+    },
+    {
+     "k": 9,
+     "giro": 30.0,
+     "lamina_tela_px": 98.8,
+     "lamina_total_px": 100.4,
+     "ponta_tela_y": 25.1,
+     "cabeca_px": [
+      139.6,
+      112.4
+     ],
+     "fonte_f": 27.5,
+     "t": 0.32857142857142857,
+     "idle_w": 0.1,
+     "bola_L_mundo_jogo": [
+      0.2804,
+      0.0796,
+      0.0792
+     ],
+     "bola_R_mundo_jogo": [
+      -0.1589,
+      -0.1911,
+      0.1381
+     ],
+     "erro_ik": {
+      "L": 0.0,
+      "R": 0.0
+     },
+     "calcanhar_graus": {
+      "L": 0.0,
+      "R": 0.0
+     },
+     "erro_mao_esquerda": 0.0,
+     "giro_cabeca_graus": 0.0,
+     "_dir": "se",
+     "sola_tela_y": 9.1
+    },
+    {
+     "k": 10,
+     "giro": 30.0,
+     "lamina_tela_px": 94.9,
+     "lamina_total_px": 100.4,
+     "ponta_tela_y": 36.2,
+     "cabeca_px": [
+      135.0,
+      108.8
+     ],
+     "fonte_f": 30.0,
+     "t": 0.37285714285714283,
+     "idle_w": 0.3,
+     "bola_L_mundo_jogo": [
+      0.2804,
+      0.0796,
+      0.0792
+     ],
+     "bola_R_mundo_jogo": [
+      -0.1589,
+      -0.1911,
+      0.1381
+     ],
+     "erro_ik": {
+      "L": 0.0,
+      "R": 0.0
+     },
+     "calcanhar_graus": {
+      "L": 0.0,
+      "R": 0.0
+     },
+     "erro_mao_esquerda": 0.0,
+     "giro_cabeca_graus": 0.0,
+     "_dir": "se",
+     "sola_tela_y": 9.1
+    },
+    {
+     "k": 11,
+     "giro": 30.0,
+     "lamina_tela_px": 88.2,
+     "lamina_total_px": 100.4,
+     "ponta_tela_y": 44.8,
+     "cabeca_px": [
+      130.8,
+      103.4
+     ],
+     "fonte_f": 33.0,
+     "t": 0.41714285714285715,
+     "idle_w": 0.55,
+     "bola_L_mundo_jogo": [
+      0.2804,
+      0.0796,
+      0.0792
+     ],
+     "bola_R_mundo_jogo": [
+      -0.1043,
+      -0.2226,
+      0.1667
+     ],
+     "erro_ik": {
+      "L": 0.0,
+      "R": 0.0
+     },
+     "calcanhar_graus": {
+      "L": 0.0,
+      "R": 0.0
+     },
+     "erro_mao_esquerda": 0.0,
+     "giro_cabeca_graus": 0.0,
+     "_dir": "se",
+     "sola_tela_y": 9.4
+    },
+    {
+     "k": 12,
+     "giro": 30.0,
+     "lamina_tela_px": 79.5,
+     "lamina_total_px": 100.4,
+     "ponta_tela_y": 32.7,
+     "cabeca_px": [
+      130.2,
+      101.9
+     ],
+     "fonte_f": 36.0,
+     "t": 0.4614285714285714,
+     "idle_w": 0.8,
+     "bola_L_mundo_jogo": [
+      0.2804,
+      0.0796,
+      0.0792
+     ],
+     "bola_R_mundo_jogo": [
+      -0.0497,
+      -0.2541,
+      0.1558
+     ],
+     "erro_ik": {
+      "L": 0.0,
+      "R": 0.0
+     },
+     "calcanhar_graus": {
+      "L": 0.0,
+      "R": 0.0
+     },
+     "erro_mao_esquerda": 0.0,
+     "giro_cabeca_graus": 0.0,
+     "_dir": "se",
+     "sola_tela_y": 4.3
+    },
+    {
+     "k": 13,
+     "giro": 30.0,
+     "lamina_tela_px": 74.4,
+     "lamina_total_px": 100.4,
+     "ponta_tela_y": 17.7,
+     "cabeca_px": [
+      131.9,
+      102.6
+     ],
+     "fonte_f": 39.0,
+     "t": 0.5057142857142857,
+     "idle_w": 1.0,
+     "bola_L_mundo_jogo": [
+      0.2804,
+      0.0796,
+      0.0792
+     ],
+     "bola_R_mundo_jogo": [
+      -0.0225,
+      -0.2699,
+      0.1381
+     ],
+     "erro_ik": {
+      "L": 0.0,
+      "R": 0.0
+     },
+     "calcanhar_graus": {
+      "L": 0.0,
+      "R": 0.0
+     },
+     "erro_mao_esquerda": 0.0,
+     "giro_cabeca_graus": 0.0,
+     "_dir": "se",
+     "sola_tela_y": 0.0
+    },
+    {
+     "k": 0,
+     "giro": -30.0,
+     "lamina_tela_px": 85.4,
+     "lamina_total_px": 100.4,
+     "ponta_tela_y": 180.5,
+     "cabeca_px": [
+      123.9,
+      84.2
+     ],
+     "fonte_f": 2.0,
+     "t": 0.0,
+     "idle_w": 0.0,
+     "bola_L_mundo_jogo": [
+      0.144,
+      0.1584,
+      0.0792
+     ],
+     "bola_R_mundo_jogo": [
+      -0.1589,
+      -0.1911,
+      0.1381
+     ],
+     "erro_ik": {
+      "L": 0.0,
+      "R": 0.0
+     },
+     "calcanhar_graus": {
+      "L": 0.0,
+      "R": 0.0
+     },
+     "erro_mao_esquerda": 0.0,
+     "giro_cabeca_graus": 0.0,
+     "_dir": "ne",
+     "sola_tela_y": 9.8
+    },
+    {
+     "k": 1,
+     "giro": -30.0,
+     "lamina_tela_px": 98.6,
+     "lamina_total_px": 100.4,
+     "ponta_tela_y": 193.0,
+     "cabeca_px": [
+      121.1,
+      88.5
+     ],
+     "fonte_f": 6.0,
+     "t": 0.035,
+     "idle_w": 0.0,
+     "bola_L_mundo_jogo": [
+      0.1653,
+      0.1707,
+      0.1004
+     ],
+     "bola_R_mundo_jogo": [
+      -0.1589,
+      -0.1911,
+      0.1381
+     ],
+     "erro_ik": {
+      "L": 0.0,
+      "R": 0.0
+     },
+     "calcanhar_graus": {
+      "L": 0.0,
+      "R": 0.0
+     },
+     "erro_mao_esquerda": 0.0,
+     "giro_cabeca_graus": 0.0,
+     "_dir": "ne",
+     "sola_tela_y": 8.5
+    },
+    {
+     "k": 2,
+     "giro": -30.0,
+     "lamina_tela_px": 100.4,
+     "lamina_total_px": 100.4,
+     "ponta_tela_y": 185.0,
+     "cabeca_px": [
+      116.0,
+      90.6
+     ],
+     "fonte_f": 10.0,
+     "t": 0.07,
+     "idle_w": 0.0,
+     "bola_L_mundo_jogo": [
+      0.2122,
+      0.1977,
+      0.1092
+     ],
+     "bola_R_mundo_jogo": [
+      -0.1589,
+      -0.1911,
+      0.1381
+     ],
+     "erro_ik": {
+      "L": 0.0,
+      "R": 0.0
+     },
+     "calcanhar_graus": {
+      "L": 0.0,
+      "R": 0.0
+     },
+     "erro_mao_esquerda": 0.0,
+     "giro_cabeca_graus": 0.0,
+     "_dir": "ne",
+     "sola_tela_y": 7.2
+    },
+    {
+     "k": 3,
+     "giro": -30.0,
+     "lamina_tela_px": 100.4,
+     "lamina_total_px": 100.4,
+     "ponta_tela_y": 178.1,
+     "cabeca_px": [
+      111.1,
+      92.8
+     ],
+     "fonte_f": 15.0,
+     "t": 0.105,
+     "idle_w": 0.0,
+     "bola_L_mundo_jogo": [
+      0.2591,
+      0.2248,
+      0.1004
+     ],
+     "bola_R_mundo_jogo": [
+      -0.1589,
+      -0.1911,
+      0.1381
+     ],
+     "erro_ik": {
+      "L": 0.0,
+      "R": 0.0
+     },
+     "calcanhar_graus": {
+      "L": 0.0,
+      "R": 0.0
+     },
+     "erro_mao_esquerda": 0.0,
+     "giro_cabeca_graus": 0.0,
+     "_dir": "ne",
+     "sola_tela_y": 5.9
+    },
+    {
+     "k": 4,
+     "giro": -30.0,
+     "lamina_tela_px": 97.5,
+     "lamina_total_px": 100.4,
+     "ponta_tela_y": 95.3,
+     "cabeca_px": [
+      143.2,
+      95.0
+     ],
+     "fonte_f": 20.0,
+     "t": 0.14,
+     "idle_w": 0.0,
+     "bola_L_mundo_jogo": [
+      0.2804,
+      0.2371,
+      0.0792
+     ],
+     "bola_R_mundo_jogo": [
+      -0.1589,
+      -0.1911,
+      0.1381
+     ],
+     "erro_ik": {
+      "L": 0.0,
+      "R": 0.0
+     },
+     "calcanhar_graus": {
+      "L": 0.0,
+      "R": 0.0
+     },
+     "erro_mao_esquerda": 0.0,
+     "giro_cabeca_graus": 20.8,
+     "_dir": "ne",
+     "sola_tela_y": 4.5
+    },
+    {
+     "k": 5,
+     "giro": -30.0,
+     "lamina_tela_px": 99.9,
+     "lamina_total_px": 100.4,
+     "ponta_tela_y": 47.0,
+     "cabeca_px": [
+      146.6,
+      98.7
+     ],
+     "fonte_f": 20.75,
+     "t": 0.17333,
+     "idle_w": 0.0,
+     "bola_L_mundo_jogo": [
+      0.2804,
+      0.2371,
+      0.0792
+     ],
+     "bola_R_mundo_jogo": [
+      -0.1589,
+      -0.1911,
+      0.1381
+     ],
+     "erro_ik": {
+      "L": 0.0,
+      "R": 0.0
+     },
+     "calcanhar_graus": {
+      "L": 0.0,
+      "R": 0.0
+     },
+     "erro_mao_esquerda": 0.0,
+     "giro_cabeca_graus": 19.6,
+     "_dir": "ne",
+     "sola_tela_y": 3.3
+    },
+    {
+     "k": 6,
+     "giro": -30.0,
+     "lamina_tela_px": 99.4,
+     "lamina_total_px": 100.4,
+     "ponta_tela_y": 43.4,
+     "cabeca_px": [
+      146.0,
+      100.1
+     ],
+     "fonte_f": 21.5,
+     "t": 0.20667,
+     "idle_w": 0.0,
+     "bola_L_mundo_jogo": [
+      0.2804,
+      0.2371,
+      0.0792
+     ],
+     "bola_R_mundo_jogo": [
+      -0.1589,
+      -0.1911,
+      0.1381
+     ],
+     "erro_ik": {
+      "L": 0.0,
+      "R": 0.0
+     },
+     "calcanhar_graus": {
+      "L": 0.0,
+      "R": 0.0
+     },
+     "erro_mao_esquerda": 0.0,
+     "giro_cabeca_graus": 19.9,
+     "_dir": "ne",
+     "sola_tela_y": 2.0
+    },
+    {
+     "k": 7,
+     "giro": -30.0,
+     "lamina_tela_px": 97.9,
+     "lamina_total_px": 100.4,
+     "ponta_tela_y": 44.1,
+     "cabeca_px": [
+      144.7,
+      100.3
+     ],
+     "fonte_f": 23.0,
+     "t": 0.24,
+     "idle_w": 0.0,
+     "bola_L_mundo_jogo": [
+      0.2804,
+      0.2371,
+      0.0792
+     ],
+     "bola_R_mundo_jogo": [
+      -0.1589,
+      -0.1911,
+      0.1381
+     ],
+     "erro_ik": {
+      "L": 0.0,
+      "R": 0.0
+     },
+     "calcanhar_graus": {
+      "L": 0.0,
+      "R": 0.0
+     },
+     "erro_mao_esquerda": 0.0,
+     "giro_cabeca_graus": 13.6,
+     "_dir": "ne",
+     "sola_tela_y": 0.8
+    },
+    {
+     "k": 8,
+     "giro": -30.0,
+     "lamina_tela_px": 96.4,
+     "lamina_total_px": 100.4,
+     "ponta_tela_y": 49.0,
+     "cabeca_px": [
+      143.5,
+      99.1
+     ],
+     "fonte_f": 25.0,
+     "t": 0.28428571428571425,
+     "idle_w": 0.0,
+     "bola_L_mundo_jogo": [
+      0.2804,
+      0.2371,
+      0.0792
+     ],
+     "bola_R_mundo_jogo": [
+      -0.1589,
+      -0.1911,
+      0.1381
+     ],
+     "erro_ik": {
+      "L": 0.0,
+      "R": 0.0
+     },
+     "calcanhar_graus": {
+      "L": 0.0,
+      "R": 0.0
+     },
+     "erro_mao_esquerda": 0.0,
+     "giro_cabeca_graus": 7.1,
+     "_dir": "ne",
+     "sola_tela_y": 0.8
+    },
+    {
+     "k": 9,
+     "giro": -30.0,
+     "lamina_tela_px": 97.7,
+     "lamina_total_px": 100.4,
+     "ponta_tela_y": 59.9,
+     "cabeca_px": [
+      139.8,
+      96.2
+     ],
+     "fonte_f": 27.5,
+     "t": 0.32857142857142857,
+     "idle_w": 0.1,
+     "bola_L_mundo_jogo": [
+      0.2804,
+      0.2371,
+      0.0792
+     ],
+     "bola_R_mundo_jogo": [
+      -0.1589,
+      -0.1911,
+      0.1381
+     ],
+     "erro_ik": {
+      "L": 0.0,
+      "R": 0.0
+     },
+     "calcanhar_graus": {
+      "L": 0.0,
+      "R": 0.0
+     },
+     "erro_mao_esquerda": 0.0,
+     "giro_cabeca_graus": 0.0,
+     "_dir": "ne",
+     "sola_tela_y": 0.8
+    },
+    {
+     "k": 10,
+     "giro": -30.0,
+     "lamina_tela_px": 100.0,
+     "lamina_total_px": 100.4,
+     "ponta_tela_y": 72.9,
+     "cabeca_px": [
+      135.0,
+      93.1
+     ],
+     "fonte_f": 30.0,
+     "t": 0.37285714285714283,
+     "idle_w": 0.3,
+     "bola_L_mundo_jogo": [
+      0.2804,
+      0.2371,
+      0.0792
+     ],
+     "bola_R_mundo_jogo": [
+      -0.1589,
+      -0.1911,
+      0.1381
+     ],
+     "erro_ik": {
+      "L": 0.0,
+      "R": 0.0
+     },
+     "calcanhar_graus": {
+      "L": 0.0,
+      "R": -8.0
+     },
+     "erro_mao_esquerda": 0.0,
+     "giro_cabeca_graus": 0.0,
+     "_dir": "ne",
+     "sola_tela_y": 0.0
+    },
+    {
+     "k": 11,
+     "giro": -30.0,
+     "lamina_tela_px": 100.2,
+     "lamina_total_px": 100.4,
+     "ponta_tela_y": 82.3,
+     "cabeca_px": [
+      130.7,
+      87.8
+     ],
+     "fonte_f": 33.0,
+     "t": 0.41714285714285715,
+     "idle_w": 0.55,
+     "bola_L_mundo_jogo": [
+      0.2804,
+      0.2371,
+      0.0792
+     ],
+     "bola_R_mundo_jogo": [
+      -0.1043,
+      -0.1596,
+      0.1667
+     ],
+     "erro_ik": {
+      "L": 0.0,
+      "R": 0.0
+     },
+     "calcanhar_graus": {
+      "L": 0.0,
+      "R": 0.0
+     },
+     "erro_mao_esquerda": 0.0,
+     "giro_cabeca_graus": 0.0,
+     "_dir": "ne",
+     "sola_tela_y": 8.4
+    },
+    {
+     "k": 12,
+     "giro": -30.0,
+     "lamina_tela_px": 97.0,
+     "lamina_total_px": 100.4,
+     "ponta_tela_y": 67.2,
+     "cabeca_px": [
+      130.2,
+      85.5
+     ],
+     "fonte_f": 36.0,
+     "t": 0.4614285714285714,
+     "idle_w": 0.8,
+     "bola_L_mundo_jogo": [
+      0.2804,
+      0.2371,
+      0.0792
+     ],
+     "bola_R_mundo_jogo": [
+      -0.0497,
+      -0.1281,
+      0.1558
+     ],
+     "erro_ik": {
+      "L": 0.0,
+      "R": 0.0
+     },
+     "calcanhar_graus": {
+      "L": 0.0,
+      "R": 0.0
+     },
+     "erro_mao_esquerda": 0.0,
+     "giro_cabeca_graus": 0.0,
+     "_dir": "ne",
+     "sola_tela_y": 10.5
+    },
+    {
+     "k": 13,
+     "giro": -30.0,
+     "lamina_tela_px": 89.9,
+     "lamina_total_px": 100.4,
+     "ponta_tela_y": 45.5,
+     "cabeca_px": [
+      132.1,
+      84.9
+     ],
+     "fonte_f": 39.0,
+     "t": 0.5057142857142857,
+     "idle_w": 1.0,
+     "bola_L_mundo_jogo": [
+      0.2804,
+      0.2371,
+      0.0792
+     ],
+     "bola_R_mundo_jogo": [
+      -0.0225,
+      -0.1124,
+      0.1381
+     ],
+     "erro_ik": {
+      "L": 0.0,
+      "R": 0.0
+     },
+     "calcanhar_graus": {
+      "L": 0.0,
+      "R": 0.0
+     },
+     "erro_mao_esquerda": 0.0,
+     "giro_cabeca_graus": 0.0,
+     "_dir": "ne",
+     "sola_tela_y": 9.8
+    }
+   ],
+   "esquiva": [
+    {
+     "k": 0,
+     "giro": -4.0,
+     "lamina_tela_px": 92.4,
+     "lamina_total_px": 102.4,
+     "ponta_tela_y": 69.7,
+     "cabeca_px": [
+      137.1,
+      103.9
+     ],
+     "giro_punho_graus": [
+      0.0,
+      87.4,
+      0.0
+     ],
+     "_dir": "se",
+     "sola_tela_y": 14.7
+    },
+    {
+     "k": 1,
+     "giro": -4.0,
+     "lamina_tela_px": 89.8,
+     "lamina_total_px": 102.4,
+     "ponta_tela_y": 80.5,
+     "cabeca_px": [
+      148.9,
+      117.4
+     ],
+     "giro_punho_graus": [
+      0.0,
+      89.0,
+      0.0
+     ],
+     "_dir": "se",
+     "sola_tela_y": 7.2
+    },
+    {
+     "k": 2,
+     "giro": -4.0,
+     "lamina_tela_px": 87.7,
+     "lamina_total_px": 102.4,
+     "ponta_tela_y": 91.5,
+     "cabeca_px": [
+      160.2,
+      131.3
+     ],
+     "giro_punho_graus": [
+      0.0,
+      91.0,
+      0.0
+     ],
+     "_dir": "se",
+     "sola_tela_y": 0.0
+    },
+    {
+     "k": 3,
+     "giro": -4.0,
+     "lamina_tela_px": 100.8,
+     "lamina_total_px": 102.4,
+     "ponta_tela_y": 26.7,
+     "cabeca_px": [
+      152.9,
+      115.1
+     ],
+     "giro_punho_graus": [
+      0.0,
+      75.6,
+      0.0
+     ],
+     "_dir": "se",
+     "sola_tela_y": 4.8
+    },
+    {
+     "k": 4,
+     "giro": -4.0,
+     "lamina_tela_px": 99.1,
+     "lamina_total_px": 102.4,
+     "ponta_tela_y": -7.9,
+     "cabeca_px": [
+      144.3,
+      100.2
+     ],
+     "giro_punho_graus": [
+      0.0,
+      75.6,
+      0.0
+     ],
+     "_dir": "se",
+     "sola_tela_y": 10.3
+    },
+    {
+     "k": 5,
+     "giro": -4.0,
+     "lamina_tela_px": 77.6,
+     "lamina_total_px": 102.4,
+     "ponta_tela_y": 16.7,
+     "cabeca_px": [
+      131.7,
+      87.3
+     ],
+     "giro_punho_graus": [
+      0.0,
+      67.5,
+      0.0
+     ],
+     "_dir": "se",
+     "sola_tela_y": 12.5
+    },
+    {
+     "k": 0,
+     "giro": -24.0,
+     "lamina_tela_px": 91.8,
+     "lamina_total_px": 102.4,
+     "ponta_tela_y": 16.1,
+     "cabeca_px": [
+      140.5,
+      89.7
+     ],
+     "giro_punho_graus": [
+      0.0,
+      87.4,
+      0.0
+     ],
+     "_dir": "ne",
+     "sola_tela_y": 0.0
+    },
+    {
+     "k": 1,
+     "giro": -24.0,
+     "lamina_tela_px": 90.8,
+     "lamina_total_px": 102.4,
+     "ponta_tela_y": 30.3,
+     "cabeca_px": [
+      157.4,
+      93.1
+     ],
+     "giro_punho_graus": [
+      0.0,
+      89.0,
+      0.0
+     ],
+     "_dir": "ne",
+     "sola_tela_y": 4.3
+    },
+    {
+     "k": 2,
+     "giro": -24.0,
+     "lamina_tela_px": 90.6,
+     "lamina_total_px": 102.4,
+     "ponta_tela_y": 46.8,
+     "cabeca_px": [
+      173.3,
+      97.5
+     ],
+     "giro_punho_graus": [
+      0.0,
+      91.0,
+      0.0
+     ],
+     "_dir": "ne",
+     "sola_tela_y": 10.7
+    },
+    {
+     "k": 3,
+     "giro": -24.0,
+     "lamina_tela_px": 90.3,
+     "lamina_total_px": 102.4,
+     "ponta_tela_y": -0.2,
+     "cabeca_px": [
+      163.0,
+      87.5
+     ],
+     "giro_punho_graus": [
+      0.0,
+      75.6,
+      0.0
+     ],
+     "_dir": "ne",
+     "sola_tela_y": 4.5
+    },
+    {
+     "k": 4,
+     "giro": -24.0,
+     "lamina_tela_px": 99.4,
+     "lamina_total_px": 102.4,
+     "ponta_tela_y": 4.8,
+     "cabeca_px": [
+      150.8,
+      79.8
+     ],
+     "giro_punho_graus": [
+      0.0,
+      75.6,
+      0.0
+     ],
+     "_dir": "ne",
+     "sola_tela_y": 4.6
+    },
+    {
+     "k": 5,
+     "giro": -24.0,
+     "lamina_tela_px": 95.2,
+     "lamina_total_px": 102.4,
+     "ponta_tela_y": 41.4,
+     "cabeca_px": [
+      134.5,
+      77.1
+     ],
+     "giro_punho_graus": [
+      0.0,
+      67.5,
+      0.0
+     ],
+     "_dir": "ne",
+     "sola_tela_y": 6.5
+    }
+   ],
+   "esquivak": [
+    {
+     "k": 0,
+     "giro": -4.0,
+     "lamina_tela_px": 69.8,
+     "lamina_total_px": 102.4,
+     "ponta_tela_y": 34.3,
+     "cabeca_px": [
+      129.0,
+      95.4
+     ],
+     "fonte_f": 0.0,
+     "idle_w": 0.0,
+     "erro_ik": {},
+     "_dir": "se",
+     "sola_tela_y": 0.0
+    },
+    {
+     "k": 1,
+     "giro": -4.0,
+     "lamina_tela_px": 64.2,
+     "lamina_total_px": 102.4,
+     "ponta_tela_y": 84.0,
+     "cabeca_px": [
+      135.4,
+      119.0
+     ],
+     "fonte_f": 1.6,
+     "idle_w": 0.0,
+     "erro_ik": {},
+     "_dir": "se",
+     "sola_tela_y": 11.7
+    },
+    {
+     "k": 2,
+     "giro": -4.0,
+     "lamina_tela_px": 76.5,
+     "lamina_total_px": 102.4,
+     "ponta_tela_y": 105.0,
+     "cabeca_px": [
+      137.9,
+      124.9
+     ],
+     "fonte_f": 3.2,
+     "idle_w": 0.0,
+     "erro_ik": {},
+     "_dir": "se",
+     "sola_tela_y": 20.3
+    },
+    {
+     "k": 3,
+     "giro": -4.0,
+     "lamina_tela_px": 74.0,
+     "lamina_total_px": 102.4,
+     "ponta_tela_y": 111.9,
+     "cabeca_px": [
+      139.9,
+      118.1
+     ],
+     "fonte_f": 4.8,
+     "idle_w": 0.0,
+     "erro_ik": {},
+     "_dir": "se",
+     "sola_tela_y": 21.3
+    },
+    {
+     "k": 4,
+     "giro": -4.0,
+     "lamina_tela_px": 40.7,
+     "lamina_total_px": 102.4,
+     "ponta_tela_y": 83.6,
+     "cabeca_px": [
+      138.6,
+      111.5
+     ],
+     "fonte_f": 6.4,
+     "idle_w": 0.25,
+     "erro_ik": {
+      "L": 0.0,
+      "R": 0.0
+     },
+     "_dir": "se",
+     "sola_tela_y": 16.7
+    },
+    {
+     "k": 5,
+     "giro": -4.0,
+     "lamina_tela_px": 21.2,
+     "lamina_total_px": 102.4,
+     "ponta_tela_y": 50.4,
+     "cabeca_px": [
+      136.0,
+      109.5
+     ],
+     "fonte_f": 8.0,
+     "idle_w": 0.5,
+     "erro_ik": {
+      "L": 0.0,
+      "R": 0.0
+     },
+     "_dir": "se",
+     "sola_tela_y": 12.9
+    },
+    {
+     "k": 0,
+     "giro": -24.0,
+     "lamina_tela_px": 100.6,
+     "lamina_total_px": 102.4,
+     "ponta_tela_y": 77.8,
+     "cabeca_px": [
+      128.3,
+      93.0
+     ],
+     "fonte_f": 0.0,
+     "idle_w": 0.0,
+     "erro_ik": {},
+     "_dir": "ne",
+     "sola_tela_y": 0.0
+    },
+    {
+     "k": 1,
+     "giro": -24.0,
+     "lamina_tela_px": 102.2,
+     "lamina_total_px": 102.4,
+     "ponta_tela_y": 128.0,
+     "cabeca_px": [
+      137.3,
+      111.2
+     ],
+     "fonte_f": 1.6,
+     "idle_w": 0.0,
+     "erro_ik": {},
+     "_dir": "ne",
+     "sola_tela_y": 1.7
+    },
+    {
+     "k": 2,
+     "giro": -24.0,
+     "lamina_tela_px": 101.2,
+     "lamina_total_px": 102.4,
+     "ponta_tela_y": 143.2,
+     "cabeca_px": [
+      140.9,
+      115.0
+     ],
+     "fonte_f": 3.2,
+     "idle_w": 0.0,
+     "erro_ik": {},
+     "_dir": "ne",
+     "sola_tela_y": 7.3
+    },
+    {
+     "k": 3,
+     "giro": -24.0,
+     "lamina_tela_px": 99.7,
+     "lamina_total_px": 102.4,
+     "ponta_tela_y": 148.8,
+     "cabeca_px": [
+      143.8,
+      106.5
+     ],
+     "fonte_f": 4.8,
+     "idle_w": 0.0,
+     "erro_ik": {},
+     "_dir": "ne",
+     "sola_tela_y": 7.5
+    },
+    {
+     "k": 4,
+     "giro": -24.0,
+     "lamina_tela_px": 97.8,
+     "lamina_total_px": 102.4,
+     "ponta_tela_y": 123.7,
+     "cabeca_px": [
+      142.9,
+      100.7
+     ],
+     "fonte_f": 6.4,
+     "idle_w": 0.25,
+     "erro_ik": {
+      "L": 0.0,
+      "R": 0.0
+     },
+     "_dir": "ne",
+     "sola_tela_y": 12.4
+    },
+    {
+     "k": 5,
+     "giro": -24.0,
+     "lamina_tela_px": 96.7,
+     "lamina_total_px": 102.4,
+     "ponta_tela_y": 86.1,
+     "cabeca_px": [
+      139.9,
+      100.7
+     ],
+     "fonte_f": 8.0,
+     "idle_w": 0.5,
+     "erro_ik": {
+      "L": 0.0,
+      "R": 0.0
+     },
+     "_dir": "ne",
+     "sola_tela_y": 6.2
+    }
+   ],
+   "golpeado": [
+    {
+     "k": 0,
+     "giro": -16.0,
+     "lamina_tela_px": 55.8,
+     "lamina_total_px": 101.4,
+     "ponta_tela_y": 30.1,
+     "cabeca_px": [
+      129.5,
+      102.2
+     ],
+     "fonte_f": 1.0,
+     "idle_w": 0.0,
+     "erro_ik": {
+      "L": 0.0,
+      "R": 0.0
+     },
+     "_dir": "se",
+     "sola_tela_y": 1.0
+    },
+    {
+     "k": 1,
+     "giro": -16.0,
+     "lamina_tela_px": 51.7,
+     "lamina_total_px": 101.4,
+     "ponta_tela_y": 33.4,
+     "cabeca_px": [
+      127.9,
+      104.0
+     ],
+     "fonte_f": 2.5,
+     "idle_w": 0.0,
+     "erro_ik": {
+      "L": 0.0,
+      "R": 0.0
+     },
+     "_dir": "se",
+     "sola_tela_y": 1.0
+    },
+    {
+     "k": 2,
+     "giro": -16.0,
+     "lamina_tela_px": 51.8,
+     "lamina_total_px": 101.4,
+     "ponta_tela_y": 33.8,
+     "cabeca_px": [
+      125.2,
+      100.9
+     ],
+     "fonte_f": 4.0,
+     "idle_w": 0.0,
+     "erro_ik": {
+      "L": 0.0,
+      "R": 0.0
+     },
+     "_dir": "se",
+     "sola_tela_y": 0.0
+    },
+    {
+     "k": 3,
+     "giro": -16.0,
+     "lamina_tela_px": 52.5,
+     "lamina_total_px": 101.4,
+     "ponta_tela_y": 32.4,
+     "cabeca_px": [
+      122.4,
+      95.7
+     ],
+     "fonte_f": 6.0,
+     "idle_w": 0.0,
+     "erro_ik": {
+      "L": 0.0,
+      "R": 0.0
+     },
+     "_dir": "se",
+     "sola_tela_y": 0.5
+    },
+    {
+     "k": 4,
+     "giro": -16.0,
+     "lamina_tela_px": 54.5,
+     "lamina_total_px": 101.4,
+     "ponta_tela_y": 30.6,
+     "cabeca_px": [
+      123.1,
+      95.9
+     ],
+     "fonte_f": 9.0,
+     "idle_w": 0.0,
+     "erro_ik": {
+      "L": 0.0,
+      "R": 0.0
+     },
+     "_dir": "se",
+     "sola_tela_y": 1.0
+    },
+    {
+     "k": 5,
+     "giro": -16.0,
+     "lamina_tela_px": 58.0,
+     "lamina_total_px": 101.4,
+     "ponta_tela_y": 29.3,
+     "cabeca_px": [
+      127.6,
+      99.5
+     ],
+     "fonte_f": 13.0,
+     "idle_w": 0.0,
+     "erro_ik": {
+      "L": 0.0,
+      "R": 0.0
+     },
+     "_dir": "se",
+     "sola_tela_y": 1.0
+    },
+    {
+     "k": 0,
+     "giro": -8.0,
+     "lamina_tela_px": 95.4,
+     "lamina_total_px": 101.4,
+     "ponta_tela_y": 88.3,
+     "cabeca_px": [
+      128.8,
+      91.5
+     ],
+     "fonte_f": 1.0,
+     "idle_w": 0.0,
+     "erro_ik": {
+      "L": 0.0,
+      "R": 0.0
+     },
+     "_dir": "ne",
+     "sola_tela_y": 0.0
+    },
+    {
+     "k": 1,
+     "giro": -8.0,
+     "lamina_tela_px": 99.0,
+     "lamina_total_px": 101.4,
+     "ponta_tela_y": 77.8,
+     "cabeca_px": [
+      126.2,
+      95.8
+     ],
+     "fonte_f": 2.5,
+     "idle_w": 0.0,
+     "erro_ik": {
+      "L": 0.0,
+      "R": 0.0
+     },
+     "_dir": "ne",
+     "sola_tela_y": 0.0
+    },
+    {
+     "k": 2,
+     "giro": -8.0,
+     "lamina_tela_px": 98.9,
+     "lamina_total_px": 101.4,
+     "ponta_tela_y": 77.6,
+     "cabeca_px": [
+      121.8,
+      96.7
+     ],
+     "fonte_f": 4.0,
+     "idle_w": 0.0,
+     "erro_ik": {
+      "L": 0.0,
+      "R": 0.0
+     },
+     "_dir": "ne",
+     "sola_tela_y": 0.0
+    },
+    {
+     "k": 3,
+     "giro": -8.0,
+     "lamina_tela_px": 98.2,
+     "lamina_total_px": 101.4,
+     "ponta_tela_y": 79.6,
+     "cabeca_px": [
+      117.1,
+      95.8
+     ],
+     "fonte_f": 6.0,
+     "idle_w": 0.0,
+     "erro_ik": {
+      "L": 0.0,
+      "R": 0.0
+     },
+     "_dir": "ne",
+     "sola_tela_y": 0.0
+    },
+    {
+     "k": 4,
+     "giro": -8.0,
+     "lamina_tela_px": 96.4,
+     "lamina_total_px": 101.4,
+     "ponta_tela_y": 85.1,
+     "cabeca_px": [
+      118.3,
+      94.8
+     ],
+     "fonte_f": 9.0,
+     "idle_w": 0.0,
+     "erro_ik": {
+      "L": 0.0,
+      "R": 0.0
+     },
+     "_dir": "ne",
+     "sola_tela_y": 0.0
+    },
+    {
+     "k": 5,
+     "giro": -8.0,
+     "lamina_tela_px": 93.5,
+     "lamina_total_px": 101.4,
+     "ponta_tela_y": 92.3,
+     "cabeca_px": [
+      125.6,
+      91.8
+     ],
+     "fonte_f": 13.0,
+     "idle_w": 0.0,
+     "erro_ik": {
+      "L": 0.0,
+      "R": 0.0
+     },
+     "_dir": "ne",
+     "sola_tela_y": 0.0
+    }
+   ],
+   "morte": [
+    {
+     "k": 0,
+     "giro": -12.0,
+     "lamina_tela_px": 63.3,
+     "lamina_total_px": 98.5,
+     "ponta_tela_y": 33.8,
+     "cabeca_px": [
+      113.3,
+      105.4
+     ],
+     "giro_punho_graus": [
+      0.0,
+      88.4,
+      0.0
+     ],
+     "_dir": "se",
+     "sola_tela_y": 0.0
+    },
+    {
+     "k": 1,
+     "giro": -12.0,
+     "lamina_tela_px": 81.6,
+     "lamina_total_px": 98.5,
+     "ponta_tela_y": 31.8,
+     "cabeca_px": [
+      117.5,
+      104.3
+     ],
+     "giro_punho_graus": [
+      0.0,
+      89.0,
+      0.0
+     ],
+     "_dir": "se",
+     "sola_tela_y": -0.8
+    },
+    {
+     "k": 2,
+     "giro": -12.0,
+     "lamina_tela_px": 95.4,
+     "lamina_total_px": 98.5,
+     "ponta_tela_y": 25.5,
+     "cabeca_px": [
+      122.8,
+      103.7
+     ],
+     "giro_punho_graus": [
+      0.0,
+      89.4,
+      0.0
+     ],
+     "_dir": "se",
+     "sola_tela_y": -2.0
+    },
+    {
+     "k": 3,
+     "giro": -12.0,
+     "lamina_tela_px": 98.3,
+     "lamina_total_px": 98.5,
+     "ponta_tela_y": 16.4,
+     "cabeca_px": [
+      128.2,
+      104.6
+     ],
+     "giro_punho_graus": [
+      0.0,
+      89.6,
+      0.0
+     ],
+     "_dir": "se",
+     "sola_tela_y": -3.5
+    },
+    {
+     "k": 4,
+     "giro": -12.0,
+     "lamina_tela_px": 98.2,
+     "lamina_total_px": 98.5,
+     "ponta_tela_y": 12.1,
+     "cabeca_px": [
+      132.9,
+      107.8
+     ],
+     "giro_punho_graus": [
+      0.0,
+      89.5,
+      0.0
+     ],
+     "_dir": "se",
+     "sola_tela_y": -5.7
+    },
+    {
+     "k": 5,
+     "giro": -12.0,
+     "lamina_tela_px": 97.4,
+     "lamina_total_px": 98.5,
+     "ponta_tela_y": 13.3,
+     "cabeca_px": [
+      136.3,
+      112.9
+     ],
+     "giro_punho_graus": [
+      0.0,
+      89.4,
+      0.0
+     ],
+     "_dir": "se",
+     "sola_tela_y": -8.4
+    },
+    {
+     "k": 6,
+     "giro": -12.0,
+     "lamina_tela_px": 95.6,
+     "lamina_total_px": 98.5,
+     "ponta_tela_y": 15.9,
+     "cabeca_px": [
+      137.8,
+      120.0
+     ],
+     "giro_punho_graus": [
+      0.0,
+      89.2,
+      0.0
+     ],
+     "_dir": "se",
+     "sola_tela_y": -11.7
+    },
+    {
+     "k": 7,
+     "giro": -12.0,
+     "lamina_tela_px": 92.2,
+     "lamina_total_px": 98.5,
+     "ponta_tela_y": 23.7,
+     "cabeca_px": [
+      138.5,
+      128.9
+     ],
+     "giro_punho_graus": [
+      0.0,
+      89.0,
+      0.0
+     ],
+     "_dir": "se",
+     "sola_tela_y": -14.7
+    },
+    {
+     "k": 8,
+     "giro": -12.0,
+     "lamina_tela_px": 91.3,
+     "lamina_total_px": 98.5,
+     "ponta_tela_y": 30.0,
+     "cabeca_px": [
+      140.1,
+      138.8
+     ],
+     "giro_punho_graus": [
+      0.0,
+      88.9,
+      0.0
+     ],
+     "_dir": "se",
+     "sola_tela_y": -18.3
+    },
+    {
+     "k": 9,
+     "giro": -12.0,
+     "lamina_tela_px": 93.9,
+     "lamina_total_px": 98.5,
+     "ponta_tela_y": 36.7,
+     "cabeca_px": [
+      144.0,
+      146.4
+     ],
+     "giro_punho_graus": [
+      0.0,
+      89.2,
+      0.0
+     ],
+     "_dir": "se",
+     "sola_tela_y": -15.0
+    },
+    {
+     "k": 10,
+     "giro": -12.0,
+     "lamina_tela_px": 97.3,
+     "lamina_total_px": 98.5,
+     "ponta_tela_y": 24.5,
+     "cabeca_px": [
+      153.0,
+      159.3
+     ],
+     "giro_punho_graus": [
+      0.0,
+      86.7,
+      0.0
+     ],
+     "_dir": "se",
+     "sola_tela_y": -12.7
+    },
+    {
+     "k": 11,
+     "giro": -12.0,
+     "lamina_tela_px": 68.7,
+     "lamina_total_px": 98.5,
+     "ponta_tela_y": 44.4,
+     "cabeca_px": [
+      161.7,
+      170.3
+     ],
+     "giro_punho_graus": [
+      0.0,
+      79.6,
+      0.0
+     ],
+     "_dir": "se",
+     "sola_tela_y": -9.3
+    },
+    {
+     "k": 12,
+     "giro": -12.0,
+     "lamina_tela_px": 44.1,
+     "lamina_total_px": 98.5,
+     "ponta_tela_y": 14.9,
+     "cabeca_px": [
+      163.5,
+      179.9
+     ],
+     "giro_punho_graus": [
+      0.0,
+      79.3,
+      0.0
+     ],
+     "_dir": "se",
+     "sola_tela_y": 1.4
+    },
+    {
+     "k": 13,
+     "giro": -12.0,
+     "lamina_tela_px": 61.5,
+     "lamina_total_px": 98.5,
+     "ponta_tela_y": -5.8,
+     "cabeca_px": [
+      164.2,
+      180.6
+     ],
+     "giro_punho_graus": [
+      0.0,
+      79.8,
+      0.0
+     ],
+     "_dir": "se",
+     "sola_tela_y": 3.9
+    },
+    {
+     "k": 14,
+     "giro": -12.0,
+     "lamina_tela_px": 72.8,
+     "lamina_total_px": 98.5,
+     "ponta_tela_y": -34.5,
+     "cabeca_px": [
+      164.0,
+      178.9
+     ],
+     "giro_punho_graus": [
+      0.0,
+      83.4,
+      0.0
+     ],
+     "_dir": "se",
+     "sola_tela_y": 2.2
+    },
+    {
+     "k": 15,
+     "giro": -12.0,
+     "lamina_tela_px": 70.1,
+     "lamina_total_px": 98.5,
+     "ponta_tela_y": -30.1,
+     "cabeca_px": [
+      163.8,
+      178.5
+     ],
+     "giro_punho_graus": [
+      0.0,
+      89.4,
+      0.0
+     ],
+     "_dir": "se",
+     "sola_tela_y": -2.2
+    },
+    {
+     "k": 16,
+     "giro": -12.0,
+     "lamina_tela_px": 50.3,
+     "lamina_total_px": 98.5,
+     "ponta_tela_y": -24.8,
+     "cabeca_px": [
+      164.7,
+      180.0
+     ],
+     "giro_punho_graus": [
+      0.0,
+      86.7,
+      0.0
+     ],
+     "_dir": "se",
+     "sola_tela_y": -20.5
+    },
+    {
+     "k": 17,
+     "giro": -12.0,
+     "lamina_tela_px": 48.6,
+     "lamina_total_px": 98.5,
+     "ponta_tela_y": -21.2,
+     "cabeca_px": [
+      165.1,
+      181.2
+     ],
+     "giro_punho_graus": [
+      0.0,
+      82.7,
+      0.0
+     ],
+     "_dir": "se",
+     "sola_tela_y": -30.7
+    },
+    {
+     "k": 18,
+     "giro": -12.0,
+     "lamina_tela_px": 57.8,
+     "lamina_total_px": 98.5,
+     "ponta_tela_y": -22.8,
+     "cabeca_px": [
+      165.4,
+      181.3
+     ],
+     "giro_punho_graus": [
+      0.0,
+      79.6,
+      0.0
+     ],
+     "_dir": "se",
+     "sola_tela_y": -26.7
+    },
+    {
+     "k": 19,
+     "giro": -12.0,
+     "lamina_tela_px": 58.5,
+     "lamina_total_px": 98.5,
+     "ponta_tela_y": -22.0,
+     "cabeca_px": [
+      165.4,
+      180.6
+     ],
+     "giro_punho_graus": [
+      0.0,
+      79.1,
+      0.0
+     ],
+     "_dir": "se",
+     "sola_tela_y": -27.2
+    },
+    {
+     "k": 0,
+     "giro": 0.0,
+     "lamina_tela_px": 81.4,
+     "lamina_total_px": 98.5,
+     "ponta_tela_y": 108.5,
+     "cabeca_px": [
+      130.0,
+      101.5
+     ],
+     "giro_punho_graus": [
+      0.0,
+      88.4,
+      0.0
+     ],
+     "_dir": "ne",
+     "sola_tela_y": 0.0
+    },
+    {
+     "k": 1,
+     "giro": 0.0,
+     "lamina_tela_px": 63.8,
+     "lamina_total_px": 98.5,
+     "ponta_tela_y": 106.4,
+     "cabeca_px": [
+      128.6,
+      98.5
+     ],
+     "giro_punho_graus": [
+      0.0,
+      89.0,
+      0.0
+     ],
+     "_dir": "ne",
+     "sola_tela_y": -1.3
+    },
+    {
+     "k": 2,
+     "giro": 0.0,
+     "lamina_tela_px": 33.9,
+     "lamina_total_px": 98.5,
+     "ponta_tela_y": 93.0,
+     "cabeca_px": [
+      127.5,
+      95.4
+     ],
+     "giro_punho_graus": [
+      0.0,
+      89.4,
+      0.0
+     ],
+     "_dir": "ne",
+     "sola_tela_y": -2.3
+    },
+    {
+     "k": 3,
+     "giro": 0.0,
+     "lamina_tela_px": 19.3,
+     "lamina_total_px": 98.5,
+     "ponta_tela_y": 75.6,
+     "cabeca_px": [
+      126.7,
+      93.5
+     ],
+     "giro_punho_graus": [
+      0.0,
+      89.6,
+      0.0
+     ],
+     "_dir": "ne",
+     "sola_tela_y": -1.7
+    },
+    {
+     "k": 4,
+     "giro": 0.0,
+     "lamina_tela_px": 35.7,
+     "lamina_total_px": 98.5,
+     "ponta_tela_y": 69.5,
+     "cabeca_px": [
+      126.2,
+      94.0
+     ],
+     "giro_punho_graus": [
+      0.0,
+      89.5,
+      0.0
+     ],
+     "_dir": "ne",
+     "sola_tela_y": -0.3
+    },
+    {
+     "k": 5,
+     "giro": 0.0,
+     "lamina_tela_px": 48.4,
+     "lamina_total_px": 98.5,
+     "ponta_tela_y": 72.6,
+     "cabeca_px": [
+      126.1,
+      97.2
+     ],
+     "giro_punho_graus": [
+      0.0,
+      89.4,
+      0.0
+     ],
+     "_dir": "ne",
+     "sola_tela_y": -0.3
+    },
+    {
+     "k": 6,
+     "giro": 0.0,
+     "lamina_tela_px": 58.4,
+     "lamina_total_px": 98.5,
+     "ponta_tela_y": 80.3,
+     "cabeca_px": [
+      126.4,
+      103.1
+     ],
+     "giro_punho_graus": [
+      0.0,
+      89.2,
+      0.0
+     ],
+     "_dir": "ne",
+     "sola_tela_y": -2.8
+    },
+    {
+     "k": 7,
+     "giro": 0.0,
+     "lamina_tela_px": 60.0,
+     "lamina_total_px": 98.5,
+     "ponta_tela_y": 98.5,
+     "cabeca_px": [
+      126.9,
+      111.2
+     ],
+     "giro_punho_graus": [
+      0.0,
+      89.0,
+      0.0
+     ],
+     "_dir": "ne",
+     "sola_tela_y": -4.8
+    },
+    {
+     "k": 8,
+     "giro": 0.0,
+     "lamina_tela_px": 54.3,
+     "lamina_total_px": 98.5,
+     "ponta_tela_y": 114.9,
+     "cabeca_px": [
+      126.1,
+      120.7
+     ],
+     "giro_punho_graus": [
+      0.0,
+      88.9,
+      0.0
+     ],
+     "_dir": "ne",
+     "sola_tela_y": -6.4
+    },
+    {
+     "k": 9,
+     "giro": 0.0,
+     "lamina_tela_px": 39.7,
+     "lamina_total_px": 98.5,
+     "ponta_tela_y": 126.5,
+     "cabeca_px": [
+      122.0,
+      128.4
+     ],
+     "giro_punho_graus": [
+      0.0,
+      89.2,
+      0.0
+     ],
+     "_dir": "ne",
+     "sola_tela_y": -5.3
+    },
+    {
+     "k": 10,
+     "giro": 0.0,
+     "lamina_tela_px": 7.7,
+     "lamina_total_px": 98.5,
+     "ponta_tela_y": 100.3,
+     "cabeca_px": [
+      113.2,
+      141.1
+     ],
+     "giro_punho_graus": [
+      0.0,
+      86.7,
+      0.0
+     ],
+     "_dir": "ne",
+     "sola_tela_y": -4.4
+    },
+    {
+     "k": 11,
+     "giro": 0.0,
+     "lamina_tela_px": 73.7,
+     "lamina_total_px": 98.5,
+     "ponta_tela_y": 79.6,
+     "cabeca_px": [
+      104.9,
+      151.9
+     ],
+     "giro_punho_graus": [
+      0.0,
+      79.6,
+      0.0
+     ],
+     "_dir": "ne",
+     "sola_tela_y": -4.4
+    },
+    {
+     "k": 12,
+     "giro": 0.0,
+     "lamina_tela_px": 85.4,
+     "lamina_total_px": 98.5,
+     "ponta_tela_y": 33.7,
+     "cabeca_px": [
+      99.8,
+      163.6
+     ],
+     "giro_punho_graus": [
+      0.0,
+      79.3,
+      0.0
+     ],
+     "_dir": "ne",
+     "sola_tela_y": 5.1
+    },
+    {
+     "k": 13,
+     "giro": 0.0,
+     "lamina_tela_px": 70.8,
+     "lamina_total_px": 98.5,
+     "ponta_tela_y": 28.8,
+     "cabeca_px": [
+      96.9,
+      165.6
+     ],
+     "giro_punho_graus": [
+      0.0,
+      79.8,
+      0.0
+     ],
+     "_dir": "ne",
+     "sola_tela_y": 15.6
+    },
+    {
+     "k": 14,
+     "giro": 0.0,
+     "lamina_tela_px": 98.1,
+     "lamina_total_px": 98.5,
+     "ponta_tela_y": -24.2,
+     "cabeca_px": [
+      97.4,
+      163.7
+     ],
+     "giro_punho_graus": [
+      0.0,
+      83.4,
+      0.0
+     ],
+     "_dir": "ne",
+     "sola_tela_y": 18.5
+    },
+    {
+     "k": 15,
+     "giro": 0.0,
+     "lamina_tela_px": 98.5,
+     "lamina_total_px": 98.5,
+     "ponta_tela_y": -26.5,
+     "cabeca_px": [
+      98.7,
+      162.7
+     ],
+     "giro_punho_graus": [
+      0.0,
+      89.4,
+      0.0
+     ],
+     "_dir": "ne",
+     "sola_tela_y": 15.8
+    },
+    {
+     "k": 16,
+     "giro": 0.0,
+     "lamina_tela_px": 95.2,
+     "lamina_total_px": 98.5,
+     "ponta_tela_y": -17.8,
+     "cabeca_px": [
+      99.6,
+      163.0
+     ],
+     "giro_punho_graus": [
+      0.0,
+      86.7,
+      0.0
+     ],
+     "_dir": "ne",
+     "sola_tela_y": 5.3
+    },
+    {
+     "k": 17,
+     "giro": 0.0,
+     "lamina_tela_px": 86.8,
+     "lamina_total_px": 98.5,
+     "ponta_tela_y": -4.9,
+     "cabeca_px": [
+      100.6,
+      163.4
+     ],
+     "giro_punho_graus": [
+      0.0,
+      82.7,
+      0.0
+     ],
+     "_dir": "ne",
+     "sola_tela_y": -0.8
+    },
+    {
+     "k": 18,
+     "giro": 0.0,
+     "lamina_tela_px": 78.0,
+     "lamina_total_px": 98.5,
+     "ponta_tela_y": 3.0,
+     "cabeca_px": [
+      101.4,
+      162.8
+     ],
+     "giro_punho_graus": [
+      0.0,
+      79.6,
+      0.0
+     ],
+     "_dir": "ne",
+     "sola_tela_y": -1.2
+    },
+    {
+     "k": 19,
+     "giro": 0.0,
+     "lamina_tela_px": 76.4,
+     "lamina_total_px": 98.5,
+     "ponta_tela_y": 6.5,
+     "cabeca_px": [
+      101.8,
+      161.9
+     ],
+     "giro_punho_graus": [
+      0.0,
+      79.1,
+      0.0
+     ],
+     "_dir": "ne",
+     "sola_tela_y": -0.9
+    }
+   ]
+  },
+  "diag_mao_esquerda": [
+   {
+    "espada_aproximada": 0.0899,
+    "alcance": 0.2492,
+    "erro_pulso_e": 0.0,
+    "erro_pulso_d": 0.0
+   },
+   {
+    "espada_aproximada": 0.0359,
+    "alcance": 0.2492,
+    "erro_pulso_e": 0.0,
+    "erro_pulso_d": 0.0
+   },
+   {
+    "espada_aproximada": 0.0279,
+    "alcance": 0.2492,
+    "erro_pulso_e": 0.0,
+    "erro_pulso_d": 0.0
+   },
+   {
+    "espada_aproximada": 0.04,
+    "alcance": 0.2492,
+    "erro_pulso_e": 0.0,
+    "erro_pulso_d": 0.0
+   },
+   {
+    "espada_aproximada": 0.0803,
+    "alcance": 0.2492,
+    "erro_pulso_e": 0.0,
+    "erro_pulso_d": 0.0
+   },
+   {
+    "espada_aproximada": 0.0704,
+    "alcance": 0.2492,
+    "erro_pulso_e": 0.0,
+    "erro_pulso_d": 0.0
+   },
+   {
+    "espada_aproximada": 0.0742,
+    "alcance": 0.2492,
+    "erro_pulso_e": 0.0,
+    "erro_pulso_d": 0.0
+   },
+   {
+    "espada_aproximada": 0.081,
+    "alcance": 0.2492,
+    "erro_pulso_e": 0.0,
+    "erro_pulso_d": 0.0
+   },
+   {
+    "espada_aproximada": 0.0854,
+    "alcance": 0.2492,
+    "erro_pulso_e": 0.0,
+    "erro_pulso_d": 0.0
+   },
+   {
+    "espada_aproximada": 0.0904,
+    "alcance": 0.2492,
+    "erro_pulso_e": 0.0,
+    "erro_pulso_d": 0.0
+   },
+   {
+    "espada_aproximada": 0.1002,
+    "alcance": 0.2492,
+    "erro_pulso_e": 0.0,
+    "erro_pulso_d": 0.0
+   },
+   {
+    "espada_aproximada": 0.1163,
+    "alcance": 0.2492,
+    "erro_pulso_e": 0.0,
+    "erro_pulso_d": 0.0
+   },
+   {
+    "espada_aproximada": 0.1247,
+    "alcance": 0.2492,
+    "erro_pulso_e": 0.0,
+    "erro_pulso_d": 0.0
+   },
+   {
+    "espada_aproximada": 0.1157,
+    "alcance": 0.2492,
+    "erro_pulso_e": 0.0,
+    "erro_pulso_d": 0.0
+   },
+   {
+    "espada_aproximada": 0.0899,
+    "alcance": 0.2492,
+    "erro_pulso_e": 0.0,
+    "erro_pulso_d": 0.0
+   },
+   {
+    "espada_aproximada": 0.0359,
+    "alcance": 0.2492,
+    "erro_pulso_e": 0.0,
+    "erro_pulso_d": 0.0
+   },
+   {
+    "espada_aproximada": 0.0279,
+    "alcance": 0.2492,
+    "erro_pulso_e": 0.0,
+    "erro_pulso_d": 0.0
+   },
+   {
+    "espada_aproximada": 0.04,
+    "alcance": 0.2492,
+    "erro_pulso_e": 0.0,
+    "erro_pulso_d": 0.0
+   },
+   {
+    "espada_aproximada": 0.0803,
+    "alcance": 0.2492,
+    "erro_pulso_e": 0.0,
+    "erro_pulso_d": 0.0
+   },
+   {
+    "espada_aproximada": 0.0704,
+    "alcance": 0.2492,
+    "erro_pulso_e": 0.0,
+    "erro_pulso_d": 0.0
+   },
+   {
+    "espada_aproximada": 0.0742,
+    "alcance": 0.2492,
+    "erro_pulso_e": 0.0,
+    "erro_pulso_d": 0.0
+   },
+   {
+    "espada_aproximada": 0.081,
+    "alcance": 0.2492,
+    "erro_pulso_e": 0.0,
+    "erro_pulso_d": 0.0
+   },
+   {
+    "espada_aproximada": 0.0854,
+    "alcance": 0.2492,
+    "erro_pulso_e": 0.0,
+    "erro_pulso_d": 0.0
+   },
+   {
+    "espada_aproximada": 0.0904,
+    "alcance": 0.2492,
+    "erro_pulso_e": 0.0,
+    "erro_pulso_d": 0.0
+   },
+   {
+    "espada_aproximada": 0.1002,
+    "alcance": 0.2492,
+    "erro_pulso_e": 0.0,
+    "erro_pulso_d": 0.0
+   },
+   {
+    "espada_aproximada": 0.1163,
+    "alcance": 0.2492,
+    "erro_pulso_e": 0.0,
+    "erro_pulso_d": 0.0
+   },
+   {
+    "espada_aproximada": 0.1247,
+    "alcance": 0.2492,
+    "erro_pulso_e": 0.0,
+    "erro_pulso_d": 0.0
+   },
+   {
+    "espada_aproximada": 0.1157,
+    "alcance": 0.2492,
+    "erro_pulso_e": 0.0,
+    "erro_pulso_d": 0.0
+   },
+   {
+    "espada_aproximada": 0.0899,
+    "alcance": 0.2492,
+    "erro_pulso_e": 0.0,
+    "erro_pulso_d": 0.0
+   },
+   {
+    "espada_aproximada": 0.0359,
+    "alcance": 0.2492,
+    "erro_pulso_e": 0.0,
+    "erro_pulso_d": 0.0
+   },
+   {
+    "espada_aproximada": 0.0279,
+    "alcance": 0.2492,
+    "erro_pulso_e": 0.0,
+    "erro_pulso_d": 0.0
+   },
+   {
+    "espada_aproximada": 0.04,
+    "alcance": 0.2492,
+    "erro_pulso_e": 0.0,
+    "erro_pulso_d": 0.0
+   },
+   {
+    "espada_aproximada": 0.0803,
+    "alcance": 0.2492,
+    "erro_pulso_e": 0.0,
+    "erro_pulso_d": 0.0
+   },
+   {
+    "espada_aproximada": 0.0704,
+    "alcance": 0.2492,
+    "erro_pulso_e": 0.0,
+    "erro_pulso_d": 0.0
+   },
+   {
+    "espada_aproximada": 0.0742,
+    "alcance": 0.2492,
+    "erro_pulso_e": 0.0,
+    "erro_pulso_d": 0.0
+   },
+   {
+    "espada_aproximada": 0.081,
+    "alcance": 0.2492,
+    "erro_pulso_e": 0.0,
+    "erro_pulso_d": 0.0
+   },
+   {
+    "espada_aproximada": 0.0854,
+    "alcance": 0.2492,
+    "erro_pulso_e": 0.0,
+    "erro_pulso_d": 0.0
+   },
+   {
+    "espada_aproximada": 0.0904,
+    "alcance": 0.2492,
+    "erro_pulso_e": 0.0,
+    "erro_pulso_d": 0.0
+   },
+   {
+    "espada_aproximada": 0.1002,
+    "alcance": 0.2492,
+    "erro_pulso_e": 0.0,
+    "erro_pulso_d": 0.0
+   },
+   {
+    "espada_aproximada": 0.1163,
+    "alcance": 0.2492,
+    "erro_pulso_e": 0.0,
+    "erro_pulso_d": 0.0
+   },
+   {
+    "espada_aproximada": 0.1247,
+    "alcance": 0.2492,
+    "erro_pulso_e": 0.0,
+    "erro_pulso_d": 0.0
+   },
+   {
+    "espada_aproximada": 0.1157,
+    "alcance": 0.2492,
+    "erro_pulso_e": 0.0,
+    "erro_pulso_d": 0.0
+   },
+   {
+    "espada_aproximada": 0.0899,
+    "alcance": 0.2492,
+    "erro_pulso_e": 0.0,
+    "erro_pulso_d": 0.0
+   },
+   {
+    "espada_aproximada": 0.0359,
+    "alcance": 0.2492,
+    "erro_pulso_e": 0.0,
+    "erro_pulso_d": 0.0
+   },
+   {
+    "espada_aproximada": 0.0279,
+    "alcance": 0.2492,
+    "erro_pulso_e": 0.0,
+    "erro_pulso_d": 0.0
+   },
+   {
+    "espada_aproximada": 0.04,
+    "alcance": 0.2492,
+    "erro_pulso_e": 0.0,
+    "erro_pulso_d": 0.0
+   },
+   {
+    "espada_aproximada": 0.0803,
+    "alcance": 0.2492,
+    "erro_pulso_e": 0.0,
+    "erro_pulso_d": 0.0
+   },
+   {
+    "espada_aproximada": 0.0704,
+    "alcance": 0.2492,
+    "erro_pulso_e": 0.0,
+    "erro_pulso_d": 0.0
+   },
+   {
+    "espada_aproximada": 0.0742,
+    "alcance": 0.2492,
+    "erro_pulso_e": 0.0,
+    "erro_pulso_d": 0.0
+   },
+   {
+    "espada_aproximada": 0.081,
+    "alcance": 0.2492,
+    "erro_pulso_e": 0.0,
+    "erro_pulso_d": 0.0
+   },
+   {
+    "espada_aproximada": 0.0854,
+    "alcance": 0.2492,
+    "erro_pulso_e": 0.0,
+    "erro_pulso_d": 0.0
+   },
+   {
+    "espada_aproximada": 0.0904,
+    "alcance": 0.2492,
+    "erro_pulso_e": 0.0,
+    "erro_pulso_d": 0.0
+   },
+   {
+    "espada_aproximada": 0.1002,
+    "alcance": 0.2492,
+    "erro_pulso_e": 0.0,
+    "erro_pulso_d": 0.0
+   },
+   {
+    "espada_aproximada": 0.1163,
+    "alcance": 0.2492,
+    "erro_pulso_e": 0.0,
+    "erro_pulso_d": 0.0
+   },
+   {
+    "espada_aproximada": 0.1247,
+    "alcance": 0.2492,
+    "erro_pulso_e": 0.0,
+    "erro_pulso_d": 0.0
+   },
+   {
+    "espada_aproximada": 0.1157,
+    "alcance": 0.2492,
+    "erro_pulso_e": 0.0,
+    "erro_pulso_d": 0.0
+   }
+  ]
+ }
+}

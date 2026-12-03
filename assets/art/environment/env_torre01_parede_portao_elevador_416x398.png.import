@@ -3,20 +3,19 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://c8xbpxx8tjajp"
-path.bptc="res://.godot/imported/env_torre01_parede_portao_elevador_416x398.png-2f8160bfc64dacb912c0ce6ff9c99285.bptc.ctex"
+path="res://.godot/imported/env_torre01_parede_portao_elevador_416x398.png-2f8160bfc64dacb912c0ce6ff9c99285.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
-"vram_texture": true
+"vram_texture": false
 }
 
 [deps]
 
 source_file="res://assets/art/environment/env_torre01_parede_portao_elevador_416x398.png"
-dest_files=["res://.godot/imported/env_torre01_parede_portao_elevador_416x398.png-2f8160bfc64dacb912c0ce6ff9c99285.bptc.ctex"]
+dest_files=["res://.godot/imported/env_torre01_parede_portao_elevador_416x398.png-2f8160bfc64dacb912c0ce6ff9c99285.ctex"]
 
 [params]
 
-compress/mode=2
+compress/mode=1
 compress/high_quality=true
 compress/lossy_quality=0.7
 compress/uastc_level=0

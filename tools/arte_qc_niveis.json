@@ -1,0 +1,190 @@
+{
+ "_leia": "Regras de tela por nivel, para: python -I tools/arte_qc.py --nivel N captura.png. Dono: [2] Diretor de Arte (30/11/2026). Medido na tira de amostras production/qa/arte-qc/niveis/ (pedra = croma Lab <= 32 e luz 8 a 75); as faixas dao folga de mais ou menos 6 de luz, 6 de croma e 25 graus de matiz. Se a captura real do jogo cair fora, quem decide e o Diretor de Arte: ajusta o numero aqui ou manda a receita de luz. Cada nivel tem faixas-base (valem em qualquer andar) e, em 'andares', faixas mais estreitas por andar (a luz muda so por cor, multiplicando o ambiente da sala): python -I tools/arte_qc.py --nivel N --andar K captura.png. O andar 3 do nivel 2 e a subida de elevador do por do sol, nao uma sala de luta.",
+ "1": {
+  "nome": "Casa dos Pesos",
+  "pedra_matiz": [
+   195,
+   265
+  ],
+  "pedra_croma": [
+   4,
+   15
+  ],
+  "pedra_luz": [
+   14,
+   28
+  ],
+  "claro_pct_max": 2.0,
+  "latao_min_pct": null,
+  "andares": {
+   "1": {
+    "nome": "noite",
+    "pedra_matiz": [
+     235,
+     270
+    ],
+    "pedra_croma": [
+     6,
+     15
+    ],
+    "pedra_luz": [
+     14,
+     22
+    ],
+    "ambiente": "#B4C6E0"
+   },
+   "2": {
+    "nome": "primeiro clarao",
+    "pedra_matiz": [
+     195,
+     235
+    ],
+    "pedra_croma": [
+     4,
+     12
+    ],
+    "pedra_luz": [
+     18,
+     28
+    ],
+    "ambiente": "#FFF1DC"
+   }
+  }
+ },
+ "2": {
+  "nome": "Casa das Molas",
+  "pedra_matiz": [
+   20,
+   80
+  ],
+  "pedra_croma": [
+   3,
+   16
+  ],
+  "pedra_luz": [
+   14,
+   28
+  ],
+  "claro_pct_max": 2.0,
+  "latao_min_pct": null,
+  "andares": {
+   "1": {
+    "nome": "manha",
+    "pedra_matiz": [
+     50,
+     80
+    ],
+    "pedra_croma": [
+     5,
+     13
+    ],
+    "pedra_luz": [
+     17,
+     26
+    ],
+    "ambiente": "#FFF0D2"
+   },
+   "2": {
+    "nome": "tarde",
+    "pedra_matiz": [
+     50,
+     80
+    ],
+    "pedra_croma": [
+     9,
+     17
+    ],
+    "pedra_luz": [
+     14,
+     22
+    ],
+    "ambiente": "#F2C48C"
+   },
+   "3": {
+    "nome": "por do sol (subida de elevador)",
+    "pedra_matiz": [
+     300,
+     350
+    ],
+    "pedra_croma": [
+     4,
+     16
+    ],
+    "pedra_luz": [
+     12,
+     22
+    ],
+    "ambiente": "#C8B6F0"
+   }
+  }
+ },
+ "3": {
+  "nome": "Casa dos Sinos",
+  "pedra_matiz": [
+   55,
+   110
+  ],
+  "pedra_croma": [
+   2,
+   10
+  ],
+  "pedra_luz": [
+   28,
+   45
+  ],
+  "claro_pct_max": 4.0,
+  "latao_min_pct": null
+ },
+ "4": {
+  "nome": "A Oficina",
+  "pedra_matiz": [
+   56,
+   95
+  ],
+  "pedra_croma": [
+   3,
+   12
+  ],
+  "pedra_luz": [
+   16,
+   30
+  ],
+  "claro_pct_max": 2.0,
+  "latao_min_pct": null
+ },
+ "5": {
+  "nome": "Camara do Pendulo",
+  "pedra_matiz": [
+   285,
+   325
+  ],
+  "pedra_croma": [
+   12,
+   26
+  ],
+  "pedra_luz": [
+   14,
+   27
+  ],
+  "claro_pct_max": 2.0,
+  "latao_min_pct": null
+ },
+ "6": {
+  "nome": "Salao da Meia-Noite",
+  "pedra_matiz": [
+   280,
+   308
+  ],
+  "pedra_croma": [
+   14,
+   26
+  ],
+  "pedra_luz": [
+   14,
+   24
+  ],
+  "claro_pct_max": 2.0,
+  "latao_min_pct": 4.0,
+  "latao_media_min_pct": 6.0
+ }
+}

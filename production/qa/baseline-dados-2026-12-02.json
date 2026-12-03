@@ -1,0 +1,17 @@
+{
+ "actor_sprites.json": "fd33109b39f064e29fe52ac7d9b412ca42bdf576e28057762fba40939b36ae16",
+ "audio_events.json": "6cd860bc4df2a996426b6f2d877f7b4f50a1ce0e3c46ed2b1ef9fdb1074a8f86",
+ "boss_vigia.json": "cfa719f659c79049a2f9e1d436e6f7f33315997c005106b456e63b2c468ad268",
+ "cards.json": "ca33001a22f2361c770c0e79b076cae5fdd8f1ce3c259d7e5582503831ae5e23",
+ "combat_enemies.json": "daa64e2a9b778f106a49a645ce4267780fa78691b8e816a27d2cff110fd9c18b",
+ "combat_hero.json": "331fb045f3051786740d1fb245594f21d5692571c80d94f857b3da03d84afde0",
+ "combat_rooms.json": "4d02afb3636328ab4b41d12531f3ef0aa1e4fcae113fcd071538a2f5609f2eb1",
+ "enemy_projectiles.json": "069f53b0e146f4c98c8bdddb2bc3e0fdd8b3aa62916980a6e580a2e03f815bf3",
+ "enemy_status.json": "765ae28b728e8e14315634cafa8fe165c3ce059cef79b3c9667ed3fab77ef4c2",
+ "first_room_warmup.json": "c1a624f02f1a1e358caaaf7129ae691495dd4c86be1ede4a1df55da0d99ab193",
+ "hora_parada.json": "13bdf25629bfe4b090539943ea578412433ae473341c78e08f760b2ef005ddc4",
+ "jam.json": "90384d98eaa338f1262328c6bfb3a3fef553e0deadb1f93b71a8a2083ece6699",
+ "scenery_kits.json": "af1eb92d0f5242db1cb510b227083ec726a5ff44b4cb27df1702e072876c2a28",
+ "ui_estados.json": "0d56ccb7cc5ddde9fead551561d34ef9ddc108968033692eb99812c2842a9d6b",
+ "vfx_jam.json": "23b741b0b001dd8f855c3a3af0012a988e28763aa2746b3a8eda25fa147385e1"
+}

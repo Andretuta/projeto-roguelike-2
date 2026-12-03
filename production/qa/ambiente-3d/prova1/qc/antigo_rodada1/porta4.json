@@ -1,0 +1,152 @@
+[
+ {
+  "peca": "env_n1_monte_corda_192x153.png",
+  "tam": [
+   192,
+   153
+  ],
+  "tam_hoje": [
+   192,
+   153
+  ],
+  "tam_igual": true,
+  "preto_puro_pct": 0.0,
+  "normal": "env_n1_monte_corda_n_192x153.png",
+  "normal_z_medio": 0.618,
+  "normal_comprimento": 1.0,
+  "normal_g_medio": 0.16
+ },
+ {
+  "peca": "env_n1_parede_vigas_tile_1152x1152.png",
+  "tam": [
+   1152,
+   1152
+  ],
+  "tam_hoje": [
+   1152,
+   1152
+  ],
+  "tam_igual": true,
+  "preto_puro_pct": 0.0,
+  "emenda_lr": 2.81,
+  "vizinhas_lr": 2.12,
+  "normal": "env_n1_parede_vigas_tile_n_1152x1152.png",
+  "normal_z_medio": 0.98,
+  "normal_comprimento": 1.0,
+  "normal_g_medio": -0.002
+ },
+ {
+  "peca": "env_n1_peso_grande_224x239.png",
+  "tam": [
+   224,
+   239
+  ],
+  "tam_hoje": [
+   224,
+   239
+  ],
+  "tam_igual": true,
+  "preto_puro_pct": 0.0,
+  "normal": "env_n1_peso_grande_n_224x239.png",
+  "normal_z_medio": 0.702,
+  "normal_comprimento": 1.0,
+  "normal_g_medio": -0.108
+ },
+ {
+  "peca": "env_pilar_torre01_192x448.png",
+  "tam": [
+   192,
+   448
+  ],
+  "tam_hoje": [
+   192,
+   448
+  ],
+  "tam_igual": true,
+  "preto_puro_pct": 0.0,
+  "normal": "env_pilar_torre01_n_192x448.png",
+  "normal_z_medio": 0.662,
+  "normal_comprimento": 1.0,
+  "normal_g_medio": -0.155
+ },
+ {
+  "peca": "env_torre01_parede_portao_elevador_416x398.png",
+  "tam": [
+   416,
+   398
+  ],
+  "tam_hoje": [
+   416,
+   398
+  ],
+  "tam_igual": true,
+  "preto_puro_pct": 0.0,
+  "normal": "env_torre01_parede_portao_elevador_n_416x398.png",
+  "normal_z_medio": 0.976,
+  "normal_comprimento": 1.0,
+  "normal_g_medio": 0.003
+ },
+ {
+  "peca": "env_torre01_piso_b_tile_1024.png",
+  "tam": [
+   1024,
+   1024
+  ],
+  "tam_hoje": [
+   1024,
+   1024
+  ],
+  "tam_igual": true,
+  "preto_puro_pct": 0.0,
+  "emenda_lr": 0.48,
+  "vizinhas_lr": 1.39,
+  "emenda_tb": 0.05,
+  "vizinhas_tb": 2.04,
+  "normal": "env_torre01_piso_b_tile_n_1024.png",
+  "normal_z_medio": 0.985,
+  "normal_comprimento": 1.0,
+  "normal_g_medio": -0.002
+ },
+ {
+  "peca": "env_torre01_piso_c_tile_1024.png",
+  "tam": [
+   1024,
+   1024
+  ],
+  "tam_hoje": [
+   1024,
+   1024
+  ],
+  "tam_igual": true,
+  "preto_puro_pct": 0.0,
+  "emenda_lr": 0.8,
+  "vizinhas_lr": 1.36,
+  "emenda_tb": 0.01,
+  "vizinhas_tb": 2.05,
+  "normal": "env_torre01_piso_c_tile_n_1024.png",
+  "normal_z_medio": 0.991,
+  "normal_comprimento": 1.0,
+  "normal_g_medio": 0.003
+ },
+ {
+  "peca": "env_torre01_piso_laje_tile_1024.png",
+  "tam": [
+   1024,
+   1024
+  ],
+  "tam_hoje": [
+   1024,
+   1024
+  ],
+  "tam_igual": true,
+  "preto_puro_pct": 0.0,
+  "emenda_lr": 1.08,
+  "vizinhas_lr": 1.3,
+  "emenda_tb": 0.32,
+  "vizinhas_tb": 1.92,
+  "normal": "env_torre01_piso_laje_tile_n_1024.png",
+  "normal_z_medio": 0.989,
+  "normal_comprimento": 1.0,
+  "normal_g_medio": 0.002
+ }
+]

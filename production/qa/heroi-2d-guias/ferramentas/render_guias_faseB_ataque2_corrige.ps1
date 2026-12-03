@@ -1,0 +1,8 @@
+$G = "C:\Users\andre\OpenBot\Shared\projeto-roguelike-2\production\qa\tripo-heroi\g5-inteiro\ferramentas\roda_g5i.ps1"
+$B = "E:\TIMERUSH-rascunhos-anim3d\guias\fb"
+$a2 = "a2_idle_w=0,0.35,0,0,0,0,0,0,0.1,0.35,0.65,1 g_ataque2_s=0 g_ataque2_se=-26 g_ataque2_e=-16 g_ataque2_ne=10 g_ataque2_norte=0 a2_acao0=STANDING_H"
+$a2f = "64,68.5,70.1,71.7,73.8,76.5,78,79.5,81,84,90"
+$incl = "incl_dirs=s incl_min=0.62 incl_livre=90"
+Start-Process powershell -WindowStyle Hidden -ArgumentList "-NoProfile","-Command","& '$G' -Anims ataque2 -Dirs 'norte' -Saida '$B\a2n' -Extra '$a2 a2_fonte=14,$a2f'; 'x' | Set-Content '$B\a2n.done'"
+& $G -Anims ataque2 -Dirs 's,e' -Saida "$B\a2se" -Extra "$a2 a2_fonte=1,$a2f incl_anims=ataque2 $incl incl_ref=94.7"
+'x' | Set-Content "$B\a2se.done"

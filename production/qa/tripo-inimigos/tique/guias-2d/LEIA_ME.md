@@ -1,0 +1,6 @@
+# Guias de POSE do Tique 2D SE r3 (02/12/2026) - boneco 3D em cinza liso, so para desenhar por cima
+- `folha_<anim>_se.png` (1536x1024, 3x2 celulas de 512 px): idle 4, andar 6 (dois trios de patas alternados), aviso 4, ataque 6 (2 preparo, 2 bote, 2 recuperacao), dano 2, morte 6. Linha azul = chao/pivo y=368, cruz azul = pivo [256,368].
+- `quadros/<anim>_se_NN.png`: os 28 quadros 512x512 RGBA SEM marcas (cinza 2 tons #B0B0AC / #606064, contorno #222228 de ~1,5 px, sem textura, sem cor). Camera ortografica de cima 30 graus, vista SE, no lugar (sem andar): escala do jogo x4 (corpo 232 px de largura, como 58 px no quadro 128).
+- `limites_<anim>_se.txt`: caixa de cada quadro (nenhum a menos de 95 px da borda).
+- Vermelho, olhos ambar e cor NAO estao nos guias (so pose); a chave de corda gira como no 3D aprovado. As patas ficam em 2 trios (E1 D2 E3 D4 contra D1 E2 D3 E4). O bote e o recuo do corpo sao pequenos no guia (2 a 14 px a 512): exagere no 2D se precisar de mais punch.
+- Refazer: `render_guia_tique.ps1 [-Spec andar:6,...]` (Blender sem janela, rascunho em `E:\TIMERUSH-rascunhos-inimigos\tique\guia_r1`, 0 creditos); nada do jogo foi alterado. Ferramentas: `../ferramentas/anim_tique.py` (poses de 4/6 quadros) e `render_tique.py` (`q=512 guia=1 spec=...`); a copia anterior do anim esta em `../diag_anim_tique_antes_guia.py`.

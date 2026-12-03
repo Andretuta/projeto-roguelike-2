@@ -1,0 +1,15 @@
+passa     01-inicio.png {'arquivo': '01-inicio.png', 'pedra_pct': np.float64(93.2), 'pedra_luz': 16.2, 'pedra_croma': 12.1, 'pedra_matiz': 260.0, 'claro_pct': np.float64(0.0), 'latao_pct': np.float64(1.9)} -> ok
+passa     02-anuncio.png {'arquivo': '02-anuncio.png', 'pedra_pct': np.float64(92.8), 'pedra_luz': 17.3, 'pedra_croma': 12.2, 'pedra_matiz': 259.0, 'claro_pct': np.float64(0.0), 'latao_pct': np.float64(2.1)} -> ok
+passa     03-combate.png {'arquivo': '03-combate.png', 'pedra_pct': np.float64(93.6), 'pedra_luz': 17.4, 'pedra_croma': 12.2, 'pedra_matiz': 259.0, 'claro_pct': np.float64(0.01), 'latao_pct': np.float64(2.0)} -> ok
+passa     04-badalada.png {'arquivo': '04-badalada.png', 'pedra_pct': np.float64(92.6), 'pedra_luz': 16.9, 'pedra_croma': 12.2, 'pedra_matiz': 259.0, 'claro_pct': np.float64(0.01), 'latao_pct': np.float64(2.0)} -> ok
+passa     04b-esquiva-recarregando.png {'arquivo': '04b-esquiva-recarregando.png', 'pedra_pct': np.float64(92.4), 'pedra_luz': 16.7, 'pedra_croma': 12.2, 'pedra_matiz': 259.0, 'claro_pct': np.float64(0.07), 'latao_pct': np.float64(1.9)} -> ok
+passa     04c-badalada-recarregando.png {'arquivo': '04c-badalada-recarregando.png', 'pedra_pct': np.float64(93.2), 'pedra_luz': 17.1, 'pedra_croma': 12.2, 'pedra_matiz': 259.0, 'claro_pct': np.float64(0.01), 'latao_pct': np.float64(2.0)} -> ok
+passa     06-vitoria.png {'arquivo': '06-vitoria.png', 'pedra_pct': np.float64(90.0), 'pedra_luz': 17.1, 'pedra_croma': 12.2, 'pedra_matiz': 259.0, 'claro_pct': np.float64(0.26), 'latao_pct': np.float64(2.3)} -> ok
+passa     07-recomeco.png {'arquivo': '07-recomeco.png', 'pedra_pct': np.float64(91.9), 'pedra_luz': 16.2, 'pedra_croma': 12.0, 'pedra_matiz': 260.0, 'claro_pct': np.float64(0.01), 'latao_pct': np.float64(1.9)} -> ok
+passa     inimigo-corda_curta-1-aviso.png {'arquivo': 'inimigo-corda_curta-1-aviso.png', 'pedra_pct': np.float64(93.0), 'pedra_luz': 17.3, 'pedra_croma': 12.2, 'pedra_matiz': 259.0, 'claro_pct': np.float64(0.01), 'latao_pct': np.float64(2.0)} -> ok
+passa     inimigo-corda_curta-2-ataque.png {'arquivo': 'inimigo-corda_curta-2-ataque.png', 'pedra_pct': np.float64(92.2), 'pedra_luz': 16.7, 'pedra_croma': 12.2, 'pedra_matiz': 259.0, 'claro_pct': np.float64(0.01), 'latao_pct': np.float64(2.0)} -> ok
+passa     inimigo-corda_curta-3-brecha.png {'arquivo': 'inimigo-corda_curta-3-brecha.png', 'pedra_pct': np.float64(92.6), 'pedra_luz': 16.7, 'pedra_croma': 12.2, 'pedra_matiz': 259.0, 'claro_pct': np.float64(0.01), 'latao_pct': np.float64(2.0)} -> ok
+passa     inimigo-corda_curta-4-dano.png {'arquivo': 'inimigo-corda_curta-4-dano.png', 'pedra_pct': np.float64(92.0), 'pedra_luz': 16.9, 'pedra_croma': 12.2, 'pedra_matiz': 259.0, 'claro_pct': np.float64(0.72), 'latao_pct': np.float64(1.9)} -> ok
+passa     inimigo-corda_curta-5-morte.png {'arquivo': 'inimigo-corda_curta-5-morte.png', 'pedra_pct': np.float64(93.0), 'pedra_luz': 17.1, 'pedra_croma': 12.2, 'pedra_matiz': 259.0, 'claro_pct': np.float64(0.0), 'latao_pct': np.float64(2.0)} -> ok
+
+13 capturas do nivel 1 (noite, andar 1 (noite)), 0 reprovadas

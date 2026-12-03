@@ -1,0 +1,54 @@
+{
+  "console": [
+    "log: Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org",
+    "log: OpenGL API OpenGL ES 3.0 (WebGL 2.0 (OpenGL ES 3.0 Chromium)) - Compatibility - Using Device: WebKit - WebKit WebGL",
+    "log: Build configuration: Emscripten 4.0.20, single-threaded, no GDExtension support."
+  ],
+  "page_errors": [],
+  "failed_requests": [],
+  "eventos": [
+    "morte 1 nao apareceu em 3 min"
+  ],
+  "medidas": {
+    "motor_iniciou_s": 0.33,
+    "chaves_idb_antes_da_morte1": [],
+    "morte1_espera_s": 180.5,
+    "morte1_arquivo": null,
+    "chaves_idb_depois_da_morte1": [
+      "/userfs/godot",
+      "/userfs/godot/app_userdata",
+      "/userfs/godot/app_userdata/Torre das Horas",
+      "/userfs/godot/app_userdata/Torre das Horas/shader_cache",
+      "/userfs/godot/app_userdata/Torre das Horas/shader_cache/CanvasOcclusionShaderGLES3",
+      "/userfs/godot/app_userdata/Torre das Horas/shader_cache/CanvasOcclusionShaderGLES3/f818a8f730d58a711992c8a4e0128943b6de769e22c755bf25fa9b2c91eb797a",
+      "/userfs/godot/app_userdata/Torre das Horas/shader_cache/CanvasSdfShaderGLES3",
+      "/userfs/godot/app_userdata/Torre das Horas/shader_cache/CanvasSdfShaderGLES3/bb66bedc1351d45606a9e7a58d673d19a5dcf38d178d630d1254904a435ccd11",
+      "/userfs/godot/app_userdata/Torre das Horas/shader_cache/CanvasShaderGLES3",
+      "/userfs/godot/app_userdata/Torre das Horas/shader_cache/CanvasShaderGLES3/8e0fd2a4dcaed358e6f55b4a13dac2e99da849634cb76e03fa72090229e6bf2d",
+      "/userfs/godot/app_userdata/Torre das Horas/shader_cache/CopyShaderGLES3",
+      "/userfs/godot/app_userdata/Torre das Horas/shader_cache/CopyShaderGLES3/227703cbe4dbfc7cd2037ec10eef081d3f1f5593f23f5be9a7adb858e12a0b59",
+      "/userfs/godot/app_userdata/Torre das Horas/shader_cache/CubemapFilterShaderGLES3",
+      "/userfs/godot/app_userdata/Torre das Horas/shader_cache/CubemapFilterShaderGLES3/b6ae124cd1d4a7e561bd528bd4a77c138ee3a3ecec10dff52834da05a584150b",
+      "/userfs/godot/app_userdata/Torre das Horas/shader_cache/FeedShaderGLES3",
+      "/userfs/godot/app_userdata/Torre das Horas/shader_cache/FeedShaderGLES3/bf3e769fb9cccb160c1455e48ff14753cb627a350dd01a48eb0f0c360453e632",
+      "/userfs/godot/app_userdata/Torre das Horas/shader_cache/GlowShaderGLES3",
+      "/userfs/godot/app_userdata/Torre das Horas/shader_cache/GlowShaderGLES3/451048476e1fd0d1e3d2ee406829fdfa053b6cd3cd83ca130a227981bae863d2",
+      "/userfs/godot/app_userdata/Torre das Horas/shader_cache/ParticlesCopyShaderGLES3",
+      "/userfs/godot/app_userdata/Torre das Horas/shader_cache/ParticlesCopyShaderGLES3/5a972e52ef34baa6d9112f5010053a97977d72e736e5df0bdaf9397b3f4235ad",
+      "/userfs/godot/app_userdata/Torre das Horas/shader_cache/ParticlesShaderGLES3",
+      "/userfs/godot/app_userdata/Torre das Horas/shader_cache/ParticlesShaderGLES3/f214330bd79fb762157c96bdfee38537c739e4c46a27337eee2cd92c69e5f3fd",
+      "/userfs/godot/app_userdata/Torre das Horas/shader_cache/PostShaderGLES3",
+      "/userfs/godot/app_userdata/Torre das Horas/shader_cache/PostShaderGLES3/729cdac5e0043b26c3ab71ce2dd86ddffee039defeae03f3ef5a0caa17ef0345",
+      "/userfs/godot/app_userdata/Torre das Horas/shader_cache/SceneShaderGLES3",
+      "/userfs/godot/app_userdata/Torre das Horas/shader_cache/SceneShaderGLES3/81fd88adc17955a891cb1328d77f82f2b14140dac9c8cf7d6d86f91312221718",
+      "/userfs/godot/app_userdata/Torre das Horas/shader_cache/SkeletonShaderGLES3",
+      "/userfs/godot/app_userdata/Torre das Horas/shader_cache/SkeletonShaderGLES3/4d6fb1c1f824f2814a65e4f43bf7c7d011ecfa4b240872b642ed708dce520009",
+      "/userfs/godot/app_userdata/Torre das Horas/shader_cache/SkyShaderGLES3",
+      "/userfs/godot/app_userdata/Torre das Horas/shader_cache/SkyShaderGLES3/d030fd8e6c7c05254b38b058d2bfe8373638ee5d4e13abfc4957c6e2b708bef8",
+      "/userfs/godot/app_userdata/Torre das Horas/shader_cache/TexBlitShaderGLES3",
+      "/userfs/godot/app_userdata/Torre das Horas/shader_cache/TexBlitShaderGLES3/b314a86ef543f95f31f3abeafa04de0fb5d0bc188a65b08a74fdd40c707e1ed3",
+      "/userfs/godot/app_userdata/Torre das Horas/timerush.cfg"
+    ],
+    "tempo_total_s": 195.4
+  }
+}

@@ -1,8 +1,13 @@
 {
   "schema_version": 1,
   "source": "design/combate-e-cartas.md, secao 2. Distancias em U (plano do chao), tempos em segundos.",
-  "attack_tokens": { "melee": 2, "ranged": 1 },
+  "attack_tokens": { "melee": 2, "ranged": 1, "swarm": 2 },
   "spawn_delay": 1.0,
+  "spawn_failsafe_seconds": 5.0,
+  "marks": {
+    "_comment": "Marcas de grupo da versao do jam (design/versao-jam-dados.md, sala 4): o grupo da onda diz \"mark\" e \"health_scale\". corda_dupla e o elite: friso dourado (EliteTrim, do Artista Tecnico), nao treme e nao e empurrado.",
+    "corda_dupla": { "elite": true, "no_shake": true, "no_knockback": true }
+  },
   "enemies": {
     "corda_curta": {
       "scene": "res://scenes/actors/enemy_corda_curta.tscn",
@@ -22,6 +27,32 @@
       "recovery": 0.9,
       "cancellable": true,
       "cancel_stun": 0.5
+    },
+    "tique": {
+      "_comment": "Versao do jam (design/versao-jam-dados.md, parte 3): enxame de 6 a 8 que nasce junto (band_spacing: vizinhos a 1,0 U em volta do ponto de surgimento), so 2 mordendo por vez (ficha swarm). Arte (02/12/2026, tarde): o Tique 2D próprio (tiras char_tique_*_se_256.png, actor tique em actor_sprites.json, art_scale 1, body_height_px 52 (cresceu de 40 por ordem do Diretor de Arte, 02/12 15:30) = altura do corpo para a barra de vida, o sinal de alerta e o centro dos efeitos; so desenho, nenhum numero de jogo depende dele). A CHAVE: art_3d (nome antigo; true = arte propria) false volta ao Corda-Curta a 55% (bloco fallback); sem as tiras o jogo volta sozinho (EnemyArt.resolve). Sons: chave tique em audio_events.json (Diretor de Audio).",
+      "scene": "res://scenes/actors/enemy_tique.tscn",
+      "art": "tique",
+      "art_scale": 1.0,
+      "body_height_px": 52,
+      "art_3d": true,
+      "fallback": {"art": "corda_curta", "art_scale": 0.55},
+      "token": "swarm",
+      "band_spacing": 1.0,
+      "max_health": 20,
+      "move_speed": 4.0,
+      "body_radius": 0.3,
+      "attack_distance": 0.9,
+      "wait_distance": 1.8,
+      "strafe_speed_factor": 0.6,
+      "reach": 1.0,
+      "arc_degrees": 80,
+      "damage": 4,
+      "telegraph": 0.5,
+      "aim_lock": 0.12,
+      "strike_time": 0.10,
+      "recovery": 0.8,
+      "cancellable": true,
+      "cancel_stun": 0.4
     },
     "atirador_ponteiros": {
       "scene": "res://scenes/actors/enemy_atirador_ponteiros.tscn",
@@ -44,6 +75,11 @@
       "first_shot_delay": 0.6,
       "cancellable": true,
       "cancel_stun": 0.5
+    },
+    "vigia": {
+      "_comment": "O Vigia, o chefe do jam (design/versao-jam-dados.md parte 4; production/hora-parada-e-vigia-espec.md). Aqui só o que a engine lê de todo inimigo: a cena (do Programador de Gameplay, G2: ainda não existe até ele entregar) e a ficha (none = sem limite: ele não gasta ficha de ataque). Vida, fases, golpes e corpo ficam em boss_vigia.json.",
+      "scene": "res://scenes/actors/boss_vigia.tscn",
+      "token": "none"
     }
   }
 }

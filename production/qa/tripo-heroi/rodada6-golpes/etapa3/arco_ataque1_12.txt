@@ -1,0 +1,26 @@
+se arco q2->q6 = 185 graus
+  q0 t=0.000 f=2.00 acc=0  frac=-34%  ponta [198.6, 94.4] lam 99 erro_ik {'L': 0.0, 'R': 0.0} sola 0.0
+  q1 t=0.023 f=4.20 acc=53  frac=-5%  ponta [150.2, 67.4] lam 89 erro_ik {'L': 0.0, 'R': 0.0} sola 1.4
+  q2 t=0.047 f=8.00 acc=63  frac=0%  ponta [144.6, 71.9] lam 86 erro_ik {'L': 0.0, 'R': 0.0} sola 2.8
+  q3 t=0.070 f=9.02 acc=96  frac=18%  ponta [181.9, 85.3] lam 93 erro_ik {'L': 0.0, 'R': 0.0} sola 4.2
+  q4 t=0.090 f=9.56 acc=145  frac=44%  ponta [214.5, 138.6] lam 99 erro_ik {'L': 0.0, 'R': 0.0} sola 5.4
+  q5 t=0.110 f=10.20 acc=201  frac=75%  ponta [180.7, 211.9] lam 94 erro_ik {'L': 0.0, 'R': 0.0} sola 6.6
+  q6 t=0.130 f=11.00 acc=248  frac=100%  ponta [106.0, 237.9] lam 87 erro_ik {'L': 0.0, 'R': 0.0} sola 7.8
+  q7 t=0.150 f=11.40 acc=253  frac=103%  ponta [97.2, 234.0] lam 84 erro_ik {'L': 0.0, 'R': 0.0} sola 9.1
+  q8 t=0.180 f=12.50 acc=258  frac=105%  ponta [104.4, 237.2] lam 86 erro_ik {'L': 0.0, 'R': 0.0} sola 9.1
+  q9 t=0.210 f=15.00 acc=270  frac=112%  ponta [126.4, 235.8] lam 88 erro_ik {'L': 0.0, 'R': 0.0} sola 9.7
+  q10 t=0.240 f=18.00 acc=282  frac=118%  ponta [145.6, 225.5] lam 85 erro_ik {'L': 0.0, 'R': 0.0} sola 7.6
+  q11 t=0.270 f=22.00 acc=287  frac=121%  ponta [149.5, 218.5] lam 80 erro_ik {'L': 0.0, 'R': 0.0} sola 0.0
+ne arco q2->q6 = 185 graus
+  q0 t=0.000 f=2.00 acc=0  frac=-34%  ponta [181.2, 51.2] lam 94 erro_ik {'L': 0.0, 'R': 0.0} sola 9.5
+  q1 t=0.023 f=4.20 acc=53  frac=-5%  ponta [109.8, 50.3] lam 96 erro_ik {'L': 0.0, 'R': 0.0} sola 8.1
+  q2 t=0.047 f=8.00 acc=63  frac=0%  ponta [103.6, 58.9] lam 97 erro_ik {'L': 0.0, 'R': 0.0} sola 6.7
+  q3 t=0.070 f=9.02 acc=97  frac=18%  ponta [143.6, 60.3] lam 84 erro_ik {'L': 0.0, 'R': 0.0} sola 5.3
+  q4 t=0.090 f=9.56 acc=145  frac=44%  ponta [204.1, 94.0] lam 71 erro_ik {'L': 0.0, 'R': 0.0} sola 4.0
+  q5 t=0.110 f=10.20 acc=201  frac=75%  ponta [230.4, 161.7] lam 95 erro_ik {'L': 0.0, 'R': 0.0} sola 2.8
+  q6 t=0.130 f=11.00 acc=248  frac=100%  ponta [195.7, 202.6] lam 94 erro_ik {'L': 0.0, 'R': 0.0} sola 1.6
+  q7 t=0.150 f=11.40 acc=252  frac=102%  ponta [190.0, 206.0] lam 93 erro_ik {'L': 0.0, 'R': 0.0} sola 0.0
+  q8 t=0.180 f=12.50 acc=258  frac=105%  ponta [192.9, 210.3] lam 96 erro_ik {'L': 0.0, 'R': 0.0} sola 0.0
+  q9 t=0.210 f=15.00 acc=271  frac=112%  ponta [204.1, 204.1] lam 99 erro_ik {'L': 0.0, 'R': 0.0} sola 5.6
+  q10 t=0.240 f=18.00 acc=283  frac=118%  ponta [216.0, 187.3] lam 99 erro_ik {'L': 0.0, 'R': 0.0} sola 9.8
+  q11 t=0.270 f=22.00 acc=288  frac=121%  ponta [220.8, 178.2] lam 99 erro_ik {'L': 0.0, 'R': 0.0} sola 9.5

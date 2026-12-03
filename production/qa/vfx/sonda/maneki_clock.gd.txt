@@ -1,0 +1,7 @@
+extends Node
+## Relógio da sonda maneki: anota a hora do seu _process (prioridade define se é o primeiro ou o último).
+var stamp: int = 0
+
+
+func _process(_delta: float) -> void:
+	stamp = Time.get_ticks_usec()

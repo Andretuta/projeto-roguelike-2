@@ -1,4 +1,7 @@
-"""Troca os dois laços da engrenagem e do elevador pelos gerados na ElevenLabs (Sound Effects v3).
+"""FORA DO JOGO desde 01/12/2026 (decisão do chefe: termos de uso comercial da ElevenLabs). Não rode para a versão do jam:
+ele sobrescreve os laços CC0 do lote 1b. Guardado só como registro.
+
+Troca os dois laços da engrenagem e do elevador pelos gerados na ElevenLabs (Sound Effects v3).
 Escolhidos: engrenagem_laco_b e elevador_laco_a (motivo em production/CREDITOS.md).
 
 O que faz, só nestes dois arquivos (mesmos nomes do lote 1b, para o manifesto não mudar de evento):

@@ -1,0 +1,47 @@
+{
+  "animacao": "dano",
+  "quadros": 2,
+  "pivo": [
+    256,
+    448
+  ],
+  "altura_em_pe_alvo_px": 300,
+  "ajuste_nitidez": "original",
+  "impacto_q": null,
+  "quadros_detalhe": [
+    {
+      "quadro": 1,
+      "fonte": "assets\\art\\concept\\brutos-ilustrador\\char_vigia_dano_se_r1.png",
+      "fonte_quadro": 1,
+      "sha256_fonte": "7ee3a0df7468b3485dd7ce629eeba3258e65a2893b9ea526d410d9b9e9d0ca60",
+      "escala": 0.449438,
+      "caixa": [
+        157,
+        263,
+        356,
+        449
+      ],
+      "altura_px": 186,
+      "sola_y": 448,
+      "margem_px": 63,
+      "alfa_parcial_px": 0
+    },
+    {
+      "quadro": 2,
+      "fonte": "assets\\art\\concept\\brutos-ilustrador\\char_vigia_dano_q2_se_r2.png",
+      "fonte_quadro": 1,
+      "sha256_fonte": "657ad3e253f53f2d3e5343b65a7ff7cc023eef4b7f385e0b2ee9f2a444e6cc2e",
+      "escala": 0.201321,
+      "caixa": [
+        180,
+        263,
+        333,
+        449
+      ],
+      "altura_px": 186,
+      "sola_y": 448,
+      "margem_px": 63,
+      "alfa_parcial_px": 0
+    }
+  ]
+}

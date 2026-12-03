@@ -1,0 +1,109 @@
+{
+  "fonte": "assets\\art\\concept\\brutos-ilustrador\\char_tique_ataque_se_r3.png",
+  "sha256_fonte": "95f83635704ab28a42ae918959313ea06c5aa974a82a429ab30ed672b5a7f1fc",
+  "tira": "char_tique_ataque_se_256.png",
+  "pivo": [
+    128,
+    224
+  ],
+  "alvo_altura_px": 40,
+  "variacao_casco_px": 14,
+  "quadros": [
+    {
+      "quadro": 1,
+      "caixa_bruto": [
+        69,
+        81,
+        426,
+        425
+      ],
+      "altura_bruto_px": 344,
+      "casco_bruto_px": 106,
+      "escala": 0.099387,
+      "altura_final_px": 35,
+      "casco_final_px": 14,
+      "linha_contato_y": 224,
+      "margem_px": 31
+    },
+    {
+      "quadro": 2,
+      "caixa_bruto": [
+        64,
+        63,
+        453,
+        429
+      ],
+      "altura_bruto_px": 366,
+      "casco_bruto_px": 106,
+      "escala": 0.099387,
+      "altura_final_px": 37,
+      "casco_final_px": 19,
+      "linha_contato_y": 224,
+      "margem_px": 31
+    },
+    {
+      "quadro": 3,
+      "caixa_bruto": [
+        34,
+        65,
+        496,
+        476
+      ],
+      "altura_bruto_px": 411,
+      "casco_bruto_px": 95,
+      "escala": 0.110895,
+      "altura_final_px": 46,
+      "casco_final_px": 27,
+      "linha_contato_y": 224,
+      "margem_px": 31
+    },
+    {
+      "quadro": 4,
+      "caixa_bruto": [
+        42,
+        67,
+        495,
+        466
+      ],
+      "altura_bruto_px": 399,
+      "casco_bruto_px": 95,
+      "escala": 0.110895,
+      "altura_final_px": 45,
+      "casco_final_px": 28,
+      "linha_contato_y": 224,
+      "margem_px": 31
+    },
+    {
+      "quadro": 5,
+      "caixa_bruto": [
+        55,
+        67,
+        452,
+        430
+      ],
+      "altura_bruto_px": 363,
+      "casco_bruto_px": 96,
+      "escala": 0.109739,
+      "altura_final_px": 40,
+      "casco_final_px": 15,
+      "linha_contato_y": 224,
+      "margem_px": 31
+    },
+    {
+      "quadro": 6,
+      "caixa_bruto": [
+        55,
+        67,
+        434,
+        429
+      ],
+      "altura_bruto_px": 362,
+      "casco_bruto_px": 96,
+      "escala": 0.109739,
+      "altura_final_px": 40,
+      "casco_final_px": 26,
+      "linha_contato_y": 224,
+      "margem_px": 31
+    }
+  ]
+}

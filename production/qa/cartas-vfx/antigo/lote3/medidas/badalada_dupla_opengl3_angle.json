@@ -1,0 +1,30 @@
+{
+ "gif": "badalada_dupla_opengl3_angle.gif",
+ "fps_de_jogo": 25,
+ "duracao_s": 1.9,
+ "sem_carta": {
+  "quadros": 59,
+  "cardfx_us_por_quadro": 50.0,
+  "nota_process_ms": "inclui a leitura da imagem e o PNG da captura; não é o custo do jogo",
+  "process_ms_medio": 371.61,
+  "process_ms_max": 546.59,
+  "draw_calls_medio": 168.0,
+  "draw_calls_max": 172,
+  "memoria_texturas_mb": 111.7,
+  "memoria_video_mb": 134.11
+ },
+ "com_carta": {
+  "quadros": 58,
+  "cardfx_us_por_quadro": 1439.9,
+  "nota_process_ms": "inclui a leitura da imagem e o PNG da captura; não é o custo do jogo",
+  "process_ms_medio": 385.18,
+  "process_ms_max": 780.25,
+  "draw_calls_medio": 168.9,
+  "draw_calls_max": 173,
+  "memoria_texturas_mb": 111.7,
+  "memoria_video_mb": 136.14
+ },
+ "carta": "eco_especial",
+ "cena": "dupla",
+ "nivel": 2
+}

@@ -1,0 +1,45 @@
+{
+  "fonte": "assets\\art\\concept\\brutos-ilustrador\\char_tique_dano_se_r3.png",
+  "sha256_fonte": "bc59394ca5a59ecab06880b0b9d7d738b8268d3a4fa219598372ba97478e31bd",
+  "tira": "char_tique_dano_se_256.png",
+  "pivo": [
+    128,
+    224
+  ],
+  "alvo_altura_px": 40,
+  "variacao_casco_px": 13,
+  "quadros": [
+    {
+      "quadro": 1,
+      "caixa_bruto": [
+        56,
+        62,
+        424,
+        432
+      ],
+      "altura_bruto_px": 370,
+      "casco_bruto_px": 82,
+      "escala": 0.119055,
+      "altura_final_px": 44,
+      "casco_final_px": 28,
+      "linha_contato_y": 224,
+      "margem_px": 31
+    },
+    {
+      "quadro": 2,
+      "caixa_bruto": [
+        59,
+        62,
+        453,
+        450
+      ],
+      "altura_bruto_px": 388,
+      "casco_bruto_px": 103,
+      "escala": 0.094782,
+      "altura_final_px": 37,
+      "casco_final_px": 15,
+      "linha_contato_y": 224,
+      "margem_px": 31
+    }
+  ]
+}

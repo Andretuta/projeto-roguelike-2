@@ -1,0 +1,26 @@
+{
+  "_sobre": "Ícones de estado sobre o inimigo e na barra do Vigia (src/ui/enemy_status_icons.gd; [2] Programador de UI e HUD, 02/12/2026). Cores: pausa vem de Palette.suit(pausa) e ferrugem de Palette.suit(ferrugem); aqui só a do Lento (design/cartas-pacote-2.md, 3). Tempo e pilhas vêm do EnemyStatus, não daqui. icone_px do inimigo é 26 (o plano dizia 18): na janela de 1280 x 720 a tela encolhe a 2/3 e 18 viram 12 px, que não se leem.",
+  "inimigo": {
+    "icone_px": 26.0,
+    "espaco_px": 8.0,
+    "arco_px": 3.0,
+    "numero_px": 22,
+    "pulso_s": 0.14,
+    "pulso_escala": 1.35,
+    "ferrugem_pisca_s": 0.8,
+    "parada_alfa": 0.6
+  },
+  "chefe": {
+    "icone_px": 30.0,
+    "espaco_px": 10.0,
+    "arco_px": 3.5,
+    "numero_px": 26,
+    "pulso_s": 0.14,
+    "pulso_escala": 1.25,
+    "ferrugem_pisca_s": 0.8,
+    "parada_alfa": 0.6
+  },
+  "cores": {
+    "lento": "8bebf0"
+  }
+}

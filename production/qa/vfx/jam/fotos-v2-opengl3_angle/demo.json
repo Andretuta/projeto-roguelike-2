@@ -1,0 +1,8 @@
+{
+  "driver": "opengl3_angle",
+  "elite_na_tela": [
+    741.49365234375,
+    410.78857421875
+  ],
+  "hud_layer": 20
+}

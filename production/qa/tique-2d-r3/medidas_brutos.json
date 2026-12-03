@@ -1,0 +1,448 @@
+{
+  "idle": {
+    "arquivo": "assets\\art\\concept\\brutos-ilustrador\\char_tique_idle_se_r3.png",
+    "dimensoes": [
+      1536,
+      1024
+    ],
+    "alpha_min": 255,
+    "alpha_max": 255,
+    "quadros_esperados": 4,
+    "quadros_ocupados": 4,
+    "quadros_identicos_pixel_a_pixel": false,
+    "celulas": [
+      {
+        "q": 1,
+        "ocupada": true,
+        "bbox_local": [
+          65,
+          76,
+          455,
+          447
+        ],
+        "sha256_pixels": "565a1857651dd43cdc268717282297a16fc2a278a81d8e72c9678d2145d3349e"
+      },
+      {
+        "q": 2,
+        "ocupada": true,
+        "bbox_local": [
+          64,
+          51,
+          456,
+          447
+        ],
+        "sha256_pixels": "a3d3745543663acdebd3aed5250c6f9443b15310e72d5d59f7eea3f702ba5046"
+      },
+      {
+        "q": 3,
+        "ocupada": true,
+        "bbox_local": [
+          64,
+          48,
+          457,
+          447
+        ],
+        "sha256_pixels": "b104c1fa084172c10eb3cc830a6bfd34970e50d93cb33dfed9cae006026ae6f0"
+      },
+      {
+        "q": 4,
+        "ocupada": true,
+        "bbox_local": [
+          65,
+          79,
+          456,
+          445
+        ],
+        "sha256_pixels": "e6a0d7c74a2852e5bb5474a2a77baa5682d29b28bddf00d392a7bbf6be815a36"
+      },
+      {
+        "q": 5,
+        "ocupada": false,
+        "bbox_local": null,
+        "sha256_pixels": "c103cb4985e3ead80fa5134175074f97550f309553f0b8eadf3c1d52bde9dbb8"
+      },
+      {
+        "q": 6,
+        "ocupada": false,
+        "bbox_local": null,
+        "sha256_pixels": "b6449aabf3638f88b62a21ea67480a1866b27a616a4db70bb44948f6f42ec574"
+      }
+    ],
+    "nota": "Bbox por limiar min(RGB)<180, nao mede anatomia nem contato real dos pes. Folha bruta opaca, sem recorte ou acabamento."
+  },
+  "andar": {
+    "arquivo": "assets\\art\\concept\\brutos-ilustrador\\char_tique_andar_se_r3.png",
+    "dimensoes": [
+      1536,
+      1024
+    ],
+    "alpha_min": 255,
+    "alpha_max": 255,
+    "quadros_esperados": 6,
+    "quadros_ocupados": 6,
+    "quadros_identicos_pixel_a_pixel": false,
+    "celulas": [
+      {
+        "q": 1,
+        "ocupada": true,
+        "bbox_local": [
+          70,
+          62,
+          443,
+          445
+        ],
+        "sha256_pixels": "edac11a78f49a3ce77b995e572d32dd9b17604287b142e902235c65bd3f837ea"
+      },
+      {
+        "q": 2,
+        "ocupada": true,
+        "bbox_local": [
+          78,
+          65,
+          435,
+          436
+        ],
+        "sha256_pixels": "586b1908a29eeb61d5b94bba28406722def54dfad0030fcc481fa6ef3d08d8da"
+      },
+      {
+        "q": 3,
+        "ocupada": true,
+        "bbox_local": [
+          96,
+          67,
+          436,
+          433
+        ],
+        "sha256_pixels": "eb7cff5028214d6162e6d1342f9db8e18df02c7703acca5c06d0612d4bc0422b"
+      },
+      {
+        "q": 4,
+        "ocupada": true,
+        "bbox_local": [
+          72,
+          64,
+          459,
+          453
+        ],
+        "sha256_pixels": "6a63c5740112960ed99cd01202cdeb73f0b7a753aec653e7fe6e1082419b0614"
+      },
+      {
+        "q": 5,
+        "ocupada": true,
+        "bbox_local": [
+          77,
+          66,
+          444,
+          441
+        ],
+        "sha256_pixels": "6509307a2f8fb80639e0900fd31dee3f72bf332dbe22f835fedb5cfaa7a4bb34"
+      },
+      {
+        "q": 6,
+        "ocupada": true,
+        "bbox_local": [
+          79,
+          61,
+          436,
+          417
+        ],
+        "sha256_pixels": "da321e4e8f49a1e26e486a9baadf3fe61ae21b13e96021a5abed10aa1911e22c"
+      }
+    ],
+    "nota": "Bbox por limiar min(RGB)<180, nao mede anatomia nem contato real dos pes. Folha bruta opaca, sem recorte ou acabamento."
+  },
+  "aviso": {
+    "arquivo": "assets\\art\\concept\\brutos-ilustrador\\char_tique_aviso_se_r3.png",
+    "dimensoes": [
+      1536,
+      1024
+    ],
+    "alpha_min": 255,
+    "alpha_max": 255,
+    "quadros_esperados": 4,
+    "quadros_ocupados": 4,
+    "quadros_identicos_pixel_a_pixel": false,
+    "celulas": [
+      {
+        "q": 1,
+        "ocupada": true,
+        "bbox_local": [
+          78,
+          48,
+          446,
+          454
+        ],
+        "sha256_pixels": "0ddfbdd0475ebc346ec31e4358a35e84b3e2f43dd2767115f562a9b462b86085"
+      },
+      {
+        "q": 2,
+        "ocupada": true,
+        "bbox_local": [
+          83,
+          69,
+          445,
+          452
+        ],
+        "sha256_pixels": "eecf9c771de9a2663bd1889b3d15fd70f860bf9ddc136fc4358cbd02dc7863f7"
+      },
+      {
+        "q": 3,
+        "ocupada": true,
+        "bbox_local": [
+          81,
+          78,
+          456,
+          455
+        ],
+        "sha256_pixels": "327cc518ad6860c18efa39a485e19f8f16bd56eb43da6daa00964169df74d39c"
+      },
+      {
+        "q": 4,
+        "ocupada": true,
+        "bbox_local": [
+          85,
+          77,
+          483,
+          457
+        ],
+        "sha256_pixels": "63c978b94fa1000fbc0c05dede5393dd9e5d8c69674c1c3d43bcab7f0994fd5c"
+      },
+      {
+        "q": 5,
+        "ocupada": false,
+        "bbox_local": null,
+        "sha256_pixels": "91ca3eb7807d011ce9f24a1d879d4de3664c0958523a529258243d069bcdca16"
+      },
+      {
+        "q": 6,
+        "ocupada": false,
+        "bbox_local": null,
+        "sha256_pixels": "63aaf70eed90aea57d2404e129b394876c521624ec9f029ae298e52f01b3fdfa"
+      }
+    ],
+    "nota": "Bbox por limiar min(RGB)<180, nao mede anatomia nem contato real dos pes. Folha bruta opaca, sem recorte ou acabamento."
+  },
+  "ataque": {
+    "arquivo": "assets\\art\\concept\\brutos-ilustrador\\char_tique_ataque_se_r3.png",
+    "dimensoes": [
+      1536,
+      1024
+    ],
+    "alpha_min": 255,
+    "alpha_max": 255,
+    "quadros_esperados": 6,
+    "quadros_ocupados": 6,
+    "quadros_identicos_pixel_a_pixel": false,
+    "celulas": [
+      {
+        "q": 1,
+        "ocupada": true,
+        "bbox_local": [
+          69,
+          80,
+          426,
+          425
+        ],
+        "sha256_pixels": "0e0ca3fc88b2cc6462c76e4e88e4166a12301e124150baf2d7cf6d6c341787e3"
+      },
+      {
+        "q": 2,
+        "ocupada": true,
+        "bbox_local": [
+          64,
+          63,
+          453,
+          429
+        ],
+        "sha256_pixels": "952105fa26896e88106b8bd45a06d4432f3b84e2079e4a2ae44fc7109f2a24fe"
+      },
+      {
+        "q": 3,
+        "ocupada": true,
+        "bbox_local": [
+          34,
+          65,
+          496,
+          476
+        ],
+        "sha256_pixels": "5db9c0bf6b7d389dad153d8f50427aa3f50e53e40a91ae32a434f3903044d847"
+      },
+      {
+        "q": 4,
+        "ocupada": true,
+        "bbox_local": [
+          42,
+          67,
+          496,
+          466
+        ],
+        "sha256_pixels": "2647d39dce3473f9825d0946ce0c86104a905ab61d24f8a3a9975fdb70a7a404"
+      },
+      {
+        "q": 5,
+        "ocupada": true,
+        "bbox_local": [
+          55,
+          67,
+          453,
+          430
+        ],
+        "sha256_pixels": "c218ff0d1a2c3615837880c32a13ec18ee64eb7bfc31de4870e9605cbe5f808a"
+      },
+      {
+        "q": 6,
+        "ocupada": true,
+        "bbox_local": [
+          55,
+          67,
+          434,
+          429
+        ],
+        "sha256_pixels": "9c870c9cb9466b2c6eb5ab29e9f4915416dc7762c67e029043b69a97f450d27f"
+      }
+    ],
+    "nota": "Bbox por limiar min(RGB)<180, nao mede anatomia nem contato real dos pes. Folha bruta opaca, sem recorte ou acabamento."
+  },
+  "dano": {
+    "arquivo": "assets\\art\\concept\\brutos-ilustrador\\char_tique_dano_se_r3.png",
+    "dimensoes": [
+      1536,
+      1024
+    ],
+    "alpha_min": 255,
+    "alpha_max": 255,
+    "quadros_esperados": 2,
+    "quadros_ocupados": 2,
+    "quadros_identicos_pixel_a_pixel": false,
+    "celulas": [
+      {
+        "q": 1,
+        "ocupada": true,
+        "bbox_local": [
+          55,
+          62,
+          424,
+          432
+        ],
+        "sha256_pixels": "cb80db9d46ba5a256ae5a8bce1350ff0b8526dbea1d5ffeb249a91d49d1db709"
+      },
+      {
+        "q": 2,
+        "ocupada": true,
+        "bbox_local": [
+          59,
+          62,
+          453,
+          450
+        ],
+        "sha256_pixels": "b25ee4e9fc5ea1547136af1ab6a4c0c48fbbd3a7c087e9a3a375f4cad726552c"
+      },
+      {
+        "q": 3,
+        "ocupada": false,
+        "bbox_local": null,
+        "sha256_pixels": "69ac4596e09cfa89350343b15e18da01c4c6b52dd72ca36094678564e817200b"
+      },
+      {
+        "q": 4,
+        "ocupada": false,
+        "bbox_local": null,
+        "sha256_pixels": "5b34b1f0d36130e5b789d03e6f5f73574cc8d1bace89829308317db0f524706c"
+      },
+      {
+        "q": 5,
+        "ocupada": false,
+        "bbox_local": null,
+        "sha256_pixels": "f0b717bb4a819721469956f785836b9b2983ef2fd45c0c81937e1b2a9a75bf73"
+      },
+      {
+        "q": 6,
+        "ocupada": false,
+        "bbox_local": null,
+        "sha256_pixels": "f7c48c35391001bdcd69da4bbc7d55fc1c6b5172f997fbe7ade3e4f27801e22f"
+      }
+    ],
+    "nota": "Bbox por limiar min(RGB)<180, nao mede anatomia nem contato real dos pes. Folha bruta opaca, sem recorte ou acabamento."
+  },
+  "morte": {
+    "arquivo": "assets\\art\\concept\\brutos-ilustrador\\char_tique_morte_se_r3.png",
+    "dimensoes": [
+      1536,
+      1024
+    ],
+    "alpha_min": 255,
+    "alpha_max": 255,
+    "quadros_esperados": 6,
+    "quadros_ocupados": 6,
+    "quadros_identicos_pixel_a_pixel": false,
+    "celulas": [
+      {
+        "q": 1,
+        "ocupada": true,
+        "bbox_local": [
+          85,
+          65,
+          449,
+          442
+        ],
+        "sha256_pixels": "e0141b39e7e45a491cdb5b4f84c6fca63f0ca63f593399a2025f3dfe181a8082"
+      },
+      {
+        "q": 2,
+        "ocupada": true,
+        "bbox_local": [
+          80,
+          72,
+          411,
+          417
+        ],
+        "sha256_pixels": "4fe88c2029b7975ff77faf09623abca35e572785332da1b6977ca5a059332672"
+      },
+      {
+        "q": 3,
+        "ocupada": true,
+        "bbox_local": [
+          109,
+          72,
+          418,
+          391
+        ],
+        "sha256_pixels": "d5953b7e56491285758cec252bd1bc1053468a2389616fe1a4dbbdd1bab162ec"
+      },
+      {
+        "q": 4,
+        "ocupada": true,
+        "bbox_local": [
+          97,
+          86,
+          422,
+          386
+        ],
+        "sha256_pixels": "cd5f10e1c75e1338bf1544b8a07620fc6b1a229b267799d4d37d2b716c8517e9"
+      },
+      {
+        "q": 5,
+        "ocupada": true,
+        "bbox_local": [
+          73,
+          125,
+          418,
+          385
+        ],
+        "sha256_pixels": "b907206bd5cdd2119c36a9281ce89f20c441b9cc47d56f648ac900a51d348cf3"
+      },
+      {
+        "q": 6,
+        "ocupada": true,
+        "bbox_local": [
+          64,
+          147,
+          420,
+          385
+        ],
+        "sha256_pixels": "82c53ca5a9fa44fca86522312a92f17768b4f7e7360276e4d354cac33d5c087c"
+      }
+    ],
+    "nota": "Bbox por limiar min(RGB)<180, nao mede anatomia nem contato real dos pes. Folha bruta opaca, sem recorte ou acabamento."
+  }
+}

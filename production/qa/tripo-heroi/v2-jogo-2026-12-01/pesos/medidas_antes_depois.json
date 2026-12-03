@@ -1,0 +1,102 @@
+{
+  "antes": {
+    "poses": {
+      "bracos_no_alto": {
+        "casaco_max_razao": 11.549,
+        "casaco_p995_razao": 2.821,
+        "casaco_max_aresta_mm": 49.04,
+        "casaco_gt2x": 114,
+        "casaco_gt3x": 54,
+        "cinto_max_razao": 8.548
+      },
+      "passo_fundo": {
+        "casaco_max_razao": 23.3,
+        "casaco_p995_razao": 3.32,
+        "casaco_max_aresta_mm": 34.66,
+        "casaco_gt2x": 170,
+        "casaco_gt3x": 79,
+        "cinto_max_razao": 7.072
+      },
+      "corrida": {
+        "casaco_max_razao": 17.436,
+        "casaco_p995_razao": 2.667,
+        "casaco_max_aresta_mm": 34.22,
+        "casaco_gt2x": 136,
+        "casaco_gt3x": 51,
+        "cinto_max_razao": 5.166
+      },
+      "torcao": {
+        "casaco_max_razao": 6.819,
+        "casaco_p995_razao": 2.121,
+        "casaco_max_aresta_mm": 41.83,
+        "casaco_gt2x": 75,
+        "casaco_gt3x": 26,
+        "cinto_max_razao": 5.031
+      }
+    },
+    "slash": {},
+    "run": {},
+    "ossos_casaco_ligados": 0,
+    "pesos": {
+      "n_ossos": 78,
+      "vertices": 93986,
+      "sem_peso": 0,
+      "mais_de_4_ossos": 0,
+      "com_osso_longe_demais": 0,
+      "longe_por_osso": {},
+      "corpo_inferior_com_peso_braco_ou_dedo": 1088,
+      "luva_com_peso_casaco_ou_perna": 0,
+      "max_diff_costura_uv": 0.00373
+    }
+  },
+  "depois": {
+    "poses": {
+      "bracos_no_alto": {
+        "casaco_max_razao": 1.0,
+        "casaco_p995_razao": 1.0,
+        "casaco_max_aresta_mm": 32.47,
+        "casaco_gt2x": 0,
+        "casaco_gt3x": 0,
+        "cinto_max_razao": 6.516
+      },
+      "passo_fundo": {
+        "casaco_max_razao": 24.308,
+        "casaco_p995_razao": 8.624,
+        "casaco_max_aresta_mm": 70.68,
+        "casaco_gt2x": 1475,
+        "casaco_gt3x": 674,
+        "cinto_max_razao": 10.834
+      },
+      "corrida": {
+        "casaco_max_razao": 15.366,
+        "casaco_p995_razao": 6.057,
+        "casaco_max_aresta_mm": 49.04,
+        "casaco_gt2x": 926,
+        "casaco_gt3x": 340,
+        "cinto_max_razao": 6.94
+      },
+      "torcao": {
+        "casaco_max_razao": 9.287,
+        "casaco_p995_razao": 2.817,
+        "casaco_max_aresta_mm": 37.41,
+        "casaco_gt2x": 194,
+        "casaco_gt3x": 48,
+        "cinto_max_razao": 12.895
+      }
+    },
+    "slash": {},
+    "run": {},
+    "ossos_casaco_ligados": 6,
+    "pesos": {
+      "n_ossos": 84,
+      "vertices": 93986,
+      "sem_peso": 0,
+      "mais_de_4_ossos": 0,
+      "com_osso_longe_demais": 0,
+      "longe_por_osso": {},
+      "corpo_inferior_com_peso_braco_ou_dedo": 111,
+      "luva_com_peso_casaco_ou_perna": 0,
+      "max_diff_costura_uv": 0.07634
+    }
+  }
+}

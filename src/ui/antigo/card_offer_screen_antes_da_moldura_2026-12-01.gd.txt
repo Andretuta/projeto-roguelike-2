@@ -1,0 +1,414 @@
+class_name CardOfferScreen
+extends CanvasLayer
+## A tela de oferta de cartas (design/fase-2-mecanicas-e-roguelike.md, 3.2; L3): depois de cada sala
+## vencida o jogo para, escurece e mostra 3 cartas; o jogador escolhe uma e a subida segue.
+##
+## Só mostra e avisa: quem sorteia e quem põe a carta no baralho é o TowerRun (offer_opened e
+## choose_card). A Main liga uma coisa à outra e para o tempo do jogo enquanto a tela está aberta.
+## Escolher: setas (ou A e D) e Enter, E ou o botão de interagir do controle; as teclas 1, 2 e 3; ou
+## o clique. O Espaço e o botão da esquiva não escolhem (quem estava apertando esquiva não escolhe sem
+## querer), e nada escolhe nos "input_lock" segundos depois de abrir (jam.json, bloco offer_screen).
+## Todo texto vem de locales/ por chave; os números passam por UiFonts.integer.
+## Letras: Cinzel Bold só em palavra curta e em caixa alta; Alegreya Sans no resto; nada abaixo de 22 px.
+
+## O jogador escolheu a carta de índice index (a Main chama TowerRun.choose_card).
+signal card_chosen(index: int)
+## O foco passou para a carta de índice index (som de passagem, quando existir o evento).
+signal focus_moved(index: int)
+## A tela abriu (som de abertura, quando existir o evento).
+signal shown
+
+const LAYER_INDEX: int = 45
+const VIEW: Vector2 = Vector2(1920.0, 1080.0)
+const CARD_SIZE: Vector2 = Vector2(440.0, 580.0)
+const CARD_GAP: float = 56.0
+const CARDS_TOP: float = 250.0
+const TITLE_AT: float = 96.0
+const BANNER_AT: float = 176.0
+const HINT_AT: float = 900.0
+const FONT_TITLE: int = 60
+const FONT_BANNER: int = 34
+const FONT_KIND: int = 26
+const FONT_NAME: int = 38
+const FONT_META: int = 26
+const FONT_LEVEL: int = 32
+const FONT_DESC: int = 28
+const FONT_SMALL: int = 24
+const FONT_HINT: int = 26
+const FONT_KEY: int = 30
+const OUTLINE: int = 5
+const FOCUS_SCALE: float = 1.04
+const RISE_PX: float = 28.0
+const CARD_STAGGER: float = 0.06
+const PIP_SIZE: float = 14.0
+const PIP_GAP: float = 10.0
+const KIND_COLORS: Dictionary = {
+	"nova": Color("3fe0e8"),
+	"melhoria": Color("f2c94c"),
+	"troca": Color("c8683a"),
+}
+
+var _open: bool = false
+var _lock_left: float = 0.0
+var _focus: int = 0
+var _veil: ColorRect = null
+var _title: Label = null
+var _banner: Label = null
+var _hint: Label = null
+var _cards: Array[Dictionary] = []
+var _tweens: Array[Tween] = []
+var _cfg: Dictionary = {}
+
+
+func _init() -> void:
+	layer = LAYER_INDEX
+	process_mode = Node.PROCESS_MODE_ALWAYS
+
+
+func _ready() -> void:
+	_cfg = GameData.jam().get("offer_screen", {})
+	_build()
+	_hide_all()
+
+
+func _process(delta: float) -> void:
+	if _open and _lock_left > 0.0:
+		_lock_left = maxf(0.0, _lock_left - delta)
+
+
+func _unhandled_input(event: InputEvent) -> void:
+	if not _open:
+		return
+	if event is InputEventKey and event.pressed and not event.echo:
+		var number: int = _number_key(event as InputEventKey)
+		if number >= 1 and number <= _cards.size():
+			get_viewport().set_input_as_handled()
+			_try_choose(number - 1)
+			return
+	if not event.is_pressed() or event.is_echo():
+		return
+	if event.is_action_pressed(&"ui_left") or event.is_action_pressed(&"move_left"):
+		get_viewport().set_input_as_handled()
+		_move_focus(-1)
+	elif event.is_action_pressed(&"ui_right") or event.is_action_pressed(&"move_right"):
+		get_viewport().set_input_as_handled()
+		_move_focus(1)
+	elif (event.is_action_pressed(&"ui_accept") and not event.is_action_pressed(&"dodge")) \
+			or event.is_action_pressed(&"interact"):
+		get_viewport().set_input_as_handled()
+		_try_choose(_focus)
+
+
+## Abre a tela com a oferta do TowerRun (itens {id, slot, kind, level_after}); deck serve para
+## dizer que carta sai numa troca. on_time: a carta escolhida entra 1 nível acima ("Na hora").
+func show_offer(offer: Array, deck: CardDeck, on_time: bool) -> void:
+	_stop_tweens()
+	_clear_cards()
+	_hide_all()
+	if offer.is_empty():
+		return
+	_open = true
+	_focus = 0
+	_lock_left = GameData.num(_cfg, "input_lock", 0.6)
+	_title.text = tr("oferta.titulo")
+	_banner.text = tr("oferta.na_hora")
+	_hint.text = tr("oferta.dica")
+	var count: int = offer.size()
+	var left: float = (VIEW.x - (float(count) * CARD_SIZE.x + float(count - 1) * CARD_GAP)) * 0.5
+	for index: int in count:
+		var origin: Vector2 = Vector2(left + float(index) * (CARD_SIZE.x + CARD_GAP), CARDS_TOP)
+		_cards.append(_build_card(index, offer[index], deck, on_time, origin))
+	_veil.visible = true
+	_title.visible = true
+	_hint.visible = true
+	_banner.visible = on_time
+	var fade_in: float = maxf(GameData.num(_cfg, "fade_in", 0.25), 0.001)
+	var tween: Tween = _tween()
+	_veil.color.a = 0.0
+	_title.modulate.a = 0.0
+	_banner.modulate.a = 0.0
+	_hint.modulate.a = 0.0
+	tween.tween_property(_veil, "color:a", GameData.num(_cfg, "veil_alpha", 0.74), fade_in)
+	tween.parallel().tween_property(_title, "modulate:a", 1.0, fade_in)
+	tween.parallel().tween_property(_banner, "modulate:a", 1.0, fade_in)
+	tween.parallel().tween_property(_hint, "modulate:a", 1.0, fade_in)
+	for index: int in count:
+		var panel: Panel = _cards[index]["panel"]
+		panel.modulate.a = 0.0
+		var base: Vector2 = _cards[index]["origin"]
+		panel.position = base + Vector2(0.0, RISE_PX)
+		var rise: Tween = _tween()
+		rise.tween_interval(CARD_STAGGER * float(index))
+		rise.tween_property(panel, "modulate:a", 1.0, fade_in)
+		rise.parallel().tween_property(panel, "position", base, fade_in).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+	_refresh_focus()
+	shown.emit()
+
+
+## Verdadeiro enquanto a tela está aberta.
+func is_open() -> bool:
+	return _open
+
+
+## Verdadeiro quando a tela está aberta e já passou o tempo em que nada escolhe.
+func can_choose() -> bool:
+	return _open and _lock_left <= 0.0
+
+
+## Índice da carta em foco.
+func focus_index() -> int:
+	return _focus
+
+
+## Quantas cartas a tela mostra.
+func card_count() -> int:
+	return _cards.size()
+
+
+## O meio da carta de índice index, em px da tela de 1920 × 1080 (o robô clica ali).
+func card_point(index: int) -> Vector2:
+	if index < 0 or index >= _cards.size():
+		return Vector2.ZERO
+	var panel: Panel = _cards[index]["panel"]
+	return panel.get_global_rect().get_center()
+
+
+## O mesmo que o jogador escolher a carta de índice index (o robô usa se o clique não pegar).
+## Vale só com a tela aberta e fora dos primeiros segundos.
+func choose(index: int) -> void:
+	_try_choose(index)
+
+
+# Escolhe a carta: avisa, faz a carta escolhida crescer e a tela some. O tempo do jogo volta pela Main.
+func _try_choose(index: int) -> void:
+	if not can_choose() or index < 0 or index >= _cards.size():
+		return
+	_open = false
+	_stop_tweens()
+	var fade_out: float = maxf(GameData.num(_cfg, "fade_out", 0.2), 0.001)
+	for other: int in _cards.size():
+		var panel: Panel = _cards[other]["panel"]
+		panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		var tween: Tween = _tween()
+		if other == index:
+			tween.tween_property(panel, "scale", Vector2.ONE * 1.12, fade_out * 0.6)
+			tween.parallel().tween_property(panel, "modulate:a", 0.0, fade_out)
+		else:
+			tween.tween_property(panel, "modulate:a", 0.0, fade_out * 0.6)
+	var closing: Tween = _tween()
+	closing.tween_property(_veil, "color:a", 0.0, fade_out)
+	closing.parallel().tween_property(_title, "modulate:a", 0.0, fade_out)
+	closing.parallel().tween_property(_banner, "modulate:a", 0.0, fade_out)
+	closing.parallel().tween_property(_hint, "modulate:a", 0.0, fade_out)
+	closing.tween_callback(_finish_close)
+	card_chosen.emit(index)
+
+
+func _finish_close() -> void:
+	if not _open:
+		_clear_cards()
+		_hide_all()
+
+
+func _move_focus(step: int) -> void:
+	if _cards.is_empty():
+		return
+	var next: int = posmod(_focus + step, _cards.size())
+	_set_focus(next)
+
+
+func _set_focus(index: int) -> void:
+	if index == _focus or index < 0 or index >= _cards.size():
+		return
+	_focus = index
+	_refresh_focus()
+	focus_moved.emit(index)
+
+
+func _refresh_focus() -> void:
+	for index: int in _cards.size():
+		var panel: Panel = _cards[index]["panel"]
+		var focused: bool = index == _focus
+		panel.pivot_offset = CARD_SIZE * 0.5
+		panel.scale = Vector2.ONE * (FOCUS_SCALE if focused else 1.0)
+		panel.add_theme_stylebox_override(&"panel", _card_box(focused, _cards[index]["color"]))
+		var key_label: Label = _cards[index]["key"]
+		key_label.add_theme_color_override(&"font_color", Palette.GOLD if focused else Palette.IVORY.lerp(Palette.SLATE, 0.3))
+
+
+func _on_card_gui_input(event: InputEvent, index: int) -> void:
+	if event is InputEventMouseButton:
+		var click: InputEventMouseButton = event
+		if click.pressed and click.button_index == MOUSE_BUTTON_LEFT:
+			get_viewport().set_input_as_handled()
+			_try_choose(index)
+
+
+func _on_card_hover(index: int) -> void:
+	if _open:
+		_set_focus(index)
+
+
+static func _number_key(event: InputEventKey) -> int:
+	match event.physical_keycode:
+		KEY_1, KEY_KP_1:
+			return 1
+		KEY_2, KEY_KP_2:
+			return 2
+		KEY_3, KEY_KP_3:
+			return 3
+	return 0
+
+
+# --- Montagem ---
+
+
+func _build() -> void:
+	_veil = ColorRect.new()
+	_veil.name = "Veil"
+	_veil.size = VIEW
+	_veil.color = Palette.INK
+	_veil.mouse_filter = Control.MOUSE_FILTER_STOP
+	add_child(_veil)
+	_title = _label(self, "Title", Rect2(0.0, TITLE_AT, VIEW.x, 80.0), UiFonts.title(), FONT_TITLE, Palette.GOLD)
+	_banner = _label(self, "Banner", Rect2(0.0, BANNER_AT, VIEW.x, 50.0), UiFonts.text_bold(), FONT_BANNER, Palette.TIME_CYAN)
+	_hint = _label(self, "Hint", Rect2(160.0, HINT_AT, VIEW.x - 320.0, 40.0), UiFonts.text(), FONT_HINT,
+			Palette.IVORY.lerp(Palette.SLATE, 0.25))
+
+
+# Uma carta: faixa do tipo, emblema do naipe, nome, naipe e vaga, nível e pontos, o que faz naquele nível.
+func _build_card(index: int, item: Dictionary, deck: CardDeck, on_time: bool, origin: Vector2) -> Dictionary:
+	var id: StringName = StringName(str(item.get("id", "")))
+	var cfg: Dictionary = CardFactory.card_cfg(id)
+	var kind: String = str(item.get("kind", "nova"))
+	var suit: String = str(cfg.get("suit", ""))
+	var color: Color = Palette.suit(suit)
+	var level: int = mini(int(item.get("level_after", 1)) + (1 if on_time else 0), CardFactory.max_level())
+	var name_key: String = str(cfg.get("name_key", "card.%s" % id))
+	var panel: Panel = Panel.new()
+	panel.name = "Card%d" % (index + 1)
+	panel.size = CARD_SIZE
+	panel.position = origin
+	panel.mouse_filter = Control.MOUSE_FILTER_STOP
+	panel.gui_input.connect(_on_card_gui_input.bind(index))
+	panel.mouse_entered.connect(_on_card_hover.bind(index))
+	add_child(panel)
+	var key_label: Label = _label(panel, "Key", Rect2(18.0, 14.0, 44.0, 44.0), UiFonts.title(), FONT_KEY, Palette.IVORY)
+	key_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
+	key_label.text = UiFonts.integer(index + 1)
+	var kind_label: Label = _label(panel, "Kind", Rect2(0.0, 22.0, CARD_SIZE.x, 36.0), UiFonts.title(), FONT_KIND,
+			KIND_COLORS.get(kind, Palette.IVORY))
+	kind_label.text = tr("oferta.tipo.%s" % kind).to_upper()
+	_add_emblem(panel, Vector2(CARD_SIZE.x * 0.5, 128.0), color)
+	var name_label: Label = _label(panel, "Name", Rect2(20.0, 190.0, CARD_SIZE.x - 40.0, 100.0), UiFonts.title(), FONT_NAME, Palette.IVORY)
+	name_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	name_label.text = tr(name_key).to_upper()
+	var meta_label: Label = _label(panel, "Meta", Rect2(20.0, 296.0, CARD_SIZE.x - 40.0, 34.0), UiFonts.text(), FONT_META,
+			Palette.IVORY.lerp(Palette.SLATE, 0.2))
+	meta_label.text = "%s · %s" % [tr("naipe.%s" % suit), tr("vaga.%s" % cfg.get("slot", ""))]
+	var level_label: Label = _label(panel, "Level", Rect2(20.0, 340.0, 200.0, 40.0), UiFonts.text_bold(), FONT_LEVEL, color)
+	level_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
+	level_label.text = tr("oferta.nivel") % level
+	_add_pips(panel, Vector2(CARD_SIZE.x - 20.0, 360.0), level, color)
+	var desc_label: Label = _label(panel, "Description", Rect2(24.0, 396.0, CARD_SIZE.x - 48.0, 120.0), UiFonts.text(), FONT_DESC, Palette.IVORY)
+	desc_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	desc_label.vertical_alignment = VERTICAL_ALIGNMENT_TOP
+	desc_label.text = tr("%s.desc.%d" % [name_key, level])
+	if kind == "troca":
+		var old_id: StringName = deck.card_in(StringName(str(item.get("slot", ""))))
+		var old_name: String = tr(str(CardFactory.card_cfg(old_id).get("name_key", ""))) if old_id != &"" else ""
+		var swap_label: Label = _label(panel, "Swap", Rect2(24.0, 528.0, CARD_SIZE.x - 48.0, 34.0), UiFonts.text(), FONT_SMALL,
+				Palette.COPPER.lerp(Palette.IVORY, 0.4))
+		swap_label.text = tr("oferta.troca_de") % old_name
+	return {"panel": panel, "origin": origin, "color": color, "key": key_label}
+
+
+# O emblema: um losango com a cor do naipe e outro, escuro, dentro dele (provisório até a arte das cartas).
+func _add_emblem(parent: Control, center: Vector2, color: Color) -> void:
+	var outer: ColorRect = ColorRect.new()
+	outer.name = "Emblem"
+	outer.size = Vector2(70.0, 70.0)
+	outer.position = center - outer.size * 0.5
+	outer.pivot_offset = outer.size * 0.5
+	outer.rotation = PI * 0.25
+	outer.color = color
+	outer.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	parent.add_child(outer)
+	var inner: ColorRect = ColorRect.new()
+	inner.name = "EmblemInner"
+	inner.size = Vector2(46.0, 46.0)
+	inner.position = (outer.size - inner.size) * 0.5
+	inner.color = Palette.NIGHT_DEEP
+	inner.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	outer.add_child(inner)
+
+
+# Os pontos do nível, da direita para a esquerda a partir de right_edge: cheios até o nível da carta.
+func _add_pips(parent: Control, right_center: Vector2, level: int, color: Color) -> void:
+	var total: int = CardFactory.max_level()
+	for pip: int in total:
+		var box: ColorRect = ColorRect.new()
+		box.name = "Pip%d" % (pip + 1)
+		box.size = Vector2(PIP_SIZE, PIP_SIZE)
+		var x: float = right_center.x - float(total - pip) * PIP_SIZE - float(total - pip - 1) * PIP_GAP
+		box.position = Vector2(x, right_center.y - PIP_SIZE * 0.5)
+		box.color = color if pip < level else Palette.alpha(Palette.IVORY, 0.18)
+		box.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		parent.add_child(box)
+
+
+func _card_box(focused: bool, color: Color) -> StyleBoxFlat:
+	var box: StyleBoxFlat = StyleBoxFlat.new()
+	box.bg_color = Palette.alpha(Palette.NIGHT_DEEP, 0.96)
+	box.border_color = Palette.GOLD if focused else Palette.BRASS_DARK.lerp(color, 0.25)
+	box.set_border_width_all(5 if focused else 3)
+	box.set_corner_radius_all(6)
+	box.shadow_color = Palette.alpha(Palette.INK, 0.6)
+	box.shadow_size = 18 if focused else 8
+	return box
+
+
+func _label(parent: Node, label_name: String, rect: Rect2, font: Font, size_px: int, color: Color) -> Label:
+	var label: Label = Label.new()
+	label.name = label_name
+	label.position = rect.position
+	label.size = rect.size
+	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	label.vertical_alignment = VERTICAL_ALIGNMENT_TOP
+	label.add_theme_font_override(&"font", font)
+	label.add_theme_font_size_override(&"font_size", size_px)
+	label.add_theme_color_override(&"font_color", color)
+	label.add_theme_color_override(&"font_outline_color", Palette.INK)
+	label.add_theme_constant_override(&"outline_size", OUTLINE)
+	label.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	parent.add_child(label)
+	return label
+
+
+func _clear_cards() -> void:
+	for card: Dictionary in _cards:
+		var panel: Panel = card["panel"]
+		if is_instance_valid(panel):
+			panel.queue_free()
+	_cards.clear()
+
+
+func _hide_all() -> void:
+	_open = false
+	for item: CanvasItem in [_veil, _title, _banner, _hint]:
+		item.visible = false
+		item.modulate.a = 1.0
+
+
+func _tween() -> Tween:
+	var tween: Tween = create_tween()
+	tween.set_pause_mode(Tween.TWEEN_PAUSE_PROCESS)
+	_tweens.append(tween)
+	return tween
+
+
+func _stop_tweens() -> void:
+	for tween: Tween in _tweens:
+		if tween.is_valid():
+			tween.kill()
+	_tweens.clear()

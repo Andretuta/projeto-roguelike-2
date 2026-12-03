@@ -1,0 +1,19 @@
+{
+  "_sobre": "Hora Parada da versao do jam (production/hora-parada-e-vigia-espec.md, secao 1). Numeros copiados de design/versao-jam-dados.md, secao 5, mais o custo de Corda por inimigo. Dono: [2] Programador de Gameplay. Tempos em segundos.",
+  "schema_version": 1,
+  "button": "Q",
+  "corda_max": 100,
+  "corda_start": 100,
+  "corda_per_cost": 1.3,
+  "corda_from_perfect_dodge": 0,
+  "corda_fills_while_stopped": false,
+  "duration": 3.0,
+  "estalo_seconds_per_enemy": 0.05,
+  "estalo_max_seconds": 0.6,
+  "guardian_estalo_cap_fraction": 0.12,
+  "return_min_warning": 0.5,
+  "return_no_new_warning": 0.3,
+  "projectile_blink_on_return": 0.2,
+  "enemy_cost": {"tique": 1, "corda_curta": 4, "atirador_ponteiros": 4},
+  "elite_cost_scale": 3
+}

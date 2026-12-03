@@ -1,0 +1,86 @@
+{
+  "fonte": "assets\\art\\concept\\brutos-ilustrador\\char_tique_aviso_se_r3.png",
+  "sha256_fonte": "4510c7ee18fce5c90c31ef42a6740e2330f22dc70e2932565909bfba692cb6ee",
+  "tira": "char_tique_aviso_se_256.png",
+  "pivo": [
+    128,
+    224
+  ],
+  "alvo_altura_px": 52,
+  "ajuste_nitidez": "sigma=0.4 ganho=0",
+  "variacao_casco_px": 9,
+  "quadros": [
+    {
+      "quadro": 1,
+      "caixa_bruto": [
+        79,
+        48,
+        446,
+        454
+      ],
+      "altura_bruto_px": 406,
+      "casco_bruto_altura_px": 242,
+      "casco_bruto_largura_px": 277,
+      "escala": 0.142642,
+      "altura_final_px": 58,
+      "casco_final_px": 33,
+      "casco_final_largura_px": 37,
+      "linha_contato_y": 224,
+      "margem_px": 31
+    },
+    {
+      "quadro": 2,
+      "caixa_bruto": [
+        83,
+        69,
+        445,
+        452
+      ],
+      "altura_bruto_px": 383,
+      "casco_bruto_altura_px": 230,
+      "casco_bruto_largura_px": 275,
+      "escala": 0.143679,
+      "altura_final_px": 55,
+      "casco_final_px": 32,
+      "casco_final_largura_px": 38,
+      "linha_contato_y": 224,
+      "margem_px": 31
+    },
+    {
+      "quadro": 3,
+      "caixa_bruto": [
+        81,
+        78,
+        456,
+        455
+      ],
+      "altura_bruto_px": 377,
+      "casco_bruto_altura_px": 208,
+      "casco_bruto_largura_px": 302,
+      "escala": 0.130834,
+      "altura_final_px": 50,
+      "casco_final_px": 26,
+      "casco_final_largura_px": 37,
+      "linha_contato_y": 224,
+      "margem_px": 31
+    },
+    {
+      "quadro": 4,
+      "caixa_bruto": [
+        85,
+        78,
+        483,
+        457
+      ],
+      "altura_bruto_px": 379,
+      "casco_bruto_altura_px": 209,
+      "casco_bruto_largura_px": 306,
+      "escala": 0.129124,
+      "altura_final_px": 49,
+      "casco_final_px": 24,
+      "casco_final_largura_px": 36,
+      "linha_contato_y": 224,
+      "margem_px": 31
+    }
+  ]
+}

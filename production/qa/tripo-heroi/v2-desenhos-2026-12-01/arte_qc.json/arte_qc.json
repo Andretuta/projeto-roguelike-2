@@ -1,0 +1,106 @@
+{
+ "resumo": {
+  "outro": {
+   "n": 2,
+   "contorno_px": null,
+   "contorno_fecha_pct": null,
+   "tinta_preto_puro_pct": 0.2,
+   "tinta_azul_menos_vermelho": 3.8,
+   "aureola_delta_L": null,
+   "borda_clara_pct": null,
+   "cores_95": 33.5,
+   "degrade_pct": 10.5,
+   "borda_dura_pct": 5.0,
+   "nitidez": 152.8,
+   "b_medio": 1.4,
+   "claros_b": 1.3,
+   "vermelho_perigo_pct": 0.0,
+   "ciano_tempo_pct": 0.3,
+   "margem_px": null
+  },
+  "_veredito": {
+   "arquivos": 2,
+   "reprovados": 2,
+   "por_grupo": {
+    "outro": {
+     "total": 2,
+     "reprovados": 2
+    }
+   }
+  }
+ },
+ "arquivos": [
+  {
+   "arquivo": "heroi_v2_frente_gemini.png",
+   "grupo": "outro",
+   "largura": 896,
+   "altura": 1200,
+   "modo": "RGB",
+   "erros_nome": [
+    "nome sem tamanho"
+   ],
+   "tem_transparencia": false,
+   "tinta_pct": 4.0,
+   "tinta_rgb_media": [
+    18.6,
+    14.1,
+    23.8
+   ],
+   "tinta_preto_puro_pct": 0.3,
+   "tinta_azul_menos_vermelho": 5.2,
+   "cores_95": 41,
+   "cores_exatas": 39462,
+   "chapado_pct": 83.9,
+   "degrade_pct": 10.4,
+   "borda_dura_pct": 5.7,
+   "nitidez": 177.6,
+   "L_medio": 83.4,
+   "a_medio": 1.1,
+   "b_medio": 1.1,
+   "claros_pct": 84.8,
+   "claros_a": 0.1,
+   "claros_b": 1.1,
+   "vermelho_perigo_pct": 0.0,
+   "ciano_tempo_pct": 0.56,
+   "falhas": [
+    "nome sem tamanho"
+   ]
+  },
+  {
+   "arquivo": "heroi_v2_costas_gemini.png",
+   "grupo": "outro",
+   "largura": 896,
+   "altura": 1200,
+   "modo": "RGB",
+   "erros_nome": [
+    "nome sem tamanho"
+   ],
+   "tem_transparencia": false,
+   "tinta_pct": 3.0,
+   "tinta_rgb_media": [
+    22.5,
+    15.7,
+    24.9
+   ],
+   "tinta_preto_puro_pct": 0.2,
+   "tinta_azul_menos_vermelho": 2.4,
+   "cores_95": 26,
+   "cores_exatas": 26358,
+   "chapado_pct": 85.1,
+   "degrade_pct": 10.6,
+   "borda_dura_pct": 4.3,
+   "nitidez": 128.0,
+   "L_medio": 85.7,
+   "a_medio": 1.1,
+   "b_medio": 1.7,
+   "claros_pct": 87.1,
+   "claros_a": 0.2,
+   "claros_b": 1.5,
+   "vermelho_perigo_pct": 0.0,
+   "ciano_tempo_pct": 0.0,
+   "falhas": [
+    "nome sem tamanho"
+   ]
+  }
+ ]
+}

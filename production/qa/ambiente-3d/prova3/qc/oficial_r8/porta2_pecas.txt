@@ -1,0 +1,6 @@
+env_n1_mostrador_iv_2048.png: 1 arquivos, 1 passam, 0 reprovados
+env_n1_peso_grande_224x239.png: 1 arquivos, 1 passam, 0 reprovados
+env_pilar_torre01_192x448.png: 1 arquivos, 1 passam, 0 reprovados
+env_torre01_piso_b_tile_1024.png: 1 arquivos, 1 passam, 0 reprovados
+env_torre01_piso_c_tile_1024.png: 1 arquivos, 1 passam, 0 reprovados
+env_torre01_piso_laje_tile_1024.png: 1 arquivos, 1 passam, 0 reprovados

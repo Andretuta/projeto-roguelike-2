@@ -1,0 +1,248 @@
+{
+  "base": {
+    "draw_calls": {
+      "max": 218.0,
+      "mediana": 218.0,
+      "p95": 218.0
+    },
+    "gpu_ms": {
+      "max": 6.636,
+      "mediana": 2.116,
+      "p95": 3.813
+    },
+    "process_ms": {
+      "max": 2.237,
+      "mediana": 1.307,
+      "p95": 1.817
+    },
+    "quadro_ms": {
+      "max": 10.454,
+      "mediana": 6.559,
+      "p95": 8.772
+    }
+  },
+  "depois": {
+    "draw_calls": {
+      "max": 218.0,
+      "mediana": 218.0,
+      "p95": 218.0
+    },
+    "gpu_ms": {
+      "max": 3.648,
+      "mediana": 1.826,
+      "p95": 3.089
+    },
+    "process_ms": {
+      "max": 2.101,
+      "mediana": 1.28,
+      "p95": 1.678
+    },
+    "quadro_ms": {
+      "max": 8.915,
+      "mediana": 6.445,
+      "p95": 8.117
+    }
+  },
+  "driver": "opengl3",
+  "estalo": [
+    {
+      "draw_calls": {
+        "max": 219.0,
+        "mediana": 219.0,
+        "p95": 219.0
+      },
+      "process_ms": {
+        "max": 1.707,
+        "mediana": 1.302,
+        "p95": 1.649
+      },
+      "quadro_ms": {
+        "max": 10.749,
+        "mediana": 7.769,
+        "p95": 10.031
+      },
+      "release_ms": 0.304
+    },
+    {
+      "draw_calls": {
+        "max": 219.0,
+        "mediana": 219.0,
+        "p95": 219.0
+      },
+      "process_ms": {
+        "max": 2.597,
+        "mediana": 1.306,
+        "p95": 1.798
+      },
+      "quadro_ms": {
+        "max": 10.727,
+        "mediana": 7.606,
+        "p95": 10.265
+      },
+      "release_ms": 0.366
+    },
+    {
+      "draw_calls": {
+        "max": 219.0,
+        "mediana": 219.0,
+        "p95": 219.0
+      },
+      "process_ms": {
+        "max": 1.871,
+        "mediana": 1.346,
+        "p95": 1.802
+      },
+      "quadro_ms": {
+        "max": 11.742,
+        "mediana": 8.038,
+        "p95": 11.025
+      },
+      "release_ms": 0.261
+    },
+    {
+      "draw_calls": {
+        "max": 219.0,
+        "mediana": 219.0,
+        "p95": 219.0
+      },
+      "process_ms": {
+        "max": 2.118,
+        "mediana": 1.442,
+        "p95": 2.035
+      },
+      "quadro_ms": {
+        "max": 14.309,
+        "mediana": 8.033,
+        "p95": 12.452
+      },
+      "release_ms": 0.315
+    },
+    {
+      "draw_calls": {
+        "max": 219.0,
+        "mediana": 219.0,
+        "p95": 219.0
+      },
+      "process_ms": {
+        "max": 2.046,
+        "mediana": 1.296,
+        "p95": 1.965
+      },
+      "quadro_ms": {
+        "max": 11.001,
+        "mediana": 7.763,
+        "p95": 9.866
+      },
+      "release_ms": 0.348
+    }
+  ],
+  "fria": {
+    "draw_calls": {
+      "max": 219.0,
+      "mediana": 219.0,
+      "p95": 219.0
+    },
+    "gpu_ms": {
+      "max": 4.116,
+      "mediana": 2.016,
+      "p95": 3.312
+    },
+    "process_ms": {
+      "max": 2.138,
+      "mediana": 1.301,
+      "p95": 1.774
+    },
+    "quadro_ms": {
+      "max": 9.917,
+      "mediana": 6.916,
+      "p95": 8.978
+    }
+  },
+  "fria_12_marcas": {
+    "draw_calls": {
+      "max": 219.0,
+      "mediana": 219.0,
+      "p95": 219.0
+    },
+    "gpu_ms": {
+      "max": 6.615,
+      "mediana": 3.048,
+      "p95": 5.465
+    },
+    "process_ms": {
+      "max": 2.448,
+      "mediana": 1.381,
+      "p95": 1.83
+    },
+    "quadro_ms": {
+      "max": 12.811,
+      "mediana": 8.797,
+      "p95": 11.128
+    }
+  },
+  "friso_1": {
+    "draw_calls": {
+      "max": 218.0,
+      "mediana": 218.0,
+      "p95": 218.0
+    },
+    "gpu_ms": {
+      "max": 6.064,
+      "mediana": 2.158,
+      "p95": 4.789
+    },
+    "process_ms": {
+      "max": 1.98,
+      "mediana": 1.255,
+      "p95": 1.749
+    },
+    "quadro_ms": {
+      "max": 9.8,
+      "mediana": 6.372,
+      "p95": 8.624
+    }
+  },
+  "friso_12": {
+    "draw_calls": {
+      "max": 218.0,
+      "mediana": 218.0,
+      "p95": 218.0
+    },
+    "gpu_ms": {
+      "max": 3.6,
+      "mediana": 1.866,
+      "p95": 3.027
+    },
+    "process_ms": {
+      "max": 2.082,
+      "mediana": 1.286,
+      "p95": 1.844
+    },
+    "quadro_ms": {
+      "max": 9.617,
+      "mediana": 6.539,
+      "p95": 8.816
+    }
+  },
+  "friso_aplicar_ms": 0.156,
+  "primeira_vez": {
+    "begin_stop_ms": 0.004,
+    "mark_ms": 0.071,
+    "quadros_depois_da_marca_ms": [
+      8.77,
+      7.96,
+      6.71,
+      7.4,
+      8.01,
+      7.19
+    ],
+    "quadros_depois_ms": [
+      7.89,
+      7.62,
+      6.18,
+      9.37,
+      6.64,
+      5.25
+    ]
+  }
+}

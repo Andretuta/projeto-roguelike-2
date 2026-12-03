@@ -1,0 +1,33 @@
+{
+  "modo": "ossos",
+  "n_ossos": 84,
+  "ossos_casaco": [
+    "Coat_FL",
+    "Coat_L",
+    "Coat_BL",
+    "Coat_FR",
+    "Coat_R",
+    "Coat_BR"
+  ],
+  "vertices_totais": 82925,
+  "vertices_soldados": 74250,
+  "segmentacao_vertices_soldados": {
+    "tronco_superior": 25771,
+    "calca_e_botas": 22097,
+    "saia_casaco": 17239,
+    "cinto": 2056,
+    "antebracos_e_luvas": 7087
+  },
+  "vertices_soldados_limpos_de_braco": 12366,
+  "invariantes": {
+    "sem_peso": 0,
+    "mais_de_4_ossos": 0,
+    "corpo_inferior_com_peso_braco_ou_dedo": 0,
+    "luva_com_peso_casaco_ou_perna": 0,
+    "max_desvio_soma_pesos": 0.0
+  },
+  "glb_entrada": "C:\\Users\\andre\\OpenBot\\Shared\\projeto-roguelike-2\\assets\\art\\concept\\tripo-heroi\\heroi_capa_esqueleto_tripo_v1_meshopt.glb",
+  "glb_saida": "C:\\Users\\andre\\OpenBot\\Shared\\projeto-roguelike-2\\production\\qa\\tripo-heroi\\pesos-casaco-2026-12-01\\heroi_casaco_consertado_v1_meshopt.glb",
+  "tamanho_saida_mb": 2.65,
+  "meshopt": true
+}

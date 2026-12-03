@@ -1,0 +1,240 @@
+{
+ "anim": "gjog",
+ "vista": "e",
+ "ciclo": true,
+ "quadros": [
+  {
+   "quadro": 1,
+   "k_render": 0,
+   "altura_pe_m": {
+    "L": 0.202,
+    "R": 0.379
+   },
+   "apoio": "ar",
+   "bola_px": {
+    "L": [
+     180.1,
+     197.3
+    ],
+    "R": [
+     60.1,
+     187.7
+    ]
+   },
+   "impacto": false
+  },
+  {
+   "quadro": 2,
+   "k_render": 1,
+   "altura_pe_m": {
+    "L": 0.004,
+    "R": 0.27
+   },
+   "apoio": "L",
+   "bola_px": {
+    "L": [
+     130.4,
+     205.2
+    ],
+    "R": [
+     88.5,
+     196.9
+    ]
+   },
+   "impacto": false
+  },
+  {
+   "quadro": 3,
+   "k_render": 2,
+   "altura_pe_m": {
+    "L": 0.068,
+    "R": 0.175
+   },
+   "apoio": "L",
+   "bola_px": {
+    "L": [
+     85.3,
+     198.5
+    ],
+    "R": [
+     147.6,
+     200.4
+    ]
+   },
+   "impacto": false
+  },
+  {
+   "quadro": 4,
+   "k_render": 3,
+   "altura_pe_m": {
+    "L": 0.239,
+    "R": 0.323
+   },
+   "apoio": "ar",
+   "bola_px": {
+    "L": [
+     68.5,
+     185.4
+    ],
+    "R": [
+     172.4,
+     193.3
+    ]
+   },
+   "impacto": false
+  },
+  {
+   "quadro": 5,
+   "k_render": 4,
+   "altura_pe_m": {
+    "L": 0.308,
+    "R": 0.324
+   },
+   "apoio": "ar",
+   "bola_px": {
+    "L": [
+     64.5,
+     180.1
+    ],
+    "R": [
+     178.2,
+     196.0
+    ]
+   },
+   "impacto": false
+  },
+  {
+   "quadro": 6,
+   "k_render": 5,
+   "altura_pe_m": {
+    "L": 0.381,
+    "R": 0.199
+   },
+   "apoio": "ar",
+   "bola_px": {
+    "L": [
+     60.1,
+     175.0
+    ],
+    "R": [
+     180.1,
+     208.1
+    ]
+   },
+   "impacto": false
+  },
+  {
+   "quadro": 7,
+   "k_render": 6,
+   "altura_pe_m": {
+    "L": 0.239,
+    "R": 0.0
+   },
+   "apoio": "R",
+   "bola_px": {
+    "L": [
+     105.6,
+     186.2
+    ],
+    "R": [
+     130.3,
+     216.5
+    ]
+   },
+   "impacto": false
+  },
+  {
+   "quadro": 8,
+   "k_render": 7,
+   "altura_pe_m": {
+    "L": 0.177,
+    "R": 0.066
+   },
+   "apoio": "R",
+   "bola_px": {
+    "L": [
+     144.6,
+     188.6
+    ],
+    "R": [
+     85.3,
+     210.3
+    ]
+   },
+   "impacto": false
+  },
+  {
+   "quadro": 9,
+   "k_render": 8,
+   "altura_pe_m": {
+    "L": 0.319,
+    "R": 0.236
+   },
+   "apoio": "ar",
+   "bola_px": {
+    "L": [
+     171.1,
+     182.6
+    ],
+    "R": [
+     68.5,
+     197.7
+    ]
+   },
+   "impacto": false
+  },
+  {
+   "quadro": 10,
+   "k_render": 9,
+   "altura_pe_m": {
+    "L": 0.329,
+    "R": 0.306
+   },
+   "apoio": "ar",
+   "bola_px": {
+    "L": [
+     179.0,
+     185.3
+    ],
+    "R": [
+     64.5,
+     192.7
+    ]
+   },
+   "impacto": false
+  }
+ ],
+ "recuo_pe_apoio_px_por_quadro": [
+  {
+   "de": 2,
+   "para": 3,
+   "pe": "L",
+   "dx": -45.1,
+   "dy": -6.7
+  },
+  {
+   "de": 7,
+   "para": 8,
+   "pe": "R",
+   "dx": -45.0,
+   "dy": -6.2
+  }
+ ],
+ "passos_apoio": [
+  {
+   "pe": "L",
+   "quadros_apoio": [
+    2,
+    3
+   ]
+  },
+  {
+   "pe": "R",
+   "quadros_apoio": [
+    7,
+    8
+   ]
+  }
+ ],
+ "nota": "apoio por altura do osso do pe (<7 cm do chao da vista); recuo = bola do pe, quadril fixo em x, px do quadro de 256"
+}

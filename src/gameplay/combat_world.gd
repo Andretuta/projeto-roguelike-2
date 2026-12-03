@@ -21,6 +21,8 @@ extends Node2D
 
 ## Um inimigo morreu (já saiu da lista enemies).
 signal enemy_died(enemy: Enemy)
+## Um inimigo entrou na sala (já está em enemies e na árvore).
+signal enemy_added(enemy: Enemy)
 
 ## Maior passo de simulação, para um quadro lento não atravessar paredes.
 const MAX_STEP: float = 1.0 / 30.0
@@ -61,6 +63,10 @@ var debug_ai: bool = false
 var spread_scenery: bool = false
 ## Tempo de simulação decorrido, sem contar as pausas no acerto.
 var sim_time: float = 0.0
+# [B] Hora Parada
+## A Hora Parada da sala (production/hora-parada-e-vigia-espec.md). Nasce em setup().
+var time_stop: HoraParada = null
+# [/B]
 
 var _scenery: Node2D = null
 var _floor: RoomFloor = null
@@ -78,11 +84,21 @@ var _chandeliers: Chandeliers = null
 ## Buracos macios dos pilares em volta de quem está atrás deles.
 var _pillar_holes: HoleSet = null
 var _light_strength: float = 0.55
+var _room_tint: Color = Color.WHITE
+var _static_lit: bool = false
 var _dying: Array[Enemy] = []
 var _scheduled: Array[Dictionary] = []
+var _clock: float = 0.0
+var _clock_started: bool = false
+var _clock_over: bool = false
+const _SCHEDULED_ALL: int = 0
+const _SCHEDULED_FREE: int = 1
+const _SCHEDULED_WAITING: int = 2
 var _camera_cfg: Dictionary = {}
 var _hitstop_left: float = 0.0
 var _hold_left: float = 0.0
+# [L] Preso pela Oferta da Porta (pin_enemies): hold_enemies não solta enquanto estiver preso.
+var _hold_pinned: bool = false
 var _tower_height: float = 0.0
 var _riding: bool = false
 var _drop_shown: bool = false
@@ -118,6 +134,8 @@ func setup(room_cfg: Dictionary, feel_cfg: Dictionary, token_limits: Dictionary,
 		shaft.setup(view_size, str(room_cfg.get("kit", "")))
 	add_child(shaft)
 	var tint: Color = Color(str(room_cfg.get("tint", "ffffff")))
+	_room_tint = tint
+	_static_lit = false
 	_scenery = Node2D.new()
 	_scenery.name = "Scenery"
 	_scenery.modulate = tint
@@ -156,6 +174,9 @@ func setup(room_cfg: Dictionary, feel_cfg: Dictionary, token_limits: Dictionary,
 	var hole_cfg: Dictionary = _kit_scenery.interior_cfg().get("pillar_hole", {}) if _kit_scenery != null else {}
 	_pillar_holes = HoleSet.new(GameData.num(hole_cfg, "min_alpha", 0.1), GameData.num(hole_cfg, "softness", 0.55),
 			GameData.num(hole_cfg, "pad_px", 14.0), GameData.num(hole_cfg, "open_seconds", 0.12))
+	# Relevo de luz (desligado por padrão): o mapa de normais do pilar vai no material dos buracos.
+	if _kit_scenery != null and _kit_scenery.relief_enabled() and pillar_art.get("normal") != null:
+		_kit_scenery.relief().attach_upright(_pillar_holes.material, pillar_art["normal"])
 	for value: Variant in pillar_list:
 		var pillar: Pillar = Pillar.new()
 		pillar.setup(GameData.pair(value), pillar_radius)
@@ -170,6 +191,8 @@ func setup(room_cfg: Dictionary, feel_cfg: Dictionary, token_limits: Dictionary,
 	if _kit_scenery != null:
 		for prop: SceneryProp in _kit_scenery.make_props():
 			prop.modulate = tint
+			prop.cast = light_cast(prop.ground_pos) * 1.1
+			prop.shadow_strength = shadow_strength(prop.ground_pos)
 			_props.append(prop)
 			_actors.add_child(prop)
 			if prop.solid_radius > 0.0:
@@ -179,6 +202,12 @@ func setup(room_cfg: Dictionary, feel_cfg: Dictionary, token_limits: Dictionary,
 	fx = CombatFx.new()
 	fx.name = "Fx"
 	add_child(fx)
+	# [B] Hora Parada
+	time_stop = HoraParada.new()
+	time_stop.name = "TimeStop"
+	add_child(time_stop)
+	time_stop.setup(self)
+	# [/B]
 	_camera_cfg = room_cfg.get("camera", {})
 	camera = RoomCamera.new()
 	camera.name = "Camera"
@@ -189,6 +218,8 @@ func setup(room_cfg: Dictionary, feel_cfg: Dictionary, token_limits: Dictionary,
 	camera.snap_to(Iso.to_screen(size * 0.5))
 	camera.make_current()
 	backdrop.set_view(camera.center, _tower_height)
+	if _kit_scenery != null:
+		_kit_scenery.set_view_center(camera.center)
 	_show_backdrop()
 
 
@@ -198,8 +229,11 @@ func add_hero(new_hero: Hero, at: Vector2) -> void:
 	hero.world = self
 	hero.ground_pos = at
 	_actors.add_child(hero)
+	fx.watch_hero(hero)
 	camera.snap_to(hero.position)
 	backdrop.set_view(camera.center, _tower_height)
+	if _kit_scenery != null:
+		_kit_scenery.set_view_center(camera.center)
 
 
 ## Coloca um inimigo na sala.
@@ -210,6 +244,13 @@ func add_enemy(enemy: Enemy, at: Vector2) -> void:
 	_actors.add_child(enemy)
 	if scenery_drop != 0.0:
 		enemy.position = Iso.to_screen(at) + Vector2(0.0, scenery_drop)
+	enemy_added.emit(enemy)
+
+
+## O ponto da tela (coordenada global) de um ponto do chão, em U: onde ele aparece, na
+## altura do chão. Serve ao áudio posicional.
+func ground_to_global(ground: Vector2) -> Vector2:
+	return _actors.to_global(Iso.to_screen(ground) + Vector2(0.0, scenery_drop))
 
 
 ## Coloca um projétil na sala.
@@ -227,6 +268,16 @@ func _process(delta: float) -> void:
 ## Avança a simulação em delta segundos.
 func step(delta: float) -> void:
 	fx.tick(delta)
+	# câmera lenta curta quando cai o último inimigo da onda (ImpactFx; 1 no resto do tempo)
+	delta *= fx.time_scale()
+	# [B] Hora Parada
+	if time_stop != null:
+		time_stop.advance_vfx(delta)
+		if time_stop.is_stopped():
+			_step_stopped(delta)
+			return
+	# [/B]
+	_tick_clock(delta)  # [L]
 	if _hitstop_left > 0.0:
 		_hitstop_left -= delta
 		if hero != null:
@@ -237,6 +288,10 @@ func step(delta: float) -> void:
 	tokens.tick(delta)
 	_hold_left = maxf(0.0, _hold_left - delta)
 	if hero != null:
+		# [B] Hora Parada
+		if time_stop != null:
+			time_stop.tick(delta)
+		# [/B]
 		hero.tick(delta)
 	for enemy: Enemy in enemies.duplicate():
 		enemy.tick(delta)
@@ -247,19 +302,55 @@ func step(delta: float) -> void:
 	_after_step(delta)
 
 
-## Tudo que desenha algo no chão: pilares, herói, inimigos e projéteis.
+# [B] Hora Parada
+# Um passo com o tempo parado: só o herói, os golpes agendados e o relógio da parada
+# andam. Inimigos, fichas, projéteis, a morte e a separação de corpos esperam, e a
+# pausa no acerto não vale. Se a parada acabou neste passo, a sobra do tempo anda
+# como tempo normal para o resto do mundo (o herói já andou o passo inteiro).
+func _step_stopped(delta: float) -> void:
+	_hitstop_left = 0.0
+	sim_time += delta
+	if hero != null:
+		hero.tick(delta)
+	# Os golpes agendados que esperam a Hora Parada (os ecos das cartas) ficam parados com ela.
+	_tick_scheduled(delta, _SCHEDULED_FREE)
+	var rest: float = time_stop.tick(delta)
+	if rest > HoraParada.TIME_EPS:
+		_tick_scheduled(rest, _SCHEDULED_WAITING)
+		tokens.tick(rest)
+		_hold_left = maxf(0.0, _hold_left - rest)
+		for enemy: Enemy in enemies.duplicate():
+			enemy.tick(rest)
+		_tick_dying(rest)
+		_tick_projectiles(rest)
+		_separate_bodies()
+	_after_step(delta)
+# [/B]
+
+
+## Tudo que desenha algo no chão: pilares, objetos em pé, herói, inimigos e projéteis.
 func ground_drawables() -> Array[Node2D]:
 	var list: Array[Node2D] = []
+	# fundo escurecido e onda de choque do impacto: antes de tudo, o aviso vermelho fica por cima
+	if fx != null and fx.impact != null:
+		list.append(fx.impact)
 	for pillar: Pillar in pillars:
 		list.append(pillar)
+	for prop: SceneryProp in _props:
+		list.append(prop)
 	if hero != null:
 		list.append(hero)
+	# efeitos de chão das cartas: antes dos inimigos, para o aviso vermelho desenhar por cima
+	if fx != null and fx.cards != null:
+		list.append(fx.cards)
 	for enemy: Enemy in enemies:
 		list.append(enemy)
 	for enemy: Enemy in _dying:
 		list.append(enemy)
 	for projectile: Projectile in projectiles:
 		list.append(projectile)
+	if fx != null:
+		list.append(fx)
 	return list
 
 
@@ -309,6 +400,15 @@ func strike_enemies(strike: Strike, already_hit: Array[Actor]) -> Array[Actor]:
 	for enemy: Enemy in enemies.duplicate():
 		if enemy in already_hit or not strike.contains(enemy.ground_pos, enemy.body_radius):
 			continue
+		# [B] Hora Parada
+		# Inimigo parado não leva o golpe: ele fica no caderno e conta como acerto
+		# (combo e sons), sem dano, sem pausa e sem empurrão.
+		if time_stop != null and time_stop.is_stopped() and time_stop.is_frozen(enemy):
+			time_stop.note(enemy, strike)
+			victims.append(enemy)
+			already_hit.append(enemy)
+			continue
+		# [/B]
 		if enemy.take_hit(strike):
 			victims.append(enemy)
 			already_hit.append(enemy)
@@ -320,18 +420,29 @@ func strike_enemies(strike: Strike, already_hit: Array[Actor]) -> Array[Actor]:
 func strike_hero(strike: Strike) -> bool:
 	if hero == null or not hero.is_alive():
 		return false
+	# [B] Hora Parada
+	if time_stop != null and time_stop.is_stopped():
+		return false
+	# [/B]
 	if not strike.contains(hero.ground_pos, hero.area_hurt_radius):
 		return false
 	return hero.take_hit(strike)
 
 
-## Agenda um golpe contra os inimigos para daqui a delay segundos (cartas de Eco).
-func schedule_strike(delay: float, strike: Strike) -> void:
-	_scheduled.append({"left": delay, "strike": strike})
+## Agenda um golpe contra os inimigos para daqui a delay segundos (cartas de Eco). Com wait_for_time_stop, o atraso
+## não anda durante a Hora Parada: o eco agendado antes dela cai o que faltava depois que ela termina (as
+## cartas passam true). Com strike.card_id, avisa o Hero.card_effect: eco_agendado agora e eco_cai quando cair.
+func schedule_strike(delay: float, strike: Strike, wait_for_time_stop: bool = false) -> void:
+	_scheduled.append({"left": delay, "strike": strike, "wait": wait_for_time_stop})
+	_announce_scheduled(strike, Hero.EFFECT_ECO_SCHEDULED, delay)
 
 
 ## Pausa curta e tremor de tela quando um golpe acerta.
 func impact(heavy: bool) -> void:
+	# [B] Hora Parada
+	if time_stop != null and time_stop.is_stopped():
+		return
+	# [/B]
 	request_hitstop(GameData.num(feel, "hitstop_heavy" if heavy else "hitstop"))
 	shake(GameData.num(feel, "screen_shake_heavy_px" if heavy else "screen_shake_light_px"))
 
@@ -339,6 +450,10 @@ func impact(heavy: bool) -> void:
 ## Pede uma pausa da simulação (vale a maior). Nunca passa de "hitstop_max"
 ## (0,4 s), nem com pedidos em sequência: a ideia do teto veio do Whumpkit Lite.
 func request_hitstop(seconds: float) -> void:
+	# [B] Hora Parada
+	if time_stop != null and time_stop.is_stopped():
+		return
+	# [/B]
 	_hitstop_left = minf(maxf(_hitstop_left, seconds), GameData.num(feel, "hitstop_max", 0.4))
 
 
@@ -451,9 +566,55 @@ func alert_chain(source: Enemy) -> void:
 			enemy.alert()
 
 
-## Nenhum inimigo age pelos próximos seconds segundos (chegada do elevador).
+# [L] Relógio "Na hora" da sala (design/versao-jam-dados.md 2.1). Conta a luta em tempo real, a partir do 1º passo com os
+# inimigos soltos (depois do arrival_hold; a subida de elevador não conta). Só a Hora Parada o para: ela não passa por aqui
+# (o passo parado sai antes). O Parado e o Lento de carta, a pausa do acerto e o aperto da câmera não o param.
+## Segundos de luta da sala: 0 até os inimigos serem soltos; para de andar quando a sala acaba (stop_clock).
+func clock_seconds() -> float:
+	return _clock
+
+
+## Verdadeiro enquanto o relógio anda (já começou e a sala não acabou). Na Hora Parada ele segue "rodando", só não soma.
+func is_clock_running() -> bool:
+	return _clock_started and not _clock_over
+
+
+## Para o relógio (a sala acabou ou o herói caiu). O valor fica.
+func stop_clock() -> void:
+	_clock_over = true
+
+
+func _tick_clock(delta: float) -> void:
+	if _clock_over or _riding:
+		return
+	if not _clock_started:
+		if enemies_held():
+			return
+		_clock_started = true
+	_clock += delta
+# [/L]
+
+
+## Nenhum inimigo age pelos próximos seconds segundos (chegada do elevador). Presos por pin_enemies, não muda nada.
 func hold_enemies(seconds: float) -> void:
+	if _hold_pinned:
+		return
 	_hold_left = maxf(0.0, seconds)
+
+
+# [L] A Oferta da Porta segura a sala 1 enquanto a tela espera: o fim da Hora Parada devolve uma pausa curta
+# (hold_enemies) e apagava o hold infinito, e os inimigos andavam e o relógio "Na hora" começava antes da oferta.
+## Segura os inimigos até release_pinned_enemies: nenhum hold_enemies os solta.
+func pin_enemies() -> void:
+	_hold_pinned = true
+	_hold_left = INF
+
+
+## Solta os inimigos presos por pin_enemies, com uma pausa de seconds segundos (0 = já).
+func release_pinned_enemies(seconds: float) -> void:
+	_hold_pinned = false
+	_hold_left = maxf(0.0, seconds)
+# [/L]
 
 
 ## Verdadeiro enquanto os inimigos estão segurados.
@@ -622,17 +783,38 @@ func _tick_projectiles(delta: float) -> void:
 			projectile.queue_free()
 
 
-func _tick_scheduled(delta: float) -> void:
+# which: todos (passo normal), só os que não esperam a Hora Parada (passo parado) ou só os que esperam (a sobra de
+# tempo do passo em que a parada acaba).
+func _tick_scheduled(delta: float, which: int = _SCHEDULED_ALL) -> void:
 	for entry: Dictionary in _scheduled.duplicate():
+		var waits: bool = bool(entry.get("wait", false))
+		if (which == _SCHEDULED_FREE and waits) or (which == _SCHEDULED_WAITING and not waits):
+			continue
 		entry["left"] = float(entry["left"]) - delta
 		if float(entry["left"]) > 0.0:
 			continue
 		_scheduled.erase(entry)
 		var strike: Strike = entry["strike"]
 		var no_one: Array[Actor] = []
+		_announce_scheduled(strike, Hero.EFFECT_ECO_LANDS, 0.0)
 		fx.strike_shape(strike)
 		if not strike_enemies(strike, no_one).is_empty():
 			impact(strike.heavy)
+
+
+# Avisa o Hero.card_effect de um golpe agendado por carta (strike.card_id): o desenho do aviso e o som leem daqui.
+func _announce_scheduled(strike: Strike, kind: StringName, delay: float) -> void:
+	if strike.card_id == &"" or hero == null:
+		return
+	var data: Dictionary = {
+		"delay": delay,
+		"seconds": delay,
+		"shape": StringName(String(Strike.Shape.keys()[strike.shape]).to_lower()),
+		"direction": strike.direction,
+		"arc_degrees": strike.arc_degrees,
+	}
+	data["reach" if strike.shape == Strike.Shape.ARC else "radius"] = strike.reach
+	hero.card_effect.emit(strike.card_id, kind, strike.origin, data)
 
 
 # O que anda no tempo real, também durante a pausa do acerto, depois do combate:
@@ -816,8 +998,19 @@ func _update_interior(delta: float) -> void:
 	if hero != null:
 		var keep: float = ActorLighting.map_tint("heroi")
 		hero.modulate = _body_light(hero.ground_pos, keep if keep >= 0.0 else _light_strength)
+		if _kit_scenery != null:
+			_kit_scenery.set_hero_light(hero.ground_pos)
+	# Inimigo com luz própria (bloco "lighting", hoje só o Tique 3D): como o herói, fica só com o "map_tint".
 	for enemy: Enemy in enemies:
-		enemy.modulate = _body_light(enemy.ground_pos, _light_strength)
+		var enemy_keep: float = ActorLighting.map_tint_of(enemy._sprite)
+		enemy.modulate = _body_light(enemy.ground_pos, enemy_keep if enemy_keep >= 0.0 else _light_strength)
+	if not _static_lit and _kit_scenery != null and _kit_scenery.light_ready():
+		_static_lit = true
+		for pillar: Pillar in pillars:
+			pillar.set_tint(_room_tint * _body_light(pillar.ground_pos, _light_strength * 0.72))
+		for prop: SceneryProp in _props:
+			prop.modulate = _room_tint * _body_light(prop.ground_pos, _light_strength * 0.85)
+			prop.shadow_strength = shadow_strength(prop.ground_pos)
 
 
 func _body_light(ground: Vector2, strength: float) -> Color:
@@ -863,6 +1056,19 @@ func _push_apart(a: Actor, b: Actor) -> void:
 	var direction: Vector2 = offset / distance if distance > 0.001 \
 			else Vector2.from_angle(randf() * TAU)
 	var push: float = (minimum - distance) * 0.5
+	# [B] Vigia
+	# Quem não é empurrável (o chefe) fica onde está: o outro corpo recua a distância inteira.
+	var a_fixed: bool = a is Enemy and not (a as Enemy).pushable
+	var b_fixed: bool = b is Enemy and not (b as Enemy).pushable
+	if a_fixed and b_fixed:
+		return
+	if a_fixed:
+		b.ground_pos += direction * push * 2.0
+		return
+	if b_fixed:
+		a.ground_pos -= direction * push * 2.0
+		return
+	# [/B]
 	a.ground_pos -= direction * push
 	b.ground_pos += direction * push
 

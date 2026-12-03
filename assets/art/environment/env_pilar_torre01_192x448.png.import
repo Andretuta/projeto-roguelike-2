@@ -3,20 +3,19 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://enebdyega64d"
-path.bptc="res://.godot/imported/env_pilar_torre01_192x448.png-0b458a90841896e639f4bb0f48b6350a.bptc.ctex"
+path="res://.godot/imported/env_pilar_torre01_192x448.png-0b458a90841896e639f4bb0f48b6350a.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
-"vram_texture": true
+"vram_texture": false
 }
 
 [deps]
 
 source_file="res://assets/art/environment/env_pilar_torre01_192x448.png"
-dest_files=["res://.godot/imported/env_pilar_torre01_192x448.png-0b458a90841896e639f4bb0f48b6350a.bptc.ctex"]
+dest_files=["res://.godot/imported/env_pilar_torre01_192x448.png-0b458a90841896e639f4bb0f48b6350a.ctex"]
 
 [params]
 
-compress/mode=2
+compress/mode=1
 compress/high_quality=true
 compress/lossy_quality=0.7
 compress/uastc_level=0

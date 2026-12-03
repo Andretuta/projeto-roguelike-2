@@ -1,0 +1,109 @@
+class_name CardSlots
+extends Control
+## As 3 vagas de carta no HUD (design/fase-2-mecanicas-e-roguelike.md, 3.2; L3): Ataque, Especial e
+## Esquiva, cada uma com a carta que o herói tem agora, o nível (pontos) e, se estiver vazia, o aviso.
+## Só mostra: lê o baralho (CardDeck) da tentativa e nunca muda o jogo.
+## O HUD cria com CardSlots.create(root) e liga o baralho com bind(run.deck).
+## Todo texto vem de locales/ por chave. Letras: Cinzel Bold só na palavra curta da vaga, em caixa alta;
+## Alegreya Sans no nome da carta; nada abaixo de 22 px (design/direcao-de-arte.md, seção 2).
+
+## Onde a primeira vaga fica, em px da tela de 1920 x 1080 (debaixo da barra da Corda, que termina em y 196).
+const TOP_LEFT: Vector2 = Vector2(40.0, 232.0)
+const ROW_HEIGHT: float = 66.0
+const ROW_WIDTH: float = 330.0
+const FONT_SLOT: int = 22
+const FONT_CARD: int = 26
+const OUTLINE: int = 5
+const PIP_SIZE: float = 12.0
+const PIP_GAP: float = 8.0
+## As vagas na ordem em que aparecem: vaga do baralho e chave do nome (locales/ui.csv).
+const SLOTS: Array[Dictionary] = [
+	{"slot": &"attack", "key": "vaga.ataque"},
+	{"slot": &"special", "key": "vaga.especial"},
+	{"slot": &"dodge", "key": "vaga.esquiva"},
+]
+
+var _deck: CardDeck = null
+var _slot_labels: Array[Label] = []
+var _card_labels: Array[Label] = []
+# Por vaga: a cor do naipe e o nível (0 = vazia), para o _draw dos pontos.
+var _colors: Array[Color] = []
+var _levels: Array[int] = []
+
+
+## Cria as vagas como filhas de parent.
+static func create(parent: Control) -> CardSlots:
+	var slots: CardSlots = CardSlots.new()
+	slots.name = "CardSlots"
+	slots.set_anchors_preset(Control.PRESET_FULL_RECT)
+	slots.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	parent.add_child(slots)
+	return slots
+
+
+func _ready() -> void:
+	for index: int in SLOTS.size():
+		var top: float = TOP_LEFT.y + float(index) * ROW_HEIGHT
+		_slot_labels.append(_make_label(Vector2(TOP_LEFT.x, top), FONT_SLOT, UiFonts.title()))
+		_card_labels.append(_make_label(Vector2(TOP_LEFT.x, top + 26.0), FONT_CARD, UiFonts.text_bold()))
+		_colors.append(Palette.BRASS)
+		_levels.append(0)
+	_refresh()
+
+
+## Liga ao baralho da tentativa (o anterior é solto).
+func bind(deck: CardDeck) -> void:
+	if _deck != null and _deck.changed.is_connected(_refresh):
+		_deck.changed.disconnect(_refresh)
+	_deck = deck
+	if _deck != null:
+		_deck.changed.connect(_refresh)
+	_refresh()
+
+
+func _draw() -> void:
+	for index: int in _levels.size():
+		var level: int = _levels[index]
+		var center_y: float = TOP_LEFT.y + float(index) * ROW_HEIGHT + 40.0
+		var total: int = CardFactory.max_level()
+		for pip: int in total:
+			var x: float = TOP_LEFT.x + ROW_WIDTH - float(total - pip) * PIP_SIZE - float(total - pip - 1) * PIP_GAP
+			var box: Rect2 = Rect2(x, center_y - PIP_SIZE * 0.5, PIP_SIZE, PIP_SIZE)
+			draw_rect(box.grow(2.0), Palette.alpha(Palette.INK, 0.8))
+			draw_rect(box, _colors[index] if pip < level else Palette.alpha(Palette.IVORY, 0.18))
+
+
+# Põe em cada vaga o nome da carta que está nela (ou o aviso de vazia) e o nível.
+func _refresh() -> void:
+	if _slot_labels.is_empty():
+		return
+	for index: int in SLOTS.size():
+		var slot: StringName = SLOTS[index]["slot"]
+		_slot_labels[index].text = tr(str(SLOTS[index]["key"])).to_upper()
+		var id: StringName = _deck.card_in(slot) if _deck != null else &""
+		if id == &"":
+			_card_labels[index].text = tr("vaga.vazia")
+			_card_labels[index].add_theme_color_override(&"font_color", Palette.IVORY.lerp(Palette.NIGHT_DEEP, 0.55))
+			_colors[index] = Palette.BRASS
+			_levels[index] = 0
+			continue
+		var cfg: Dictionary = CardFactory.card_cfg(id)
+		_card_labels[index].text = tr(str(cfg.get("name_key", "")))
+		_card_labels[index].add_theme_color_override(&"font_color", Palette.IVORY)
+		_colors[index] = Palette.suit(str(cfg.get("suit", "")))
+		_levels[index] = _deck.level_of(id)
+	queue_redraw()
+
+
+func _make_label(at: Vector2, size_px: int, font: Font) -> Label:
+	var label: Label = Label.new()
+	label.position = at
+	label.size = Vector2(ROW_WIDTH - 90.0, 30.0)
+	label.add_theme_font_override(&"font", font)
+	label.add_theme_font_size_override(&"font_size", size_px)
+	label.add_theme_color_override(&"font_color", Palette.IVORY.lerp(Palette.NIGHT_DEEP, 0.15))
+	label.add_theme_color_override(&"font_outline_color", Palette.INK)
+	label.add_theme_constant_override(&"outline_size", OUTLINE)
+	label.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(label)
+	return label

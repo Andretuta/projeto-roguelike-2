@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://production/qa/tripo-heroi/rodada5b/ferramentas/previa_r5b_jogo.gd" id="1"]
+
+[node name="PreviaR5bJogo" type="Node"]
+script = ExtResource("1")

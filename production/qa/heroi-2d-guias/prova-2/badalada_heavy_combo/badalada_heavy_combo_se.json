@@ -1,0 +1,178 @@
+{
+ "anim": "gbad1",
+ "vista": "se",
+ "ciclo": false,
+ "quadros": [
+  {
+   "quadro": 1,
+   "k_render": 0,
+   "altura_pe_m": {
+    "L": 0.017,
+    "R": 0.019
+   },
+   "apoio": "LR",
+   "bola_px": {
+    "L": [
+     156.1,
+     216.9
+    ],
+    "R": [
+     82.2,
+     195.1
+    ]
+   },
+   "impacto": false
+  },
+  {
+   "quadro": 2,
+   "k_render": 1,
+   "altura_pe_m": {
+    "L": 0.004,
+    "R": 0.346
+   },
+   "apoio": "L",
+   "bola_px": {
+    "L": [
+     141.1,
+     208.2
+    ],
+    "R": [
+     81.1,
+     168.5
+    ]
+   },
+   "impacto": false
+  },
+  {
+   "quadro": 3,
+   "k_render": 2,
+   "altura_pe_m": {
+    "L": 0.0,
+    "R": 0.279
+   },
+   "apoio": "L",
+   "bola_px": {
+    "L": [
+     127.9,
+     196.1
+    ],
+    "R": [
+     86.5,
+     182.8
+    ]
+   },
+   "impacto": false
+  },
+  {
+   "quadro": 4,
+   "k_render": 3,
+   "altura_pe_m": {
+    "L": 0.071,
+    "R": 0.07
+   },
+   "apoio": "R",
+   "bola_px": {
+    "L": [
+     117.2,
+     174.0
+    ],
+    "R": [
+     139.8,
+     208.7
+    ]
+   },
+   "impacto": true
+  },
+  {
+   "quadro": 5,
+   "k_render": 4,
+   "altura_pe_m": {
+    "L": 0.082,
+    "R": 0.062
+   },
+   "apoio": "R",
+   "bola_px": {
+    "L": [
+     117.2,
+     169.9
+    ],
+    "R": [
+     150.8,
+     210.2
+    ]
+   },
+   "impacto": false
+  },
+  {
+   "quadro": 6,
+   "k_render": 5,
+   "altura_pe_m": {
+    "L": 0.004,
+    "R": 0.002
+   },
+   "apoio": "LR",
+   "bola_px": {
+    "L": [
+     165.8,
+     204.2
+    ],
+    "R": [
+     109.4,
+     207.6
+    ]
+   },
+   "impacto": false
+  }
+ ],
+ "recuo_pe_apoio_px_por_quadro": [
+  {
+   "de": 1,
+   "para": 2,
+   "pe": "L",
+   "dx": -15.0,
+   "dy": -8.7
+  },
+  {
+   "de": 2,
+   "para": 3,
+   "pe": "L",
+   "dx": -13.2,
+   "dy": -12.1
+  },
+  {
+   "de": 4,
+   "para": 5,
+   "pe": "R",
+   "dx": 11.0,
+   "dy": 1.5
+  },
+  {
+   "de": 5,
+   "para": 6,
+   "pe": "R",
+   "dx": -41.4,
+   "dy": -2.6
+  }
+ ],
+ "passos_apoio": [
+  {
+   "pe": "L",
+   "quadros_apoio": [
+    1,
+    2,
+    3,
+    6
+   ]
+  },
+  {
+   "pe": "R",
+   "quadros_apoio": [
+    1,
+    4,
+    5,
+    6
+   ]
+  }
+ ],
+ "nota": "apoio por altura do osso do pe (<7 cm do chao da vista); recuo = bola do pe, quadril fixo em x, px do quadro de 256"
+}

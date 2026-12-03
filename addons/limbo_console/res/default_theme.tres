@@ -1,10 +1,5 @@
 [gd_resource type="Theme" load_steps=23 format=3 uid="uid://dq4nntds66bix"]
 
-[ext_resource type="FontFile" uid="uid://dbbw833hg2v7o" path="res://addons/limbo_console/res/fonts/monaspace_argon_bold.otf" id="1_cry2i"]
-[ext_resource type="FontFile" uid="uid://dmeyp84repfbw" path="res://addons/limbo_console/res/fonts/monaspace_argon_bold_italic.otf" id="2_h3f73"]
-[ext_resource type="FontFile" uid="uid://dhm45nttm5i3s" path="res://addons/limbo_console/res/fonts/monaspace_argon_italic.otf" id="3_2qq11"]
-[ext_resource type="FontFile" uid="uid://ds7dvyquauqub" path="res://addons/limbo_console/res/fonts/monaspace_argon_medium.otf" id="4_06w3f"]
-[ext_resource type="FontFile" uid="uid://d4js20k8kslqt" path="res://addons/limbo_console/res/fonts/monaspace_argon_regular.otf" id="5_p4ppy"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_yia2g"]
 content_margin_left = 6.0
@@ -144,7 +139,6 @@ texture_margin_right = 5.0
 texture_margin_bottom = 5.0
 
 [resource]
-default_font = ExtResource("5_p4ppy")
 default_font_size = 18
 ConsoleColors/colors/entry_command_found_color = Color(0.729412, 0.901961, 0.494118, 1)
 ConsoleColors/colors/entry_command_not_found_color = Color(1, 0.2, 0.2, 1)
@@ -160,11 +154,6 @@ ConsoleColors/colors/output_text_color = Color(0.796078, 0.8, 0.776471, 1)
 ConsoleColors/colors/output_warning_color = Color(1, 0.654902, 0.34902, 1)
 Panel/styles/panel = SubResource("StyleBoxFlat_yia2g")
 PanelContainer/styles/panel = SubResource("StyleBoxFlat_yia2g")
-RichTextLabel/fonts/bold_font = ExtResource("1_cry2i")
-RichTextLabel/fonts/bold_italics_font = ExtResource("2_h3f73")
-RichTextLabel/fonts/italics_font = ExtResource("3_2qq11")
-RichTextLabel/fonts/mono_font = ExtResource("4_06w3f")
-RichTextLabel/fonts/normal_font = ExtResource("5_p4ppy")
 RichTextLabel/styles/focus = SubResource("StyleBoxEmpty_bt363")
 RichTextLabel/styles/normal = SubResource("StyleBoxEmpty_txn37")
 TextEdit/styles/focus = SubResource("StyleBoxFlat_ypc4n")

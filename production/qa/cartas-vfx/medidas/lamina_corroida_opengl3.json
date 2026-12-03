@@ -1,0 +1,30 @@
+{
+ "gif": "lamina_corroida_opengl3.gif",
+ "fps_de_jogo": 25,
+ "duracao_s": 3.62,
+ "sem_carta": {
+  "quadros": 110,
+  "cardfx_us_por_quadro": 53.8,
+  "nota_process_ms": "inclui a leitura da imagem e o PNG da captura; não é o custo do jogo",
+  "process_ms_medio": 375.94,
+  "process_ms_max": 596.08,
+  "draw_calls_medio": 167.2,
+  "draw_calls_max": 171,
+  "memoria_texturas_mb": 111.7,
+  "memoria_video_mb": 136.14
+ },
+ "com_carta": {
+  "quadros": 111,
+  "cardfx_us_por_quadro": 536.0,
+  "nota_process_ms": "inclui a leitura da imagem e o PNG da captura; não é o custo do jogo",
+  "process_ms_medio": 374.26,
+  "process_ms_max": 517.88,
+  "draw_calls_medio": 172.2,
+  "draw_calls_max": 178,
+  "memoria_texturas_mb": 111.95,
+  "memoria_video_mb": 138.43
+ },
+ "carta": "ferrugem_ataque",
+ "cena": "lamina",
+ "nivel": 2
+}

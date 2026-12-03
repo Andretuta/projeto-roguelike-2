@@ -130,6 +130,19 @@
         },
         "auto_step_u": 8
       },
+      "relief": {
+        "_comment": "Relevo de luz (mapas de normais \"_n_<tamanho>\" ao lado da cor, RoomKit.normal_for; src/gameplay/scenery_relief.gd; Programador Líder, 01/12/2026). DESLIGADO por padrão: com enabled falso nada muda. Ligado, só a peça que tem mapa ganha relevo (chão, parede, objetos em pé, pilares); a cor das peças não muda, a luz das lanternas só escorrega pelo relevo. Cada fator final fica entre 1 - dark_max e 1 + light_max (teto do Diretor de Arte: o relevo não esconde inimigo nem aviso). amount: 0 a 1, quanto do relevo entra; gain: ganho do bloco; reach_scale: alcance da luz = radius_u da fonte x isto; max_lights: até 7 luzes (as mais fortes); flicker_gain: quanto do tremor da lanterna entra; hero_light: luz que anda com o herói (desligada).",
+        "enabled": false,
+        "amount": 1.0,
+        "max_lights": 7,
+        "reach_scale": 1.2,
+        "flicker_gain": 0.5,
+        "floor": {"gain": 3.5, "light_max": 0.18, "dark_max": 0.14},
+        "wall": {"gain": 3.0, "light_max": 0.28, "dark_max": 0.2},
+        "prop": {"gain": 2.0, "light_max": 0.3, "dark_max": 0.22},
+        "key_light": {"enabled": true, "dir": [-0.5, -0.3, 0.8], "power": 0.35},
+        "hero_light": {"enabled": false, "radius_u": 3.0, "power": 0.45, "height_px": 110, "color": "ffe2a8"}
+      },
       "floor": {
         "base": "piso_laje_tile",
         "worn": "piso_b_tile",
@@ -193,8 +206,46 @@
         "fog": {"color": "3b4a7a", "from_px": 380, "to_px": 900, "alpha": 0.28},
         "windows": {"max": 6, "view_piece": "vista_tile", "view_fallback": "env_fundo_torre_longe", "view_scale": 1.0, "parallax": 0.08, "tint": "ffffff"},
         "window_shaft": {"color": "8fb8ff", "floor_alpha": 0.16, "air_alpha": 0.07, "slant_u": 2.5, "reach_u": 9.0, "half_u": 1.4},
-        "light_map": {"px_per_u": 4, "rows_per_frame": 12, "ambient": 0.92, "ambient_color": "dfe4ff", "warm_color": "ffcf87", "cold_color": "8fb8ff", "lantern_radius_u": 4.6, "lantern_power": 0.7, "fire_radius_u": 3.0, "fire_power": 0.7, "chandelier_radius_u": 5.5, "chandelier_power": 0.75, "window_power": 0.45, "wall_ao": 0.42, "wall_ao_u": 1.6, "front_ao": 0.3, "front_ao_u": 1.2, "corner_ao": 0.25, "corner_ao_u": 4.0, "solid_ao": 0.4, "beam_every_u": 9.0, "beam_width_u": 1.8, "beam_alpha": 0.09, "beam_slant": 0.35, "actor_strength": 0.55, "flicker": 0.06},
+        "light_map": {"px_per_u": 4, "rows_per_frame": 12, "ambient": 1.0, "ambient_color": "ffffff", "warm_color": "ffcf87", "cold_color": "8fb8ff", "lantern_radius_u": 4.6, "lantern_power": 0.7, "fire_radius_u": 3.0, "fire_power": 0.7, "chandelier_radius_u": 5.5, "chandelier_power": 0.75, "window_power": 0.45, "wall_ao": 0.42, "wall_ao_u": 1.6, "front_ao": 0.3, "front_ao_u": 1.2, "corner_ao": 0.25, "corner_ao_u": 4.0, "solid_ao": 0.4, "beam_every_u": 9.0, "beam_width_u": 1.8, "beam_alpha": 0.09, "beam_slant": 0.35, "actor_strength": 0.55, "flicker": 0.06},
         "chandeliers": {"piece": "lustre", "hang_px": 300, "pivot_px": [141, 0], "sway_deg": 1.6, "sway_seconds": 5.2, "parallax": 0.0, "cover_alpha": 0.15, "cover_seconds": 0.12, "glow_alpha": 0.5}
+      }
+    },
+    "n1": {
+      "_comment": "Nível 1, Casa dos Pesos (design/niveis-visual.md, seção 8.1; ADR-0005, item 5). Herda tudo do torre01 (\"base\") e só diz o que muda. \"art_dir\": as 30 peças do salão trocadas de cor, que têm o mesmo nome das originais, ficam em assets/art/environment/n1/ e valem no lugar delas só neste kit; as peças novas se chamam env_n1_*. Parede: o tile com vigas, repetido sem espelho (espelhado, a emenda quebra o arco e põe dois postes colados) e sem rodapé de latão (o tile já traz a fiada de pedra no pé). Luz: ambient_color é a noite funda do andar 1 (B4C6E0); fachos frios A9BDD8; poça quente só das lanternas, pequena. Ajustes do Diretor de Arte (30/11): a lanterna é a fria (parede_lanterna_fria, escala 0.8 herdada); as poças quentes são ouro pálido E6D5A0 (pools.color e tint, e light_map.warm_color, que é a luz que o piso lê) com alfa 0.22, abaixo do teto de 40%; a mancha azul dos fachos no piso vai a 70% (floor_strength 0.34 -> 0.24); o latão das faixas das colunas e da moldura da janela foi misturado meio a meio com 6B4A1E nas cópias de n1/ (tools/niveis_latao.py). Ajustes de 01/12/2026 (Diretor de Arte): o latão de pilar, moldura, quina e caixote foi dessaturado a 75% (niveis_latao.py --dessatura 0.75); o brilho da lanterna fria foi limitado ao marfim do herói, 244,234,213 (arte comprimida com tools/niveis_brilho.py e wall.lantern.glow_alpha 0.10; o padrão dos outros kits é 0.42).",
+      "base": "torre01",
+      "art_dir": "n1/",
+      "art_3d": {"enabled": true, "dir": "n1_3d/", "_comment": "Peças do ambiente em 3D (Artista de Ambiente 3D, prova 3, visto do Diretor de Arte em 01/12/2026), na pasta assets/art/environment/n1_3d/, com o MESMO nome e tamanho das de hoje (mais os mapas de normais _n_). Valem antes das de n1/ e das gerais; a peça que falta na pasta cai na arte de hoje. enabled falso devolve tudo à arte de hoje. Entram por etapas: arena (mostrador), pisos, pilar e peso."},
+      "arena_dial": {"piece": "mostrador_iv", "keep_out_u": 16.0, "_comment": "O mostrador IV da arena do Vigia (sala de kind mostrador), um quadrado de arte centrado em scenery.medallion, por cima do piso. Sem a peça (pasta 3D desligada ou arquivo ausente) a sala fica como era. keep_out_u: raio em volta do centro em que os decalques (rachaduras, manchas) não nascem."},
+      "wall": {
+        "surface": "parede_vigas_tile",
+        "surface_alt": "",
+        "baseboard": "",
+        "lantern": {"piece": "parede_lanterna_fria", "glow_alpha": 0.10},
+        "ornaments": {
+          "riscos": {
+            "_comment": "Os riscos de contagem: uma folha de grupos de cinco montada na montagem da sala (MarkSheet), com os riscos frescos embaixo. base_px é a altura do pé da folha na parede.",
+            "base_px": 70,
+            "marks": {
+              "groups": ["decal_riscos_a", "decal_riscos_b", "decal_riscos_c", "decal_riscos_d", "decal_riscos_e", "decal_riscos_f", "decal_riscos_g", "decal_riscos_h"],
+              "fresh": ["decal_risco_fresco_a", "decal_risco_fresco_b", "decal_risco_fresco_c", "decal_risco_fresco_d", "decal_risco_fresco_e"],
+              "cols": 9, "rows": 6, "step_px": [70, 62], "jitter_px": [6, 5],
+              "fresh_count": 5, "fresh_step_px": 75, "fresh_gap_px": 8, "seed": 7
+            }
+          }
+        }
+      },
+      "props": {
+        "peso_grande": {"file": "env_n1_peso_grande", "pivot_up_px": 14, "solid_radius_u": 1.2},
+        "monte_corda": {"file": "env_n1_monte_corda", "pivot_up_px": 14, "solid_radius_u": 0.7}
+      },
+      "light_fx": {
+        "shaft": {"color": "a9bdd8", "floor_strength": 0.24, "air_strength": 0.06},
+        "pools": {"color": "e6d5a0", "tint": "e6d5a0", "tint_amount": 0.8, "lantern_alpha": 0.22, "lantern_scale": 0.45}
+      },
+      "interior": {
+        "fog": {"color": "3a525c"},
+        "window_shaft": {"color": "a9bdd8"},
+        "light_map": {"ambient_color": "b4c6e0", "cold_color": "a9bdd8", "warm_color": "e6d5a0", "lantern_radius_u": 3.4, "lantern_power": 0.5}
       }
     }
   }

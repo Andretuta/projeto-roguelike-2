@@ -1,0 +1,47 @@
+{
+  "porta1": {
+    "casa_opengl3_3d": 0,
+    "casa_opengl3_hoje": 0,
+    "casa_opengl3_angle_3d": 0,
+    "casa_opengl3_angle_hoje": 0,
+    "arena_opengl3_3d": 0,
+    "arena_opengl3_hoje": 0,
+    "arena_opengl3_angle_3d": 0,
+    "arena_opengl3_angle_hoje": 0
+  },
+  "porta3": {
+    "casa_opengl3_1_normal": 0,
+    "casa_opengl3_2_perto": 0,
+    "casa_opengl3_angle_1_normal": 0,
+    "casa_opengl3_angle_2_perto": 0,
+    "arena_opengl3_1_normal": 0,
+    "arena_opengl3_2_perto": 0,
+    "arena_opengl3_angle_1_normal": 0,
+    "arena_opengl3_angle_2_perto": 0
+  },
+  "ctex_bytes": {
+    "hoje_cor": {
+      "n1/env_torre01_piso_laje_tile_1024.png": 3039382,
+      "n1/env_torre01_piso_b_tile_1024.png": 2988248,
+      "n1/env_torre01_piso_c_tile_1024.png": 2923812,
+      "n1/env_pilar_torre01_192x448.png": 259584,
+      "env_n1_peso_grande_224x239.png": 77426
+    },
+    "3d_cor": {
+      "n1/env_torre01_piso_laje_tile_1024.png": 2952166,
+      "n1/env_torre01_piso_b_tile_1024.png": 2938258,
+      "n1/env_torre01_piso_c_tile_1024.png": 2893868,
+      "n1/env_pilar_torre01_192x448.png": 259934,
+      "env_n1_peso_grande_224x239.png": 42370,
+      "env_n1_mostrador_iv_2048.png": 1445188
+    },
+    "3d_normal": {
+      "n1/env_torre01_piso_laje_tile_n_1024.png": 275730,
+      "n1/env_torre01_piso_b_tile_n_1024.png": 322728,
+      "n1/env_torre01_piso_c_tile_n_1024.png": 265750,
+      "n1/env_pilar_torre01_n_192x448.png": 20308,
+      "env_n1_peso_grande_n_224x239.png": 18840,
+      "env_n1_mostrador_iv_n_2048.png": 763188
+    }
+  }
+}

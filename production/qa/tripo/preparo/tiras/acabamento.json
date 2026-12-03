@@ -1,0 +1,98 @@
+{
+ "char_provaboneco_idle_s_256.png": {
+  "reforco": 1.6,
+  "nitidez": 2088.2,
+  "borda_dura_pct": 38.7,
+  "falhas": []
+ },
+ "char_provaboneco_idle_se_256.png": {
+  "reforco": 1.4,
+  "nitidez": 2213.9,
+  "borda_dura_pct": 39.4,
+  "falhas": []
+ },
+ "char_provaboneco_idle_e_256.png": {
+  "reforco": 1.8,
+  "nitidez": 1914.0,
+  "borda_dura_pct": 40.3,
+  "falhas": []
+ },
+ "char_provaboneco_idle_ne_256.png": {
+  "reforco": 1.2,
+  "nitidez": 1986.7,
+  "borda_dura_pct": 39.4,
+  "falhas": []
+ },
+ "char_provaboneco_idle_norte_256.png": {
+  "reforco": 1.4,
+  "nitidez": 2040.4,
+  "borda_dura_pct": 40.7,
+  "falhas": []
+ },
+ "char_provaboneco_idle_nw_256.png": {
+  "reforco": 1.2,
+  "nitidez": 1986.1,
+  "borda_dura_pct": 38.1,
+  "falhas": []
+ },
+ "char_provaboneco_idle_w_256.png": {
+  "reforco": 1.4,
+  "nitidez": 2167.6,
+  "borda_dura_pct": 43.2,
+  "falhas": []
+ },
+ "char_provaboneco_idle_sw_256.png": {
+  "reforco": 1.2,
+  "nitidez": 2120.2,
+  "borda_dura_pct": 39.5,
+  "falhas": []
+ },
+ "char_provaboneco_ataque_s_256.png": {
+  "reforco": 1.4,
+  "nitidez": 2082.5,
+  "borda_dura_pct": 39.6,
+  "falhas": []
+ },
+ "char_provaboneco_ataque_se_256.png": {
+  "reforco": 1.2,
+  "nitidez": 2072.4,
+  "borda_dura_pct": 39.5,
+  "falhas": []
+ },
+ "char_provaboneco_ataque_e_256.png": {
+  "reforco": 1.4,
+  "nitidez": 2156.0,
+  "borda_dura_pct": 41.3,
+  "falhas": []
+ },
+ "char_provaboneco_ataque_ne_256.png": {
+  "reforco": 1.2,
+  "nitidez": 2159.7,
+  "borda_dura_pct": 39.7,
+  "falhas": []
+ },
+ "char_provaboneco_ataque_norte_256.png": {
+  "reforco": 1.2,
+  "nitidez": 1972.4,
+  "borda_dura_pct": 39.3,
+  "falhas": []
+ },
+ "char_provaboneco_ataque_nw_256.png": {
+  "reforco": 1.0,
+  "nitidez": 1886.7,
+  "borda_dura_pct": 38.6,
+  "falhas": []
+ },
+ "char_provaboneco_ataque_w_256.png": {
+  "reforco": 1.4,
+  "nitidez": 2218.6,
+  "borda_dura_pct": 40.4,
+  "falhas": []
+ },
+ "char_provaboneco_ataque_sw_256.png": {
+  "reforco": 1.2,
+  "nitidez": 2211.5,
+  "borda_dura_pct": 40.0,
+  "falhas": []
+ }
+}

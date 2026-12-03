@@ -1,0 +1,71 @@
+{
+ "resumo": {
+  "heroi": {
+   "n": 1,
+   "contorno_px": 2.0,
+   "contorno_fecha_pct": 99.5,
+   "tinta_preto_puro_pct": 0.0,
+   "tinta_azul_menos_vermelho": 10.9,
+   "aureola_delta_L": -3.5,
+   "borda_clara_pct": 0.1,
+   "cores_95": 211.0,
+   "degrade_pct": 28.0,
+   "borda_dura_pct": 56.0,
+   "nitidez": 1874.0,
+   "b_medio": 7.4,
+   "claros_b": 14.5,
+   "vermelho_perigo_pct": 0.0,
+   "ciano_tempo_pct": 2.7,
+   "margem_px": null
+  },
+  "_veredito": {
+   "arquivos": 1,
+   "reprovados": 0,
+   "por_grupo": {
+    "heroi": {
+     "total": 1,
+     "reprovados": 0
+    }
+   }
+  }
+ },
+ "arquivos": [
+  {
+   "arquivo": "char_heroi_atlas_unico.png",
+   "grupo": "heroi",
+   "largura": 1532,
+   "altura": 2412,
+   "modo": "RGBA",
+   "erros_nome": [],
+   "tem_transparencia": true,
+   "contorno_px": 2,
+   "contorno_fecha_pct": 99.5,
+   "borda_meia_pct": 11.36,
+   "aureola_delta_L": -3.5,
+   "borda_clara_pct": 0.1,
+   "tinta_pct": 19.5,
+   "tinta_rgb_media": [
+    13.0,
+    13.8,
+    23.9
+   ],
+   "tinta_preto_puro_pct": 0.0,
+   "tinta_azul_menos_vermelho": 10.9,
+   "cores_95": 211,
+   "cores_exatas": 173798,
+   "chapado_pct": 16.1,
+   "degrade_pct": 28.0,
+   "borda_dura_pct": 56.0,
+   "nitidez": 1874.0,
+   "L_medio": 53.3,
+   "a_medio": 4.4,
+   "b_medio": 7.4,
+   "claros_pct": 39.6,
+   "claros_a": 1.9,
+   "claros_b": 14.5,
+   "vermelho_perigo_pct": 0.0,
+   "ciano_tempo_pct": 2.71,
+   "falhas": []
+  }
+ ]
+}

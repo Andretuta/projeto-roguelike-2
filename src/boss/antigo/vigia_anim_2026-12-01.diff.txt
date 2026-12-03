@@ -1,0 +1,115 @@
+--- src/boss/antigo/vigia_antes_do_vigia_anim_2026-12-01.gd.txt	2026-12-01 21:05:45.002789900 -0300
++++ src/boss/vigia.gd	2026-12-01 21:22:41.543750200 -0300
+@@ -16,7 +16,10 @@
+ ##
+ ## Usa os estados do Enemy para a arte e o áudio (TELEGRAPH, STRIKING, RECOVERING, STUNNED na
+ ## virada), mas o relógio de estados é este. Corpo provisório: as tiras do Corda-Curta a 1,8x
+-## (boss_vigia.json, "body"); trocar é só dado.
++## (boss_vigia.json, "body"); trocar é só dado: "art": "vigia" (+ o bloco "vigia" de actor_sprites.json
++## e o atlas char_vigia_atlas_unico.*), com "fallback" de volta ao provisório se o atlas faltar.
++## Com a arte própria cada golpe toca o seu par aviso_x/ataque_x (anim_suffix do Enemy; B e D por
++## intervalo, "span"), o despertar e a virada têm animação, e a fase 2 põe a cabeça trincada por cima.
+ 
+ ## Um golpe começou a ser avisado (letra A a D). Quem escuta: o áudio.
+ signal attack_started(letter: String)
+@@ -35,6 +38,9 @@
+ signal circle_struck(index: int)
+ 
+ const DATA_PATH: String = "res://assets/data/boss_vigia.json"
++## A arte própria do Vigia em actor_sprites.json, e a camada de cabeça trincada da fase 2 (só com o atlas dela).
++const FINAL_ART: String = "vigia"
++const HEAD_LAYER: String = "vigia_cabeca_f2"
+ ## Folga das comparações de tempo (a mesma do hero.gd e da Hora Parada).
+ const TIME_EPS: float = 1e-6
+ ## Período do pisca do contorno que fica no chão entre as batidas do Pêndulo (só visual, sem efeito no jogo).
+@@ -64,6 +70,10 @@
+ var _leash_center: Vector2 = Vector2.INF
+ var _walk_stop_distance: float = 3.0
+ var _bar: BossBar = null
++# Altura do corpo em px na tela (efeitos e barra): 112 x 1,8 no provisório; a arte própria põe a dela.
++var _body_px: float = 112.0
++# Verdadeiro com a arte própria no corpo (a cabeça trincada só vale por cima dela).
++var _own_art: bool = false
+ 
+ 
+ ## Prepara o Vigia: junta a entrada dele em combat_enemies.json (cfg) com boss_vigia.json. A espera
+@@ -72,9 +82,11 @@
+ 	var file: Dictionary = GameData.load_json(DATA_PATH)
+ 	_data = file.get("vigia", {})
+ 	var merged: Dictionary = GameData.merged(cfg, _data)
+-	var body: Dictionary = file.get("body", {})
+-	merged["art"] = str(body.get("art", "corda_curta"))
+-	merged["art_scale"] = GameData.num(body, "scale", 1.0)
++	var body: Dictionary = resolve_body(cfg.get("body", file.get("body", {})))
++	merged["art"] = str(body["art"])
++	merged["art_scale"] = float(body["scale"])
++	_body_px = float(body["height_px"])
++	_own_art = str(body["art"]) == FINAL_ART
+ 	merged["guardian"] = true
+ 	_walk_stop_distance = GameData.num(file.get("walk", {}), "stop_distance_u", 3.0)
+ 	_phases = _data.get("phases", [])
+@@ -100,6 +112,23 @@
+ 	_bar.bind(self)
+ 
+ 
++## O corpo a desenhar a partir do bloco "body" do dado: {"art", "scale", "height_px"}. Se a arte pedida
++## não está no jogo (falta o atlas, ou ele foi recusado) e o bloco tem "fallback", vale o fallback (o corpo
++## provisório); sem "fallback", vale o pedido (o Enemy cai no placeholder se não há arte).
++static func resolve_body(body: Dictionary) -> Dictionary:
++	var art: String = str(body.get("art", "corda_curta"))
++	var chosen: Dictionary = body
++	var fallback: Dictionary = body.get("fallback", {})
++	if not ActorSprite.art_available(art) and not fallback.is_empty():
++		chosen = fallback
++		art = str(fallback.get("art", "corda_curta"))
++	return {
++		"art": art,
++		"scale": GameData.num(chosen, "scale", 1.0),
++		"height_px": GameData.num(chosen, "height_px", 300.0 if art == FINAL_ART else 112.0),
++	}
++
++
+ ## Troca a semente do sorteio (a sala passa a dela).
+ func reseed(value: int) -> void:
+ 	_rng.seed = value
+@@ -112,6 +141,9 @@
+ 	if next_glass != glass:
+ 		glass = next_glass
+ 		glass_changed.emit(glass)
++	# A cabeça trincada por cima do corpo na fase 2: só com a arte própria e o arquivo dela.
++	if _own_art:
++		set_art_layer(HEAD_LAYER, phase_index > 0)
+ 	if phase_index > 0:
+ 		phase_changed.emit(phase_index)
+ 
+@@ -138,6 +170,7 @@
+ 	var attack: VigiaAttack = _attacks[letter]
+ 	current_attack = attack
+ 	last_attack = letter
++	anim_suffix = "_" + letter.to_lower()
+ 	_attack_clock = 0.0
+ 	_ring_hit = false
+ 	_ring_started = false
+@@ -223,6 +256,8 @@
+ 
+ # Volta a andar e a esperar a pausa; a sobra de tempo já conta para a pausa.
+ func _enter_moving(leftover: float) -> void:
++	anim_suffix = ""
++	state_span = 0.0
+ 	_set_state(State.MOVING)
+ 	_pause_left = GameData.num(_phases[phase_index], "pause", 2.0)
+ 	if leftover > TIME_EPS:
+@@ -380,6 +415,7 @@
+ 	enter_phase(1)
+ 	var on_enter: Dictionary = (_phases[phase_index] as Dictionary).get("on_enter", {})
+ 	_turn_left = GameData.num(on_enter, "idle_time", 2.0)
++	state_span = _turn_left
+ 	_set_state(State.STUNNED)
+ 	_tick_turn(dt)
+ 
+@@ -456,4 +492,4 @@
+ 
+ 
+ func _body_height_px() -> float:
+-	return 112.0
++	return _body_px

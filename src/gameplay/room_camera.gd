@@ -48,6 +48,10 @@ extends Camera2D
 ## fraco treme pouco e forte treme muito, e o trauma cai em linha reta (decay por
 ## segundo). O deslocamento vem de ruído suave com semente fixa, no relógio da
 ## simulação: a mesma luta treme igual toda vez. Números no bloco "camera"."shake".
+## Soco de zoom e empurrão ([2] Artista Técnico, 02/12/2026, pedido 4c506df4): punch() aproxima a imagem
+## um pouco e volta; kick() empurra a câmera na direção do golpe e volta. Quem chama é o ImpactFx
+## (src/vfx/impact_fx.gd, bloco "impacto" do vfx_jam.json), que também dá a escala de movimento (opção
+## "reduzir tremor") e o teto do empurrão somado ao tremor (set_impact_limits).
 ##
 ## Não usa a suavização nem os limites do Camera2D: quem a move é o CombatWorld,
 ## por follow(), no relógio da simulação. Assim um teste sem janela vê a mesma
@@ -81,6 +85,15 @@ var _shake_frequency: float = 22.0
 var _shake_gain: float = 2.5
 var _shake_time: float = 0.0
 var _noise: FastNoiseLite = FastNoiseLite.new()
+var _motion_scale: float = 1.0
+var _kick_cap: float = 0.0
+var _kick: Vector2 = Vector2.ZERO
+var _kick_age: float = 0.0
+var _kick_time: float = 0.0
+var _punch_peak: float = 0.0
+var _punch_age: float = 0.0
+var _punch_in: float = 0.03
+var _punch_out: float = 0.14
 
 
 ## cfg é o bloco "camera" da sala; view_size é o tamanho da tela base em px;
@@ -140,7 +153,7 @@ func follow(feet: Vector2, look: Vector2, delta: float) -> void:
 	var target: Vector2 = _limit(body + _look)
 	center = center.lerp(target, 1.0 - exp(-_follow_speed * delta))
 	center = _keep_hero(center, body)
-	_apply(_shake_step(delta))
+	_apply(_shake_step(delta), delta)
 
 
 ## Treme a imagem: soma o trauma que, sozinho, daria um tremor de pixels px no
@@ -150,7 +163,55 @@ func follow(feet: Vector2, look: Vector2, delta: float) -> void:
 # perto dos px pedidos.
 func shake(pixels: float) -> void:
 	var full: float = maxf(_shake_max.x, 0.001)
-	add_trauma(pow(clampf(pixels * _shake_gain / full, 0.0, 1.0), 1.0 / _shake_power))
+	add_trauma(pow(clampf(pixels * _motion_scale * _shake_gain / full, 0.0, 1.0), 1.0 / _shake_power))
+
+
+## motion_scale (0 a 1) multiplica tremor, soco de zoom e empurrão; cap_px é o teto do tremor somado ao
+## empurrão, em px (regra do Diretor de Arte: nunca acima de 8; 0 = sem teto).
+func set_impact_limits(motion_scale: float, cap_px: float) -> void:
+	_motion_scale = clampf(motion_scale, 0.0, 1.0)
+	_kick_cap = maxf(cap_px, 0.0)
+
+
+## Soco de zoom: aproxima a imagem amount (0,03 = 3%) em in_s e volta em out_s. Vale o mais forte.
+func punch(amount: float, in_s: float, out_s: float) -> void:
+	var wanted: float = amount * _motion_scale
+	if wanted <= 0.0 or wanted < punch_amount():
+		return
+	_punch_peak = wanted
+	_punch_age = 0.0
+	_punch_in = maxf(in_s, 0.001)
+	_punch_out = maxf(out_s, 0.001)
+
+
+## Empurrão: desloca a imagem offset_px (px da tela) e volta em seconds. Vale o mais forte.
+func kick(offset_px: Vector2, seconds: float) -> void:
+	var wanted: Vector2 = offset_px * _motion_scale
+	if wanted.length() < 0.01 or wanted.length() < kick_offset().length():
+		return
+	_kick = wanted
+	_kick_age = 0.0
+	_kick_time = maxf(seconds, 0.001)
+
+
+## Aproximação do soco de zoom agora (0 = nenhuma).
+func punch_amount() -> float:
+	if _punch_peak <= 0.0:
+		return 0.0
+	if _punch_age < _punch_in:
+		return _punch_peak * _punch_age / _punch_in
+	return _punch_peak * pow(1.0 - clampf((_punch_age - _punch_in) / _punch_out, 0.0, 1.0), 2.0)
+
+
+## Deslocamento do empurrão agora, em px: chega em 1/4 do tempo e volta suave.
+func kick_offset() -> Vector2:
+	if _kick_time <= 0.0:
+		return Vector2.ZERO
+	var t: float = _kick_age / _kick_time
+	if t >= 1.0:
+		return Vector2.ZERO
+	var k: float = t / 0.25 if t < 0.25 else pow(1.0 - (t - 0.25) / 0.75, 2.0)
+	return _kick * k
 
 
 ## Soma trauma (0 a 1).
@@ -272,5 +333,18 @@ func _shake_step(delta: float) -> Vector2:
 	return offset
 
 
-func _apply(offset: Vector2) -> void:
-	position = center + offset
+func _apply(offset: Vector2, delta: float = 0.0) -> void:
+	if _punch_peak > 0.0:
+		_punch_age += delta
+		if _punch_age >= _punch_in + _punch_out:
+			_punch_peak = 0.0
+	if _kick_time > 0.0:
+		_kick_age += delta
+		if _kick_age >= _kick_time:
+			_kick_time = 0.0
+	var kicked: Vector2 = offset + kick_offset()
+	if _kick_cap > 0.0:
+		kicked = kicked.limit_length(_kick_cap)
+	position = center + kicked
+	var z: float = _zoom * (1.0 + punch_amount())
+	zoom = Vector2(z, z)

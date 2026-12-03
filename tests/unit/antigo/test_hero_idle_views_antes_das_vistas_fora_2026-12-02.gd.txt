@@ -1,0 +1,53 @@
+extends GutTest
+
+
+func _idle_at(sprite: ActorSprite, angle: float) -> void:
+	var direction: Vector2 = Vector2.RIGHT.rotated(deg_to_rad(angle))
+	sprite.play_clock("idle", 0.0, Iso.input_to_ground(direction))
+
+
+func test_idle_uses_ground_sectors_and_keeps_the_side_at_the_boundary() -> void:
+	var sprite: ActorSprite = autofree(ActorSprite.make("heroi"))
+	# [Chefe 02/12] O parado de lado (l) entrou: o setor da direita mostra o perfil, não mais a diagonal.
+	_idle_at(sprite, -22.4)
+	assert_eq(sprite.shown_side(), "l")
+	_idle_at(sprite, -22.6)
+	assert_eq(sprite.shown_side(), "l", "a margem evita piscar")
+	_idle_at(sprite, -28.6)
+	assert_eq(sprite.shown_side(), "ne")
+	sprite.play_clock("idle", 0.0, Vector2.ZERO)
+	assert_eq(sprite.shown_side(), "ne", "sem direção conserva a vista")
+	_idle_at(sprite, -16.4)
+	assert_eq(sprite.shown_side(), "l")
+	var fresh: ActorSprite = autofree(ActorSprite.make("heroi"))
+	_idle_at(fresh, -22.6)
+	assert_eq(fresh.shown_side(), "ne", "sem setor anterior, a borda vale 22,5°")
+
+
+func test_missing_views_try_the_closest_available_sector() -> void:
+	var sprite: ActorSprite = autofree(ActorSprite.make("heroi"))
+	sprite._wheel = sprite._wheel.duplicate(true)
+	var sectors: Array = sprite._wheel["setores"]
+	sectors[2] = [{"vista": "vista_teste_ausente"}]
+	sectors[3] = [{"vista": "vista_teste_ausente"}]
+	sectors[4] = [{"vista": "ne", "espelho": true}]
+	_idle_at(sprite, 90.0)
+	assert_eq(sprite.shown_side(), "se", "a diagonal vizinha vem antes da tira a 90°")
+	assert_false(sprite.flip_h)
+	sectors[1] = []
+	_idle_at(sprite, 90.0)
+	assert_eq(sprite.shown_side(), "ne", "sem vizinhos imediatos, amplia a busca")
+	assert_true(sprite.flip_h)
+
+
+func test_switching_strip_width_updates_the_shader_even_at_the_same_frame() -> void:
+	var sprite: ActorSprite = autofree(ActorSprite.make("heroi"))
+	var right: Vector2 = Iso.input_to_ground(Vector2.RIGHT)
+	sprite.play_clock("idle", 0.0, right)
+	var first_width: int = sprite.texture.get_width()
+	sprite.play_phase("corrida", 0.0, right)
+	assert_eq(sprite.frame_index(), 0)
+	var next_width: int = sprite.texture.get_width()
+	assert_ne(first_width, next_width, "6 quadros do idle e 10 do perfil")
+	var uv: Vector4 = sprite.material.get_shader_parameter("frame_uv")
+	assert_almost_eq(uv.z, 256.0 / float(next_width), 0.0001)

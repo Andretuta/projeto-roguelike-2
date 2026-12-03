@@ -1,0 +1,34 @@
+{
+ "descanso": {
+  "n_arestas": 58860,
+  "p95": 1.0,
+  "p99": 1.0,
+  "max": 1.0,
+  "acima_1_5x": 0,
+  "acima_2_0x": 0
+ },
+ "braco_alto": {
+  "n_arestas": 58860,
+  "p95": 1.013,
+  "p99": 1.358,
+  "max": 9.647,
+  "acima_1_5x": 435,
+  "acima_2_0x": 284
+ },
+ "passo_fundo": {
+  "n_arestas": 58860,
+  "p95": 1.0,
+  "p99": 1.213,
+  "max": 2.995,
+  "acima_1_5x": 162,
+  "acima_2_0x": 16
+ },
+ "tronco_tras_chave": {
+  "n_arestas": 58860,
+  "p95": 1.001,
+  "p99": 1.163,
+  "max": 2.212,
+  "acima_1_5x": 185,
+  "acima_2_0x": 11
+ }
+}

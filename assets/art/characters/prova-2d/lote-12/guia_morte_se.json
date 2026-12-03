@@ -1,0 +1,90 @@
+{
+  "quadros": [
+    {
+      "caixa": [
+        0,
+        0,
+        382,
+        600
+      ],
+      "apoio_x": 238,
+      "altura_ref": 342
+    },
+    {
+      "caixa": [
+        382,
+        0,
+        760,
+        600
+      ],
+      "apoio_x": 576,
+      "altura_ref": 342
+    },
+    {
+      "caixa": [
+        760,
+        0,
+        1143,
+        600
+      ],
+      "apoio_x": 934,
+      "altura_ref": 342,
+      "tipo_apoio": "contato da queda"
+    },
+    {
+      "caixa": [
+        1143,
+        0,
+        1536,
+        600
+      ],
+      "apoio_x": 1285,
+      "altura_ref": 342,
+      "tipo_apoio": "contato da queda"
+    },
+    {
+      "caixa": [
+        0,
+        600,
+        382,
+        1024
+      ],
+      "apoio_x": 182,
+      "altura_ref": 342,
+      "tipo_apoio": "apoio do corpo no ch?o"
+    },
+    {
+      "caixa": [
+        382,
+        600,
+        760,
+        1024
+      ],
+      "apoio_x": 560,
+      "altura_ref": 342,
+      "tipo_apoio": "apoio do corpo no ch?o"
+    },
+    {
+      "caixa": [
+        760,
+        600,
+        1143,
+        1024
+      ],
+      "apoio_x": 944,
+      "altura_ref": 342,
+      "tipo_apoio": "apoio do corpo no ch?o"
+    },
+    {
+      "caixa": [
+        1143,
+        600,
+        1536,
+        1024
+      ],
+      "apoio_x": 1328,
+      "altura_ref": 342,
+      "tipo_apoio": "apoio do corpo no ch?o"
+    }
+  ]
+}

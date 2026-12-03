@@ -1,0 +1,30 @@
+{
+ "gif": "aviso_sobre_eco_opengl3.gif",
+ "fps_de_jogo": 25,
+ "duracao_s": 3.21,
+ "sem_carta": {
+  "quadros": 98,
+  "cardfx_us_por_quadro": 53.3,
+  "nota_process_ms": "inclui a leitura da imagem e o PNG da captura; não é o custo do jogo",
+  "process_ms_medio": 375.75,
+  "process_ms_max": 521.58,
+  "draw_calls_medio": 166.2,
+  "draw_calls_max": 171,
+  "memoria_texturas_mb": 115.36,
+  "memoria_video_mb": 137.78
+ },
+ "com_carta": {
+  "quadros": 98,
+  "cardfx_us_por_quadro": 144.5,
+  "nota_process_ms": "inclui a leitura da imagem e o PNG da captura; não é o custo do jogo",
+  "process_ms_medio": 405.76,
+  "process_ms_max": 618.31,
+  "draw_calls_medio": 166.7,
+  "draw_calls_max": 171,
+  "memoria_texturas_mb": 115.36,
+  "memoria_video_mb": 154.03
+ },
+ "carta": "eco_especial",
+ "cena": "aviso",
+ "nivel": 2
+}

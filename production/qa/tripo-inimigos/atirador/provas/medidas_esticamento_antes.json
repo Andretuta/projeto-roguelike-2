@@ -1,0 +1,39 @@
+{
+ "antes": {
+  "descanso": {
+   "p99": 1.0,
+   "max": 1.0,
+   "acima_1_5": 0,
+   "acima_2": 0,
+   "arestas": 16162
+  },
+  "bracos_no_alto": {
+   "p99": 1.0,
+   "max": 1.0,
+   "acima_1_5": 0,
+   "acima_2": 0,
+   "arestas": 16162
+  },
+  "passo_fundo": {
+   "p99": 1.751,
+   "max": 3.91,
+   "acima_1_5": 340,
+   "acima_2": 87,
+   "arestas": 16162
+  },
+  "corrida": {
+   "p99": 1.504,
+   "max": 3.0,
+   "acima_1_5": 164,
+   "acima_2": 39,
+   "arestas": 16162
+  },
+  "torcao_mira": {
+   "p99": 1.048,
+   "max": 1.22,
+   "acima_1_5": 0,
+   "acima_2": 0,
+   "arestas": 16162
+  }
+ }
+}

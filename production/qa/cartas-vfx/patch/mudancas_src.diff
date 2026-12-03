@@ -1,0 +1,72 @@
+--- a/src/gameplay/combat_fx.gd
++++ b/src/gameplay/combat_fx.gd
+@@ -23,6 +23,8 @@
+ var _items: Array[Dictionary] = []
+ ## O desenho suave, ou null (desligado no vfx_jam.json, ou trocado por teste).
+ var suave: CombatFxSuave = CombatFxSuave.create()
++## Efeitos das cartas (CardFx), ou null se o bloco "cartas" do vfx_jam.json estiver desligado.
++var cards: CardFx = CardFx.create()
+ var _hero: Hero = null
+ 
+ 
+@@ -87,6 +89,10 @@
+ 	if hero == null:
+ 		return
+ 	_hero = hero
++	if cards != null:
++		if cards.get_parent() == null:
++			add_child(cards)
++		cards.attach(get_parent() as CombatWorld, hero)
+ 	if not hero.stepped.is_connected(_on_hero_stepped):
+ 		hero.stepped.connect(_on_hero_stepped)
+ 	if not hero.dodged.is_connected(_on_hero_dodged):
+@@ -122,6 +128,8 @@
+ 
+ ## Desenha a forma de um golpe (usado nos golpes repetidos pelas cartas de Eco).
+ func strike_shape(strike: Strike) -> void:
++	if cards != null and cards.on_strike(strike):
++		return  # o eco da Badalada Dupla é desenhado pelo CardFx (contorno roxo)
+ 	if strike.shape == Strike.Shape.CIRCLE:
+ 		ring(strike.origin, strike.reach)
+ 	else:
+@@ -130,6 +138,8 @@
+ 
+ ## Envelhece os efeitos. Usa o tempo real: a pausa no acerto não congela efeitos.
+ func tick(delta: float) -> void:
++	if cards != null:
++		cards.tick(delta)
+ 	if _items.is_empty():
+ 		return
+ 	for item: Dictionary in _items:
+--- a/src/gameplay/combat_world.gd
++++ b/src/gameplay/combat_world.gd
+@@ -324,6 +324,9 @@
+ 		list.append(prop)
+ 	if hero != null:
+ 		list.append(hero)
++	# efeitos de chão das cartas: antes dos inimigos, para o aviso vermelho desenhar por cima
++	if fx != null and fx.cards != null:
++		list.append(fx.cards)
+ 	for enemy: Enemy in enemies:
+ 		list.append(enemy)
+ 	for enemy: Enemy in _dying:
+--- a/src/gameplay/hero.gd
++++ b/src/gameplay/hero.gd
+@@ -56,6 +56,8 @@
+ const _PULSE_HZ_DEFAULT: float = 7.0
+ const _PULSE_MIN_DEFAULT: float = 0.55
+ 
++## Cor das poças do rastro da esquiva. Com carta na vaga da esquiva, o CardFx põe a cor do naipe (design/cartas-arte.md c).
++var trail_color: Color = Palette.TIME_CYAN
+ ## De onde vêm os comandos. O jogo usa PlayerInputSource.
+ var input_source: HeroInputSource = HeroInputSource.new()
+ var state: State = State.FREE
+@@ -373,7 +375,7 @@
+ 		var fade: float = 1.0 - float(ghost["age"]) / _TRAIL_TIME
+ 		var at: Vector2 = ghost["at"]
+ 		GroundDraw.fill_circle(canvas, at, body_radius * 1.2,
+-				Palette.alpha(Palette.TIME_CYAN, 0.45 * fade))
++				Palette.alpha(trail_color, 0.45 * fade))
+ 	if _sprite != null and _sprite.is_lit():
+ 		# Sombra de contato macia (degradê), mais escura logo sob os pés, e a
+ 		# projetada também macia, para o lado oposto ao da luz.

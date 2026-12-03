@@ -1,0 +1,159 @@
+{
+ "anim": "g_morte",
+ "clip": "Death01",
+ "frames_clipe": [
+  0,
+  6,
+  12,
+  18,
+  24,
+  30,
+  36,
+  44,
+  50,
+  57
+ ],
+ "quadros": {
+  "0": {
+   "quadro_clipe": 0,
+   "contato_D": true,
+   "contato_E": true,
+   "pe_de_apoio": "D",
+   "tornozelo_D_px": [
+    210.6,
+    432.0
+   ],
+   "tornozelo_E_px": [
+    298.7,
+    429.6
+   ]
+  },
+  "1": {
+   "quadro_clipe": 6,
+   "contato_D": false,
+   "contato_E": false,
+   "pe_de_apoio": "E",
+   "tornozelo_D_px": [
+    212.0,
+    420.4
+   ],
+   "tornozelo_E_px": [
+    296.8,
+    422.6
+   ]
+  },
+  "2": {
+   "quadro_clipe": 12,
+   "contato_D": false,
+   "contato_E": false,
+   "pe_de_apoio": "E",
+   "tornozelo_D_px": [
+    212.1,
+    420.9
+   ],
+   "tornozelo_E_px": [
+    297.1,
+    423.7
+   ]
+  },
+  "3": {
+   "quadro_clipe": 18,
+   "contato_D": false,
+   "contato_E": false,
+   "pe_de_apoio": "E",
+   "tornozelo_D_px": [
+    211.9,
+    415.9
+   ],
+   "tornozelo_E_px": [
+    296.3,
+    417.4
+   ]
+  },
+  "4": {
+   "quadro_clipe": 24,
+   "contato_D": true,
+   "contato_E": false,
+   "pe_de_apoio": "D",
+   "tornozelo_D_px": [
+    245.8,
+    433.5
+   ],
+   "tornozelo_E_px": [
+    310.0,
+    413.1
+   ]
+  },
+  "5": {
+   "quadro_clipe": 30,
+   "contato_D": false,
+   "contato_E": false,
+   "pe_de_apoio": "D",
+   "tornozelo_D_px": [
+    249.6,
+    378.9
+   ],
+   "tornozelo_E_px": [
+    308.3,
+    351.1
+   ]
+  },
+  "6": {
+   "quadro_clipe": 36,
+   "contato_D": false,
+   "contato_E": false,
+   "pe_de_apoio": "D",
+   "tornozelo_D_px": [
+    261.1,
+    425.4
+   ],
+   "tornozelo_E_px": [
+    313.1,
+    397.5
+   ]
+  },
+  "7": {
+   "quadro_clipe": 44,
+   "contato_D": false,
+   "contato_E": false,
+   "pe_de_apoio": "D",
+   "tornozelo_D_px": [
+    261.5,
+    423.6
+   ],
+   "tornozelo_E_px": [
+    312.7,
+    397.0
+   ]
+  },
+  "8": {
+   "quadro_clipe": 50,
+   "contato_D": false,
+   "contato_E": false,
+   "pe_de_apoio": "D",
+   "tornozelo_D_px": [
+    261.5,
+    423.6
+   ],
+   "tornozelo_E_px": [
+    312.7,
+    397.0
+   ]
+  },
+  "9": {
+   "quadro_clipe": 57,
+   "contato_D": false,
+   "contato_E": false,
+   "pe_de_apoio": "D",
+   "tornozelo_D_px": [
+    261.5,
+    423.6
+   ],
+   "tornozelo_E_px": [
+    312.7,
+    397.0
+   ]
+  }
+ },
+ "recuo_pe_apoio_px_por_quadro_amostrado": []
+}

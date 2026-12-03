@@ -1,0 +1,12 @@
+{
+ "quadros": 8,
+ "atlas_w": 1752,
+ "atlas_h": 320,
+ "eficiencia_empacotamento": 0.946,
+ "px_recortados_por_quadro_medio": 66264,
+ "png_cor_mb": 0.56,
+ "png_relevo_mb": 0.14,
+ "disco_mb": 0.7,
+ "vram_mb_sem_mipmaps": 2.67,
+ "vram_mb_so_quadros_cheios": 2.53
+}

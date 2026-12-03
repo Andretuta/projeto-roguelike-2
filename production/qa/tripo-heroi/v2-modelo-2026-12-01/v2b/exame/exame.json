@@ -1,0 +1,847 @@
+{
+ "malhas": [
+  {
+   "nome": "tripo_node_01a23267-1ee0-7d19-8e8e-8df29590f71c",
+   "vertices": 510473,
+   "triangulos": 976998,
+   "grupos": 78,
+   "materiais": 1
+  }
+ ],
+ "ossos": [
+  {
+   "nome": "BoneRoot",
+   "pai": null,
+   "cabeca": [
+    0.0098,
+    0.002,
+    0.5098
+   ],
+   "comprimento": 0.5099
+  },
+  {
+   "nome": "Hip",
+   "pai": "BoneRoot",
+   "cabeca": [
+    0.0112,
+    0.0011,
+    0.5082
+   ],
+   "comprimento": 0.0158
+  },
+  {
+   "nome": "Pelvis",
+   "pai": "Hip",
+   "cabeca": [
+    0.009,
+    0.002,
+    0.5238
+   ],
+   "comprimento": 0.0655
+  },
+  {
+   "nome": "L_Thigh",
+   "pai": "Pelvis",
+   "cabeca": [
+    0.0098,
+    0.0527,
+    0.4824
+   ],
+   "comprimento": 0.0997
+  },
+  {
+   "nome": "L_Calf",
+   "pai": "L_Thigh",
+   "cabeca": [
+    0.0137,
+    0.0605,
+    0.2832
+   ],
+   "comprimento": 0.1079
+  },
+  {
+   "nome": "L_Foot",
+   "pai": "L_Calf",
+   "cabeca": [
+    -0.0059,
+    0.0684,
+    0.0684
+   ],
+   "comprimento": 0.0746
+  },
+  {
+   "nome": "L_ToeBase",
+   "pai": "L_Foot",
+   "cabeca": [
+    0.0488,
+    0.0684,
+    0.0176
+   ],
+   "comprimento": 0.0746
+  },
+  {
+   "nome": "L_CalfTwist01",
+   "pai": "L_Calf",
+   "cabeca": [
+    0.0039,
+    0.0645,
+    0.1758
+   ],
+   "comprimento": 0.1079
+  },
+  {
+   "nome": "L_CalfTwist02",
+   "pai": "L_CalfTwist01",
+   "cabeca": [
+    -0.0059,
+    0.0684,
+    0.0684
+   ],
+   "comprimento": 0.1079
+  },
+  {
+   "nome": "L_KneeShareBone",
+   "pai": "L_Calf",
+   "cabeca": [
+    0.0139,
+    0.0607,
+    0.283
+   ],
+   "comprimento": 0.1079
+  },
+  {
+   "nome": "L_ThighTwist01",
+   "pai": "L_Thigh",
+   "cabeca": [
+    0.0117,
+    0.0566,
+    0.3828
+   ],
+   "comprimento": 0.0997
+  },
+  {
+   "nome": "L_ThighTwist02",
+   "pai": "L_ThighTwist01",
+   "cabeca": [
+    0.0137,
+    0.0605,
+    0.2832
+   ],
+   "comprimento": 0.0997
+  },
+  {
+   "nome": "R_Thigh",
+   "pai": "Pelvis",
+   "cabeca": [
+    0.0098,
+    -0.0488,
+    0.4824
+   ],
+   "comprimento": 0.0997
+  },
+  {
+   "nome": "R_Calf",
+   "pai": "R_Thigh",
+   "cabeca": [
+    0.0137,
+    -0.0566,
+    0.2832
+   ],
+   "comprimento": 0.1079
+  },
+  {
+   "nome": "R_KneeShareBone",
+   "pai": "R_Calf",
+   "cabeca": [
+    0.0137,
+    -0.056,
+    0.2829
+   ],
+   "comprimento": 0.1079
+  },
+  {
+   "nome": "R_Foot",
+   "pai": "R_Calf",
+   "cabeca": [
+    -0.0059,
+    -0.0645,
+    0.0684
+   ],
+   "comprimento": 0.0746
+  },
+  {
+   "nome": "R_ToeBase",
+   "pai": "R_Foot",
+   "cabeca": [
+    0.0488,
+    -0.0645,
+    0.0176
+   ],
+   "comprimento": 0.0746
+  },
+  {
+   "nome": "R_CalfTwist01",
+   "pai": "R_Calf",
+   "cabeca": [
+    0.0039,
+    -0.0605,
+    0.1758
+   ],
+   "comprimento": 0.1079
+  },
+  {
+   "nome": "R_CalfTwist02",
+   "pai": "R_CalfTwist01",
+   "cabeca": [
+    -0.0059,
+    -0.0645,
+    0.0684
+   ],
+   "comprimento": 0.1079
+  },
+  {
+   "nome": "R_ThighTwist01",
+   "pai": "R_Thigh",
+   "cabeca": [
+    0.0117,
+    -0.0527,
+    0.3828
+   ],
+   "comprimento": 0.0997
+  },
+  {
+   "nome": "R_ThighTwist02",
+   "pai": "R_ThighTwist01",
+   "cabeca": [
+    0.0137,
+    -0.0566,
+    0.2832
+   ],
+   "comprimento": 0.0997
+  },
+  {
+   "nome": "Waist",
+   "pai": "Hip",
+   "cabeca": [
+    0.0098,
+    0.002,
+    0.541
+   ],
+   "comprimento": 0.0509
+  },
+  {
+   "nome": "Spine01",
+   "pai": "Waist",
+   "cabeca": [
+    0.0059,
+    0.002,
+    0.5918
+   ],
+   "comprimento": 0.0587
+  },
+  {
+   "nome": "Spine02",
+   "pai": "Spine01",
+   "cabeca": [
+    0.002,
+    0.002,
+    0.6504
+   ],
+   "comprimento": 0.0626
+  },
+  {
+   "nome": "NeckTwist01",
+   "pai": "Spine02",
+   "cabeca": [
+    -0.002,
+    0.002,
+    0.7129
+   ],
+   "comprimento": 0.0393
+  },
+  {
+   "nome": "NeckTwist02",
+   "pai": "NeckTwist01",
+   "cabeca": [
+    0.002,
+    0.002,
+    0.752
+   ],
+   "comprimento": 0.0393
+  },
+  {
+   "nome": "Head",
+   "pai": "NeckTwist02",
+   "cabeca": [
+    0.0059,
+    0.002,
+    0.791
+   ],
+   "comprimento": 0.072
+  },
+  {
+   "nome": "FacialBone",
+   "pai": "Head",
+   "cabeca": [
+    0.0527,
+    0.002,
+    0.8457
+   ],
+   "comprimento": 0.0273
+  },
+  {
+   "nome": "R_Eye",
+   "pai": "FacialBone",
+   "cabeca": [
+    0.0527,
+    -0.0254,
+    0.8457
+   ],
+   "comprimento": 0.0273
+  },
+  {
+   "nome": "L_Eye",
+   "pai": "FacialBone",
+   "cabeca": [
+    0.0527,
+    0.0293,
+    0.8457
+   ],
+   "comprimento": 0.0273
+  },
+  {
+   "nome": "L_Clavicle",
+   "pai": "Spine02",
+   "cabeca": [
+    -0.002,
+    0.041,
+    0.7051
+   ],
+   "comprimento": 0.0437
+  },
+  {
+   "nome": "L_Upperarm",
+   "pai": "L_Clavicle",
+   "cabeca": [
+    -0.0098,
+    0.084,
+    0.7051
+   ],
+   "comprimento": 0.0667
+  },
+  {
+   "nome": "L_Forearm",
+   "pai": "L_Upperarm",
+   "cabeca": [
+    -0.0059,
+    0.1973,
+    0.6348
+   ],
+   "comprimento": 0.0564
+  },
+  {
+   "nome": "L_ForearmTwist01",
+   "pai": "L_Forearm",
+   "cabeca": [
+    0.0029,
+    0.2441,
+    0.6045
+   ],
+   "comprimento": 0.0564
+  },
+  {
+   "nome": "L_ForearmTwist02",
+   "pai": "L_ForearmTwist01",
+   "cabeca": [
+    0.0117,
+    0.2908,
+    0.5742
+   ],
+   "comprimento": 0.0564
+  },
+  {
+   "nome": "L_ElbowShareBone",
+   "pai": "L_Forearm",
+   "cabeca": [
+    -0.005,
+    0.197,
+    0.6336
+   ],
+   "comprimento": 0.0564
+  },
+  {
+   "nome": "L_Hand",
+   "pai": "L_Forearm",
+   "cabeca": [
+    0.0117,
+    0.2908,
+    0.5742
+   ],
+   "comprimento": 0.0438
+  },
+  {
+   "nome": "L_Pinky1",
+   "pai": "L_Hand",
+   "cabeca": [
+    -0.0018,
+    0.3417,
+    0.5584
+   ],
+   "comprimento": 0.0227
+  },
+  {
+   "nome": "L_Pinky2",
+   "pai": "L_Pinky1",
+   "cabeca": [
+    -0.0047,
+    0.3609,
+    0.5467
+   ],
+   "comprimento": 0.016
+  },
+  {
+   "nome": "L_Pinky3",
+   "pai": "L_Pinky2",
+   "cabeca": [
+    -0.0111,
+    0.365,
+    0.5327
+   ],
+   "comprimento": 0.016
+  },
+  {
+   "nome": "L_Ring1",
+   "pai": "L_Hand",
+   "cabeca": [
+    0.0175,
+    0.3364,
+    0.5526
+   ],
+   "comprimento": 0.0281
+  },
+  {
+   "nome": "L_Ring2",
+   "pai": "L_Ring1",
+   "cabeca": [
+    0.0181,
+    0.3574,
+    0.5339
+   ],
+   "comprimento": 0.019
+  },
+  {
+   "nome": "L_Ring3",
+   "pai": "L_Ring2",
+   "cabeca": [
+    0.0123,
+    0.3638,
+    0.5169
+   ],
+   "comprimento": 0.019
+  },
+  {
+   "nome": "L_Mid1",
+   "pai": "L_Hand",
+   "cabeca": [
+    0.035,
+    0.3288,
+    0.5438
+   ],
+   "comprimento": 0.03
+  },
+  {
+   "nome": "L_Mid2",
+   "pai": "L_Mid1",
+   "cabeca": [
+    0.0415,
+    0.3487,
+    0.5222
+   ],
+   "comprimento": 0.0185
+  },
+  {
+   "nome": "L_Mid3",
+   "pai": "L_Mid2",
+   "cabeca": [
+    0.0368,
+    0.3545,
+    0.5053
+   ],
+   "comprimento": 0.0185
+  },
+  {
+   "nome": "L_Index1",
+   "pai": "L_Hand",
+   "cabeca": [
+    0.0455,
+    0.3113,
+    0.5327
+   ],
+   "comprimento": 0.0284
+  },
+  {
+   "nome": "L_Index2",
+   "pai": "L_Index1",
+   "cabeca": [
+    0.0543,
+    0.3259,
+    0.5099
+   ],
+   "comprimento": 0.0163
+  },
+  {
+   "nome": "L_Index3",
+   "pai": "L_Index2",
+   "cabeca": [
+    0.0537,
+    0.3317,
+    0.4947
+   ],
+   "comprimento": 0.0163
+  },
+  {
+   "nome": "L_Thumb1",
+   "pai": "L_Hand",
+   "cabeca": [
+    0.0403,
+    0.2856,
+    0.5415
+   ],
+   "comprimento": 0.0171
+  },
+  {
+   "nome": "L_Thumb2",
+   "pai": "L_Thumb1",
+   "cabeca": [
+    0.0455,
+    0.2815,
+    0.5257
+   ],
+   "comprimento": 0.0204
+  },
+  {
+   "nome": "L_Thumb3",
+   "pai": "L_Thumb2",
+   "cabeca": [
+    0.0502,
+    0.2809,
+    0.5058
+   ],
+   "comprimento": 0.0204
+  },
+  {
+   "nome": "L_UpperarmTwist01",
+   "pai": "L_Upperarm",
+   "cabeca": [
+    -0.0078,
+    0.1406,
+    0.6699
+   ],
+   "comprimento": 0.0667
+  },
+  {
+   "nome": "L_UpperarmTwist02",
+   "pai": "L_UpperarmTwist01",
+   "cabeca": [
+    -0.0059,
+    0.1973,
+    0.6348
+   ],
+   "comprimento": 0.0667
+  },
+  {
+   "nome": "R_Clavicle",
+   "pai": "Spine02",
+   "cabeca": [
+    -0.002,
+    -0.041,
+    0.7051
+   ],
+   "comprimento": 0.0398
+  },
+  {
+   "nome": "R_Upperarm",
+   "pai": "R_Clavicle",
+   "cabeca": [
+    -0.0098,
+    -0.0801,
+    0.7051
+   ],
+   "comprimento": 0.0667
+  },
+  {
+   "nome": "R_Forearm",
+   "pai": "R_Upperarm",
+   "cabeca": [
+    -0.0059,
+    -0.1934,
+    0.6348
+   ],
+   "comprimento": 0.0531
+  },
+  {
+   "nome": "R_ElbowShareBone",
+   "pai": "R_Forearm",
+   "cabeca": [
+    -0.0073,
+    -0.1924,
+    0.6342
+   ],
+   "comprimento": 0.0531
+  },
+  {
+   "nome": "R_ForearmTwist01",
+   "pai": "R_Forearm",
+   "cabeca": [
+    0.0028,
+    -0.2364,
+    0.6048
+   ],
+   "comprimento": 0.0531
+  },
+  {
+   "nome": "R_ForearmTwist02",
+   "pai": "R_ForearmTwist01",
+   "cabeca": [
+    0.0114,
+    -0.2794,
+    0.5748
+   ],
+   "comprimento": 0.0531
+  },
+  {
+   "nome": "R_Hand",
+   "pai": "R_Forearm",
+   "cabeca": [
+    0.0114,
+    -0.2794,
+    0.5748
+   ],
+   "comprimento": 0.043
+  },
+  {
+   "nome": "R_Ring1",
+   "pai": "R_Hand",
+   "cabeca": [
+    0.0185,
+    -0.3363,
+    0.5516
+   ],
+   "comprimento": 0.0261
+  },
+  {
+   "nome": "R_Ring2",
+   "pai": "R_Ring1",
+   "cabeca": [
+    0.0185,
+    -0.3565,
+    0.535
+   ],
+   "comprimento": 0.0199
+  },
+  {
+   "nome": "R_Ring3",
+   "pai": "R_Ring2",
+   "cabeca": [
+    0.0126,
+    -0.363,
+    0.5172
+   ],
+   "comprimento": 0.0199
+  },
+  {
+   "nome": "R_Mid1",
+   "pai": "R_Hand",
+   "cabeca": [
+    0.0357,
+    -0.3286,
+    0.5427
+   ],
+   "comprimento": 0.0266
+  },
+  {
+   "nome": "R_Mid2",
+   "pai": "R_Mid1",
+   "cabeca": [
+    0.041,
+    -0.3464,
+    0.5238
+   ],
+   "comprimento": 0.0198
+  },
+  {
+   "nome": "R_Mid3",
+   "pai": "R_Mid2",
+   "cabeca": [
+    0.0369,
+    -0.3541,
+    0.506
+   ],
+   "comprimento": 0.0198
+  },
+  {
+   "nome": "R_Thumb1",
+   "pai": "R_Hand",
+   "cabeca": [
+    0.0386,
+    -0.2859,
+    0.5421
+   ],
+   "comprimento": 0.0179
+  },
+  {
+   "nome": "R_Thumb2",
+   "pai": "R_Thumb1",
+   "cabeca": [
+    0.0446,
+    -0.2806,
+    0.5261
+   ],
+   "comprimento": 0.0203
+  },
+  {
+   "nome": "R_Thumb3",
+   "pai": "R_Thumb2",
+   "cabeca": [
+    0.0499,
+    -0.2794,
+    0.5066
+   ],
+   "comprimento": 0.0203
+  },
+  {
+   "nome": "R_Index1",
+   "pai": "R_Hand",
+   "cabeca": [
+    0.0446,
+    -0.3114,
+    0.5321
+   ],
+   "comprimento": 0.0259
+  },
+  {
+   "nome": "R_Index2",
+   "pai": "R_Index1",
+   "cabeca": [
+    0.0535,
+    -0.3251,
+    0.5119
+   ],
+   "comprimento": 0.0171
+  },
+  {
+   "nome": "R_Index3",
+   "pai": "R_Index2",
+   "cabeca": [
+    0.0535,
+    -0.331,
+    0.4959
+   ],
+   "comprimento": 0.0171
+  },
+  {
+   "nome": "R_Pinky1",
+   "pai": "R_Hand",
+   "cabeca": [
+    -0.0023,
+    -0.3411,
+    0.5576
+   ],
+   "comprimento": 0.0211
+  },
+  {
+   "nome": "R_Pinky2",
+   "pai": "R_Pinky1",
+   "cabeca": [
+    -0.0046,
+    -0.3595,
+    0.5475
+   ],
+   "comprimento": 0.0156
+  },
+  {
+   "nome": "R_Pinky3",
+   "pai": "R_Pinky2",
+   "cabeca": [
+    -0.0106,
+    -0.3642,
+    0.5338
+   ],
+   "comprimento": 0.0156
+  },
+  {
+   "nome": "R_UpperarmTwist01",
+   "pai": "R_Upperarm",
+   "cabeca": [
+    -0.0078,
+    -0.1367,
+    0.6699
+   ],
+   "comprimento": 0.0667
+  },
+  {
+   "nome": "R_UpperarmTwist02",
+   "pai": "R_UpperarmTwist01",
+   "cabeca": [
+    -0.0059,
+    -0.1934,
+    0.6348
+   ],
+   "comprimento": 0.0667
+  }
+ ],
+ "caixa": {
+  "min": [
+   -0.11104566603899002,
+   -0.3767094016075134,
+   -1.1023620061223482e-07
+  ],
+  "max": [
+   0.11104603111743927,
+   0.3767089545726776,
+   1.0000001192092896
+  ],
+  "altura": 1.000000238418579,
+  "eixo_lateral": "y"
+ },
+ "n_ossos": 78,
+ "nomes_chave": {
+  "cabeca": "Head",
+  "braco_e": "L_Upperarm",
+  "braco_d": "R_Upperarm",
+  "antebraco_e": "L_Forearm",
+  "mao_e": "L_Hand",
+  "mao_d": "R_Hand",
+  "coxa_e": "L_Thigh",
+  "coxa_d": "R_Thigh",
+  "canela_e": "L_Calf",
+  "canela_d": "R_Calf",
+  "pe_e": "L_Foot",
+  "pe_d": "R_Foot",
+  "pelve": "Pelvis"
+ },
+ "proporcoes": {
+  "pescoco_ate_topo": 0.2089845031823785,
+  "cabecas_de_altura_aprox": 4.785044934867203,
+  "perna_sobre_altura": 0.48242198942712494,
+  "angulo_braco_abaixo_da_horizontal": 32.18799283207479,
+  "braco_sobre_altura": 0.24573526691494038,
+  "ombros_sobre_altura": 0.1640624438545801
+ },
+ "pesos": {
+  "vertices": 510473,
+  "sem_peso": 0,
+  "mais_de_4_ossos": 0,
+  "com_osso_longe_demais": 0,
+  "limite_longe": 0.20000004768371582,
+  "longe_por_osso": {},
+  "faixa_quadril_joelho_vertices": 92611,
+  "faixa_quadril_joelho_osso_dono": {
+   "L_Thigh": 42582,
+   "R_Thigh": 42086,
+   "R_Calf": 2839,
+   "L_Calf": 2751,
+   "Pelvis": 2353
+  }
+ }
+}

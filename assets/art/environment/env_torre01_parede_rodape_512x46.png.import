@@ -3,20 +3,19 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://tgw7ssq273vn"
-path.bptc="res://.godot/imported/env_torre01_parede_rodape_512x46.png-730e2575393a529a4d20839cc12c5b3d.bptc.ctex"
+path="res://.godot/imported/env_torre01_parede_rodape_512x46.png-730e2575393a529a4d20839cc12c5b3d.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
-"vram_texture": true
+"vram_texture": false
 }
 
 [deps]
 
 source_file="res://assets/art/environment/env_torre01_parede_rodape_512x46.png"
-dest_files=["res://.godot/imported/env_torre01_parede_rodape_512x46.png-730e2575393a529a4d20839cc12c5b3d.bptc.ctex"]
+dest_files=["res://.godot/imported/env_torre01_parede_rodape_512x46.png-730e2575393a529a4d20839cc12c5b3d.ctex"]
 
 [params]
 
-compress/mode=2
+compress/mode=1
 compress/high_quality=true
 compress/lossy_quality=0.7
 compress/uastc_level=0

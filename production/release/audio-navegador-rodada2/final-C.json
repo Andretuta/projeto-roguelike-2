@@ -1,0 +1,22 @@
+{
+  "variante": "final-C",
+  "erros": [],
+  "avisos": [],
+  "medidas": {
+    "contextos_antes_do_clique": [
+      "suspended"
+    ],
+    "contextos": [
+      "running"
+    ],
+    "pico_master_dbfs": -1.4,
+    "clique_ate_primeiro_som_ms": 93,
+    "golpe_ate_som_ms": [
+      47,
+      20,
+      56
+    ],
+    "musica_antes_badalada_db": -27.1,
+    "depois_badalada_db": -17.9
+  }
+}

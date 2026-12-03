@@ -1,0 +1,111 @@
+[
+ {
+  "peca": "env_n1_mostrador_iv_2048.png",
+  "tam": [
+   2048,
+   2048
+  ],
+  "preto_puro_pct": 0.0,
+  "normal": "env_n1_mostrador_iv_n_2048.png",
+  "normal_z_medio": 0.98,
+  "normal_comprimento": 1.0,
+  "normal_g_medio": -0.0
+ },
+ {
+  "peca": "env_n1_peso_grande_224x239.png",
+  "tam": [
+   224,
+   239
+  ],
+  "tam_hoje": [
+   224,
+   239
+  ],
+  "tam_igual": true,
+  "preto_puro_pct": 0.0,
+  "normal": "env_n1_peso_grande_n_224x239.png",
+  "normal_z_medio": 0.854,
+  "normal_comprimento": 1.0,
+  "normal_g_medio": -0.053
+ },
+ {
+  "peca": "env_pilar_torre01_192x448.png",
+  "tam": [
+   192,
+   448
+  ],
+  "tam_hoje": [
+   192,
+   448
+  ],
+  "tam_igual": true,
+  "preto_puro_pct": 0.0,
+  "normal": "env_pilar_torre01_n_192x448.png",
+  "normal_z_medio": 0.903,
+  "normal_comprimento": 1.0,
+  "normal_g_medio": -0.018
+ },
+ {
+  "peca": "env_torre01_piso_b_tile_1024.png",
+  "tam": [
+   1024,
+   1024
+  ],
+  "tam_hoje": [
+   1024,
+   1024
+  ],
+  "tam_igual": true,
+  "preto_puro_pct": 0.0,
+  "emenda_lr": 0.11,
+  "vizinhas_lr": 1.44,
+  "emenda_tb": 0.08,
+  "vizinhas_tb": 1.64,
+  "normal": "env_torre01_piso_b_tile_n_1024.png",
+  "normal_z_medio": 0.991,
+  "normal_comprimento": 1.001,
+  "normal_g_medio": -0.0
+ },
+ {
+  "peca": "env_torre01_piso_c_tile_1024.png",
+  "tam": [
+   1024,
+   1024
+  ],
+  "tam_hoje": [
+   1024,
+   1024
+  ],
+  "tam_igual": true,
+  "preto_puro_pct": 0.0,
+  "emenda_lr": 0.8,
+  "vizinhas_lr": 1.14,
+  "emenda_tb": 0.34,
+  "vizinhas_tb": 1.26,
+  "normal": "env_torre01_piso_c_tile_n_1024.png",
+  "normal_z_medio": 0.996,
+  "normal_comprimento": 1.001,
+  "normal_g_medio": 0.01
+ },
+ {
+  "peca": "env_torre01_piso_laje_tile_1024.png",
+  "tam": [
+   1024,
+   1024
+  ],
+  "tam_hoje": [
+   1024,
+   1024
+  ],
+  "tam_igual": true,
+  "preto_puro_pct": 0.0,
+  "emenda_lr": 0.0,
+  "vizinhas_lr": 1.01,
+  "emenda_tb": 0.13,
+  "vizinhas_tb": 1.23,
+  "normal": "env_torre01_piso_laje_tile_n_1024.png",
+  "normal_z_medio": 0.995,
+  "normal_comprimento": 1.001,
+  "normal_g_medio": 0.012
+ }
+]

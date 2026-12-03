@@ -1,0 +1,12 @@
+{
+  "pagina_carregou_s": 0.79,
+  "motor_iniciou_s": 0.22,
+  "tela_inicial_s": 7.37,
+  "salvo_antes_da_morte": null,
+  "morte1_detectada_em_s": 180.1,
+  "morte1_arquivo": null,
+  "morte1_chaves": [],
+  "tempo_total_s": 192.2
+}
+eventos: ['clique no titulo: partida', 'morte 1 nao apareceu no limite de tempo']
+erros de página: 0 | erros de console: 0 | avisos WebGL: 0 | falhas de rede: 0

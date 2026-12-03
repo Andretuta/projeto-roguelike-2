@@ -21,11 +21,23 @@ shader_type canvas_item;
 // A peça vem de uma textura (mode 0: enfeite parado ou parte que gira, com mapa
 // de normais opcional) ou é uma engrenagem gerada aqui (mode 1), enquanto a arte
 // em partes não chega.
+//
+// Relevo de luz da face (01/12/2026, [2] Programador Líder; relief_light.gdshaderinc): com relief_on = 1
+// (desligado por padrão) e o mapa de normais da peça em relief_normal, a cor da face é multiplicada por um fator
+// perto de 1 que segue as luzes da sala (lanternas e luz-chave), no quadro da parede. Não mexe no chanfro nem
+// na lanterna quente: ficam como estão. +1 leitura de textura na face.
+
+#include "res://src/shaders/relief_light.gdshaderinc"
 
 uniform int mode = 0;
 uniform sampler2D art : filter_linear_mipmap, repeat_disable;
 uniform sampler2D art_normal : filter_linear_mipmap, repeat_disable;
 uniform bool use_normal = false;
+// Relevo de luz da face: 0 = igual a antes. relief_origin = onde fica o pivô da peça no quadro da parede
+// (x ao longo dela, y para cima, px). Mapa: R = ao longo da parede, G = para cima, B = para dentro da sala.
+uniform float relief_on = 0.0;
+uniform sampler2D relief_normal : filter_linear, repeat_disable;
+uniform vec2 relief_origin = vec2(0.0);
 // Tamanho da arte na parede (px) e quantos px da textura cabem em 1 px da parede.
 uniform vec2 art_size = vec2(256.0, 256.0);
 uniform float art_scale = 1.0;
@@ -319,6 +331,12 @@ void fragment() {
 			float lit = dot(normal, light_dir) * edge;
 			face_col = mix(face_col, bright, clamp(lit, 0.0, 1.0) * 0.8);
 			face_col = mix(face_col, dark, clamp(-lit, 0.0, 1.0) * 0.75);
+			if (relief_on > 0.5 && mode == 0) {
+				vec3 rt = texture(relief_normal, (drawn + art_offset) / art_size + 0.5).xyz * 2.0 - 1.0;
+				vec3 rn = normalize(vec3(rt.xy, max(rt.z, 0.05)));
+				// A face fica a "depth" px da parede; face tem y para baixo, o quadro da parede tem y para cima.
+				face_col *= relief_factor(rn, vec3(relief_origin.x + face.x, relief_origin.y - face.y, depth));
+			}
 			// Reflexo em faixa, parado no espaço: os dentes passam por ele.
 			float span = mode == 1 ? gear_radius : max(art_size.x, art_size.y) * 0.5;
 			float across = (dot(face, light_dir) - span * 0.42) / (span * 0.2);

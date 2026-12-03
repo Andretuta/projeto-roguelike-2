@@ -204,6 +204,27 @@ Pedido do usuário, repassado pelo chefe: "quero imagens de alta qualidade mas t
 
 **Total gasto nesta tarefa: 28 de 50 créditos; saldo da conta 937,97** (conferido com `balance` depois do parapeito). Restam 22. Nenhuma imagem foi repetida. Todos os brutos estão em `assets/art/concept/brutos-higgsfield/`. Feitos sem crédito, na bancada, a partir dessas imagens: `env_torre01_tampo_tile_1024x96.png` (lajes do piso mais claras e um friso de latão tirado da parede), `env_torre01_massa_tile_512.png` (pedra da parede escurecida, emenda nos 4 lados), `env_torre01_parede_janela_alta_moldura_320x588.png` (a janela com o vidro vazado, para a vista andar atrás) e `env_torre01_parede_alta_b_tile_1152x1152.png` (outro recorte da imagem da parede, espelhado). Ferramentas: `tools/salao4_pecas.py` (acabamento, rodar com `-I`).
 
+## Torre de 3 níveis — Higgsfield, teto de 48 créditos (30/11/2026, [2] Diretor de Arte)
+
+Aprovação do usuário, repassada pelo chefe (mensagem LIBERADO): "comece a geracao de imagens para fazer os niveis"; teto de **48 créditos** no total, só imagens, só `gpt_image_2_6` (qualidade high, 2K, 2 créditos por imagem), no máximo 2 tentativas por imagem, plano em `production/higgsfield-plano-3-niveis.md`. Teto novo, não soma com o anterior. Saldo da conta antes de começar: **937,97**. Parar em 889,97.
+
+| # | Data | Imagem | Tentativa | Créditos | Acumulado | Saldo da conta | Arquivo |
+|---|---|---|---|---|---|---|---|
+| A1 | 30/11/2026 | Quadro da Casa dos Pesos (N1), 16:9 opaco; referências: imagem-alvo do Salão + sala limpa do N1 | 1 | 2 | 2 | 935,97 (soma dos dois: 933,97 conferido) | `assets/art/concept/brutos-higgsfield/n1_sala_quadro_2688x1520.png` |
+| A2 | 30/11/2026 | Quadro da Casa das Molas (N2), 16:9 opaco; referências: imagem-alvo do Salão + sala limpa do N2 | 1 | 2 | 4 | 933,97 (conferido com `balance`) | `assets/art/concept/brutos-higgsfield/n2_sala_quadro_2688x1520.png` |
+| B1 | 30/11/2026 | Parede com vigas do N1, textura de frente que emenda dos lados (16:9 opaco); referências: quadro A1 + parede de hoje trocada de cor | 1 | 2 | 6 | 931,97 | `.../brutos-higgsfield/n1_parede_vigas_2688x1520.png` |
+| B2 | 30/11/2026 | Peso grande de ferro do N1 (1:1, fundo transparente); referências: imagem-alvo + contrapeso de hoje | 1 | 2 | 8 | 929,97 | `.../n1_peso_grande_2048.png` |
+| B3 | 30/11/2026 | Monte de corda com elos e gancho do N1 (1:1, fundo transparente); referências: imagem-alvo + guincho | 1 | 2 | 10 | 927,97 | `.../n1_monte_corda_2048.png` |
+| B4 | 30/11/2026 | Folha de riscos de contagem em grupos de 5 e traços frescos soltos do N1 (16:9, fundo transparente); referência: sala limpa do N1 | 1 | 2 | 12 | 925,97 (conferido com `balance` depois dos quatro) | `.../n1_riscos_folha_2688x1520.png` |
+| C1 | 30/11/2026 | Fornalha do N2 (1:1, fundo transparente); referências: imagem-alvo + quadro A2 + braseiro de hoje | 1 | 2 | 14 | 923,97 | `.../brutos-higgsfield/n2_fornalha_2048.png` |
+| C2 | 30/11/2026 | Folha da forja do N2: bigorna, molde de sino, 2 sinos pequenos (1:1, fundo transparente); referências: imagem-alvo + quadro A2 | 1 | 2 | 16 | 921,97 | `.../n2_forja_folha_2048.png` |
+| C3 | 30/11/2026 | Folha de decalques de piso do N2: placa de mola e grade de respiro, vistas de cima (1:1, fundo transparente); referências: imagem-alvo + chapa do piso | 1 | 2 | 18 | 919,97 | `.../n2_placa_respiro_folha_2048.png` |
+| C4 | 30/11/2026 | Mola mestra remendada do N2, de frente (1:1, fundo transparente); referências: imagem-alvo + quadro A2 | 1 | 2 | 20 | 917,97 | `.../n2_mola_mestra_2048.png` |
+| C5 | 30/11/2026 | Arena do ferreiro, decalque de piso redondo visto de cima (1:1, fundo transparente); referências: imagem-alvo + chapa do piso | 1 | 2 | 22 | 915,97 (conferido com `balance` depois dos cinco) | `.../n2_arena_ferreiro_piso_2048.png` |
+| D1 | 30/11/2026 | Livro de horas num atril, páginas iguais sem texto, só linhas e um carimbo de relógio (1:1, fundo transparente); referência: imagem-alvo do Salão | 1 | 2 | 24 | 913,97 (conferido com `balance`) | `.../brutos-higgsfield/n3_livro_horas_2048.png` |
+
+**Total gasto neste lote: 24 de 48 créditos (12 imagens × 2); saldo da conta 913,97** (937,97 − 24, conferido com `balance` depois de cada etapa). Nenhuma imagem foi repetida (todas passaram de primeira); nenhum preço saiu diferente de 2. Restam 24 do teto, sem uso. Brutos em `assets/art/concept/brutos-higgsfield/` (a pasta é ignorada pelo Godot). Acabamento de bancada, sem custo: `tools/niveis_novas.py` (recorte, alfa limpo, ajuste de luz/croma/matiz, emenda da parede, separação das folhas); peças acabadas em `production/qa/arte-qc/niveis/n1/novas/`, `n2/novas/` e `n3/novas/`, **ainda fora de `assets/art/environment/` (a entrada é aprovação do chefe)**. `arte_qc.py` em modo peça: 26 de 26 passam. Em modo `--nivel`: N1 16 de 16 passam; N2 7 de 9 passam (placa de mola e sino pequeno A ficam acima do croma/luz da faixa por serem peças de latão: a faixa mede pedra, e escurecer o latão deixaria a placa, que precisa ler como plataforma de lançamento, sem brilho); o livro de horas não cabe na faixa de cenário do Salão (papel e madeira), então vale o modo peça, com os claros do papel já cortados abaixo do marfim do herói. Texto, número e data: nenhum no arquivo; relógios do carimbo do livro sem numerais.
+
 ## Áudio: lote 1b do Salão — gravações e amostras reais (30/11/2026)
 
 [2] Diretor de Áudio, a pedido do usuário ("quero efeitos reais"). Os sons sintetizados do lote 1 foram trocados por **amostras reais de licença livre**, montadas por código (corte, volume, altura, camadas, reverb e laços). Custo: zero. Nenhuma conta criada, nenhum serviço pago, nada de Higgsfield. Os arquivos mantêm os **mesmos nomes** do lote 1 (o manifesto `assets/data/audio_events.json` só teve volumes reajustados). Os sintetizados antigos estão em `assets/audio/antigo/` (a Godot ignora a pasta).
@@ -296,6 +317,8 @@ Cada som é uma montagem; "← amostras" lista só o que é gravação real. Cam
 
 ## ElevenLabs: sons de laço da engrenagem e do elevador (30/11/2026)
 
+**FORA DO JOGO desde 01/12/2026** (decisão do chefe: os termos do plano grátis só permitem uso não comercial e o jam tem prêmio em dinheiro). Os arquivos estão em `assets/audio/antigo/amb_elevenlabs/` e as tentativas em `production/qa/evidence/audio-elevenlabs/` e `tools/audio/fontes/elevenlabs/`; a versão do jam usa os laços CC0 do lote 1b (ver o fim deste arquivo). O texto abaixo fica como registro do que foi gerado e gasto.
+
 Aprovado pelo usuário com o cartão de confirmação: até 600 créditos para estes dois sons. Gerado pelo chefe, com o modelo Sound Effects v3, laço sem emenda ligado, 3 s e força do texto 0,5. Plano Starter da ElevenLabs, que permite uso comercial.
 
 | Arquivo (production/qa/evidence/audio-elevenlabs/) | Pedido | Créditos |
@@ -362,3 +385,610 @@ Nenhum crédito gasto: os três são programas gratuitos, portáteis, em `E:\fer
 | Material Maker | 1.8 | MIT | nada: a exportação sem janela falhou (ver `production/FERRAMENTAS.md`) | — |
 
 O script de modelagem (`tools/blender/engrenagens.py`) só usa a API Python do Blender e roda dentro dele; fica no repositório como ferramenta, fora do .exe do jogo.
+
+## Tripo AI (30/11/2026, chefe)
+
+Conta do usuário ligada em 30/11/2026. Saldo: 0 créditos. Nenhuma geração feita. Cada geração será anotada aqui: data, o que foi, modelo, créditos e arquivo.
+
+| Data | O que foi | Modelo | Créditos | Arquivo |
+|---|---|---|---|---|
+
+## Letras do jogo: Cinzel e Alegreya Sans (30/11/2026)
+
+Fontes de licença livre, baixadas sem custo e sem conta (nenhum crédito gasto), pelo [2] Programador Líder, a pedido do chefe. Arquivos e `OFL.txt` em `assets/fonts/`; origem, conferência e uso em `production/FERRAMENTAS.md`, seção 14.
+
+| Fonte | Autoria | Licença | Origem |
+|---|---|---|---|
+| Cinzel (variável, usado em peso 700) | Natanael Gama, © 2020 The Cinzel Project Authors | SIL Open Font License 1.1 | https://github.com/google/fonts, `ofl/cinzel/` (projeto original: https://github.com/NDISCOVER/Cinzel) |
+| Alegreya Sans Regular e Bold | Juan Pablo del Peral, Huerta Tipográfica, © 2013 The Alegreya Sans Project Authors | SIL Open Font License 1.1 | https://github.com/google/fonts, `ofl/alegreyasans/` (projeto original: https://github.com/huertatipografica/Alegreya-Sans) |
+
+Crédito para a tela de créditos do jogo: "Cinzel, de Natanael Gama, e Alegreya Sans, de Juan Pablo del Peral (Huerta Tipográfica), sob a SIL Open Font License 1.1."
+
+## Capa do Vibe Jam — Higgsfield (01/12/2026, chefe)
+
+Aprovação do usuário em 01/12/2026: "preciso que voce faça uma imagem do jogo com o nome dela e um titulo [...] pode fazer a geraçao com higghsfield coloque como prioridade 1". Depois de ver as capas montadas sem custo: "ficou horrivel a capa preciso de coisa mais bonita". Leitura do chefe: até 8 créditos para a capa, só `gpt_image_2_6`.
+
+| # | Data | Imagem | Créditos | Saldo da conta | Arquivo |
+|---|---|---|---|---|---|
+| K1 | 01/12/2026 | Capa ilustrada 16:9, 2K, qualidade high, título TIMERUSH e a frase "A MEIA-NOITE NUNCA PASSOU."; referências: imagem-alvo do Salão, herói, folha do Corda-Curta | 2 | 911,97 | `assets/art/concept/brutos-higgsfield/jam_capa_C_gerada_relogio_lua_2688x1520.png` |
+| K2 | 01/12/2026 | Segunda variação do mesmo pedido | 2 | 909,97 (conferido com `balance`) | `assets/art/concept/brutos-higgsfield/jam_capa_D_gerada_titulo_centro_2688x1520.png` |
+
+**Total: 4 créditos; saldo 909,97.** Versões de 1280x720 em `production/release/vibejam-dev/capa/` (PNG de 1,8 MB e JPG de 0,4 MB; o limite do site é 3 MB). Conferido: título e frase sem erro de letra; sem treze, sem data, sem porta, sem luz do dia. Os algarismos de baixo do mostrador saem espelhados ou tortos, como num mostrador visto por dentro; não se leem em miniatura.
+
+## Áudio: versão do jam, sons novos (01/12/2026, [2] Diretor de Áudio)
+
+30 sons novos para o Vibe Jam (Hora Parada, Tique, o Vigia, sino de morte e do final, contador do dia, título), montados por código com **amostras reais CC0 1.0** (domínio público, uso comercial livre, crédito não obrigatório; o crédito abaixo é cortesia). **Nenhum autor novo**: todas as amostras vêm de pacotes e autores já creditados no lote 1b (Kenney, artisticdude, rubberduck, BMacZero, bart e n4); só entraram amostras novas desses pacotes (a lista acima marca com * as que já eram do lote 1b). Textos de licença e páginas de origem: `assets/audio/LICENCAS/`. Custo zero, nenhuma IA, nenhuma conta nova. Roteiro: `tools/audio/montar_jam.py`; medidas e amostras de cada arquivo: `tools/audio/relatorio_jam.json`.
+
+### Pacotes (só as amostras usadas nestes 30 sons; as que já eram do lote 1b estão marcadas com *)
+
+| Pacote | Autor | Link | Licença | Amostras |
+|---|---|---|---|---|
+| Impact Sounds 1.0 | Kenney | <https://kenney.nl/assets/impact-sounds> | CC0 1.0 | `impactBell_heavy_000.ogg`, `impactBell_heavy_001.ogg`*, `impactBell_heavy_003.ogg`, `impactGlass_heavy_000.ogg`, `impactGlass_heavy_001.ogg`, `impactGlass_heavy_004.ogg`, `impactMetal_heavy_000.ogg`*, `impactMetal_heavy_001.ogg`*, `impactMetal_light_001.ogg`*, `impactPlate_heavy_001.ogg`*, `impactPunch_heavy_000.ogg`*, `impactPunch_heavy_001.ogg`*, `impactTin_medium_000.ogg`*, `impactTin_medium_001.ogg`* |
+| Interface Sounds | Kenney | <https://kenney.nl/assets/interface-sounds> | CC0 1.0 | `click_001.ogg`, `glass_001.ogg`, `glass_002.ogg`, `glass_003.ogg`*, `glass_004.ogg`, `glass_005.ogg`* |
+| RPG Audio | Kenney | <https://kenney.nl/assets/rpg-audio> | CC0 1.0 | `creak1.ogg`*, `creak2.ogg`*, `creak3.ogg`*, `knifeSlice2.ogg`, `metalClick.ogg`*, `metalLatch.ogg`* |
+| 100 CC0 metal and wood SFX | rubberduck | <https://opengameart.org/content/100-cc0-metal-and-wood-sfx> | CC0 1.0 | `metal_falling_01.ogg`*, `metal_hit_03.ogg`*, `metal_slam_01.ogg`*, `metal_spring_01.ogg`*, `wood_cracking_02.ogg`, `wood_cracking_03.ogg`, `wood_cracking_04.ogg` |
+| 100 CC0 SFX | rubberduck | <https://opengameart.org/content/100-cc0-sfx> | CC0 1.0 | `gong_01.ogg`*, `gong_02.ogg`*, `spring_01.ogg`*, `spring_03.ogg`, `spring_09.ogg`* |
+| 100 CC0 SFX #2 | rubberduck | <https://opengameart.org/content/100-cc0-sfx-2> | CC0 1.0 | `sfx100v2_air_02.ogg`*, `sfx100v2_glass_02.ogg`, `sfx100v2_glass_05.ogg` |
+| Basic Sound Effects | n4 | <https://opengameart.org/content/basic-sound-effects> | CC0 1.0 | `bell3_0.mp3`*, `tom4_0.mp3`, `vibrophone1_0.mp3`* |
+| Mechanical Sounds | BMacZero | <https://opengameart.org/content/mechanical-sounds> | CC0 1.0 | `lightclunk1.wav`*, `rattle1.wav`*, `squeakyclick1.wav` |
+| Steam boiler sound loop | bart | <https://opengameart.org/content/steam-boiler-sound-loop> | CC0 1.0 | `generator_loop.wav`* |
+| Swishes Sound Pack | artisticdude | <https://opengameart.org/content/swishes-sound-pack> | CC0 1.0 | `swish-1.wav`*, `swish-12.wav`* |
+| Ticking clock. | bart | <https://opengameart.org/content/ticking-clock> | CC0 1.0 | `ticking clock - tick1.wav`*, `ticking clock - tick2.wav`*, `ticking clock - tick3.wav`*, `ticking clock - tick4.wav`* |
+
+### Som por som (arquivo do jogo ← amostras)
+
+Camadas feitas por código (a catraca que acelera no ritmo da regra de perigo, afinação dos sinos em Ré por reamostragem, reverb, filtros, corte) não são de terceiros.
+
+| Arquivo (`assets/audio/sfx/`) | Amostras reais (pacote: arquivo) |
+|---|---|
+| `sfx_hora_parada_estalo.wav` | Impact Sounds 1.0: `impactGlass_heavy_000.ogg`; Impact Sounds 1.0: `impactGlass_heavy_004.ogg`; Interface Sounds: `glass_004.ogg`; Impact Sounds 1.0: `impactBell_heavy_001.ogg`; RPG Audio: `knifeSlice2.ogg`; Impact Sounds 1.0: `impactPunch_heavy_001.ogg` |
+| `sfx_hora_parada_estalo_pulso.wav` | Interface Sounds: `glass_005.ogg`; RPG Audio: `knifeSlice2.ogg`; 100 CC0 metal and wood SFX: `metal_spring_01.ogg` |
+| `sfx_hora_parada_fim.wav` | 100 CC0 metal and wood SFX: `metal_spring_01.ogg`; Ticking clock.: `ticking clock - tick1.wav`; Ticking clock.: `ticking clock - tick2.wav` |
+| `sfx_hora_parada_ligar.wav` | Impact Sounds 1.0: `impactBell_heavy_003.ogg`; Impact Sounds 1.0: `impactMetal_heavy_001.ogg`; Impact Sounds 1.0: `impactPunch_heavy_000.ogg`; Ticking clock.: `ticking clock - tick4.wav` |
+| `sfx_hora_parada_marca_01.wav` | Interface Sounds: `glass_003.ogg`; Basic Sound Effects: `vibrophone1_0.mp3` |
+| `sfx_hora_parada_marca_02.wav` | Interface Sounds: `glass_005.ogg`; Basic Sound Effects: `vibrophone1_0.mp3` |
+| `sfx_hora_parada_marca_03.wav` | Interface Sounds: `glass_002.ogg`; Basic Sound Effects: `vibrophone1_0.mp3` |
+| `sfx_hora_parada_negada.wav` | Mechanical Sounds: `lightclunk1.wav`; Impact Sounds 1.0: `impactTin_medium_000.ogg` |
+| `sfx_hora_parada_pronta.wav` | RPG Audio: `metalLatch.ogg`; 100 CC0 SFX: `spring_01.ogg`; 100 CC0 SFX: `spring_09.ogg`; Basic Sound Effects: `vibrophone1_0.mp3` |
+| `sfx_tique_anuncio.wav` | RPG Audio: `metalClick.ogg`; Ticking clock.: `ticking clock - tick2.wav` |
+| `sfx_tique_mordida.wav` | Mechanical Sounds: `squeakyclick1.wav`; Impact Sounds 1.0: `impactTin_medium_001.ogg` |
+| `sfx_tique_morte_01.wav` | Interface Sounds: `glass_003.ogg`; 100 CC0 SFX: `spring_03.ogg` |
+| `sfx_tique_morte_02.wav` | Interface Sounds: `glass_005.ogg`; 100 CC0 SFX: `spring_03.ogg` |
+| `sfx_ui_clique.wav` | Interface Sounds: `click_001.ogg`; RPG Audio: `metalClick.ogg` |
+| `sfx_ui_comecar.wav` | RPG Audio: `metalLatch.ogg`; Basic Sound Effects: `vibrophone1_0.mp3` |
+| `sfx_ui_dia_contador.wav` | RPG Audio: `metalLatch.ogg`; 100 CC0 SFX: `spring_01.ogg`; 100 CC0 SFX: `spring_09.ogg` |
+| `sfx_ui_sino_final.wav` | Basic Sound Effects: `bell3_0.mp3`; 100 CC0 SFX: `gong_01.ogg`; Impact Sounds 1.0: `impactBell_heavy_000.ogg` |
+| `sfx_ui_sino_morte.wav` | Basic Sound Effects: `bell3_0.mp3`; Impact Sounds 1.0: `impactBell_heavy_001.ogg`; Ticking clock.: `ticking clock - tick1.wav` |
+| `sfx_vigia_anel.wav` | 100 CC0 SFX #2: `sfx100v2_air_02.ogg`; Impact Sounds 1.0: `impactBell_heavy_003.ogg` |
+| `sfx_vigia_anuncio_badalada.wav` | Impact Sounds 1.0: `impactBell_heavy_001.ogg`; RPG Audio: `metalLatch.ogg`; Ticking clock.: `ticking clock - tick3.wav` |
+| `sfx_vigia_anuncio_estocada.wav` | RPG Audio: `metalClick.ogg`; Ticking clock.: `ticking clock - tick2.wav` |
+| `sfx_vigia_anuncio_pendulo.wav` | RPG Audio: `creak2.ogg`; RPG Audio: `metalLatch.ogg`; Ticking clock.: `ticking clock - tick3.wav` |
+| `sfx_vigia_anuncio_varredura.wav` | Steam boiler sound loop: `generator_loop.wav`; RPG Audio: `metalLatch.ogg`; Ticking clock.: `ticking clock - tick3.wav` |
+| `sfx_vigia_badalada.wav` | 100 CC0 SFX: `gong_02.ogg`; Impact Sounds 1.0: `impactBell_heavy_000.ogg`; Impact Sounds 1.0: `impactBell_heavy_001.ogg`; Impact Sounds 1.0: `impactPunch_heavy_001.ogg` |
+| `sfx_vigia_entrada.wav` | 100 CC0 SFX: `gong_02.ogg`; Impact Sounds 1.0: `impactBell_heavy_001.ogg` |
+| `sfx_vigia_fase2.wav` | 100 CC0 metal and wood SFX: `wood_cracking_02.ogg`; 100 CC0 metal and wood SFX: `wood_cracking_03.ogg`; 100 CC0 metal and wood SFX: `wood_cracking_04.ogg`; RPG Audio: `creak3.ogg`; Interface Sounds: `glass_001.ogg`; Impact Sounds 1.0: `impactPunch_heavy_001.ogg`; Mechanical Sounds: `rattle1.wav` |
+| `sfx_vigia_golpe_estocada.wav` | RPG Audio: `knifeSlice2.ogg`; Impact Sounds 1.0: `impactMetal_light_001.ogg` |
+| `sfx_vigia_golpe_pendulo.wav` | RPG Audio: `creak1.ogg`; Swishes Sound Pack: `swish-1.wav`; Basic Sound Effects: `tom4_0.mp3` |
+| `sfx_vigia_golpe_varredura.wav` | 100 CC0 metal and wood SFX: `metal_hit_03.ogg`; Swishes Sound Pack: `swish-12.wav` |
+| `sfx_vigia_queda.wav` | 100 CC0 SFX #2: `sfx100v2_glass_02.ogg`; 100 CC0 SFX #2: `sfx100v2_glass_05.ogg`; Impact Sounds 1.0: `impactGlass_heavy_000.ogg`; Impact Sounds 1.0: `impactGlass_heavy_001.ogg`; Interface Sounds: `glass_004.ogg`; Impact Sounds 1.0: `impactMetal_heavy_000.ogg`; 100 CC0 metal and wood SFX: `metal_falling_01.ogg`; 100 CC0 metal and wood SFX: `metal_slam_01.ogg`; Impact Sounds 1.0: `impactPlate_heavy_001.ogg`; Impact Sounds 1.0: `impactPunch_heavy_001.ogg`; Mechanical Sounds: `rattle1.wav` |
+
+### Retirado da versão do jam: ElevenLabs
+
+Decisão do chefe em 01/12/2026, depois de o [2] Release Manager ler os termos da ElevenLabs: no plano grátis o uso é só não comercial, e um jam com prêmio em dinheiro é zona cinzenta. Os dois laços gerados lá (engrenagem e elevador, seção acima) **saem da versão do jam**. Voltaram ao jogo os dois laços CC0 do lote 1b (catraca e mola reais, no `amb_salao_engrenagem_loop.ogg`; caldeira e trilhos reais, no `amb_elevador_subida_loop.ogg`; fontes na seção "Áudio: lote 1b"), e os da ElevenLabs foram para `assets/audio/antigo/amb_elevenlabs/` (nada foi apagado; a pasta `antigo/` não entra no pacote do jogo). Os 40 créditos gastos ficam registrados acima.
+
+### Capa, segunda rodada (01/12/2026)
+
+Pedido do usuário depois de ver a capa C: "a mao dele esta bugada" e "o relojoeiro tem que estar atras dele tipo um semi deus flutuando a frente do relogio". Dentro da leitura de até 8 créditos para a capa.
+
+| # | Data | Imagem | Créditos | Saldo da conta | Arquivo |
+|---|---|---|---|---|---|
+| K3 | 01/12/2026 | Capa com o Relojoeiro de frente, segurando os ponteiros no XII; mãos do herói refeitas (punho fechado e cabo de espada visível); referências: capa D e herói | 2 | 907,97 | `assets/art/concept/brutos-higgsfield/jam_capa_E_gerada_relojoeiro_frente_2688x1520.png` |
+| K4 | 01/12/2026 | Segunda variação: Relojoeiro de três quartos, chave de corda à mostra | 2 | 905,97 (conferido com `balance`) | `assets/art/concept/brutos-higgsfield/jam_capa_F_gerada_relojoeiro_chave_2688x1520.png` |
+
+**Capa: 8 de 8 créditos; saldo 905,97.** Conferido com ampliação: mãos do herói e do Relojoeiro com cinco dedos; título e frase sem erro; sem XIII, sem porta. `arte_qc.py --tela --com-hud`: as duas passam.
+
+### Capa, terceira rodada: teste no Seedream 5.5 (01/12/2026)
+
+Pedido do usuário: "tenta fazer no seedream 5.5 para ver como fica, a espada tem que ser um pouco maior". Modelo `seedream_5_5`, 16:9, 2K, 1,5 crédito por imagem; referências: capa E e herói.
+
+| # | Data | Imagem | Créditos | Saldo da conta | Arquivo |
+|---|---|---|---|---|---|
+| K5 | 01/12/2026 | Mesma cena da capa E, espada um pouco maior (lâmina dourada com ponta ciano) | 1,5 | 904,47 | `assets/art/concept/brutos-higgsfield/jam_capa_G_seedream_espada_maior_2720x1536.png` |
+| K6 | 01/12/2026 | Mesma cena, espadão largo com cristal ciano grande | 1,5 | 902,97 (conferido com `balance`) | `assets/art/concept/brutos-higgsfield/jam_capa_H_seedream_espadao_2720x1536.png` |
+
+**Capa: 11 créditos no total (8 no GPT Image, 3 no Seedream); saldo 902,97.** Conferido com ampliação: mãos certas, título e frase sem erro, sem XIII e sem porta. `arte_qc.py --tela --com-hud`: as duas passam.
+
+### Capa, quarta rodada: edição por instrução no Seedream 5.5 (01/12/2026)
+
+Pedido do usuário, sobre uma versão dele da capa F (`assets/art/concept/brutos-higgsfield/jam_capa_base_do_usuario_1376x768.png`): tirar a frase e deixar só o nome, Relojoeiro mais apresentável, sem a chave de corda, menos ruído; "melhorar aspectos mínimos sem recriar toda hora". Edição com a imagem como referência, `seedream_5_5`, 1,5 crédito por imagem.
+
+| # | Data | Imagem | Créditos | Saldo da conta | Arquivo |
+|---|---|---|---|---|---|
+| K7 | 01/12/2026 | Edição: só o título, Relojoeiro de barba aparada e rosto limpo, sem chave, sem poeira dourada | 1,5 | 901,47 | `assets/art/concept/brutos-higgsfield/jam_capa_I_editada_so_titulo_2720x1536.png` |
+| K8 | 01/12/2026 | Segunda variação da mesma edição (Relojoeiro um pouco maior) | 1,5 | 899,97 (conferido com `balance`) | `assets/art/concept/brutos-higgsfield/jam_capa_J_editada_so_titulo_relojoeiro_maior_2720x1536.png` |
+
+**Capa: 14 créditos no total; saldo 899,97.** `arte_qc.py --tela --com-hud`: as duas passam por foto; a média de latão (4,4%, mínimo 6%) reprova, e o chefe aceita: essa média é a régua do passeio do Salão, e o latão caiu porque o usuário pediu para tirar a frase dourada e a poeira dourada.
+
+### Capa, quinta rodada: letra e pose novas (01/12/2026)
+
+Pedido do usuário: "mude a fonte da capa, mude a posiçao do boneco faça ele fazer outra pose". Edição por instrução no `seedream_5_5` sobre a capa I, 1,5 crédito por imagem.
+
+| # | Data | Imagem | Créditos | Saldo da conta | Arquivo |
+|---|---|---|---|---|---|
+| K9 | 01/12/2026 | Letra dourada inclinada, de velocidade; herói no centro, saltando com a espada erguida | 1,5 | 898,47 | `assets/art/concept/brutos-higgsfield/jam_capa_K_letra_veloz_salto_2720x1536.png` |
+| K10 | 01/12/2026 | Letra marfim clássica; herói de costas, à esquerda, apontando a espada para o Relojoeiro | 1,5 | 896,97 | `assets/art/concept/brutos-higgsfield/jam_capa_L_letra_marfim_desafio_2720x1536.png` |
+
+**Capa: 17 créditos no total; saldo 896,97 (a conferir com `balance`).**
+
+## Herói em 3D no Tripo: prova (01/12/2026, chefe)
+
+Pedido do usuário em 01/12/2026: "vamos usar o tripo para mudar o personagem principal e fazer animaçao dele". Respostas dele na pergunta do chefe: visual = o herói da capa; limite = **prova de até 55 créditos do Tripo** (modelo, esqueleto e 1 movimento) mais até 4 créditos do Higgsfield para o desenho de frente; entra no jam só se estiver pronto até 08/12, senão o herói atual segue.
+
+| # | Data | Serviço | O quê | Créditos | Arquivo ou id |
+|---|---|---|---|---|---|
+| T0 | 01/12/2026 | Higgsfield, `gpt_image_2_6`, 3:4, 2K, high | Desenho de frente do herói da capa, pose em A, sem espada | 2 (saldo 894,97) | `assets/art/concept/brutos-higgsfield/heroi_capa_frente_pose_A_1744x2336.png`; versão de fundo liso enviada ao Tripo: `assets/art/concept/tripo-heroi/heroi_capa_frente_fundo_liso_1744x2336.png` |
+| T1 | 01/12/2026 | Tripo, imagem para modelo, HD v3.1, textura 2K, sem PBR | Modelo 3D do herói | 25 (tabela) | tarefa `01a22fdf-5587-7524-8d37-8729593008fb` |
+| T2 | 01/12/2026 | Tripo, esqueleto (bípede, padrão do Tripo, 78 ossos) | Modelo com esqueleto | 20 (tabela) | tarefa `01a22fe1-e2ff-7a74-a38d-638695cc4369`; modelo `01a22fe2-2f9e-7cc5-ae99-5003219512ef`; `assets/art/concept/tripo-heroi/heroi_capa_esqueleto_tripo_v1_meshopt.glb` |
+| T3 | 01/12/2026 | Tripo, movimento pronto `preset:biped:run` | Corrida, 1,25 s, 39 quadros | 10 (tabela) | tarefa `01a22fe2-e616-71df-9f87-a05983061352`; `assets/art/concept/tripo-heroi/heroi_capa_corrida_tripo_v1_clip.glb` |
+
+Modelo T1: `01a22fe0-4e59-781b-8314-e031ca903659`, 148.512 triângulos, `assets/art/concept/tripo-heroi/heroi_capa_modelo_tripo_v1_meshopt.glb`.
+
+**Prova do herói no Tripo: 55 de 55 créditos (pela tabela do Tripo; o saldo real só se lê na página dele) e 2 de 4 do Higgsfield. Limite esgotado: nada mais se gera sem novo sim do usuário.**
+
+## Herói em 3D no Tripo: limite novo, bonecos em 3D (decisão de 01/12)
+
+- Limite liberado pelo usuário em 01/12/2026: **até 130 créditos do Tripo, só para o herói** (modelo novo com proporção de jogo 25, esqueleto 20, até 8 animações a 10 cada).
+- Gasto deste limite até agora: 0. A prova anterior (55) está fechada e não entra nesta conta.
+- Inimigos e Vigia em 3D: sem limite liberado.
+
+### 5 movimentos do herói no Tripo (01/12/2026, chefe)
+
+Dentro do limite de 130 liberado pelo usuário em 01/12. Modelo com esqueleto `01a22fe2-2f9e-7cc5-ae99-5003219512ef`, movimentos prontos do Tripo, 10 créditos cada (valor de tabela).
+
+| # | Movimento | Arquivo em `assets/art/concept/tripo-heroi/` | Duração | Créditos |
+|---|---|---|---|---|
+| T4 | idle | `heroi_capa_parado_idle_tripo_v1_clip.glb` | 15,33 s | 10 |
+| T5 | slash | `heroi_capa_golpe_slash_tripo_v1_clip.glb` | 6,58 s | 10 |
+| T6 | chop | `heroi_capa_golpe_chop_tripo_v1_clip.glb` | 6,58 s | 10 |
+| T7 | fall | `heroi_capa_queda_fall_tripo_v1_clip.glb` | 3,00 s | 10 |
+| T8 | dive | `heroi_capa_esquiva_dive_tripo_v1_clip.glb` | 2,71 s | 10 |
+
+Gasto do limite de 130: **50**. Sobra: **80**. Total do Tripo no projeto: 105 (55 da prova + 50).
+
+## Movimentos livres para o herói 3D (01/12/2026)
+
+| Pacote | Autor | Origem | Licença | Uso |
+|---|---|---|---|---|
+| Universal Animation Library 2 (Standard) | Quaternius | <https://quaternius.itch.io/universal-animation-library-2> | CC0 1.0 (texto em `assets/art/concept/movimento-livre/quaternius-ual2/License.txt`) | Fonte dos golpes de espada do herói (Sword_Regular_A/B/C, combos), levados para o esqueleto do Tripo no Blender; os arquivos originais não entram no pacote do jogo (pasta com `.gdignore`). Baixado em 01/12/2026, versão gratuita, sem conta e sem pagamento. |
+| KayKit : Adventurers Character Pack 1.0 (cavaleiro) | Kay Lousberg | <https://github.com/KayKit-Game-Assets/KayKit-Character-Pack-Adventures-1.0> | CC0 1.0 (texto em `assets/art/concept/movimento-livre/kaykit-adventurers/LICENSE.txt`) | Fonte de golpes simples de espada para o herói (fatiada diagonal, horizontal, golpe de cima), levados para o esqueleto do Tripo no Blender; o arquivo original não entra no pacote do jogo. Baixado em 01/12/2026, sem conta e sem pagamento. |
+
+### Mixamo, golpes do Mixamo baixados (01/12/2026, chefe)
+
+| Item | Autor | Origem | Licença | Uso |
+|---|---|---|---|---|
+| 9 animações de espada (Stable Sword Inward/Outward Slash, Standing Melee Attack Horizontal/Backhand/Downward, Great Sword Slash Downward/Power, One Hand Sword Combo, Two Hand Sword Combo) | Adobe Mixamo (captura de movimento de atores) | <https://www.mixamo.com/>, conta Adobe do usuário | Uso livre de royalties em projetos pessoais e comerciais, incluindo jogos; crédito não exigido; não redistribuir os arquivos crus (FAQ oficial lida em 01/12/2026; trecho em `assets/art/concept/movimento-livre/mixamo/LEIA-mixamo.md`) | Fonte dos golpes realistas do herói, levados para o esqueleto dele no Blender; os FBX não entram no pacote do jogo nem devem ser publicados. Custo: 0. |
+
+Recusado no mesmo dia: MoCap Online "T.C. Sword" grátis, porque a licença proíbe qualquer uso de IA com os dados (multa de 10.000 dólares).
+
+## Herói v2 para origem 3D — Gemini nativo (01/12/2026, [2] Ilustrador Gemini)
+
+| Data | Quem gerou | Ferramenta | Modelo | O quê | Arquivos | Créditos |
+|---|---|---|---|---|---|---|
+| 01/12/2026 | [2] Ilustrador Gemini | Geração nativa do Gemini (`image-generator` / `generate_image`) | `gemini-3.1-flash-image` (família Nano Banana, 3:4, 896×1200) | Herói v2 frente e costas em pose A aberta (4,5 cabeças) para modelagem/esqueleto 3D | `assets/art/concept/tripo-origem/heroi_v2_frente_gemini.png`, `assets/art/concept/tripo-origem/heroi_v2_costas_gemini.png` | 0 (assinatura Gemini, sem OpenBot nem Higgsfield) |
+| 01/12/2026 | [2] Ilustrador Gemini | Geração nativa do Gemini (`image-generator` / `generate_image`) + ampliação simples 2× (Lanczos), ajuste de tinta `#0B0C16` e troca de bancada das luvas das costas para dorso liso da frente (`r1` com palmas arquivada em `tripo-origem/antigo/`) | `gemini-3.1-flash-image` (família Nano Banana, nativo 896×1200 → 1792×2400) | Herói v2b frente e costas com os 3 consertos do Diretor de Arte (~4,2 cabeças com espetos, rosto jovem 16–18 anos, enquadramento 89,2% altura × 87,0% largura, dorso das luvas à mostra e 5 dedos em ambas as vistas) | `assets/art/concept/tripo-origem/heroi_v2b_frente_gemini.png`, `assets/art/concept/tripo-origem/heroi_v2b_costas_gemini.png` | 0 (assinatura Gemini, sem OpenBot nem Higgsfield) |
+
+## Ambiente em 3D, prova 1: texturas de relevo CC0 (01/12/2026, [2] Artista Técnico)
+
+Fonte só de relevo e de mapa de normal das peças de cenário renderizadas no Blender (`design/ambiente-3d.md`): a cor das peças sai da rampa de 3 tons da paleta, não da foto. Baixadas em `assets/art/concept/ambiente-3d/fontes/` (pasta com `.gdignore`, fora do pacote), cada fonte na sua pasta; nenhum script que veio junto foi rodado. Licença conferida na página do site antes de baixar (01/12/2026). Sem conta, sem pagamento.
+
+| Item | Autor | Origem | Licença | Arquivos usados | Uso |
+|---|---|---|---|---|---|
+| Dark Rock | Amal Kumar | <https://polyhaven.com/a/dark_rock> | CC0 1.0 (<https://polyhaven.com/license>: qualquer uso, inclusive comercial; sem atribuição obrigatória) | `dark_rock_nor_gl_1k.png`, `dark_rock_disp_1k.png` | relevo da pedra das lajes, da parede e do pilar |
+| Dark Wood | Dario Barresi (bake), Dimitrios Savva (foto), Rico Cilliers (emenda) | <https://polyhaven.com/a/dark_wood> | CC0 1.0 (idem) | `dark_wood_nor_gl_1k.png`, `dark_wood_disp_1k.png` | veio das vigas e postes de carvalho |
+| Green Metal Rust | Rob Tuytel | <https://polyhaven.com/a/green_metal_rust> | CC0 1.0 (idem) | `green_metal_rust_nor_gl_1k.png`, `green_metal_rust_disp_1k.png` | relevo do ferro (peso grande, grade do portão) |
+| Rope 001 | ambientCG (o site não dá autor por peça) | <https://ambientcg.com/view?id=Rope001> | CC0 1.0 (<https://ambientcg.com/license>: copiar, modificar e distribuir, inclusive em jogo comercial, sem pedir permissão) | `Rope001_1K-PNG_NormalGL.png`, `_Displacement.png` (o zip original fica guardado na pasta) | trança da corda do monte de corda |
+
+Modelos prontos (Kenney, Quaternius, KayKit; licenças CC0 conferidas em kenney.nl/support e quaternius.com/faq): não baixados nesta prova. As 6 peças são do kit da Casa dos Pesos (laje, parede com vigas, pilar, portão, peso grande, monte de corda) e foram modeladas no Blender por script (`production/qa/ambiente-3d/prova1/ferramentas/`).
+
+## Herói v2 no Tripo (01/12/2026, chefe)
+
+Dentro do limite de 130 créditos liberado pelo usuário em 01/12 só para o herói (sobravam 80). O usuário foi avisado do custo (25 do modelo e 20 do esqueleto) e respondeu "ok comece a fazer isso". O Diretor de Arte aprovou o desenho de frente v2b (do Ilustrador Gemini, sem custo). O desenho de costas não chegou; o modelo saiu só da frente, como o v1.
+
+| # | Data | Ferramenta | O que | Créditos | Pedido |
+|---|---|---|---|---|---|
+| T9 | 01/12/2026 | Tripo, imagem para modelo, HD v3.1, textura 2K, sem PBR | Modelo 3D do herói v2 a partir de `assets/art/concept/tripo-origem/heroi_v2b_frente_gemini.png` | 25 (tabela) | chave `timerush-heroi-v2b-modelo-hd31-2k-20261201`; tarefa `01a23267-1ee0-7d19-8e8e-8df29590f71c` |
+
+Gasto do limite de 130: **75**. Sobra: **55**. Total do Tripo no projeto: 130 (valores de tabela; o saldo real só se lê na página do Tripo). O esqueleto (20) só depois de eu olhar as costas do modelo.
+
+Modelo T9: `01a23268-52dd-71a4-aeea-f91ec87ce3be`, 976.998 triângulos (o pedido saiu sem limite de faces; reduzir no Blender antes do render), textura 2048, `assets/art/concept/tripo-heroi/heroi_v2b_modelo_tripo_v1_meshopt.glb`. Costas conferidas pelo chefe antes do esqueleto: lisas, cinto sem engrenagem; cabelo com ciano e traço preto demais atrás e nos lados (consertar na textura, sem novo pedido).
+
+| # | Data | Ferramenta | O que | Créditos | Pedido |
+|---|---|---|---|---|---|
+| T10 | 01/12/2026 | Tripo, esqueleto (bípede, padrão do Tripo) | Modelo v2 com esqueleto | 20 (tabela) | chave `timerush-heroi-v2b-esqueleto-biped-tripo-20261201`; tarefa `01a23269-c2e2-7623-8a7d-d37f1dd720af` |
+
+Gasto do limite de 130: **95**. Sobra: **35**. Total do Tripo no projeto: 150 (valores de tabela).
+
+Modelo T10: `01a2326a-bf97-7215-bceb-6a6af0a8232d`, 78 ossos com os mesmos nomes do v1, `assets/art/concept/tripo-heroi/heroi_v2b_esqueleto_tripo_v1_meshopt.glb` (sem esqueleto: `heroi_v2b_modelo_tripo_v1_meshopt.glb`).
+
+## Ilustrações de cartas — Gemini nativo (01/12/2026, [2] Ilustrador Gemini)
+
+| Data | Quem gerou | Ferramenta | Modelo | O quê | Arquivos | Créditos |
+|---|---|---|---|---|---|---|
+| 01/12/2026 | [2] Ilustrador Gemini | Geração nativa do Gemini (`image-generator` / `generate_image`) + espelho horizontal (luz cima-esquerda), margem de fundo `#0E152F` para zona segura, corte `392:256` em `1568×1024`, redução Lanczos `392×256` e montagem `480×720` | `gemini-3.1-flash-image` (família Nano Banana, 3:2, nativo `1264×848`) | Carta 1 de 5 do Lote 1: `eco_especial` (Badalada Dupla) — sino de latão com anel marfim e anel roxo `#9B6BFF` (cota bateu em HTTP 429 na 2ª carta; reset ~1h01m) | `assets/art/concept/carta_arte_eco_especial_grande_1568x1024.png`, `assets/art/ui/prova-cartas/ui_carta_arte_eco_especial_392x256.png`, `assets/art/ui/prova-cartas/prova_carta_montada_eco_especial_480x720.png` | 0 (assinatura Gemini, sem OpenBot nem Higgsfield) |
+
+## Inimigos no Tripo (01/12/2026, chefe)
+
+Liberação do usuário em 01/12/2026: Tripo sem limite para inimigos e armas (cenário não). Cada gasto fica nesta tabela. Valores de tabela; o saldo real só se lê na página do Tripo.
+
+| # | Data | Serviço | Para quê | Créditos | Chave e tarefa |
+|---|---|---|---|---|---|
+| T11 | 01/12/2026 | Tripo, imagem para modelo, HD v3.1, textura 2K, sem PBR, limite de 150 mil faces | Corda-Curta, a partir de `assets/art/concept/tripo-inimigos/cordacurta_ref_recorte_2x.png` (recorte da referência do Ilustrador) | 25 (tabela) | chave `timerush-inimigo-cordacurta-modelo-v1-20261201`; tarefa `01a232fa-a27d-7274-9ebf-201e062aeb06`; modelo `01a232fb-7402-7120-98e0-e47e26763557` (148.154 triângulos) |
+| T12 | 01/12/2026 | idem | Atirador, a partir de `assets/art/concept/tripo-inimigos/atirador_ref_recorte_2x.png` | 25 (tabela) | chave `timerush-inimigo-atirador-modelo-v1-20261201`; tarefa `01a232fa-aff6-7363-9816-edb77916d5d8`; modelo `01a232fb-ba50-78df-9d48-908361814036` (144.278 triângulos) |
+| T13 | 01/12/2026 | Tripo, esqueleto (bípede, padrão do Tripo) | Corda-Curta com esqueleto (78 ossos) | 20 (tabela) | chave `timerush-inimigo-cordacurta-rig-v1-20261201`; tarefa `01a232fd-4967-7781-8580-b9ec38f123e7`; modelo `01a232fd-a1c3-73d0-a052-e49425f1524d` |
+| T14 | 01/12/2026 | idem | Atirador com esqueleto (78 ossos) | 20 (tabela) | chave `timerush-inimigo-atirador-rig-v1-20261201`; tarefa `01a232fd-4b51-7c5e-817a-da799e7d5c2d`; modelo `01a232fd-9748-7974-8238-17b6cac6ad75` |
+
+Gasto com inimigos: **90**. Total do Tripo no projeto: **240** (150 do herói e da prova + 90). Arquivos em `assets/art/concept/tripo-inimigos/` (fora do pacote do jogo).
+
+## Armas no Tripo (01/12/2026, chefe)
+
+| # | Data | Serviço | Para quê | Créditos | Chave e tarefa |
+|---|---|---|---|---|---|
+| T15 | 01/12/2026 | Tripo, texto para modelo, HD v3.1, textura 2K, sem PBR, limite de 30 mil faces | Espada do herói (candidata; o herói do jogo já tem a espada do atlas) | 25 (tabela) | chave `timerush-arma-espada-heroi-v1-20261201`; tarefa `01a23303-bbb2-71a9-bd4d-13cfdbc15a83`; modelo `01a23304-5144-7ec7-a3a9-f3359d31baba` (28.678 triângulos) |
+| T16 | 01/12/2026 | idem, limite de 20 mil faces | Ponteiro de Besta, o tiro do Atirador | 25 (tabela) | chave `timerush-arma-ponteiro-atirador-v1-20261201`; tarefa `01a23303-c841-79ec-a6c0-f18ce56e29de`; modelo `01a23304-5bb4-7bca-bfca-945c226f667a` (19.616 triângulos) |
+
+Gasto com armas: **50**. Total do Tripo no projeto: **290** (240 + 50). Arquivos: `assets/art/concept/tripo-inimigos/espada_heroi_modelo_tripo_v1_meshopt.glb` e `ponteiro_atirador_modelo_tripo_v1_meshopt.glb`; folhas em `production/qa/tripo-inimigos/modelos-2026-12-01/`. O ponteiro veio inclinado: alinhar o eixo no Blender antes de renderizar as 16 direções.
+
+Segunda rodada das armas (01/12/2026, depois do visto do Diretor de Arte: espada refazer, ponteiro simplificar e clarear):
+
+| # | Data | Serviço | Para quê | Créditos | Chave e tarefa |
+|---|---|---|---|---|---|
+| T17 | 01/12/2026 | Tripo, texto para modelo, HD v3.1, textura 2K, sem PBR, limite de 30 mil faces | Espada do herói v2, com o texto do Diretor de Arte (longa, fina, latão, sem pedra e sem ciano) | 25 (tabela) | chave `timerush-arma-espada-heroi-v2-20261201`; tarefa `01a2330a-2ad8-78f2-acb4-366c3ba6435b` |
+| T18 | 01/12/2026 | idem, limite de 20 mil faces | Ponteiro de Besta v2, com o texto do Diretor de Arte (ferro mais claro, cauda lisa) | 25 (tabela) | chave `timerush-arma-ponteiro-atirador-v2-20261201`; tarefa `01a2330a-34d6-72f6-b1a9-88860a4583b8` |
+
+Gasto com armas: **100**. Total do Tripo no projeto: **340**. As v1 estão em `assets/art/concept/tripo-inimigos/antigo/`.
+
+Vigia e Tique por texto (01/12/2026, 17:28): os dois ilustradores estavam parados (Gemini no limite de uso; GPT com 15 pedidos na fila), então tentei o modelo direto por texto, em paralelo aos desenhos de origem.
+
+| # | Data | Serviço | Para quê | Créditos | Chave e tarefa |
+|---|---|---|---|---|---|
+| T19 | 01/12/2026 | Tripo, texto para modelo, HD v3.1, textura 2K, sem PBR, limite de 150 mil faces | Vigia (chefe do nível 1), tentativa por texto | 25 (tabela) | chave `timerush-inimigo-vigia-modelo-texto-v1-20261201`; tarefa `01a2334a-e9d3-7ee8-8013-9e97063ad681` |
+| T20 | 01/12/2026 | idem, limite de 80 mil faces | Tique (besouro), tentativa por texto | 25 (tabela) | chave `timerush-inimigo-tique-modelo-texto-v1-20261201`; tarefa `01a2334a-f6ec-742a-991f-be06b56fb928` |
+
+Total do Tripo no projeto: **390** (340 + 50).
+
+| T21 | 01/12/2026 | Tripo, texto para modelo, HD v3.1, textura 2K, sem PBR, limite de 150 mil faces | Vigia, 2ª tentativa por texto (pedido mais firme: corpo pesado, ombros largos) | 25 (tabela) | chave `timerush-inimigo-vigia-modelo-texto-v2-20261201`; tarefa `01a23350-ddf5-7055-997d-007a5a8c3531`; modelo `01a23352-103c-7819-a22c-dc276dd0fc8b` |
+
+Resultado de T19 a T21 (01/12, 17:40): Tique (T20, modelo `01a2334b-a3a4-7b8e-b9fe-97e712a3324a`) virou candidato depois de ajuste no Blender (`production/qa/tripo-inimigos/ferramentas/ajusta_tique.py`); Vigia v1 (T19, modelo `01a2334b-a09a-73b6-835f-c5183f28ee6c`) descartado; Vigia v2 (T21) tem o corpo certo mas não segue o desenho pedido. Nenhum entrou no jogo; esperam o visto do Diretor de Arte.
+
+Total do Tripo no projeto: **415** (390 + 25).
+
+## Desenhos de origem 3D do Vigia — Gemini nativo (01/12/2026, [2] Ilustrador Gemini)
+
+| Data | Quem gerou | Ferramenta | Modelo | O quê | Arquivos | Créditos |
+|---|---|---|---|---|---|---|
+| 01/12/2026 | [2] Ilustrador Gemini | Geração nativa do Gemini (`image-generator` / `generate_image`) + limpeza simétrica do peito, espelho horizontal das costas para consistência 3D, uniformização `#ECECEC`, tinta `#0B0C16` e ampliação Lanczos 2× alinhada (`0 px` de diferença) | `gemini-3.1-flash-image` (família Nano Banana, 3:4, nativo `896×1200` → `1792×2400`) | Vigia (guardião do nível 1), frente e costas em pose aberta para o Tripo (`arte_origem3d.py`: `2 desenhos, 0 com falha`) | `assets/art/concept/tripo-origem/vigia_frente_origem_gemini.png`, `assets/art/concept/tripo-origem/vigia_costas_origem_gemini.png` | 0 (assinatura Gemini, sem OpenBot nem Higgsfield) |
+
+| T22 | 01/12/2026 | Tripo, multivista (frente + costas) para modelo, HD v3.1, textura 2K, sem PBR, limite de 150 mil faces | Vigia, a partir dos desenhos de origem do Ilustrador Gemini aprovados pelo Diretor de Arte (`assets/art/concept/tripo-origem/vigia_frente_origem_gemini.png`, `vigia_costas_origem_gemini.png`) | 25 (tabela) | chave `timerush-inimigo-vigia-modelo-multivista-v1-20261201`; tarefa `01a233f3-c876-753f-ade0-8855bfc43671`; modelo `01a233f4-eb9a-7b0d-97a6-ed38feed8006` |
+
+Total do Tripo no projeto: **440** (415 + 25).
+
+
+### Lote 12 ? her?i SE e NE
+Seis brutos gerados pelo [2] Ilustrador com GPT Image nativo, uma tentativa por folha, sem cr?ditos OpenBot/Higgsfield: especial, dano e morte nas dire??es SE e NE. Arquivos em `assets/art/concept/brutos-ilustrador/`: `char_heroi_especial_se_r1.png`, `char_heroi_especial_ne_r1.png`, `char_heroi_dano_se_r1.png`, `char_heroi_dano_ne_r1.png`, `char_heroi_morte_se_r1.png`, `char_heroi_morte_ne_r1.png`. Brutos aguardam avalia??o e acabamento da dire??o de arte.
+
+
+### Lote 13 ? pe?as do Corda-Curta
+Tr?s folhas brutas geradas pelo [2] Ilustrador com GPT Image nativo, uma tentativa por folha, sem cr?ditos OpenBot/Higgsfield: `char_cordacurta_rig_corpo_r1.png`, `char_cordacurta_rig_bracogarra_r1.png`, `char_cordacurta_rig_bracinho_pes_r1.png`, em `assets/art/concept/brutos-ilustrador/`. Aguardam avalia??o e acabamento da dire??o de arte.
+
+
+### Lote 14 ? pe?as do her?i SE
+Tr?s folhas brutas geradas pelo [2] Ilustrador com GPT Image nativo, uma tentativa por folha, sem cr?ditos OpenBot/Higgsfield: `char_heroi_rig_corpo_r1.png`, `char_heroi_rig_bracos_r1.png`, `char_heroi_rig_pernas_r1.png`, em `assets/art/concept/brutos-ilustrador/`. Aguardam avalia??o e acabamento da dire??o de arte.
+
+
+### TIMERUSH ? modelos Tique e Vigia
+`ref_tique_1536x1024.png` e `ref_vigia_1536x1024.png`, em `assets/art/concept/brutos-ilustrador/`: gerados pelo [2] Ilustrador com GPT Image nativo, uma tentativa cada, sem cr?ditos OpenBot/Higgsfield. O Tique 2D foi interrompido ap?s aviso da dire??o; o modelo do Vigia aguarda parecer.
+
+
+### TIMERUSH ? desenhos de origem dos inimigos
+Quatro brutos em `assets/art/concept/tripo-origem/`, gerados pelo [2] Ilustrador com GPT Image nativo, uma tentativa cada, sem cr?ditos OpenBot/Higgsfield: `corda_curta_frente_proporcao_jogo_v1.png`, `tique_frente_proporcao_jogo_v1.png`, `atirador_frente_proporcao_jogo_v1.png`, `vigia_frente_proporcao_jogo_v1.png`. Aguardam avalia??o da dire??o de arte antes de qualquer uso.
+
+
+### Her?i v2 ? candidatos de refer?ncia 3D
+Tr?s candidatos gerados em 02/12/2026 com GPT Image nativo, 0 cr?ditos OpenBot/Higgsfield: `heroi_v2_frente_candidata1.png`, `heroi_v2_frente_candidata2.png`, `heroi_v2_costas_candidata1.png`, em `assets/art/concept/tripo-origem/`; n?o aprovados, aguardam corre??o.
+
+Corre??o adicional GPT Image nativo, 0 cr?ditos: `heroi_v2_frente_candidata3.png`; candidata ainda sujeita ? confer?ncia.
+
+
+### Tique origem 3D ? GPT Image
+02/12/2026: duas imagens de refer?ncia GPT Image nativo, 0 cr?ditos OpenBot/Higgsfield, ampliadas 2? por Lanczos conforme pedido: `tique_frente_origem_gpt.png` e `tique_costas_origem_gpt.png` em `assets/art/concept/tripo-origem/`; aguardam parecer da dire??o.
+
+
+### Cartas lote 2 GPT
+`ui_carta_arte_eco_ataque_392x256.png`: GPT Image nativo, 02/12/2026, 0 cr?ditos OpenBot/Higgsfield; recorte e redu??o Lanczos para prova.
+
+`ui_carta_arte_eco_ataque_r2_392x256.png`: segunda tentativa GPT Image, 0 cr?ditos; recorte e redu??o Lanczos.
+
+Corda-Curta costas `corda_curta_costas_proporcao_jogo_v1.png`: GPT Image nativo, 02/12/2026, 0 cr?ditos; bruto preservado para avalia??o.
+
+Seis cartas: `pressa_especial`, `eco_esquiva`, `pausa_esquiva`, `pausa_ataque`, `ferrugem_especial`, `ferrugem_esquiva`; GPT Image nativo, 02/12/2026, 0 cr?ditos; recorte e redu??o Lanczos para prova.
+
+Segundas tentativas `pressa_especial_r2`, `eco_esquiva_r2`: GPT Image nativo, 0 cr?ditos; recorte e redu??o Lanczos para prova.
+
+Instante Perfeito r2: `assets/art/ui/prova-cartas/lote-2-gpt-r2/ui_carta_arte_pausa_esquiva_392x256.png`, GPT Image nativo, 0 cr?ditos; recorte e redu??o Lanczos para prova.
+
+02/12/2026 — Tique SE: cinco gerações GPT Image nativo (idle r1, andar r1, aviso r1 e r2, ataque r1); 0 créditos OpenBot/Higgsfield. Brutos em assets/art/concept/brutos-ilustrador/. Aviso r1 tem pata solta; r2 candidata. Aguardam visto e acabamento.
+
+02/12/2026: quatro candidatas de corrida do herói, vistas S e L, r1 e r2, em assets/art/concept/brutos-ilustrador/char_heroi_corrida_{s,l}_r{1,2}.png; GPT Image nativo, 0 créditos OpenBot/Higgsfield; brutos aguardam visto, movimento e repetição de poses com ressalvas.
+
+- 02/12/2026 — GPT Image nativo: char_tique_andar_se_r3.png, 1 geração, 0 créditos; candidata bruta, visto pendente.
+
+- 02/12/2026 — GPT Image nativo: char_heroi_corrida_n_r1.png, 0 créditos.
+
+- 02/12/2026 — GPT Image nativo: char_heroi_corrida_s_r3.png, 0 créditos.
+
+- 02/12/2026 — GPT Image nativo: char_heroi_corrida_l_r3.png, 0 créditos.
+
+- 02/12/2026 — GPT Image nativo: char_heroi_especial_se_r2.png, 0 créditos.
+
+## Áudio: sons de carta e de inimigo (02/12/2026, [2] Diretor de Áudio)
+
+39 sons (cartas do jam, tela de oferta, 7 cartas novas, 4 combos e 4 sons de inimigo), montados por código com **amostras reais CC0 1.0** (domínio público, uso comercial livre; crédito de cortesia). **Nenhum som gerado por IA**, nenhum serviço pago, nenhuma conta nova. Camadas feitas por código (afinação por reamostragem, filtros, reverb, corte, vibrato) não são de terceiros. Roteiros: `tools/audio/montar_cartas.py`, `montar_cartas2.py`, `montar_inimigos.py`; medidas e amostras de cada arquivo: `tools/audio/relatorio_cartas.json`, `relatorio_cartas2.json`, `relatorio_inimigos.json`. Textos de licença e páginas de origem: `assets/audio/LICENCAS/`.
+
+### Pacotes usados
+
+| Pacote | Autor | Link | Licença | Amostras |
+|---|---|---|---|---|
+| Impact Sounds 1.0 | Kenney | <https://kenney.nl/assets/impact-sounds> | CC0 1.0 | `impactBell_heavy_000.ogg`, `impactBell_heavy_001.ogg`, `impactBell_heavy_002.ogg`, `impactBell_heavy_003.ogg`, `impactGlass_heavy_001.ogg`, `impactGlass_light_001.ogg`, `impactMetal_light_000.ogg`, `impactMetal_light_001.ogg`, `impactMetal_medium_000.ogg`, `impactPunch_heavy_000.ogg`, `impactPunch_heavy_001.ogg` |
+| Interface Sounds | Kenney | <https://kenney.nl/assets/interface-sounds> | CC0 1.0 | `click_003.ogg`, `glass_002.ogg`, `glass_003.ogg`, `glass_004.ogg`, `glass_005.ogg` |
+| RPG Audio | Kenney | <https://kenney.nl/assets/rpg-audio> | CC0 1.0 | `bookFlip2.ogg`, `creak1.ogg`, `creak2.ogg`, `creak3.ogg`, `knifeSlice.ogg`, `knifeSlice2.ogg`, `metalClick.ogg`, `metalLatch.ogg` |
+| 100 CC0 metal and wood SFX | rubberduck | <https://opengameart.org/content/100-cc0-metal-and-wood-sfx> | CC0 1.0 | `metal_hit_03.ogg`, `metal_slam_01.ogg`, `metal_spring_01.ogg` |
+| 100 CC0 SFX | rubberduck | <https://opengameart.org/content/100-cc0-sfx> | CC0 1.0 | `spring_01.ogg`, `spring_07.ogg`, `spring_09.ogg` |
+| 100 CC0 SFX #2 | rubberduck | <https://opengameart.org/content/100-cc0-sfx-2> | CC0 1.0 | `sfx100v2_glass_02.ogg` |
+| 20 Sword Sound Effects (Attacks and Clashes) | StarNinjas | <https://opengameart.org/content/20-sword-sound-effects-attacks-and-clashes> | CC0 1.0 | `sword.3.ogg` |
+| 80 CC0 RPG SFX | rubberduck | <https://opengameart.org/content/80-cc0-rpg-sfx> | CC0 1.0 | `chain_01.ogg`, `chain_02.ogg`, `stones_03.ogg` |
+| Basic Sound Effects | n4 | <https://opengameart.org/content/basic-sound-effects> | CC0 1.0 | `bell3_0.mp3`, `vibrophone1_0.mp3` |
+| Mechanical Sounds | BMacZero | <https://opengameart.org/content/mechanical-sounds> | CC0 1.0 | `rattle1.wav` |
+| RPG Sound Pack | artisticdude | <https://opengameart.org/content/rpg-sound-pack> | CC0 1.0 | `chainmail1.wav` |
+| Steam boiler sound loop | bart | <https://opengameart.org/content/steam-boiler-sound-loop> | CC0 1.0 | `generator_loop.wav` |
+| Steam release sounds | bart | <https://opengameart.org/content/steam-release-sounds> | CC0 1.0 | `steam hisses - Marker #2.wav`, `steam hisses - Marker #4.wav` |
+| Swishes Sound Pack | artisticdude | <https://opengameart.org/content/swishes-sound-pack> | CC0 1.0 | `swish-12.wav`, `swish-13.wav`, `swish-4.wav`, `swish-5.wav`, `swish-7.wav`, `swish-9.wav` |
+| Ticking clock. | bart | <https://opengameart.org/content/ticking-clock> | CC0 1.0 | `ticking clock - tick1.wav`, `ticking clock - tick2.wav`, `ticking clock - tick3.wav` |
+
+### Som por som (arquivo do jogo ← amostras)
+
+| Arquivo (`assets/audio/sfx/`) | Amostras reais (pacote: arquivo) |
+|---|---|
+| `sfx_atirador_ponteiro_crava.wav` | Impact Sounds 1.0: `impactMetal_light_000.ogg`; Impact Sounds 1.0: `impactMetal_light_001.ogg`; 100 CC0 metal and wood SFX: `metal_hit_03.ogg`; 100 CC0 metal and wood SFX: `metal_spring_01.ogg`; 80 CC0 RPG SFX: `stones_03.ogg` |
+| `sfx_carta_badalada_dupla_eco.wav` | Basic Sound Effects: `bell3_0.mp3`; Basic Sound Effects: `vibrophone1_0.mp3` |
+| `sfx_carta_badalada_muda_para.wav` | Interface Sounds: `glass_005.ogg`; Impact Sounds 1.0: `impactBell_heavy_000.ogg`; Impact Sounds 1.0: `impactPunch_heavy_000.ogg`; Ticking clock.: `ticking clock - tick1.wav`; Ticking clock.: `ticking clock - tick2.wav`; Ticking clock.: `ticking clock - tick3.wav` |
+| `sfx_carta_badalada_muda_solta.wav` | Interface Sounds: `glass_003.ogg`; 100 CC0 metal and wood SFX: `metal_spring_01.ogg`; Ticking clock.: `ticking clock - tick1.wav`; Ticking clock.: `ticking clock - tick2.wav` |
+| `sfx_carta_badalada_oxidante_anel.wav` | Basic Sound Effects: `bell3_0.mp3`; RPG Audio: `creak2.ogg`; Impact Sounds 1.0: `impactMetal_light_000.ogg`; Mechanical Sounds: `rattle1.wav` |
+| `sfx_carta_badalada_rapida_faisca_01.wav` | 100 CC0 SFX: `spring_01.ogg`; 100 CC0 SFX: `spring_07.ogg`; 100 CC0 SFX: `spring_09.ogg`; Basic Sound Effects: `vibrophone1_0.mp3` |
+| `sfx_carta_badalada_rapida_faisca_02.wav` | 100 CC0 SFX: `spring_01.ogg`; 100 CC0 SFX: `spring_07.ogg`; 100 CC0 SFX: `spring_09.ogg`; Basic Sound Effects: `vibrophone1_0.mp3` |
+| `sfx_carta_badalada_rapida_faisca_03.wav` | 100 CC0 SFX: `spring_01.ogg`; 100 CC0 SFX: `spring_07.ogg`; 100 CC0 SFX: `spring_09.ogg`; Basic Sound Effects: `vibrophone1_0.mp3` |
+| `sfx_carta_badalada_rapida_pronta.wav` | Impact Sounds 1.0: `impactGlass_light_001.ogg`; RPG Audio: `metalLatch.ogg`; Basic Sound Effects: `vibrophone1_0.mp3` |
+| `sfx_carta_golpe_arrastado_01.wav` | RPG Audio: `knifeSlice2.ogg`; Swishes Sound Pack: `swish-4.wav`; Ticking clock.: `ticking clock - tick1.wav` |
+| `sfx_carta_golpe_arrastado_02.wav` | RPG Audio: `knifeSlice.ogg`; Swishes Sound Pack: `swish-4.wav`; Ticking clock.: `ticking clock - tick2.wav` |
+| `sfx_carta_golpe_arrastado_trava.wav` | Impact Sounds 1.0: `impactBell_heavy_000.ogg`; RPG Audio: `knifeSlice2.ogg`; RPG Audio: `metalLatch.ogg`; Ticking clock.: `ticking clock - tick1.wav` |
+| `sfx_carta_golpe_eco_fantasma.wav` | Impact Sounds 1.0: `impactBell_heavy_001.ogg`; Swishes Sound Pack: `swish-5.wav`; 20 Sword Sound Effects (Attacks and Clashes): `sword.3.ogg` |
+| `sfx_carta_instante_perfeito.wav` | Impact Sounds 1.0: `impactBell_heavy_000.ogg`; RPG Audio: `metalLatch.ogg`; Swishes Sound Pack: `swish-13.wav`; Ticking clock.: `ticking clock - tick1.wav`; Ticking clock.: `ticking clock - tick2.wav` |
+| `sfx_carta_lamina_corroida_pega.wav` | 80 CC0 RPG SFX: `chain_01.ogg`; RPG Audio: `creak3.ogg`; Steam release sounds: `steam hisses - Marker #2.wav` |
+| `sfx_carta_lamina_corroida_pulso_01.wav` | RPG Audio: `creak1.ogg`; Impact Sounds 1.0: `impactMetal_light_000.ogg`; Mechanical Sounds: `rattle1.wav` |
+| `sfx_carta_lamina_corroida_pulso_02.wav` | RPG Audio: `creak2.ogg`; Impact Sounds 1.0: `impactMetal_light_000.ogg`; Mechanical Sounds: `rattle1.wav` |
+| `sfx_carta_lamina_corroida_pulso_03.wav` | RPG Audio: `creak3.ogg`; Impact Sounds 1.0: `impactMetal_light_000.ogg`; Mechanical Sounds: `rattle1.wav` |
+| `sfx_carta_mao_ligeira_fio_01.wav` | Impact Sounds 1.0: `impactMetal_light_001.ogg`; 100 CC0 SFX: `spring_01.ogg`; 100 CC0 SFX: `spring_09.ogg`; Swishes Sound Pack: `swish-7.wav` |
+| `sfx_carta_mao_ligeira_fio_02.wav` | Impact Sounds 1.0: `impactMetal_light_000.ogg`; Swishes Sound Pack: `swish-9.wav` |
+| `sfx_carta_passo_duplo_carga.wav` | RPG Audio: `metalLatch.ogg`; Ticking clock.: `ticking clock - tick1.wav`; Basic Sound Effects: `vibrophone1_0.mp3` |
+| `sfx_carta_passo_duplo_segundo.wav` | Swishes Sound Pack: `swish-12.wav` |
+| `sfx_carta_passo_eco_armar.wav` | Steam boiler sound loop: `generator_loop.wav`; Basic Sound Effects: `vibrophone1_0.mp3` |
+| `sfx_carta_passo_eco_explode.wav` | 100 CC0 SFX #2: `sfx100v2_glass_02.ogg`; Impact Sounds 1.0: `impactBell_heavy_002.ogg`; Impact Sounds 1.0: `impactPunch_heavy_001.ogg` |
+| `sfx_carta_rastro_ferrugem_arrasto.wav` | 80 CC0 RPG SFX: `chain_02.ogg`; RPG Audio: `creak3.ogg`; Steam release sounds: `steam hisses - Marker #4.wav` |
+| `sfx_carta_rastro_ferrugem_chiado.wav` | Mechanical Sounds: `rattle1.wav`; Steam release sounds: `steam hisses - Marker #2.wav` |
+| `sfx_combo_estilhaco.wav` | Impact Sounds 1.0: `impactGlass_heavy_001.ogg`; Interface Sounds: `glass_004.ogg`; Impact Sounds 1.0: `impactMetal_medium_000.ogg`; Mechanical Sounds: `rattle1.wav` |
+| `sfx_combo_friccao_pulso.wav` | 80 CC0 RPG SFX: `chain_01.ogg`; Impact Sounds 1.0: `impactMetal_light_000.ogg`; Mechanical Sounds: `rattle1.wav`; Ticking clock.: `ticking clock - tick3.wav` |
+| `sfx_combo_pos_imagem_armar.wav` | Steam boiler sound loop: `generator_loop.wav`; Basic Sound Effects: `vibrophone1_0.mp3` |
+| `sfx_combo_pos_imagem_golpe.wav` | RPG Audio: `knifeSlice.ogg`; Swishes Sound Pack: `swish-13.wav`; Basic Sound Effects: `vibrophone1_0.mp3` |
+| `sfx_combo_tempo_guardado.wav` | RPG Audio: `metalClick.ogg`; 100 CC0 metal and wood SFX: `metal_spring_01.ogg`; Basic Sound Effects: `vibrophone1_0.mp3` |
+| `sfx_cordacurta_solta.wav` | RPG Audio: `creak1.ogg`; 100 CC0 SFX: `spring_01.ogg`; 100 CC0 SFX: `spring_09.ogg`; Steam release sounds: `steam hisses - Marker #2.wav` |
+| `sfx_heroi_esquiva_certa.wav` | Interface Sounds: `glass_003.ogg`; Swishes Sound Pack: `swish-13.wav`; Ticking clock.: `ticking clock - tick1.wav`; Basic Sound Effects: `vibrophone1_0.mp3` |
+| `sfx_ui_carta_na_hora.wav` | Impact Sounds 1.0: `impactGlass_heavy_001.ogg`; Impact Sounds 1.0: `impactBell_heavy_000.ogg`; RPG Audio: `metalLatch.ogg`; Ticking clock.: `ticking clock - tick1.wav`; Ticking clock.: `ticking clock - tick2.wav`; Basic Sound Effects: `vibrophone1_0.mp3` |
+| `sfx_ui_carta_sobe_nivel.wav` | Interface Sounds: `glass_002.ogg`; Impact Sounds 1.0: `impactBell_heavy_001.ogg`; Basic Sound Effects: `vibrophone1_0.mp3` |
+| `sfx_ui_carta_troca.wav` | RPG Audio: `bookFlip2.ogg`; RPG Sound Pack: `chainmail1.wav`; Interface Sounds: `click_003.ogg` |
+| `sfx_ui_vaga_acende_01.wav` | Interface Sounds: `glass_003.ogg`; RPG Audio: `metalClick.ogg`; Basic Sound Effects: `vibrophone1_0.mp3` |
+| `sfx_ui_vaga_acende_02.wav` | Interface Sounds: `glass_003.ogg`; RPG Audio: `metalClick.ogg`; Basic Sound Effects: `vibrophone1_0.mp3` |
+| `sfx_vigia_estocada_crava.wav` | Impact Sounds 1.0: `impactBell_heavy_003.ogg`; 100 CC0 metal and wood SFX: `metal_slam_01.ogg`; Impact Sounds 1.0: `impactPunch_heavy_000.ogg` |
+
+
+
+## Assets e animações livres baixados em 02/12/2026 (chefe, pedido do usuário)
+
+Baixados sem conta, cada pacote em pasta própria em `E:\TIMERUSH-assets-livres\` (zip/rar original + `extraido/`); páginas de origem salvas em `E:\TIMERUSH-assets-livres\_paginas\`. Nada foi executado. Licença lida no arquivo do pacote ou na página. 0 créditos, 0 dinheiro.
+
+| Pacote | Autor | Origem | Licença (onde li) | O que tem | Situação no jogo |
+|---|---|---|---|---|---|
+| Universal Animation Library 1 (Standard) | Quaternius | quaternius.itch.io/universal-animation-library | CC0 1.0 (`License.txt` do zip) | 43 animações 3D num esqueleto humanoide (GLB/FBX): `Sword_Attack`, `Sword_Idle`, `Roll`, `Jog_Fwd_Loop`, `Sprint_Loop`, `Idle_Loop`, `Hit_Chest`, `Hit_Head`, `Death01`, `Spell_Simple_*` e outras | Não está no jogo. Uso: movimento para as folhas-guia de pose do herói (Animador Técnico 3D) |
+| Universal Animation Library 2 (Standard) | Quaternius | quaternius.itch.io/universal-animation-library-2 | CC0 1.0 (`License.txt` do zip) | 43 animações 3D: `Sword_Regular_A/B/C` (+`_Rec`), `Sword_Regular_Combo`, `Sword_Heavy_Combo`, `Sword_Dash`, `Sword_Block`, `Slide_*`, `Hit_Knockback`, `Melee_Hook`, `Zombie_Walk_Fwd_Loop` e outras | Não está no jogo. Uso: guias dos 3 golpes, da Badalada, da esquiva e do dano; guias do Vigia |
+| 8 Directional Knight Character (pacotes grátis Basic, AdvCombat, ExMovement) | Hormelz | hormelz.itch.io/8-directional-knight | CC0 1.0 (página: "Asset license: Creative Commons Zero v1.0 Universal"; "No generative AI was used") | Cavaleiro 2D em 8 direções, 33 animações, quadro 256×256 (figura de ~41×79 px), PNG + JSON + GIF: Run, Walk, Strafe, Attack, ComboAttack, SpinAttack, Slide, Impact, Die, Idle… Sem espada na versão grátis | Não está no jogo. Uso: referência 2D de pose nas 8 direções; pequeno e de outro estilo, não serve de herói |
+| PVFX Foundry 1.3.0 | nerijs / Pixel VFX Studio | nerijs.itch.io/pvfx-foundry | CC0 1.0 para `effects/**/sprite-sheet.png` e `manifest.json` (`LICENSE.txt` do zip; o software deles não vem no pacote) | 353 efeitos em pixel art feitos por programa (não é IA generativa segundo o `PROVENANCE.json`: renderizador próprio): cortes, impactos, poeira de passo, estados, avisos | 20 efeitos copiados para `assets/art/vfx/livres-candidatos/pvfx-foundry/` (pasta com `.gdignore`, fora do pacote). Não usados ainda; estilo pixel a decidir pelo Diretor de Arte |
+| Particle Pack (80+ sprites) | Kenney | opengameart.org/content/particle-pack-80-sprites | CC0 1.0 (`License.txt` do zip) | 97 PNG 512×512 em tons de cinza (pintam por cor no jogo): slash, spark, smoke, dirt, trace, twirl, star, magic, flare, scorch | 31 copiados para `assets/art/vfx/livres-candidatos/kenney-particle-pack/` (com `.gdignore`). Não usados ainda |
+
+Recusados: "FREE Isometric Halberd Warrior" (Engvee, itch.io) — a página só diz "free, commercial ok", sem licença CC0/MIT/CC BY escrita; "Animated Isometric Prototyping Hero" (Engvee) — uso não comercial; "Sword and Shield Warrior" (OpenGameArt) e arte do Flare — CC BY-SA (obriga a mesma licença); "Free VFX Asset Pack" (CodeManu) — licença diferente em duas páginas.
+Roteiro de download: `E:\TIMERUSH-assets-livres-tools\itch_baixar.py`.
+
+- 02/12/2026 — GPT Image nativo: char_heroi_corrida_s_r4.png, 0 créditos; correção das botas.
+
+- 02/12/2026 — GPT Image nativo: char_heroi_especial_se_r3.png, 0 créditos; dois quadros de correção da pegada.
+
+- 02/12/2026 — GPT Image nativo: char_tique_idle_se_r3.png, 1 geração com guia de pose e referências do Tique/Corda-Curta, 0 créditos; bruto 1536x1024, visto pendente.
+
+- 02/12/2026 — GPT Image nativo: char_tique_andar_se_r3.png, nova candidata com guia de pose, 1 geração, 0 créditos; bruto 1536x1024. Candidata anterior preservada em antigo/tique_r3_sem_guia_2026-12-02/.
+
+- 02/12/2026 — GPT Image nativo: char_heroi_idle_s_r1.png, 0 créditos.
+
+- 02/12/2026 — GPT Image nativo: char_tique_aviso_se_r3_candidata1.png, 1 geração com guia, 0 créditos; chave cinza incorreta, preservada para comparação.
+
+- 02/12/2026 — GPT Image nativo: char_heroi_idle_l_r1.png, 0 créditos.
+
+- 02/12/2026 — GPT Image nativo: char_tique_ataque_se_r3.png, 1 geração com guia, 0 créditos; bruto 1536x1024, visto pendente.
+
+- 02/12/2026 — GPT Image nativo: char_heroi_idle_n_r1.png, 0 créditos.
+
+- 02/12/2026 — GPT Image nativo: char_tique_dano_se_r3.png, 1 geração com guia, 0 créditos; bruto 1536x1024, visto pendente.
+
+- 02/12/2026 — GPT Image nativo: char_tique_morte_se_r3.png, 1 geração com guia, 0 créditos; bruto 1536x1024, visto pendente.
+
+- 02/12/2026 — GPT Image nativo: char_heroi_idle_s_r2.png, 0 créditos.
+
+- 02/12/2026 — GPT Image nativo: char_tique_aviso_se_r3.png, 2ª candidata com chave de latão corrigida, 1 geração, 0 créditos; bruto 1536x1024, visto pendente.
+
+## Cartas do lote 1 — quatro ilustrações e folha de prova (02/12/2026, [2] Ilustrador Gemini)
+
+Gerador nativo da assinatura Gemini, opção Imagens em modo Auto, família Nano Banana. A interface não identificou a versão exata do modelo por imagem. Quatorze saídas 2400×1792, quatro selecionadas. Custo de 0 créditos do OpenBot e 0 do Higgsfield. Os brutos e as variantes estão em `E:/TIMERUSH-rascunhos-2026-12-02/cartas-gemini/`.
+
+| Carta | Variante | Arquivo grande em `assets/art/concept/` | Arte e montagem em `assets/art/ui/prova-cartas/` |
+|---|---|---|---|
+| Mão Ligeira | r3, reenquadrada | `carta_arte_pressa_ataque_grande_1568x1024.png` | `ui_carta_arte_pressa_ataque_392x256.png`, `prova_carta_montada_pressa_ataque_480x720.png` |
+| Lâmina Corroída | r5, reenquadrada | `carta_arte_ferrugem_ataque_grande_1568x1024.png` | `ui_carta_arte_ferrugem_ataque_392x256.png`, `prova_carta_montada_ferrugem_ataque_480x720.png` |
+| Badalada Muda | r2 | `carta_arte_pausa_especial_grande_1568x1024.png` | `ui_carta_arte_pausa_especial_392x256.png`, `prova_carta_montada_pausa_especial_480x720.png` |
+| Passo Duplo | r4 | `carta_arte_pressa_esquiva_grande_1568x1024.png` | `ui_carta_arte_pressa_esquiva_392x256.png`, `prova_carta_montada_pressa_esquiva_480x720.png` |
+
+Preparo com recorte, reescala Lanczos e fundo uniformizado em `#0E152F`. Montagens com a moldura, os ícones, fontes e textos do projeto. Folha `assets/art/ui/prova-cartas/prova_cartas_lote_1_2544x768.png` inclui a Badalada Dupla já registrada. Cinco artes aprovadas pelo `tools/arte_qc.py`, com montagem e miniaturas conferidas visualmente. As quatro novas aguardam o visto do Diretor de Arte.
+
+- 02/12/2026 — GPT Image nativo: char_heroi_idle_l_r2.png, 0 créditos.
+
+- 02/12/2026 — GPT Image nativo: char_tique_idle_se_r3.png, 2ª candidata de parado com poses mais distintas, 1 geração, 0 créditos; 1ª preservada em char_tique_idle_se_r3_candidata1.png.
+
+- 02/12/2026 — GPT Image nativo: char_heroi_especial_se_r4.png, 0 créditos.
+
+- 02/12/2026 — GPT Image nativo: char_heroi_corrida_l_r4.png, 0 créditos.
+
+- 02/12/2026 — GPT Image nativo: char_heroi_corrida_n_r2.png, 0 créditos.
+
+- 02/12/2026 — GPT Image nativo: char_heroi_corrida_se_r4.png, 0 créditos.
+
+- 02/12/2026 — GPT Image nativo: char_vigia_idle_se_r1.png, candidata de parado, 1 geração, 0 créditos; aguardando visto.
+
+- 02/12/2026 — GPT Image nativo: char_heroi_corrida_ne_r2.png, 0 créditos.
+
+- 02/12/2026 — GPT Image nativo: char_vigia_andar_se_r1.png, candidata de andar, 1 geração, 0 créditos; aguardando visto.
+
+- 02/12/2026 — GPT Image nativo: char_vigia_golpe_a_se_r1.png, candidata de golpe A, 1 geração, 0 créditos; aguardando visto.
+
+- 02/12/2026 — GPT Image nativo: char_heroi_corrida_s_r5.png, 0 créditos.
+
+## Passo Duplo r2 — Gemini da assinatura (02/12/2026)
+
+- Uma edição da arte anterior pelo Gemini, modo Imagens/Auto da família Nano Banana (versão exata não indicada), com referência `carta_arte_pressa_esquiva_grande_1568x1024.png`. Retirada do filete azul externo das botas, com variação no traço escuro gerado. Acabamento com recorte, reescala Lanczos, fundo uniformizado e ajuste de nitidez. Zero créditos do OpenBot e do Higgsfield.
+- Original `assets/art/concept/carta_arte_pressa_esquiva_grande_r2_1568x1024.png`. Provas em `assets/art/ui/prova-cartas/`: `ui_carta_arte_pressa_esquiva_r2_392x256.png`, `prova_carta_montada_pressa_esquiva_r2_480x720.png` e `prova_cartas_lote_1_r2_2544x768.png`. `arte_qc.py` passou: Pressa 3,66%, outro naipe 0%, vermelho 0%, contraste em 98×64 de 47,3 e desvio 15,7. Visto da revisão pendente.
+
+
+Corrida diagonal her?i: quatro tentativas GPT Image nativo, 0 cr?ditos: `char_heroi_corrida_se_r5.png`, `char_heroi_corrida_se_r6.png`, `char_heroi_corrida_ne_r5.png`, `char_heroi_corrida_ne_r6.png`. Brutos n?o aprovados; altern?ncia das pernas n?o comprovada e NE r6 troca a m?o da espada.
+
+- 02/12/2026 — GPT Image nativo: char_vigia_andar_se_r2.png, 1 geração, 0 créditos; aguardando visto.
+
+- 02/12/2026 — GPT Image nativo: char_vigia_idle_se_r2.png, 1 geração, 0 créditos; aguardando visto.
+
+Visto de arte: Passo Duplo r2 aprovado pelo Diretor de Arte em 02/12/2026. O lote 1 fecha com cinco cartas aprovadas em arte. A versão anterior e sua folha foram arquivadas em `assets/art/ui/prova-cartas/antigo/`. O original anterior está em `assets/art/concept/antigo/`. A folha r2 é a referência vigente para revisão. A aprovação final do usuário e a conferência no jogo continuam pendentes.
+
+- 02/12/2026 — GPT Image nativo: char_heroi_especial_se_r5.png, 0 créditos; candidata de recuperação.
+
+- 02/12/2026 — GPT Image nativo: char_vigia_dano_se_r1.png, 1 geração, 0 créditos; aguardando visto.
+
+- 02/12/2026 — GPT Image nativo: char_vigia_morte_se_r1.png, 1 geração, 0 créditos; aguardando visto.
+
+- 02/12/2026 — GPT Image nativo: char_heroi_ataque1_s_r1.png, 0 créditos.
+
+- 02/12/2026 — GPT Image nativo: char_vigia_dano_q2_se_r2.png, 1 geração, 0 créditos; aguardando visto.
+
+- 02/12/2026 — GPT Image nativo: char_vigia_aviso_se_r1.png, 1 geração, 0 créditos; aguardando visto.
+
+- 02/12/2026 — GPT Image nativo: char_heroi_ataque1_s_r2.png, 0 créditos.
+
+- 02/12/2026 — GPT Image nativo: char_heroi_ataque1_l_r1.png, 0 créditos.
+
+- 02/12/2026 — GPT Image nativo: char_heroi_ataque1_norte_r1.png, 0 créditos.
+
+- 02/12/2026 — GPT Image nativo: char_heroi_ataque1_norte_r2.png, 0 créditos, correção q4 e q5.
+
+- 02/12/2026 — GPT Image nativo: char_heroi_idle_se_r3.png, 0 créditos.
+
+- 02/12/2026 — GPT Image nativo: char_heroi_idle_ne_r1.png, 0 créditos.
+
+- 02/12/2026 — GPT Image nativo: char_heroi_ataque1_se_r3.png, 0 créditos.
+
+- 02/12/2026 — GPT Image nativo: char_heroi_ataque1_ne_r2.png, 0 créditos.
+
+- 02/12/2026 — GPT Image nativo: char_heroi_ataque2_se_r2.png, 0 créditos.
+
+- 02/12/2026 — GPT Image nativo: char_heroi_ataque2_ne_r2.png, 0 créditos.
+
+- 02/12/2026 — GPT Image nativo: char_heroi_ataque3_se_r2.png, 0 créditos.
+
+- 02/12/2026 — GPT Image nativo: char_heroi_ataque2_se_r3.png, 0 créditos.
+
+- 02/12/2026 — GPT Image nativo: char_heroi_ataque3_ne_r2.png, 0 créditos.
+
+- 02/12/2026 — GPT Image nativo: char_heroi_esquiva_se_r2.png, 0 créditos.
+
+- 02/12/2026 — GPT Image nativo: char_heroi_esquiva_ne_r2.png, 0 créditos.
+
+- 02/12/2026 — GPT Image nativo: char_heroi_especial_ne_r2.png, 0 créditos.
+
+- 02/12/2026 — GPT Image nativo: char_heroi_especial_ne_r3.png, 0 créditos.
+
+- 02/12/2026 — GPT Image nativo: char_heroi_dano_se_r2.png, 0 créditos.
+
+- 02/12/2026 — GPT Image nativo: char_heroi_dano_ne_r2.png, 0 créditos.
+
+## Áudio: sons de carta e de inimigo (02/12/2026, [2] Diretor de Áudio)
+
+18 arquivos (novos, de amostras já baixadas e creditadas acima; os sons de impacto novos (nome com v2) são camadas novas sobre o mesmo banco, os arquivos antigos continuam em assets/audio/sfx/ e não são mais usados pelo manifesto), montados por código com **amostras reais CC0 1.0** (domínio público, uso comercial livre; crédito de cortesia). **Nenhum som gerado por IA**, nenhum serviço pago, nenhuma conta nova. Camadas feitas por código (afinação por reamostragem, filtros, reverb, corte, vibrato) não são de terceiros. Roteiros: `tools/audio/montar_cartas.py`, `montar_cartas2.py`, `montar_inimigos.py`; medidas e amostras de cada arquivo: `tools/audio/relatorio_cartas.json`, `relatorio_cartas2.json`, `relatorio_inimigos.json`. Textos de licença e páginas de origem: `assets/audio/LICENCAS/`.
+
+### Pacotes usados
+
+| Pacote | Autor | Link | Licença | Amostras |
+|---|---|---|---|---|
+| Impact Sounds 1.0 | Kenney | <https://kenney.nl/assets/impact-sounds> | CC0 1.0 | `impactBell_heavy_000.ogg`, `impactBell_heavy_002.ogg`, `impactGlass_heavy_001.ogg`, `impactGlass_medium_001.ogg`, `impactMetal_heavy_000.ogg`, `impactMetal_heavy_001.ogg`, `impactMetal_light_000.ogg`, `impactMetal_light_001.ogg`, `impactMetal_medium_000.ogg`, `impactMetal_medium_001.ogg`, `impactPlate_heavy_000.ogg`, `impactPlate_heavy_001.ogg`, `impactPlate_light_000.ogg`, `impactPlate_light_001.ogg`, `impactPlate_medium_000.ogg`, `impactPunch_heavy_000.ogg`, `impactPunch_heavy_001.ogg` |
+| Interface Sounds | Kenney | <https://kenney.nl/assets/interface-sounds> | CC0 1.0 | `click_001.ogg`, `click_003.ogg`, `glass_002.ogg`, `glass_003.ogg`, `glass_005.ogg` |
+| RPG Audio | Kenney | <https://kenney.nl/assets/rpg-audio> | CC0 1.0 | `bookFlip1.ogg`, `bookFlip2.ogg`, `bookFlip3.ogg`, `metalLatch.ogg` |
+| 100 CC0 metal and wood SFX | rubberduck | <https://opengameart.org/content/100-cc0-metal-and-wood-sfx> | CC0 1.0 | `metal_falling_01.ogg`, `metal_falling_02.ogg`, `metal_slam_01.ogg` |
+| 100 CC0 SFX | rubberduck | <https://opengameart.org/content/100-cc0-sfx> | CC0 1.0 | `bell_01.ogg`, `glass_03.ogg`, `spring_01.ogg`, `spring_03.ogg`, `spring_09.ogg` |
+| 100 CC0 SFX #2 | rubberduck | <https://opengameart.org/content/100-cc0-sfx-2> | CC0 1.0 | `sfx100v2_air_01.ogg`, `sfx100v2_air_02.ogg` |
+| 20 Sword Sound Effects (Attacks and Clashes) | StarNinjas | <https://opengameart.org/content/20-sword-sound-effects-attacks-and-clashes> | CC0 1.0 | `sword.8.ogg`, `sword_clash.3.ogg`, `sword_clash.5.ogg`, `sword_clash.8.ogg` |
+| 80 CC0 RPG SFX | rubberduck | <https://opengameart.org/content/80-cc0-rpg-sfx> | CC0 1.0 | `chain_01.ogg` |
+| Basic Sound Effects | n4 | <https://opengameart.org/content/basic-sound-effects> | CC0 1.0 | `tom4_0.mp3`, `vibrophone1_0.mp3` |
+| RPG Sound Pack | artisticdude | <https://opengameart.org/content/rpg-sound-pack> | CC0 1.0 | `chainmail1.wav`, `swing.wav` |
+| Steam release sounds | bart | <https://opengameart.org/content/steam-release-sounds> | CC0 1.0 | `steam hisses - Marker #4.wav` |
+| Swishes Sound Pack | artisticdude | <https://opengameart.org/content/swishes-sound-pack> | CC0 1.0 | `swish-13.wav`, `swish-9.wav` |
+| Ticking clock. | bart | <https://opengameart.org/content/ticking-clock> | CC0 1.0 | `ticking clock - tick1.wav`, `ticking clock - tick2.wav` |
+
+### Som por som (arquivo do jogo ← amostras)
+
+| Arquivo (`assets/audio/sfx/`) | Amostras reais (pacote: arquivo) |
+|---|---|
+| `sfx_atirador_morte_v2.wav` | 100 CC0 SFX: `bell_01.ogg`; 100 CC0 SFX: `glass_03.ogg`; Impact Sounds 1.0: `impactGlass_medium_001.ogg`; 100 CC0 metal and wood SFX: `metal_falling_01.ogg`; Impact Sounds 1.0: `impactPunch_heavy_001.ogg`; Basic Sound Effects: `tom4_0.mp3` |
+| `sfx_cordacurta_morte_v2.wav` | 80 CC0 RPG SFX: `chain_01.ogg`; Impact Sounds 1.0: `impactMetal_heavy_000.ogg`; 100 CC0 metal and wood SFX: `metal_falling_02.ogg`; Impact Sounds 1.0: `impactPlate_heavy_001.ogg`; Impact Sounds 1.0: `impactPunch_heavy_000.ogg`; 100 CC0 SFX: `spring_09.ogg`; Basic Sound Effects: `tom4_0.mp3` |
+| `sfx_heroi_acerto_pesado_v2.wav` | Impact Sounds 1.0: `impactBell_heavy_002.ogg`; Impact Sounds 1.0: `impactMetal_heavy_001.ogg`; 100 CC0 metal and wood SFX: `metal_slam_01.ogg`; Impact Sounds 1.0: `impactPlate_heavy_000.ogg`; Impact Sounds 1.0: `impactPunch_heavy_000.ogg`; 20 Sword Sound Effects (Attacks and Clashes): `sword.8.ogg`; Basic Sound Effects: `tom4_0.mp3` |
+| `sfx_heroi_acerto_v2_01.wav` | 20 Sword Sound Effects (Attacks and Clashes): `sword_clash.5.ogg`; Impact Sounds 1.0: `impactMetal_medium_000.ogg`; Impact Sounds 1.0: `impactPlate_light_000.ogg`; Impact Sounds 1.0: `impactPunch_heavy_001.ogg`; Basic Sound Effects: `tom4_0.mp3` |
+| `sfx_heroi_acerto_v2_02.wav` | 20 Sword Sound Effects (Attacks and Clashes): `sword_clash.3.ogg`; Impact Sounds 1.0: `impactMetal_light_001.ogg`; Impact Sounds 1.0: `impactPlate_medium_000.ogg`; Impact Sounds 1.0: `impactPunch_heavy_001.ogg`; Basic Sound Effects: `tom4_0.mp3` |
+| `sfx_heroi_acerto_v2_03.wav` | 20 Sword Sound Effects (Attacks and Clashes): `sword_clash.8.ogg`; Impact Sounds 1.0: `impactMetal_medium_001.ogg`; Impact Sounds 1.0: `impactPlate_light_001.ogg`; Impact Sounds 1.0: `impactPunch_heavy_001.ogg`; Basic Sound Effects: `tom4_0.mp3` |
+| `sfx_heroi_dano_v2.wav` | RPG Sound Pack: `chainmail1.wav`; Impact Sounds 1.0: `impactMetal_light_000.ogg`; Impact Sounds 1.0: `impactPunch_heavy_000.ogg`; Impact Sounds 1.0: `impactPunch_heavy_001.ogg`; Ticking clock.: `ticking clock - tick1.wav`; Ticking clock.: `ticking clock - tick2.wav`; Basic Sound Effects: `tom4_0.mp3` |
+| `sfx_heroi_golpe_forte_v2.wav` | RPG Sound Pack: `swing.wav`; Swishes Sound Pack: `swish-13.wav`; Swishes Sound Pack: `swish-9.wav`; 20 Sword Sound Effects (Attacks and Clashes): `sword.8.ogg` |
+| `sfx_tique_morte_v2_01.wav` | Interface Sounds: `glass_003.ogg`; 100 CC0 SFX: `spring_03.ogg`; Basic Sound Effects: `tom4_0.mp3` |
+| `sfx_tique_morte_v2_02.wav` | Interface Sounds: `glass_005.ogg`; 100 CC0 SFX: `spring_03.ogg`; Basic Sound Effects: `tom4_0.mp3` |
+| `sfx_ui_carregado.wav` | RPG Audio: `metalLatch.ogg`; 100 CC0 SFX: `spring_01.ogg`; 100 CC0 SFX: `spring_09.ogg`; Ticking clock.: `ticking clock - tick1.wav`; Ticking clock.: `ticking clock - tick2.wav`; Basic Sound Effects: `vibrophone1_0.mp3` |
+| `sfx_ui_carta_aura.wav` | 100 CC0 SFX #2: `sfx100v2_air_01.ogg`; Impact Sounds 1.0: `impactGlass_heavy_001.ogg`; Impact Sounds 1.0: `impactBell_heavy_000.ogg`; Basic Sound Effects: `tom4_0.mp3`; Basic Sound Effects: `vibrophone1_0.mp3` |
+| `sfx_ui_carta_luz.wav` | 100 CC0 SFX #2: `sfx100v2_air_02.ogg`; Interface Sounds: `glass_002.ogg`; Steam release sounds: `steam hisses - Marker #4.wav`; Basic Sound Effects: `vibrophone1_0.mp3` |
+| `sfx_ui_carta_vira_01.wav` | RPG Audio: `bookFlip1.ogg`; Interface Sounds: `click_003.ogg` |
+| `sfx_ui_carta_vira_02.wav` | RPG Audio: `bookFlip2.ogg`; Interface Sounds: `click_003.ogg` |
+| `sfx_ui_carta_vira_03.wav` | RPG Audio: `bookFlip3.ogg`; Interface Sounds: `click_003.ogg` |
+| `sfx_ui_menu_move_01.wav` | Interface Sounds: `click_001.ogg`; Ticking clock.: `ticking clock - tick1.wav` |
+| `sfx_ui_menu_move_02.wav` | Interface Sounds: `click_001.ogg`; Ticking clock.: `ticking clock - tick2.wav` |
+
+Nota: o laço `assets/audio/amb/amb_carregando_loop.ogg` (carregando) usa `ticking clock - tick1.wav` e `tick2.wav` (Ticking clock., bart) e `spring_01.ogg` e `spring_09.ogg` (100 CC0 SFX, rubberduck); como laço não entra no relatório de arquivos, essas amostras aparecem na linha de `sfx_ui_carregado.wav`, que foi montado logo depois no mesmo roteiro.
+
+
+### Menu, carregamento e HUD ? brutos GPT
+15 brutos gerados por GPT Image nativo, 0 cr?ditos OpenBot/Higgsfield, para avalia??o e acabamento: `ui_menu_fundo_ceu_2112x1188_r1.png`, `ui_menu_fundo_torre_2112x1188_r1.png`, `ui_menu_fundo_vigas_2112x1188_r1.png`, `ui_menu_fundo_frente_2112x1188_r1.png`, `ui_carga_mostrador_512_r1.png`, `ui_carga_ponteiro_minuto_512_r1.png`, `ui_carga_ponteiro_hora_512_r1.png`, `ui_carga_engrenagem_grande_384_r1.png`, `ui_carga_engrenagem_media_256_r1.png`, `ui_carga_engrenagem_pequena_160_r1.png`, `ui_hud_vida_moldura_480x56_r1.png`, `ui_hud_especial_moldura_320x32_r1.png`, `ui_hud_carga_cheia_32_r1.png`, `ui_hud_carga_vazia_32_r1.png`, `ui_hud_vaga_moldura_96_r1.png`, em `assets/art/concept/brutos-ilustrador/`.
+
+C?u de menu r2: `ui_menu_fundo_ceu_2112x1188_r2.png`, GPT Image nativo, 0 cr?ditos; bruto 1536?1024 para acabamento.

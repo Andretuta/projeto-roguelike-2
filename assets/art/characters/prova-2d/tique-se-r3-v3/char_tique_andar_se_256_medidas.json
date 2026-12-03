@@ -1,0 +1,124 @@
+{
+  "fonte": "assets\\art\\concept\\brutos-ilustrador\\char_tique_andar_se_r3.png",
+  "sha256_fonte": "f3d2a5d2ec4f14b44d26fadc8903a733d301afe8eb91101366e9ae2b68cd6f2e",
+  "tira": "char_tique_andar_se_256.png",
+  "pivo": [
+    128,
+    224
+  ],
+  "alvo_altura_px": 40,
+  "ajuste_nitidez": "sigma=0.4 ganho=0",
+  "variacao_casco_px": 4,
+  "quadros": [
+    {
+      "quadro": 1,
+      "caixa_bruto": [
+        70,
+        62,
+        443,
+        445
+      ],
+      "altura_bruto_px": 383,
+      "casco_bruto_altura_px": 230,
+      "casco_bruto_largura_px": 321,
+      "escala": 0.105067,
+      "altura_final_px": 40,
+      "casco_final_px": 15,
+      "casco_final_largura_px": 21,
+      "linha_contato_y": 223,
+      "margem_px": 32
+    },
+    {
+      "quadro": 2,
+      "caixa_bruto": [
+        78,
+        65,
+        434,
+        436
+      ],
+      "altura_bruto_px": 371,
+      "casco_bruto_altura_px": 222,
+      "casco_bruto_largura_px": 305,
+      "escala": 0.110579,
+      "altura_final_px": 41,
+      "casco_final_px": 15,
+      "casco_final_largura_px": 23,
+      "linha_contato_y": 224,
+      "margem_px": 31
+    },
+    {
+      "quadro": 3,
+      "caixa_bruto": [
+        96,
+        67,
+        436,
+        433
+      ],
+      "altura_bruto_px": 366,
+      "casco_bruto_altura_px": 220,
+      "casco_bruto_largura_px": 293,
+      "escala": 0.115108,
+      "altura_final_px": 43,
+      "casco_final_px": 19,
+      "casco_final_largura_px": 24,
+      "linha_contato_y": 224,
+      "margem_px": 31
+    },
+    {
+      "quadro": 4,
+      "caixa_bruto": [
+        72,
+        64,
+        457,
+        452
+      ],
+      "altura_bruto_px": 388,
+      "casco_bruto_altura_px": 223,
+      "casco_bruto_largura_px": 344,
+      "escala": 0.098042,
+      "altura_final_px": 38,
+      "casco_final_px": 16,
+      "casco_final_largura_px": 21,
+      "linha_contato_y": 224,
+      "margem_px": 31
+    },
+    {
+      "quadro": 5,
+      "caixa_bruto": [
+        78,
+        66,
+        444,
+        441
+      ],
+      "altura_bruto_px": 375,
+      "casco_bruto_altura_px": 223,
+      "casco_bruto_largura_px": 327,
+      "escala": 0.103139,
+      "altura_final_px": 39,
+      "casco_final_px": 16,
+      "casco_final_largura_px": 24,
+      "linha_contato_y": 224,
+      "margem_px": 31
+    },
+    {
+      "quadro": 6,
+      "caixa_bruto": [
+        80,
+        62,
+        436,
+        417
+      ],
+      "altura_bruto_px": 355,
+      "casco_bruto_altura_px": 195,
+      "casco_bruto_largura_px": 308,
+      "escala": 0.109502,
+      "altura_final_px": 39,
+      "casco_final_px": 15,
+      "casco_final_largura_px": 24,
+      "linha_contato_y": 224,
+      "margem_px": 31
+    }
+  ],
+  "passada_px": null,
+  "passada_observacao": "A folha nao identifica inequivocamente os trios de patas apoiados; a linha inferior mede contato, nao distancia percorrida."
+}

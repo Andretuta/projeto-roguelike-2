@@ -1,0 +1,159 @@
+{
+ "fatores": {
+  "cabeca": 1.28,
+  "tronco": 0.96,
+  "perna": 0.94,
+  "braco": 0.94,
+  "mao": 1.18,
+  "pe": 1.16
+ },
+ "taa": 16,
+ "filter_size": 1.5,
+ "anims": {
+  "idle": {
+   "quadros": 12,
+   "dirs": {
+    "se": {
+     "dz": 0.0797,
+     "alturas_px": [
+      144.0,
+      144.1
+     ]
+    },
+    "ne": {
+     "dz": 0.0627,
+     "alturas_px": [
+      138.1,
+      138.2
+     ]
+    }
+   }
+  },
+  "corrida": {
+   "quadros": 10,
+   "dirs": {
+    "se": {
+     "dz": 0.1006,
+     "alturas_px": [
+      135.0,
+      140.5
+     ]
+    },
+    "ne": {
+     "dz": 0.2352,
+     "alturas_px": [
+      136.8,
+      134.2
+     ]
+    }
+   }
+  },
+  "ataque1": {
+   "quadros": 8,
+   "dirs": {
+    "se": {
+     "dz": 0.1495,
+     "alturas_px": [
+      141.3,
+      133.6,
+      131.0
+     ]
+    },
+    "ne": {
+     "dz": 0.2605,
+     "alturas_px": [
+      150.2,
+      150.1,
+      148.9
+     ]
+    }
+   }
+  },
+  "ataque2": {
+   "quadros": 8,
+   "dirs": {
+    "se": {
+     "dz": 0.1353,
+     "alturas_px": [
+      135.4,
+      135.9,
+      136.7
+     ]
+    },
+    "ne": {
+     "dz": 0.2564,
+     "alturas_px": [
+      145.7,
+      150.5,
+      151.7
+     ]
+    }
+   }
+  },
+  "ataque3": {
+   "quadros": 14,
+   "dirs": {
+    "se": {
+     "dz": 0.2024,
+     "alturas_px": [
+      152.5,
+      116.6,
+      142.8
+     ]
+    },
+    "ne": {
+     "dz": 0.1732,
+     "alturas_px": [
+      165.6,
+      137.8,
+      145.0
+     ]
+    }
+   }
+  },
+  "esquiva": {
+   "quadros": 6,
+   "dirs": {
+    "se": {
+     "dz": 0.1804,
+     "alturas_px": [
+      123.0
+     ]
+    },
+    "ne": {
+     "dz": 0.3493,
+     "alturas_px": [
+      148.3
+     ]
+    }
+   }
+  },
+  "morte": {
+   "quadros": 20,
+   "dirs": {
+    "se": {
+     "dz": 0.1442,
+     "alturas_px": [
+      137.2,
+      100.2,
+      89.6
+     ]
+    },
+    "ne": {
+     "dz": 0.277,
+     "alturas_px": [
+      134.5,
+      111.6,
+      85.4
+     ]
+    }
+   }
+  }
+ },
+ "pesos_limpos": {
+  "casaco_cinto": 14643,
+  "luvas": 0
+ },
+ "fator": 1.5465466869247573,
+ "alto_guarda_raw_px": 92.46406927704811
+}

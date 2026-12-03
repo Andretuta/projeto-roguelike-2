@@ -1,0 +1,112 @@
+{
+ "add_bus": {
+  "titulo": "add_bus(-1) por barramento (como estava)",
+  "ordem_js": [
+   "Ambience",
+   "SFX",
+   "Warnings",
+   "UI",
+   "Music",
+   "Master"
+  ],
+  "buses": {
+   "Master": {
+    "indice_motor": 0,
+    "bus_js_nesse_indice": "Ambience",
+    "confere": false,
+    "chega_ao_destino": false,
+    "ciclo": true
+   },
+   "Music": {
+    "indice_motor": 1,
+    "bus_js_nesse_indice": "SFX",
+    "confere": false,
+    "chega_ao_destino": false,
+    "ciclo": true
+   },
+   "Ambience": {
+    "indice_motor": 2,
+    "bus_js_nesse_indice": "Warnings",
+    "confere": false,
+    "chega_ao_destino": false,
+    "ciclo": true
+   },
+   "SFX": {
+    "indice_motor": 3,
+    "bus_js_nesse_indice": "UI",
+    "confere": false,
+    "chega_ao_destino": false,
+    "ciclo": true
+   },
+   "Warnings": {
+    "indice_motor": 4,
+    "bus_js_nesse_indice": "Music",
+    "confere": false,
+    "chega_ao_destino": false,
+    "ciclo": true
+   },
+   "UI": {
+    "indice_motor": 5,
+    "bus_js_nesse_indice": "Master",
+    "confere": false,
+    "chega_ao_destino": false,
+    "ciclo": true
+   }
+  }
+ },
+ "set_bus_count": {
+  "titulo": "set_bus_count(6) uma vez (conserto)",
+  "ordem_js": [
+   "Master",
+   "Music",
+   "Ambience",
+   "SFX",
+   "Warnings",
+   "UI"
+  ],
+  "buses": {
+   "Master": {
+    "indice_motor": 0,
+    "bus_js_nesse_indice": "Master",
+    "confere": true,
+    "chega_ao_destino": true,
+    "ciclo": false
+   },
+   "Music": {
+    "indice_motor": 1,
+    "bus_js_nesse_indice": "Music",
+    "confere": true,
+    "chega_ao_destino": true,
+    "ciclo": false
+   },
+   "Ambience": {
+    "indice_motor": 2,
+    "bus_js_nesse_indice": "Ambience",
+    "confere": true,
+    "chega_ao_destino": true,
+    "ciclo": false
+   },
+   "SFX": {
+    "indice_motor": 3,
+    "bus_js_nesse_indice": "SFX",
+    "confere": true,
+    "chega_ao_destino": true,
+    "ciclo": false
+   },
+   "Warnings": {
+    "indice_motor": 4,
+    "bus_js_nesse_indice": "Warnings",
+    "confere": true,
+    "chega_ao_destino": true,
+    "ciclo": false
+   },
+   "UI": {
+    "indice_motor": 5,
+    "bus_js_nesse_indice": "UI",
+    "confere": true,
+    "chega_ao_destino": true,
+    "ciclo": false
+   }
+  }
+ }
+}

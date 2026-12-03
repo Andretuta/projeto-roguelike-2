@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<!-- RASCUNHO, não aplicado ao projeto. Casca (custom_html_shell) para a exportação Web do TIMERUSH.
+     Tela escura, nome em texto, barra de progresso. A capa entra só quando o usuário escolher. -->
+<html lang="pt-BR">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+	<title>TIMERUSH</title>
+	$GODOT_HEAD_INCLUDE
+	<style>
+		html, body {
+			margin: 0;
+			height: 100%;
+			overflow: hidden;
+			background: #0b0f1e;
+			font-family: Georgia, serif;
+			color: #e8d9a8;
+		}
+		#canvas {
+			position: absolute;
+			inset: 0;
+			width: 100%;
+			height: 100%;
+			display: none;
+			background: #0b0f1e;
+		}
+		#tela-carregamento {
+			position: absolute;
+			inset: 0;
+			display: flex;
+			flex-direction: column;
+			align-items: center;
+			justify-content: center;
+			background: radial-gradient(ellipse at center, #1e2a52 0%, #0b0f1e 70%);
+		}
+		#titulo {
+			font-size: clamp(40px, 8vw, 96px);
+			letter-spacing: 0.08em;
+			color: #f2c14e;
+			margin: 0 0 28px 0;
+			text-shadow: 0 2px 0 #5a3d0a;
+		}
+		#barra {
+			width: min(480px, 70vw);
+			height: 14px;
+			border: 2px solid #b8893a;
+			background: #111629;
+			padding: 2px;
+			box-sizing: border-box;
+		}
+		#preenchimento {
+			height: 100%;
+			width: 0%;
+			background: linear-gradient(#f2c14e, #b8893a);
+			transition: width 0.15s linear;
+		}
+		#situacao {
+			margin-top: 14px;
+			font-size: 18px;
+			opacity: 0.85;
+		}
+		#erro {
+			display: none;
+			margin-top: 18px;
+			color: #ff8a80;
+			font-size: 16px;
+			max-width: min(560px, 85vw);
+			text-align: center;
+		}
+	</style>
+</head>
+<body>
+	<canvas id="canvas"></canvas>
+	<div id="tela-carregamento">
+		<h1 id="titulo">TIMERUSH</h1>
+		<div id="barra"><div id="preenchimento"></div></div>
+		<div id="situacao">Carregando…</div>
+		<div id="erro"></div>
+	</div>
+	<script src="$GODOT_URL"></script>
+	<script>
+		const GODOT_CONFIG = $GODOT_CONFIG;
+		const engine = new Engine(GODOT_CONFIG);
+		const preenchimento = document.getElementById('preenchimento');
+		const situacao = document.getElementById('situacao');
+		const erro = document.getElementById('erro');
+		const canvas = document.getElementById('canvas');
+
+		function atualizarProgresso(atual, total) {
+			if (total > 0) {
+				const pct = Math.min(100, Math.round((atual / total) * 100));
+				preenchimento.style.width = pct + '%';
+				situacao.textContent = 'Carregando… ' + pct + '%';
+			} else {
+				situacao.textContent = 'Carregando…';
+			}
+		}
+
+		engine.startGame({
+			onProgress: atualizarProgresso,
+		}).then(() => {
+			document.getElementById('tela-carregamento').style.display = 'none';
+			canvas.style.display = 'block';
+		}, (err) => {
+			situacao.textContent = 'Não foi possível abrir o jogo.';
+			erro.style.display = 'block';
+			erro.textContent = 'Tente atualizar a página. Se continuar, use outro navegador (Chrome ou Edge).';
+			console.error(err);
+		});
+	</script>
+</body>
+</html>

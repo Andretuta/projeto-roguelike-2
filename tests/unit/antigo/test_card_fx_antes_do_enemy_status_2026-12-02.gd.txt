@@ -1,0 +1,118 @@
+extends GutTest
+## Efeitos visuais das cartas (CardFx, 01/12/2026), sem janela:
+##   (a) o CardFx entra no desenho do chão depois do herói e antes dos inimigos e do CombatFx;
+##   (b) o efeito não gasta o randi() global que o jogo usa (inimigos, sala): com e sem carta, o sorteio é o mesmo;
+##   (c) a poça da esquiva ganha a cor do naipe só com carta na vaga da esquiva;
+##   (d) o eco da Badalada Dupla é desenhado pelo CardFx e o CombatFx não repete o desenho;
+##   (e) "enabled": false no bloco "cartas" desliga tudo e o jogo segue sem o CardFx.
+## As cartas pedidas são as de cards.json (pressa_ataque, pressa_esquiva, eco_especial).
+
+const ROOM_SCENE: String = "res://scenes/rooms/combat_room.tscn"
+const TEST_ROOM: Dictionary = {
+	"size_u": [20, 12],
+	"hero_start": [10, 6],
+	"attack_tokens": {"melee": 2, "ranged": 1},
+	"token_rest": 0.0,
+	"waves": [],
+}
+
+
+class FakeInput extends HeroInputSource:
+	func read(_hero: Hero) -> HeroInput:
+		return HeroInput.new()
+
+
+func _room_with(cards: Array) -> CombatRoom:
+	var room: CombatRoom = (load(ROOM_SCENE) as PackedScene).instantiate()
+	room.hero_input_source = FakeInput.new()
+	room.room_override = GameData.merged(TEST_ROOM, {})
+	add_child_autofree(room)
+	room.set_process(false)
+	room.world.set_process(false)
+	room.world.hold_enemies(9999.0)
+	var deck: CardDeck = CardDeck.new()
+	for pair: Array in cards:
+		deck.take(StringName(pair[0]), int(pair[1]) - 1)
+	deck.bind(room.hero)
+	return room
+
+
+func _strike(kind: StringName, is_echo: bool) -> Strike:
+	var strike: Strike = Strike.new()
+	strike.kind = kind
+	strike.origin = Vector2(10.0, 6.0)
+	strike.direction = Vector2.RIGHT
+	strike.reach = 1.6
+	strike.arc_degrees = 120.0
+	strike.is_echo = is_echo
+	return strike
+
+
+func test_o_cardfx_desenha_depois_do_heroi_e_antes_dos_inimigos() -> void:
+	var room: CombatRoom = _room_with([["pressa_ataque", 1]])
+	var cards: CardFx = room.world.fx.cards
+	assert_not_null(cards, "Regra: com o bloco 'cartas' ligado, o CombatFx cria o CardFx.")
+	if cards == null:
+		return
+	var list: Array[Node2D] = room.world.ground_drawables()
+	var at: int = list.find(cards)
+	assert_gt(at, list.find(room.hero), "Regra: o CardFx desenha depois do herói.")
+	assert_lt(at, list.find(room.world.fx), "Regra: e antes do CombatFx.")
+	assert_eq(cards.get_parent(), room.world.fx, "Regra: o CardFx é filho do CombatFx.")
+
+
+func test_o_efeito_nao_gasta_o_sorteio_global_do_jogo() -> void:
+	var room: CombatRoom = _room_with([["pressa_ataque", 1], ["eco_especial", 1], ["pressa_esquiva", 1]])
+	var cards: CardFx = room.world.fx.cards
+	assert_not_null(cards)
+	if cards == null:
+		return
+	seed(4242)
+	var expected: Array[int] = [randi(), randi(), randi()]
+	seed(4242)
+	for i: int in 6:
+		room.world.fx.strike_shape(_strike(Strike.KIND_ATTACK, false))
+		room.world.fx.strike_shape(_strike(Strike.KIND_SPECIAL, false))
+		room.world.fx.strike_shape(_strike(Strike.KIND_SPECIAL, true))
+	assert_gt(cards._items.size(), 0, "Regra: os golpes criaram efeitos (senão o teste não prova nada).")
+	var got: Array[int] = [randi(), randi(), randi()]
+	assert_eq(got, expected, "Regra: o CardFx sorteia num fluxo próprio; o randi() do jogo segue o mesmo.")
+
+
+func test_a_poca_da_esquiva_ganha_o_naipe_so_com_carta_na_vaga() -> void:
+	var plain: CombatRoom = _room_with([])
+	plain.world.fx.cards.tick(0.016)
+	assert_eq(plain.hero.trail_color, Palette.TIME_CYAN, "Regra: sem carta na esquiva a poça continua ciano.")
+	var with_card: CombatRoom = _room_with([["pressa_esquiva", 1]])
+	with_card.world.fx.cards.tick(0.016)
+	assert_eq(with_card.hero.trail_color, Palette.suit("pressa"), "Regra: com Passo Duplo a poça vai na cor da Pressa.")
+	var attack_only: CombatRoom = _room_with([["pressa_ataque", 1]])
+	attack_only.world.fx.cards.tick(0.016)
+	assert_eq(attack_only.hero.trail_color, Palette.TIME_CYAN, "Regra: carta de ataque não pinta a esquiva.")
+
+
+func test_o_eco_da_badalada_dupla_e_desenhado_pelo_cardfx() -> void:
+	var room: CombatRoom = _room_with([["eco_especial", 1]])
+	var cards: CardFx = room.world.fx.cards
+	assert_not_null(cards)
+	if cards == null:
+		return
+	assert_false(cards.on_strike(_strike(Strike.KIND_SPECIAL, false)), "Regra: o golpe de verdade segue no desenho de sempre.")
+	assert_true(cards.on_strike(_strike(Strike.KIND_SPECIAL, true)), "Regra: o eco é desenhado pelo CardFx.")
+	var before: int = room.world.fx._items.size()
+	room.world.fx.strike_shape(_strike(Strike.KIND_SPECIAL, true))
+	assert_eq(room.world.fx._items.size(), before, "Regra: o CombatFx não repete o desenho do eco.")
+
+
+func test_desligar_o_bloco_cartas_tira_o_cardfx_e_o_jogo_segue() -> void:
+	var block: Dictionary = CardFx.load_cfg()
+	assert_true(bool(block.get("enabled", false)), "Regra: o bloco 'cartas' vem ligado no vfx_jam.json.")
+	block["enabled"] = false
+	var off: CardFx = CardFx.create()
+	var room: CombatRoom = _room_with([["pressa_ataque", 1]])
+	block["enabled"] = true
+	assert_null(off, "Regra: enabled false não cria o CardFx.")
+	assert_null(room.world.fx.cards, "Regra: o CombatFx fica sem CardFx.")
+	room.world.fx.strike_shape(_strike(Strike.KIND_ATTACK, false))
+	room.world.step(1.0 / 60.0)
+	assert_false(room.world.ground_drawables().has(null), "Regra: o desenho do chão segue sem o CardFx.")

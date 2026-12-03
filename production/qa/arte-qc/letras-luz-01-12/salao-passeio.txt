@@ -1,0 +1,11 @@
+passa     01-inicio.png {'arquivo': '01-inicio.png', 'tamanho': '1920x1080', 'azul_pct': np.float64(90.9), 'latao_pct': np.float64(4.1), 'pedra_luz': 14.7, 'pedra_croma': 24.9} -> ok
+passa     camera-1-entrada.png {'arquivo': 'camera-1-entrada.png', 'tamanho': '1920x1080', 'azul_pct': np.float64(90.6), 'latao_pct': np.float64(4.24), 'pedra_luz': 14.7, 'pedra_croma': 25.0} -> ok
+passa     camera-2-direita.png {'arquivo': 'camera-2-direita.png', 'tamanho': '1920x1080', 'azul_pct': np.float64(85.7), 'latao_pct': np.float64(6.92), 'pedra_luz': 14.3, 'pedra_croma': 23.9} -> ok
+passa     camera-3-centro.png {'arquivo': 'camera-3-centro.png', 'tamanho': '1920x1080', 'azul_pct': np.float64(85.7), 'latao_pct': np.float64(6.02), 'pedra_luz': 15.3, 'pedra_croma': 25.1} -> ok
+passa     camera-4-esquerda.png {'arquivo': 'camera-4-esquerda.png', 'tamanho': '1920x1080', 'azul_pct': np.float64(84.3), 'latao_pct': np.float64(4.58), 'pedra_luz': 15.5, 'pedra_croma': 25.1} -> ok
+passa     camera-5-baixo.png {'arquivo': 'camera-5-baixo.png', 'tamanho': '1920x1080', 'azul_pct': np.float64(89.4), 'latao_pct': np.float64(4.55), 'pedra_luz': 15.0, 'pedra_croma': 25.2} -> ok
+passa     camera-6-canto-do-fundo.png {'arquivo': 'camera-6-canto-do-fundo.png', 'tamanho': '1920x1080', 'azul_pct': np.float64(73.9), 'latao_pct': np.float64(11.72), 'pedra_luz': 16.0, 'pedra_croma': 23.4} -> ok
+passa     camera-7-elevador.png {'arquivo': 'camera-7-elevador.png', 'tamanho': '1920x1080', 'azul_pct': np.float64(79.2), 'latao_pct': np.float64(9.99), 'pedra_luz': 15.7, 'pedra_croma': 25.0} -> ok
+
+8 capturas, 0 reprovadas
+media do latao do passeio: 6.52% (minimo 6%) -> ok

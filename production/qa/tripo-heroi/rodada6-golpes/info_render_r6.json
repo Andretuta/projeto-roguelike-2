@@ -1,0 +1,444 @@
+{
+ "fatores": {
+  "cabeca": 1.28,
+  "tronco": 0.96,
+  "perna": 0.94,
+  "braco": 0.94,
+  "mao": 1.18,
+  "pe": 1.16
+ },
+ "taa": 16,
+ "filter_size": 1.5,
+ "anims": {
+  "ataque1": {
+   "quadros": 8,
+   "dirs": {
+    "se": {
+     "dz": 0.2814,
+     "alturas_px": [
+      118.2,
+      111.1,
+      126.9,
+      141.6,
+      144.4,
+      142.3,
+      141.7,
+      138.5
+     ]
+    },
+    "ne": {
+     "dz": 0.1546,
+     "alturas_px": [
+      121.8,
+      118.9,
+      126.9,
+      137.4,
+      130.2,
+      130.0,
+      130.9,
+      131.6
+     ]
+    }
+   }
+  }
+ },
+ "pesos_limpos": {
+  "casaco_cinto": 14643,
+  "luvas": 0
+ },
+ "fator": 1.5934577173039108,
+ "alto_guarda_raw_px": 89.74194824695587,
+ "r6": {
+  "r_perna": 0.5562209244644046,
+  "viagem_fonte_m": 0.4327615447813839,
+  "roll_mao_R": -96.8,
+  "roll_mao_L": 97.6,
+  "espada_encaixe_erro": 2.9802322387695312e-08,
+  "diag_ataque1": [
+   {
+    "desvio_osso_max_graus": 0.0,
+    "desvio_osso": "",
+    "k": 0,
+    "fonte": [
+     "Sword_Regular_A",
+     2.5
+    ],
+    "t": 0.0,
+    "lunge_arm": 0.0,
+    "k_av": 0.6608,
+    "bola_L_arm": [
+     -0.0058,
+     0.1179,
+     0.0427
+    ],
+    "bola_R_arm": [
+     0.1735,
+     -0.1082,
+     0.0454
+    ],
+    "bola_L_mundo_jogo": [
+     -0.0058,
+     0.1179,
+     0.0427
+    ],
+    "bola_R_mundo_jogo": [
+     0.1735,
+     -0.1082,
+     0.0454
+    ],
+    "erro_ik": {
+     "L": 0.0,
+     "L_firme": true,
+     "R": 0.0,
+     "R_firme": false
+    },
+    "ponta_espada_mundo": [
+     -0.8395,
+     -0.6088,
+     0.6644
+    ],
+    "pomo_espada_mundo": [
+     -0.2083,
+     0.1558,
+     0.5853
+    ]
+   },
+   {
+    "desvio_osso_max_graus": 0.0,
+    "desvio_osso": "",
+    "k": 1,
+    "fonte": [
+     "Sword_Regular_A",
+     4.5
+    ],
+    "t": 0.035,
+    "lunge_arm": 0.0371,
+    "k_av": 0.6608,
+    "bola_L_arm": [
+     -0.0429,
+     0.1179,
+     0.0427
+    ],
+    "bola_R_arm": [
+     0.2928,
+     -0.0945,
+     0.041
+    ],
+    "bola_L_mundo_jogo": [
+     -0.0058,
+     0.1179,
+     0.0427
+    ],
+    "bola_R_mundo_jogo": [
+     0.33,
+     -0.0945,
+     0.041
+    ],
+    "erro_ik": {
+     "L": 0.0,
+     "L_firme": true,
+     "R": 0.0,
+     "R_firme": true
+    },
+    "ponta_espada_mundo": [
+     -1.037,
+     0.0606,
+     0.7488
+    ],
+    "pomo_espada_mundo": [
+     -0.1605,
+     -0.2967,
+     0.4432
+    ]
+   },
+   {
+    "desvio_osso_max_graus": 0.0,
+    "desvio_osso": "",
+    "k": 2,
+    "fonte": [
+     "Sword_Regular_A",
+     6.0
+    ],
+    "t": 0.07,
+    "lunge_arm": 0.0742,
+    "k_av": 0.6608,
+    "bola_L_arm": [
+     -0.08,
+     0.1179,
+     0.0427
+    ],
+    "bola_R_arm": [
+     0.2557,
+     -0.0945,
+     0.041
+    ],
+    "bola_L_mundo_jogo": [
+     -0.0058,
+     0.1179,
+     0.0427
+    ],
+    "bola_R_mundo_jogo": [
+     0.33,
+     -0.0945,
+     0.041
+    ],
+    "erro_ik": {
+     "L": 0.0,
+     "L_firme": true,
+     "R": 0.0,
+     "R_firme": true
+    },
+    "ponta_espada_mundo": [
+     0.953,
+     -0.9216,
+     0.6955
+    ],
+    "pomo_espada_mundo": [
+     0.5773,
+     -0.0489,
+     0.9894
+    ]
+   },
+   {
+    "desvio_osso_max_graus": 0.0,
+    "desvio_osso": "",
+    "k": 3,
+    "fonte": [
+     "Sword_Regular_A",
+     6.75
+    ],
+    "t": 0.11,
+    "lunge_arm": 0.1166,
+    "k_av": 0.6608,
+    "bola_L_arm": [
+     -0.1224,
+     0.1179,
+     0.0427
+    ],
+    "bola_R_arm": [
+     0.2133,
+     -0.0945,
+     0.041
+    ],
+    "bola_L_mundo_jogo": [
+     -0.0058,
+     0.1179,
+     0.0427
+    ],
+    "bola_R_mundo_jogo": [
+     0.33,
+     -0.0945,
+     0.041
+    ],
+    "erro_ik": {
+     "L": 0.0,
+     "L_firme": true,
+     "R": 0.0,
+     "R_firme": true
+    },
+    "ponta_espada_mundo": [
+     0.9213,
+     -0.2538,
+     1.6164
+    ],
+    "pomo_espada_mundo": [
+     0.1754,
+     0.2472,
+     1.19
+    ]
+   },
+   {
+    "desvio_osso_max_graus": 0.0,
+    "desvio_osso": "",
+    "k": 4,
+    "fonte": [
+     "Sword_Regular_A",
+     7.5
+    ],
+    "t": 0.15,
+    "lunge_arm": 0.1591,
+    "k_av": 0.6608,
+    "bola_L_arm": [
+     -0.1648,
+     0.1179,
+     0.0427
+    ],
+    "bola_R_arm": [
+     0.1709,
+     -0.0945,
+     0.041
+    ],
+    "bola_L_mundo_jogo": [
+     -0.0058,
+     0.1179,
+     0.0427
+    ],
+    "bola_R_mundo_jogo": [
+     0.33,
+     -0.0945,
+     0.041
+    ],
+    "erro_ik": {
+     "L": 0.0,
+     "L_firme": true,
+     "R": 0.0,
+     "R_firme": true
+    },
+    "ponta_espada_mundo": [
+     0.4088,
+     -0.2192,
+     1.8889
+    ],
+    "pomo_espada_mundo": [
+     -0.0048,
+     0.3328,
+     1.1723
+    ]
+   },
+   {
+    "desvio_osso_max_graus": 0.0,
+    "desvio_osso": "",
+    "k": 5,
+    "fonte": [
+     "Sword_Regular_A",
+     9.0
+    ],
+    "t": 0.1875,
+    "lunge_arm": 0.1591,
+    "k_av": 0.6608,
+    "bola_L_arm": [
+     -0.1648,
+     0.1179,
+     0.0427
+    ],
+    "bola_R_arm": [
+     0.1709,
+     -0.0945,
+     0.041
+    ],
+    "bola_L_mundo_jogo": [
+     -0.0058,
+     0.1179,
+     0.0427
+    ],
+    "bola_R_mundo_jogo": [
+     0.33,
+     -0.0945,
+     0.041
+    ],
+    "erro_ik": {
+     "L": 0.0,
+     "L_firme": true,
+     "R": 0.0,
+     "R_firme": true
+    },
+    "ponta_espada_mundo": [
+     0.3507,
+     -0.0774,
+     1.9114
+    ],
+    "pomo_espada_mundo": [
+     -0.1317,
+     0.3176,
+     1.1364
+    ]
+   },
+   {
+    "desvio_osso_max_graus": 0.0,
+    "desvio_osso": "",
+    "k": 6,
+    "fonte": [
+     "Sword_Regular_A_Rec",
+     3.0
+    ],
+    "t": 0.225,
+    "lunge_arm": 0.1591,
+    "k_av": 0.6608,
+    "bola_L_arm": [
+     -0.1648,
+     0.1179,
+     0.0427
+    ],
+    "bola_R_arm": [
+     0.1709,
+     -0.0945,
+     0.041
+    ],
+    "bola_L_mundo_jogo": [
+     -0.0058,
+     0.1179,
+     0.0427
+    ],
+    "bola_R_mundo_jogo": [
+     0.33,
+     -0.0945,
+     0.041
+    ],
+    "erro_ik": {
+     "L": 0.0,
+     "L_firme": true,
+     "R": 0.0,
+     "R_firme": true
+    },
+    "ponta_espada_mundo": [
+     0.246,
+     -0.1741,
+     1.9264
+    ],
+    "pomo_espada_mundo": [
+     0.1513,
+     0.3741,
+     1.102
+    ]
+   },
+   {
+    "desvio_osso_max_graus": 0.0,
+    "desvio_osso": "",
+    "k": 7,
+    "fonte": [
+     "Sword_Regular_A_Rec",
+     6.0
+    ],
+    "t": 0.2625,
+    "lunge_arm": 0.1591,
+    "k_av": 0.6608,
+    "bola_L_arm": [
+     -0.0506,
+     0.149,
+     0.084
+    ],
+    "bola_R_arm": [
+     0.1709,
+     -0.0945,
+     0.041
+    ],
+    "bola_L_mundo_jogo": [
+     0.1084,
+     0.149,
+     0.084
+    ],
+    "bola_R_mundo_jogo": [
+     0.33,
+     -0.0945,
+     0.041
+    ],
+    "erro_ik": {
+     "L": 0.0,
+     "L_firme": false,
+     "R": 0.0,
+     "R_firme": true
+    },
+    "ponta_espada_mundo": [
+     0.0532,
+     0.3258,
+     1.834
+    ],
+    "pomo_espada_mundo": [
+     0.5142,
+     0.1339,
+     0.9738
+    ]
+   }
+  ]
+ }
+}

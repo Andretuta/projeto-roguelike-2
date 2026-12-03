@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://production/qa/ambiente-3d/prova1/ferramentas/sala3d_jogo.gd" id="1"]
+
+[node name="Sala3dJogo" type="Node"]
+script = ExtResource("1")

@@ -1,0 +1,120 @@
+# MOVIDO PARA ANTIGO em 02/12/2026: testava o Atirador 3D (atlas em char_atirador_atlas_unico), que saiu do jogo na volta dos personagens ao 2D (ordem do usuário). Não roda mais na suíte nem no vigia.
+extends SceneTree
+## Portão de QA do Atirador 3D (production/qa/regressao-2d-para-3d.md), parte sem imagem:
+## atlas aprovado em jogo, pivô e altura do atlas, mesmos dados de combate, 5 recomeços sem crescer,
+## custo de quadro com 4 Atiradores e tiros, e tiras 2D de reserva. Rodar:
+##   godot --headless --path . -s res://tests/smoke/atirador_3d_portao_check.gd --quit-after 6000
+const ROOM_SCENE: String = "res://scenes/rooms/combat_room.tscn"
+const ROOM: Dictionary = {"size_u": [30, 20], "hero_start": [15, 10], "attack_tokens": {"melee": 2, "ranged": 4},
+		"token_rest": 0.0, "pillars": [[10, 8], [20, 12]], "waves": []}
+var _ok: int = 0
+var _bad: int = 0
+var _room: CombatRoom = null
+
+func _initialize() -> void:
+	_run.call_deferred()
+
+func _expect(c: bool, label: String, detail: String = "") -> void:
+	if c: _ok += 1
+	else: _bad += 1
+	print("  %s %s %s" % ["ok   " if c else "FALHA", label, detail])
+
+func _frames(n: int) -> void:
+	for i: int in n: await physics_frame
+
+func _cfg() -> Dictionary:
+	return (GameData.load_json("res://assets/data/combat_enemies.json")["enemies"] as Dictionary)["atirador_ponteiros"]
+
+func _new_room() -> void:
+	if _room != null and is_instance_valid(_room): _room.free()
+	_room = (load(ROOM_SCENE) as PackedScene).instantiate()
+	_room.room_override = ROOM
+	root.add_child(_room)
+	await _frames(3)
+
+func _spawn(at: Vector2) -> Enemy:
+	var cfg: Dictionary = _cfg()
+	var e: Enemy = (load(str(cfg["scene"])) as PackedScene).instantiate()
+	e.setup(&"atirador_ponteiros", cfg, 0.0)
+	_room.world.add_enemy(e, at)
+	return e
+
+func _run() -> void:
+	await process_frame
+	print("Atlas e pivô")
+	var atlas: Dictionary = ActorSprite._atlas_of("atirador")
+	var cfg: Dictionary = (GameData.load_json("res://assets/data/actor_sprites.json"))["atirador"] if GameData.load_json("res://assets/data/actor_sprites.json").has("atirador") else {}
+	_expect(not atlas.is_empty(), "atlas do Atirador carregou")
+	if cfg.is_empty():
+		var all: Dictionary = GameData.load_json("res://assets/data/actor_sprites.json")
+		for k: Variant in all.keys():
+			if all[k] is Dictionary and str((all[k] as Dictionary).get("art", "")) == "atirador": cfg = all[k]
+	_expect(EnemyAtlas.problems(atlas, cfg).is_empty(), "EnemyAtlas.problems vazio", str(EnemyAtlas.problems(atlas, cfg)))
+	var raw: Dictionary = GameData.load_json("res://assets/art/characters/char_atirador_atlas_unico.json")
+	var pivot: Array = raw["pivot_px"]
+	_expect(int(pivot[0]) == 128 and int(pivot[1]) == 226, "pivô [128,226] igual ao de actor_sprites", str(pivot))
+	var feet_off: int = 0
+	var min_h: int = 9999
+	var max_h: int = 0
+	for an: String in raw["animations"]:
+		for side: String in raw["animations"][an]:
+			for f: Dictionary in raw["animations"][an][side]:
+				var foot: int = int(f["oy"]) + int(f["h"])
+				if an != "morte" and absi(foot - int(pivot[1])) > 8: feet_off += 1
+				if an in ["idle", "andar", "aviso", "ataque"]:
+					min_h = mini(min_h, int(f["h"])); max_h = maxi(max_h, int(f["h"]))
+	_expect(feet_off == 0, "pés dentro de 8 px do pivô (v6 mede 6) em todos os quadros em pé", "(fora: %d)" % feet_off)
+	_expect(max_h - min_h <= 14, "altura entre quadros em pé varia até 14 px (v6: 136 a 148)", "(%d a %d px no quadro de 256)" % [min_h, max_h])
+	print("Dados de combate")
+	var en: Dictionary = _cfg()
+	var json_text: String = FileAccess.get_file_as_string("res://assets/data/combat_enemies.json")
+	_expect(json_text.contains("projectile_speed"), "dados de combate presentes (conferir diff com git por fora)")
+	print("Reserva 2D")
+	for f: String in ["idle", "andar", "aviso", "ataque", "dano", "morte"]:
+		_expect(FileAccess.file_exists("res://assets/art/characters/char_atirador_%s_se_256.png" % f), "tira 2D de reserva: " + f)
+	print("5 recomeços sem crescer")
+	await _new_room()
+	for i: int in 2:
+		var e: Enemy = _spawn(Vector2(6 + i * 3, 6))
+		await _frames(2)
+		e._set_state(Enemy.State.DYING)
+	await _frames(5)
+	var nodes0: int = int(Performance.get_monitor(Performance.OBJECT_NODE_COUNT))
+	var objs0: int = int(Performance.get_monitor(Performance.OBJECT_COUNT))
+	var res0: int = int(Performance.get_monitor(Performance.OBJECT_RESOURCE_COUNT))
+	var orph0: int = int(Performance.get_monitor(Performance.OBJECT_ORPHAN_NODE_COUNT))
+	var mem0: float = Performance.get_monitor(Performance.MEMORY_STATIC)
+	for r: int in 5:
+		await _new_room()
+		var list: Array[Enemy] = []
+		for i: int in 4: list.append(_spawn(Vector2(6 + i * 3, 5 + (i % 2) * 4)))
+		await _frames(120)
+		for e: Enemy in list:
+			if is_instance_valid(e): e._set_state(Enemy.State.DYING)
+		await _frames(120)
+	await _new_room()
+	await _frames(10)
+	var nodes1: int = int(Performance.get_monitor(Performance.OBJECT_NODE_COUNT))
+	var res1: int = int(Performance.get_monitor(Performance.OBJECT_RESOURCE_COUNT))
+	var orph1: int = int(Performance.get_monitor(Performance.OBJECT_ORPHAN_NODE_COUNT))
+	var mem1: float = Performance.get_monitor(Performance.MEMORY_STATIC)
+	_expect(nodes1 <= nodes0 + 5, "nós não crescem depois de 5 rodadas", "(%d → %d)" % [nodes0, nodes1])
+	_expect(res1 <= res0 + 20, "recursos não crescem depois de 5 rodadas", "(%d → %d)" % [res0, res1])
+	_expect(orph1 <= orph0 + 2, "nós órfãos não crescem", "(%d → %d)" % [orph0, orph1])
+	_expect(mem1 <= mem0 * 1.15 + 2000000.0, "memória estática sem crescer >15%", "(%.1f → %.1f MB)" % [mem0 / 1048576.0, mem1 / 1048576.0])
+	print("Custo de simulação (CPU) com 4 Atiradores e tiros")
+	await _new_room()
+	var shooters: Array[Enemy] = []
+	for i: int in 4: shooters.append(_spawn(Vector2(8 + i * 3, 6)))
+	await _frames(10)
+	for rate: int in [60, 144]:
+		Engine.physics_ticks_per_second = rate
+		var t0: int = Time.get_ticks_usec()
+		var steps: int = rate * 3
+		for i: int in steps:
+			_room.world.step(1.0 / rate)
+		var per: float = float(Time.get_ticks_usec() - t0) / steps / 1000.0
+		_expect(per < 4.0, "passo de simulação a %d qps" % rate, "(%.3f ms por passo)" % per)
+	Engine.physics_ticks_per_second = 60
+	print("atirador_3d_portao_check: %s (%d ok, %d falhas)" % ["PASSOU" if _bad == 0 else "FALHOU", _ok, _bad])
+	quit(0 if _bad == 0 else 1)

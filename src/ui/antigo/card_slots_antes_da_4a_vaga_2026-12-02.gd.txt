@@ -1,0 +1,295 @@
+class_name CardSlots
+extends Control
+## As vagas de carta no HUD (design/fase-2-mecanicas-e-roguelike.md, 3.2; L3): Ataque, Especial e
+## Esquiva, cada uma com a carta que o herói tem agora, o nível (pinos) e, se estiver vazia, o aviso.
+## Cada vaga é uma carta em miniatura: a ilustração em 98 x 64 (o tamanho "da carta na mão" de
+## design/cartas-arte.md) ou, sem o arquivo, a placa com o ícone do naipe; moldura na cor do naipe; ícone
+## do naipe no canto; ícone da vaga ao lado do nome da vaga; pinos de nível da moldura.
+## Só mostra: lê o baralho (CardDeck) da tentativa e nunca muda o jogo.
+## O HUD cria com CardSlots.create(root) e liga o baralho com bind(run.deck).
+## Todo texto vem de locales/ por chave. Letras: Cinzel Bold só na palavra curta da vaga, em caixa alta;
+## Alegreya Sans no nome da carta; nada abaixo de 22 px (design/direcao-de-arte.md, seção 2).
+## O dono é o [2] Programador de UI e HUD.
+
+## Onde a primeira vaga fica, em px da tela de 1920 x 1080 (debaixo da barra da Corda, que termina em y 196).
+const TOP_LEFT: Vector2 = Vector2(40.0, 232.0)
+const ROW_HEIGHT: float = 72.0
+const ROW_WIDTH: float = 340.0
+const THUMB_SIZE: Vector2 = Vector2(98.0, 64.0)
+const TEXT_LEFT: float = 108.0
+const FONT_SLOT: int = 22
+const FONT_CARD: int = 26
+const OUTLINE: int = 5
+const PIP_SIZE: float = 30.0
+const PIP_GAP: float = 4.0
+const SUIT_CORNER: float = 30.0
+const SUIT_RESERVE: float = 46.0
+const SLOT_ICON: float = 26.0
+## As vagas na ordem em que aparecem: vaga do baralho, chave do nome (locales/ui.csv) e vaga no cards.json.
+const SLOTS: Array[Dictionary] = [
+	{"slot": &"attack", "key": "vaga.ataque", "pt": "ataque"},
+	{"slot": &"special", "key": "vaga.especial", "pt": "especial"},
+	{"slot": &"dodge", "key": "vaga.esquiva", "pt": "esquiva"},
+]
+
+## Uma vaga acendeu: ganhou carta nova, trocou de carta ou a carta subiu de nível (som ui_vaga_acende). Não sai
+## ao ligar o baralho nem quando a vaga esvazia. slot é a vaga do baralho (&"attack", &"special", &"dodge").
+signal slot_lit(slot: StringName, card_id: StringName, level: int)
+
+var _deck: CardDeck = null
+var _hero: Hero = null
+# Por vaga, quanto falta da luz que acende quando a carta da vaga entra em ação (segundos).
+var _lit_left: Array[float] = []
+# Por vaga, a carta e o nível vistos da última vez, para saber quando a vaga acende.
+var _seen: Dictionary = {}
+var _slot_labels: Array[Label] = []
+var _card_labels: Array[Label] = []
+# Por vaga: a cor do naipe e o nível (0 = vazia).
+var _colors: Array[Color] = []
+var _levels: Array[int] = []
+# Por vaga, os nós da miniatura: plate, art, suit, empty_icon, frame, slot_icon, pips.
+var _rows: Array[Dictionary] = []
+
+
+## Cria as vagas como filhas de parent.
+static func create(parent: Control) -> CardSlots:
+	var slots: CardSlots = CardSlots.new()
+	slots.name = "CardSlots"
+	slots.set_anchors_preset(Control.PRESET_FULL_RECT)
+	slots.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	parent.add_child(slots)
+	return slots
+
+
+func _ready() -> void:
+	for index: int in SLOTS.size():
+		var top: float = TOP_LEFT.y + float(index) * ROW_HEIGHT
+		_rows.append(_build_row(index, top))
+		_slot_labels.append(_make_label(Vector2(TOP_LEFT.x + TEXT_LEFT, top - 4.0), FONT_SLOT, UiFonts.title(), 150.0))
+		_card_labels.append(_make_label(Vector2(TOP_LEFT.x + TEXT_LEFT, top + 24.0), FONT_CARD, UiFonts.text_bold(), ROW_WIDTH - TEXT_LEFT))
+		_colors.append(Palette.BRASS)
+		_levels.append(0)
+		_lit_left.append(0.0)
+	set_process(false)
+	_refresh()
+
+
+## Liga ao baralho da tentativa (o anterior é solto).
+func bind(deck: CardDeck) -> void:
+	if _deck != null and _deck.changed.is_connected(_refresh):
+		_deck.changed.disconnect(_refresh)
+	_deck = deck
+	if _deck != null:
+		_deck.changed.connect(_refresh)
+	_refresh(false)
+
+
+## Liga ao herói: a vaga acende na cor do naipe quando a carta dela entra em ação (golpe, especial, esquiva).
+## Tempo e força em vfx_jam.json, "cartas" > "hud" (proposta do Artista Técnico). O anterior é solto.
+func bind_hero(hero: Hero) -> void:
+	if _hero != null and is_instance_valid(_hero):
+		_hero.attack_started.disconnect(_on_attack)
+		_hero.special_started.disconnect(_on_special)
+		_hero.dodged.disconnect(_on_dodge)
+	_hero = hero
+	if _hero != null:
+		_hero.attack_started.connect(_on_attack)
+		_hero.special_started.connect(_on_special)
+		_hero.dodged.connect(_on_dodge)
+
+
+## Acende a vaga (slot do baralho: &"attack", &"special" ou &"dodge") se ela tem carta. Chamado pelos sinais do herói.
+func light(slot: StringName) -> void:
+	for index: int in SLOTS.size():
+		if SLOTS[index]["slot"] == slot and _levels[index] > 0:
+			_lit_left[index] = _lit_time()
+			set_process(true)
+	_update_lit()
+
+
+## Quanto falta da luz da vaga de índice index, em segundos (0 = apagada).
+func lit_left(index: int) -> float:
+	return _lit_left[index] if index >= 0 and index < _lit_left.size() else 0.0
+
+
+func _process(delta: float) -> void:
+	var any: bool = false
+	for index: int in _lit_left.size():
+		if _lit_left[index] > 0.0:
+			_lit_left[index] = maxf(_lit_left[index] - delta, 0.0)
+			any = true
+	_update_lit()
+	if not any:
+		set_process(false)
+
+
+func _lit_time() -> float:
+	return maxf(GameData.num(CardArt.hud_cfg(), "vaga_acende_s", 0.35), 0.001)
+
+
+# Faixa a 35% da força e barra de 4 px à esquerda, na cor do naipe, que somem aos poucos.
+func _update_lit() -> void:
+	var strength: float = GameData.num(CardArt.hud_cfg(), "vaga_alfa", 0.55)
+	for index: int in _rows.size():
+		var k: float = clampf(_lit_left[index] / _lit_time(), 0.0, 1.0)
+		var band: ColorRect = _rows[index]["lit_band"]
+		var bar: ColorRect = _rows[index]["lit_bar"]
+		band.visible = k > 0.0
+		bar.visible = k > 0.0
+		band.color = Palette.alpha(_colors[index], strength * k * 0.35)
+		bar.color = Palette.alpha(_colors[index], minf(strength * k * 1.5, 1.0))
+
+
+func _on_attack(_combo_index: int) -> void:
+	light(&"attack")
+
+
+func _on_special() -> void:
+	light(&"special")
+
+
+func _on_dodge(_origin: Vector2, _direction: Vector2) -> void:
+	light(&"dodge")
+
+
+## O que a vaga de índice index mostra, para os testes: {art: bool, suits: Array, level: int, empty: bool}.
+func row_info(index: int) -> Dictionary:
+	if index < 0 or index >= _rows.size():
+		return {}
+	var row: Dictionary = _rows[index]
+	return {"art": (row["art"] as TextureRect).visible, "suits": row["suits"], "level": _levels[index], "empty": _levels[index] == 0}
+
+
+# Põe em cada vaga o nome da carta que está nela (ou o aviso de vazia), a miniatura e o nível.
+func _refresh(announce: bool = true) -> void:
+	if _slot_labels.is_empty():
+		return
+	for index: int in SLOTS.size():
+		var slot: StringName = SLOTS[index]["slot"]
+		_slot_labels[index].text = tr(str(SLOTS[index]["key"])).to_upper()
+		var id: StringName = _deck.card_in(slot) if _deck != null else &""
+		var row: Dictionary = _rows[index]
+		if id == &"":
+			_card_labels[index].text = tr("vaga.vazia")
+			_card_labels[index].add_theme_color_override(&"font_color", Palette.IVORY.lerp(Palette.NIGHT_DEEP, 0.55))
+			_colors[index] = Palette.BRASS
+			_levels[index] = 0
+			row["suits"] = []
+			_seen.erase(slot)
+			_show_row(row, null, [], Palette.BRASS, 0)
+			continue
+		var cfg: Dictionary = CardFactory.card_cfg(id)
+		_card_labels[index].text = tr(str(cfg.get("name_key", "")))
+		_card_labels[index].add_theme_color_override(&"font_color", Palette.IVORY)
+		var suits: Array[String] = CardArt.suits_of_cfg(cfg)
+		_colors[index] = Palette.suit(suits[0] if not suits.is_empty() else "")
+		_levels[index] = _deck.level_of(id)
+		var seen: Dictionary = _seen.get(slot, {})
+		var lit: bool = announce and (seen.get("id", &"") != id or int(seen.get("level", 0)) < _levels[index])
+		_seen[slot] = {"id": id, "level": _levels[index]}
+		row["suits"] = suits
+		_show_row(row, CardArt.illustration(str(id)), suits, _colors[index], _levels[index])
+		if lit:
+			slot_lit.emit(slot, id, _levels[index])
+
+
+# Liga e desliga os nós da miniatura: ilustração ou placa, ícone do naipe, moldura e pinos.
+func _show_row(row: Dictionary, art: Texture2D, suits: Array[String], color: Color, level: int) -> void:
+	var art_node: TextureRect = row["art"]
+	var plate: ColorRect = row["plate"]
+	var suit_node: TextureRect = row["suit"]
+	var empty_icon: TextureRect = row["empty_icon"]
+	var frame: Panel = row["frame"]
+	var empty: bool = suits.is_empty()
+	art_node.visible = art != null
+	art_node.texture = art
+	plate.color = Palette.INK if empty else Palette.NIGHT_DEEP
+	empty_icon.visible = empty
+	suit_node.visible = not empty
+	if not empty:
+		var texture: Texture2D = CardArt.suit_icon(suits[0])
+		suit_node.texture = texture
+		suit_node.modulate = Palette.suit(suits[0]) if art != null else Palette.alpha(Palette.suit(suits[0]), 0.55)
+		if art != null:
+			suit_node.size = Vector2.ONE * SUIT_CORNER
+			suit_node.position = (row["at"] as Vector2) + Vector2(2.0, 2.0)
+		else:
+			suit_node.size = Vector2.ONE * SUIT_RESERVE
+			suit_node.position = (row["at"] as Vector2) + (THUMB_SIZE - suit_node.size) * 0.5
+	var box: StyleBoxFlat = frame.get_theme_stylebox(&"panel") as StyleBoxFlat
+	box.border_color = color if not empty else Palette.BRASS_DARK
+	var pips: Array = row["pips"]
+	for pip: int in pips.size():
+		var node: TextureRect = pips[pip]
+		node.visible = not empty
+		node.modulate = Palette.GOLD if pip < level else Palette.alpha(Palette.IVORY, 0.18)
+
+
+func _build_row(index: int, top: float) -> Dictionary:
+	var at: Vector2 = Vector2(TOP_LEFT.x, top)
+	var lit_band: ColorRect = ColorRect.new()
+	lit_band.position = Vector2(at.x - 10.0, top - 4.0)
+	lit_band.size = Vector2(ROW_WIDTH + 12.0, ROW_HEIGHT - 4.0)
+	lit_band.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	lit_band.visible = false
+	add_child(lit_band)
+	var lit_bar: ColorRect = ColorRect.new()
+	lit_bar.position = lit_band.position
+	lit_bar.size = Vector2(4.0, lit_band.size.y)
+	lit_bar.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	lit_bar.visible = false
+	add_child(lit_bar)
+	var plate: ColorRect = ColorRect.new()
+	plate.position = at
+	plate.size = THUMB_SIZE
+	plate.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(plate)
+	var art_node: TextureRect = _texture(Rect2(at, THUMB_SIZE), null)
+	art_node.visible = false
+	var empty_icon: TextureRect = _texture(Rect2(at + (THUMB_SIZE - Vector2.ONE * 44.0) * 0.5, Vector2.ONE * 44.0),
+			CardArt.slot_icon(str(SLOTS[index]["pt"])))
+	empty_icon.modulate = Palette.alpha(Palette.IVORY, 0.22)
+	var suit_node: TextureRect = _texture(Rect2(at + Vector2(2.0, 2.0), Vector2.ONE * SUIT_CORNER), null)
+	var frame: Panel = Panel.new()
+	frame.position = at - Vector2.ONE * 2.0
+	frame.size = THUMB_SIZE + Vector2.ONE * 4.0
+	frame.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var box: StyleBoxFlat = StyleBoxFlat.new()
+	box.bg_color = Color(0.0, 0.0, 0.0, 0.0)
+	box.border_color = Palette.BRASS
+	box.set_border_width_all(3)
+	box.set_corner_radius_all(4)
+	frame.add_theme_stylebox_override(&"panel", box)
+	add_child(frame)
+	var pips: Array[TextureRect] = []
+	var total: int = CardFactory.max_level()
+	for pip: int in total:
+		var x: float = at.x + ROW_WIDTH - float(total - pip) * PIP_SIZE - float(total - pip - 1) * PIP_GAP
+		pips.append(_texture(Rect2(Vector2(x, top - 1.0), Vector2.ONE * PIP_SIZE), CardArt.pip()))
+	return {"at": at, "lit_band": lit_band, "lit_bar": lit_bar, "plate": plate, "art": art_node, "empty_icon": empty_icon, "suit": suit_node, "frame": frame, "pips": pips, "suits": []}
+
+
+func _texture(rect: Rect2, texture: Texture2D) -> TextureRect:
+	var node: TextureRect = TextureRect.new()
+	node.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	node.stretch_mode = TextureRect.STRETCH_SCALE
+	node.texture = texture
+	node.position = rect.position
+	node.size = rect.size
+	node.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(node)
+	return node
+
+
+func _make_label(at: Vector2, size_px: int, font: Font, width: float) -> Label:
+	var label: Label = Label.new()
+	label.position = at
+	label.size = Vector2(width, 30.0)
+	label.add_theme_font_override(&"font", font)
+	label.add_theme_font_size_override(&"font_size", size_px)
+	label.add_theme_color_override(&"font_color", Palette.IVORY.lerp(Palette.NIGHT_DEEP, 0.15))
+	label.add_theme_color_override(&"font_outline_color", Palette.INK)
+	label.add_theme_constant_override(&"outline_size", OUTLINE)
+	label.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(label)
+	return label

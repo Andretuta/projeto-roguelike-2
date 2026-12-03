@@ -1,0 +1,54 @@
+{
+ "fontes_usadas": {
+  "sfx_tique_anuncio": [
+   "metalclick",
+   "tick2"
+  ],
+  "sfx_tique_mordida": [
+   "squeaky1",
+   "tin1"
+  ],
+  "sfx_tique_morte_01": [
+   "int_glass3",
+   "spring03"
+  ],
+  "sfx_tique_morte_02": [
+   "int_glass5",
+   "spring03"
+  ]
+ },
+ "medidas": [
+  {
+   "arquivo": "assets/audio/sfx/sfx_tique_anuncio.wav",
+   "tipo": "sfx",
+   "duracao_s": 0.62,
+   "canais": 1,
+   "pico_dbfs": -1.0,
+   "rms_dbfs": -21.7
+  },
+  {
+   "arquivo": "assets/audio/sfx/sfx_tique_mordida.wav",
+   "tipo": "sfx",
+   "duracao_s": 0.301,
+   "canais": 1,
+   "pico_dbfs": -1.0,
+   "rms_dbfs": -23.4
+  },
+  {
+   "arquivo": "assets/audio/sfx/sfx_tique_morte_01.wav",
+   "tipo": "sfx",
+   "duracao_s": 0.4,
+   "canais": 1,
+   "pico_dbfs": -1.0,
+   "rms_dbfs": -21.7
+  },
+  {
+   "arquivo": "assets/audio/sfx/sfx_tique_morte_02.wav",
+   "tipo": "sfx",
+   "duracao_s": 0.401,
+   "canais": 1,
+   "pico_dbfs": -1.0,
+   "rms_dbfs": -25.4
+  }
+ ]
+}

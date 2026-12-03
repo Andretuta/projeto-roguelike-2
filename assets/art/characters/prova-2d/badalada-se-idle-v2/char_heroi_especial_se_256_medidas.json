@@ -1,0 +1,92 @@
+{
+  "pivo": [
+    128,
+    224
+  ],
+  "quadros": [
+    {
+      "quadro": 1,
+      "fonte": "r2",
+      "quadro_fonte": 1,
+      "caixa": [
+        56,
+        95,
+        151,
+        225
+      ],
+      "altura_px": 130,
+      "sola_y": 224,
+      "alfa_parcial_px": 0
+    },
+    {
+      "quadro": 2,
+      "fonte": "r2",
+      "quadro_fonte": 2,
+      "caixa": [
+        19,
+        103,
+        139,
+        225
+      ],
+      "altura_px": 122,
+      "sola_y": 224,
+      "alfa_parcial_px": 0
+    },
+    {
+      "quadro": 3,
+      "fonte": "r2",
+      "quadro_fonte": 3,
+      "caixa": [
+        11,
+        100,
+        172,
+        225
+      ],
+      "altura_px": 125,
+      "sola_y": 224,
+      "alfa_parcial_px": 0
+    },
+    {
+      "quadro": 4,
+      "fonte": "r2",
+      "quadro_fonte": 4,
+      "caixa": [
+        37,
+        94,
+        161,
+        225
+      ],
+      "altura_px": 131,
+      "sola_y": 224,
+      "alfa_parcial_px": 0
+    },
+    {
+      "quadro": 5,
+      "fonte": "idle SE instalado",
+      "quadro_fonte": 1,
+      "caixa": [
+        80,
+        81,
+        207,
+        226
+      ],
+      "altura_px": 145,
+      "sola_y": 225,
+      "alfa_parcial_px": 0
+    },
+    {
+      "quadro": 6,
+      "fonte": "idle SE instalado",
+      "quadro_fonte": 4,
+      "caixa": [
+        80,
+        79,
+        207,
+        226
+      ],
+      "altura_px": 147,
+      "sola_y": 225,
+      "alfa_parcial_px": 0
+    }
+  ]
+}

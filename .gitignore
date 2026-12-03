@@ -176,3 +176,48 @@ $RECYCLE.BIN/
 
 # === Fotos e GIFs de teste (1,2 GB): ficam so no computador ===
 production/qa/evidence/
+
+# Golpes do Mixamo: fonte de movimento, nao redistribuir os arquivos crus (ver LEIA-mixamo.md)
+assets/art/concept/movimento-livre/mixamo/*.fbx
+
+# 03/12/2026: provas pesadas de teste e brutos que nao fazem falta para montar o jogo.
+# Ficam so no PC (e no disco E:); o texto (md, json, py, txt) continua no repositorio.
+production/qa/**/*.png
+production/qa/**/*.jpg
+production/qa/**/*.jpeg
+production/qa/**/*.gif
+production/qa/**/*.webp
+production/qa/**/*.glb
+production/qa/**/*.fbx
+production/qa/**/*.blend
+production/qa/**/*.blend1
+production/qa/**/*.wav
+production/qa/**/*.ogg
+production/qa/**/*.mp3
+production/qa/**/*.mp4
+production/qa/**/*.webm
+production/qa/**/*.zip
+production/qa/**/*.pdf
+production/qa/**/*.import
+production/release/**/*.png
+production/release/**/*.jpg
+production/release/**/*.jpeg
+production/release/**/*.gif
+production/release/**/*.webp
+production/release/**/*.wav
+production/release/**/*.ogg
+production/release/**/*.mp4
+production/release/**/*.webm
+production/release/**/*.zip
+production/release/**/*.pck
+production/release/**/*.wasm
+production/release/**/*.import
+# A capa escolhida fica
+!production/release/vibejam-dev/capa/capa_L_letra_marfim_desafio_*.png
+!production/release/vibejam-dev/capa/capa_L_letra_marfim_desafio_*.jpg
+# 3D abandonado (personagens voltaram ao 2D em 02/12) e movimento baixado de terceiros
+assets/art/concept/tripo-inimigos/
+assets/art/concept/tripo-origem/
+assets/art/concept/tripo-heroi/
+assets/art/concept/movimento-livre/
+assets/art/concept/ambiente-3d/

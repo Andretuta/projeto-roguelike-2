@@ -1,0 +1,33 @@
+{
+  "triangulos": 98411,
+  "vertices": 49512,
+  "min": [
+    -0.4399,
+    -0.5321,
+    0.0
+  ],
+  "max": [
+    0.1462,
+    0.7449,
+    1.0
+  ],
+  "tamanho": [
+    0.5861,
+    1.277,
+    1.0
+  ],
+  "cabeca_diam_altura_ratio": 0.2792,
+  "chave_largura": 0.3405,
+  "chave_altura": 0.2136,
+  "chave_vs_cabeca": 1.22,
+  "pendulo_comp_haste": 0.4495,
+  "pendulo_diam_lente": 0.1861,
+  "pendulo_angulo_graus": 20.0,
+  "pendulo_lente_z_min": 0.0433,
+  "pendulo_folga_perna_y": 0.0959,
+  "lamina_minuto_comp": 0.3596,
+  "lamina_hora_comp": 0.2062,
+  "lamina_razao_hora_minuto": 0.574,
+  "laminas_abertura_V_graus": 41.7,
+  "escala_aplicada": 1.0575
+}

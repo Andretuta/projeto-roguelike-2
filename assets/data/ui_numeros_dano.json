@@ -1,0 +1,20 @@
+{
+  "_sobre": "Números de dano flutuantes (src/ui/damage_numbers.gd; [2] Programador de UI e HUD, 02/12/2026). Cores, tamanhos e tempos de design/cartas-pacote-2.md, 3 (O que tem de aparecer na tela, item 1). px em pixels do canvas de 1920 x 1080. 'cor2' faz o número ficar bicolor (dígitos alternados). Contorno sempre #0B0C16. Custo: um nó só, no máximo 'max_ativos' números vivos, e os pulsos de Ferrugem do mesmo inimigo viram UM número a cada 'ferrugem_junta_s'.",
+  "duracao_s": 0.55,
+  "sobe_px": 34.0,
+  "max_ativos": 12,
+  "contorno_px": 5,
+  "ferrugem_junta_s": 0.5,
+  "comeca_em_corpo": 0.62,
+  "espalha_px": 20.0,
+  "estilos": {
+    "golpe":          { "cor": "f4ead5", "px": 22 },
+    "golpe_forte":    { "cor": "f4ead5", "px": 26 },
+    "ferrugem":       { "cor": "5fbf7a", "px": 18, "alfa": 0.9 },
+    "eco":            { "cor": "c4a6ff", "px": 22 },
+    "estilhaco":      { "cor": "5fbf7a", "cor2": "3fe0e8", "px": 28 },
+    "tempo_guardado": { "cor": "9b6bff", "cor2": "3fe0e8", "px": 28 },
+    "estalo":         { "cor": "c9fbff", "px": 30 },
+    "guardado":       { "cor": "c9fbff", "px": 26 }
+  }
+}

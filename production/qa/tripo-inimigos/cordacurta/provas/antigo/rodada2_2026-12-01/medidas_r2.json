@@ -1,0 +1,136 @@
+{
+ "cor_hoje": {
+  "cobre_L_p10_p50_p90": [
+   25.2,
+   42.9,
+   56.7
+  ],
+  "cobre_hue": 16.5,
+  "cobre_sat": 0.62,
+  "ferro_L_p10_p50_p90": [
+   4.6,
+   26.5,
+   44.8
+  ],
+  "ferro_RGB_med": [
+   74.0,
+   59.0,
+   57.0
+  ],
+  "n_cobre": 15979,
+  "n_ferro": 16366
+ },
+ "cor_novo": {
+  "cobre_L_p10_p50_p90": [
+   26.7,
+   43.5,
+   60.8
+  ],
+  "cobre_hue": 15.1,
+  "cobre_sat": 0.61,
+  "ferro_L_p10_p50_p90": [
+   18.2,
+   31.5,
+   43.9
+  ],
+  "ferro_RGB_med": [
+   71.0,
+   73.0,
+   84.0
+  ],
+  "n_cobre": 14839,
+  "n_ferro": 12463
+ },
+ "vermelho_px_ataque_q0": {
+  "hoje_se": 374,
+  "novo_se": 542,
+  "novo_ne": 651
+ },
+ "vermelho_px_aviso_q3": {
+  "hoje_se": 330,
+  "novo_se": 743,
+  "novo_ne": 961
+ },
+ "eixo_tronco_tela": {
+  "idle_se": {
+   "tronco_graus": [
+    -0.3,
+    1.1,
+    0.3,
+    -1.1
+   ],
+   "pes_a_chave_graus": [
+    -21.0,
+    -24.8,
+    -27.0,
+    -26.7
+   ]
+  },
+  "idle_ne": {
+   "tronco_graus": [
+    0.9,
+    -0.6,
+    -2.4,
+    -0.9
+   ],
+   "pes_a_chave_graus": [
+    -1.9,
+    -9.7,
+    -14.3,
+    -10.8
+   ]
+  },
+  "andar_se": {
+   "tronco_graus": [
+    7.2,
+    4.2,
+    1.0,
+    4.2
+   ],
+   "pes_a_chave_graus": [
+    -18.3,
+    -23.6,
+    -25.4,
+    -23.7
+   ]
+  },
+  "andar_ne": {
+   "tronco_graus": [
+    -5.1,
+    -0.7,
+    3.7,
+    -0.7
+   ],
+   "pes_a_chave_graus": [
+    -2.6,
+    -9.5,
+    -11.4,
+    -9.5
+   ]
+  }
+ },
+ "key_face": {
+  "se": 160.0,
+  "ne": 20.0
+ },
+ "tune": {
+  "sc_x": 1.3,
+  "sc_y": 1.12,
+  "sc_z": 1.3,
+  "ne_out": -14.0,
+  "ne_fwd": 0.0,
+  "ne_bob": 0.02,
+  "ne_out_alto": 22.0,
+  "ne_fwd_alto": 0.0,
+  "ne_twist": 0.0,
+  "ne_perna": 0.09,
+  "ne_lean": 0.0,
+  "ne_cot": 0.0,
+  "se_out": 0.0,
+  "se_twist": 0.0,
+  "key_tilt": 0.65,
+  "idle_fwd": -12.0,
+  "idle_out": 18.0,
+  "idle_cot": 12.0
+ }
+}

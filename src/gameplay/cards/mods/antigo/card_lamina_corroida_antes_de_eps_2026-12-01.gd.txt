@@ -1,0 +1,71 @@
+extends CombatModifier
+## Lâmina Corroída (Ferrugem, Ataque): cada golpe que acerta põe pilhas de ferrugem em cada inimigo
+## atingido. Pilhas: máximo max_stacks, dura stack_duration e renova a cada pilha. A ferrugem dá
+## damage_per_stack_per_second × pilhas × pulse_interval de dano a cada pulso.
+## Dano de ferrugem não é golpe: sem empurrão, sem pausa, sem pilha nova (o pulso é eco) e nunca dispara
+## cartas. O relógio anda no tempo do herói, mas para na Hora Parada. Números em cards.json.
+
+var _stacks_per_hit: int = 1
+var _max_stacks: int = 1
+var _duration: float = 0.0
+var _pulse: float = 0.5
+var _damage_per_stack: float = 0.0
+# id da instância do inimigo -> {enemy, stacks, time_left, pulse_left}
+var _rust: Dictionary = {}
+
+
+func setup(level: int, cfg: Dictionary) -> void:
+	var index: int = clampi(level, 1, 3) - 1
+	var damages: Array = cfg.get("damage_per_stack_per_second", [0.0])
+	_damage_per_stack = float(damages[mini(index, damages.size() - 1)])
+	_stacks_per_hit = int(cfg.get("stacks_per_hit", 1))
+	_max_stacks = int(cfg.get("max_stacks", 1))
+	_duration = float(cfg.get("stack_duration", 0.0))
+	_pulse = float(cfg.get("pulse_interval", 0.5))
+
+
+func on_strike_hit(_hero: Hero, strike: Strike, victims: Array[Actor]) -> void:
+	if strike.is_echo:
+		return
+	for victim: Actor in victims:
+		var key: int = victim.get_instance_id()
+		var entry: Dictionary = _rust.get(key, {})
+		if entry.is_empty():
+			entry = {"enemy": victim, "stacks": 0, "time_left": 0.0, "pulse_left": _pulse}
+		entry["stacks"] = mini(int(entry["stacks"]) + _stacks_per_hit, _max_stacks)
+		entry["time_left"] = _duration
+		_rust[key] = entry
+
+
+func tick(hero: Hero, delta: float) -> void:
+	if _rust.is_empty() or _world_stopped(hero):
+		return
+	for key: Variant in _rust.keys():
+		var entry: Dictionary = _rust[key]
+		var enemy: Actor = entry["enemy"]
+		if not is_instance_valid(enemy) or not enemy.is_alive():
+			_rust.erase(key)
+			continue
+		entry["time_left"] = float(entry["time_left"]) - delta
+		entry["pulse_left"] = float(entry["pulse_left"]) - delta
+		while float(entry["pulse_left"]) <= 0.0 and enemy.is_alive():
+			_hurt(hero, enemy, int(entry["stacks"]))
+			entry["pulse_left"] = float(entry["pulse_left"]) + _pulse
+		if float(entry["time_left"]) <= 0.0 or not enemy.is_alive():
+			_rust.erase(key)
+
+
+# Pulso de ferrugem: dano sem empurrão, sem pausa e marcado como eco (não cria pilha nem dispara cartas).
+func _hurt(hero: Hero, enemy: Actor, stacks: int) -> void:
+	var strike: Strike = Strike.new()
+	strike.source = hero
+	strike.origin = enemy.ground_pos
+	strike.damage = _damage_per_stack * float(stacks) * _pulse
+	strike.knockback = 0.0
+	strike.is_echo = true
+	enemy.take_hit(strike)
+
+
+static func _world_stopped(hero: Hero) -> bool:
+	var world: CombatWorld = hero.world
+	return world != null and world.time_stop != null and world.time_stop.is_stopped()

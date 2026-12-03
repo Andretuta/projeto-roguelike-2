@@ -54,6 +54,9 @@ func _ready() -> void:
 			_back_shade = float(argument.trim_prefix("--fundo="))
 		elif argument.begins_with("--luz-lateral="):
 			_side_light = float(argument.trim_prefix("--luz-lateral="))
+	if ShotGuard.refuses(_shots):
+		get_tree().quit(2)
+		return
 	DisplayServer.window_set_vsync_mode(DisplayServer.VSYNC_DISABLED)
 	_main = (load(MAIN_SCENE) as PackedScene).instantiate()
 	add_child(_main)

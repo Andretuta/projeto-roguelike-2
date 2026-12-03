@@ -14,12 +14,29 @@ const _MUZZLE_HEIGHT_PX: float = 84.0
 var _shot_left: float = 0.0
 var _fleeing: bool = false
 var _side_sign: float = 1.0
+var _rng: RandomNumberGenerator = RandomNumberGenerator.new()
+var _seeded: bool = false
+
+
+func _ready() -> void:
+	if not _seeded:
+		var qx: int = int(roundf(ground_pos.x * 100.0))
+		var qy: int = int(roundf(ground_pos.y * 100.0))
+		var base: int = int(GameData.num(config, "seed", 1.0))
+		_rng.seed = (base * 1103515245) ^ (qx * 73856093) ^ (qy * 19349663)
+		_side_sign = 1.0 if _rng.randf() < 0.5 else -1.0
 
 
 func setup(id: StringName, cfg: Dictionary, spawn_delay: float, start_alerted: bool = true) -> void:
 	super.setup(id, cfg, spawn_delay, start_alerted)
 	_shot_left = spawn_delay + _num("first_shot_delay")
-	_side_sign = 1.0 if randf() < 0.5 else -1.0
+
+
+## Troca a semente do sorteio de lado (a sala pode passar a de spawn_rng, como no Vigia).
+func reseed(value: int) -> void:
+	_rng.seed = value
+	_seeded = true
+	_side_sign = 1.0 if _rng.randf() < 0.5 else -1.0
 
 
 func _tick_always(delta: float) -> void:
@@ -58,7 +75,29 @@ func _perform_strike() -> void:
 	var projectile: Projectile = Projectile.new()
 	projectile.setup(aim_dir * _num("projectile_speed"), _num("projectile_radius"),
 			roundf(_num("damage")), _num("projectile_range"), _MUZZLE_HEIGHT_PX, self)
+	# O tipo do tiro (rastro, cravar no pilar, cair no fim): assets/data/enemy_projectiles.json.
+	projectile.configure(StringName(str(config.get("projectile_kind", "ponteiro"))))
+	# Só desenho: o ponteiro sai da ponta da besta (a posição real, o alcance e o acerto são os de sempre).
+	projectile.set_muzzle(_muzzle_tip_px())
 	world.add_projectile(projectile, ground_pos)
+	projectile_fired.emit(projectile)
+
+
+# Onde está a ponta da besta, na tela e em px, em relação ao ponto de voo do tiro (o eixo do corpo, a _MUZZLE_HEIGHT_PX de altura).
+# Vem de "muzzle_px" do ator em actor_sprites.json (por vista, se e ne; espelhado com o flip e na escala da arte). Sem desenho
+# (o retângulo provisório) ou sem o dado: (0, 0), o tiro nasce no eixo como antes.
+func _muzzle_tip_px() -> Vector2:
+	if _sprite == null:
+		return Vector2.ZERO
+	var art_pick: Dictionary = EnemyArt.resolve(config, String(enemy_id))
+	var table: Dictionary = GameData.actor_sprite(str(art_pick["art"])).get("muzzle_px", {})
+	var tip: Variant = table.get(_sprite.shown_side())
+	if not (tip is Array) or (tip as Array).size() < 2:
+		return Vector2.ZERO
+	var from_pivot: Vector2 = Vector2(float((tip as Array)[0]), float((tip as Array)[1]))
+	if _sprite.flip_h:
+		from_pivot.x = -from_pivot.x
+	return from_pivot * art_scale - Vector2(0.0, -_MUZZLE_HEIGHT_PX)
 
 
 func warning_points() -> PackedVector2Array:

@@ -1,0 +1,140 @@
+class_name RoomKit
+extends RefCounted
+## Acha as peças de arte do cenário pelo nome do arquivo, na regra de
+## design/direcao-de-arte.md, seção 5: "env_<kit>_<peça>...png" em
+## assets/art/environment/. Peça provisória leva "_ph" no fim do nome; quando a
+## definitiva chega com o nome da spec, ela passa a valer sozinha, sem mudar o
+## código. Se a peça não existe, quem pediu desenha o placeholder da engine.
+##
+## Kit com "base" (ADR-0005, item 5): a peça é procurada no kit, depois no kit base, e
+## cada procura olha primeiro a pasta do kit ("art_dir" em scenery_kits.json, dentro
+## de assets/art/environment/) e depois a pasta geral. É assim que o nível 1 usa as
+## peças do salão trocadas de cor, que têm o mesmo nome das originais, sem tocar nelas.
+
+const ART_DIR: String = "res://assets/art/environment/"
+
+static var _files: Dictionary = {}
+static var _cache: Dictionary = {}
+
+
+## A melhor textura da peça de um kit (por exemplo kit "torre01", peça
+## "piso_tile"). null se não existe nenhuma.
+static func texture(kit: String, piece: String) -> Texture2D:
+	for owner: String in _chain(kit):
+		var all: Array[Texture2D] = _find("env_%s_%s" % [owner, piece], _art_dir(kit))
+		if all.is_empty():
+			continue
+		# A peça exata é a que tem o tamanho logo depois do nome ("parede_janela_256x512"),
+		# não uma variação dela ("parede_janela_vao_256x512").
+		for found: Texture2D in all:
+			if piece_name(owner, found) == piece:
+				return found
+		return all[0]
+	return null
+
+
+## Todas as variações da peça de um kit, a definitiva primeiro. Se existe alguma
+## definitiva (sem "_ph"), as provisórias ficam de fora.
+static func textures(kit: String, piece: String) -> Array[Texture2D]:
+	for owner: String in _chain(kit):
+		var all: Array[Texture2D] = _find("env_%s_%s" % [owner, piece], _art_dir(kit))
+		if not all.is_empty():
+			return all
+	var none: Array[Texture2D] = []
+	return none
+
+
+## Textura que não é de um kit, pelo começo do nome (por exemplo
+## "env_fundo_torre_longe"). null se não existe. Com "kit", olha primeiro a pasta
+## desse kit (os objetos em pé, como "env_caixote_torre01", têm o kit no nome do
+## arquivo, mesmo no kit que herda).
+static func shared(prefix: String, kit: String = "") -> Texture2D:
+	var all: Array[Texture2D] = _find(prefix, _art_dir(kit))
+	return all[0] if not all.is_empty() else null
+
+
+## Nome da peça de uma textura do kit, sem o kit, o tamanho e o "_ph": por
+## exemplo "parede_tile_b" para "env_torre01_parede_tile_b_1536x256_ph.png".
+static func piece_name(kit: String, piece_texture: Texture2D) -> String:
+	var parts: PackedStringArray = piece_texture.resource_path.get_file().get_basename() 			.trim_prefix("env_%s_" % kit).split("_")
+	var kept: PackedStringArray = PackedStringArray()
+	for part: String in parts:
+		if part.left(1).is_valid_int():
+			break
+		kept.append(part)
+	return "_".join(kept)
+
+
+# O kit e, na ordem, os kits de que ele herda ("base"). Sem base, só o kit.
+static func _chain(kit: String) -> Array[String]:
+	var chain: Array[String] = [kit]
+	var current: String = kit
+	while chain.size() < 4:
+		var base: String = str(GameData.kit_links(current).get("base", ""))
+		if base == "" or base in chain:
+			break
+		chain.append(base)
+		current = base
+	return chain
+
+
+# Pasta das peças do kit; a geral se ele não tem pasta própria.
+static func _art_dir(kit: String) -> String:
+	if kit == "":
+		return ART_DIR
+	var folder: String = str(GameData.kit_links(kit).get("art_dir", ""))
+	return ART_DIR + folder if folder != "" else ART_DIR
+
+
+# As texturas que começam com prefix: as da pasta dir; se não há nenhuma lá, as da
+# pasta geral.
+static func _find(prefix: String, dir: String = ART_DIR) -> Array[Texture2D]:
+	var key: String = dir + "|" + prefix
+	if _cache.has(key):
+		var cached: Array[Texture2D] = _cache[key]
+		return cached
+	var found: Array[Texture2D] = _load_matching(prefix, dir)
+	if found.is_empty() and dir != ART_DIR:
+		found = _load_matching(prefix, ART_DIR)
+	_cache[key] = found
+	return found
+
+
+static func _load_matching(prefix: String, dir: String) -> Array[Texture2D]:
+	var final_names: Array[String] = []
+	var draft_names: Array[String] = []
+	for file: String in _list(dir):
+		if not file.begins_with(prefix):
+			continue
+		# "piso_tile" não pode casar com "piso_tile_b...": depois do nome da peça só
+		# vêm variação, tamanho e "_ph".
+		var rest: String = file.trim_prefix(prefix)
+		if not (rest.begins_with("_") or rest.begins_with(".")):
+			continue
+		if file.get_basename().ends_with("_ph"):
+			draft_names.append(file)
+		else:
+			final_names.append(file)
+	var names: Array[String] = final_names if not final_names.is_empty() else draft_names
+	names.sort()
+	var found: Array[Texture2D] = []
+	for file: String in names:
+		var loaded: Texture2D = load(dir + file) as Texture2D
+		if loaded != null:
+			found.append(loaded)
+	return found
+
+
+# Nomes dos .png da pasta. No jogo exportado só aparecem os ".import".
+static func _list(dir: String) -> PackedStringArray:
+	if _files.has(dir):
+		return _files[dir]
+	var names: PackedStringArray = PackedStringArray()
+	var seen: Dictionary = {}
+	for file: String in DirAccess.get_files_at(dir):
+		var plain: String = file.trim_suffix(".import").trim_suffix(".remap")
+		if plain.ends_with(".png") and not seen.has(plain):
+			seen[plain] = true
+			names.append(plain)
+	_files[dir] = names
+	return names

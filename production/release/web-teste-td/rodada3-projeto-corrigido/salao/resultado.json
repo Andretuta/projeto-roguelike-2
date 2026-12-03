@@ -1,0 +1,103 @@
+{
+  "url": "index.html",
+  "console": [
+    "log: Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org",
+    "log: OpenGL API OpenGL ES 3.0 (WebGL 2.0 (OpenGL ES 3.0 Chromium)) - Compatibility - Using Device: WebKit - WebKit WebGL",
+    "log: Build configuration: Emscripten 4.0.20, single-threaded, no GDExtension support.",
+    "warning: The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. ",
+    "warning: The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. ",
+    "warning: The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. ",
+    "warning: The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. ",
+    "warning: The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. ",
+    "warning: The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. ",
+    "warning: The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. ",
+    "warning: The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. ",
+    "warning: The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. ",
+    "warning: The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. ",
+    "warning: The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. ",
+    "warning: The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. ",
+    "warning: The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. ",
+    "warning: The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. ",
+    "warning: The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. "
+  ],
+  "page_errors": [],
+  "failed_requests": [],
+  "fases": {
+    "1_inicio_6s": {
+      "badBind": 0,
+      "noBuf": 0,
+      "frames": 7592,
+      "audio": {
+        "ctx": 1,
+        "starts": 15,
+        "decodeErr": 0,
+        "estados": [
+          "suspended"
+        ],
+        "rmsMax": 0,
+        "pico": 0
+      }
+    },
+    "2_parado_9s": {
+      "badBind": 0,
+      "noBuf": 0,
+      "frames": 7955,
+      "audio": {
+        "ctx": 1,
+        "starts": 16,
+        "decodeErr": 0,
+        "estados": [
+          "running"
+        ],
+        "rmsMax": 0.0327,
+        "pico": 0.1544
+      }
+    },
+    "3_andou": {
+      "badBind": 0,
+      "noBuf": 0,
+      "frames": 8368,
+      "audio": {
+        "ctx": 1,
+        "starts": 38,
+        "decodeErr": 0,
+        "estados": [
+          "running"
+        ],
+        "rmsMax": 0.0559,
+        "pico": 0.1624
+      }
+    },
+    "4_luta": {
+      "badBind": 0,
+      "noBuf": 0,
+      "frames": 8777,
+      "audio": {
+        "ctx": 1,
+        "starts": 80,
+        "decodeErr": 0,
+        "estados": [
+          "running"
+        ],
+        "rmsMax": 0.0874,
+        "pico": 0.2449
+      }
+    }
+  },
+  "disco": {
+    "localStorage": [],
+    "bancos": [
+      {
+        "nome": "/userfs",
+        "arquivos": [
+          {
+            "loja": "FILE_DATA",
+            "chaves": [],
+            "total": 0
+          }
+        ]
+      }
+    ]
+  },
+  "recursos_falhos": []
+}

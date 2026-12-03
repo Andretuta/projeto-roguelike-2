@@ -1,0 +1,45 @@
+{
+  "carregou_pagina_s": 0.18,
+  "motor_iniciou_s": 1.17,
+  "renderizador_webgl": {
+    "vendor": "WebKit",
+    "renderer": "WebKit WebGL",
+    "unmasked": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 (0x00002487) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "versao": "WebGL 2.0 (OpenGL ES 3.0 Chromium)"
+  },
+  "fps_parado": 165.3,
+  "memoria_mb": 61,
+  "fps_andando": 125.3,
+  "fps_luta": 135.7,
+  "memoria_mb_luta": 67,
+  "recursos": [
+    {
+      "nome": "index.png",
+      "bytes": 21443,
+      "ms": 10
+    },
+    {
+      "nome": "index.js",
+      "bytes": 279815,
+      "ms": 14
+    },
+    {
+      "nome": "index.wasm",
+      "bytes": 39514754,
+      "ms": 268
+    },
+    {
+      "nome": "index.pck",
+      "bytes": 26902208,
+      "ms": 207
+    },
+    {
+      "nome": "index.icon.png",
+      "bytes": 5700,
+      "ms": 6
+    }
+  ],
+  "tempo_total_s": 25.8
+}
+erros de página: 0 | falhas de rede: 0
+mensagens de console: 3

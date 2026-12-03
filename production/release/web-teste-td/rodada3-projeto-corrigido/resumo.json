@@ -1,0 +1,166 @@
+{
+  "salao": {
+    "fases": {
+      "1_inicio_6s": {
+        "badBind": 0,
+        "noBuf": 0,
+        "frames": 7592,
+        "audio": {
+          "ctx": 1,
+          "starts": 15,
+          "decodeErr": 0,
+          "estados": [
+            "suspended"
+          ],
+          "rmsMax": 0,
+          "pico": 0
+        }
+      },
+      "2_parado_9s": {
+        "badBind": 0,
+        "noBuf": 0,
+        "frames": 7955,
+        "audio": {
+          "ctx": 1,
+          "starts": 16,
+          "decodeErr": 0,
+          "estados": [
+            "running"
+          ],
+          "rmsMax": 0.0327,
+          "pico": 0.1544
+        }
+      },
+      "3_andou": {
+        "badBind": 0,
+        "noBuf": 0,
+        "frames": 8368,
+        "audio": {
+          "ctx": 1,
+          "starts": 38,
+          "decodeErr": 0,
+          "estados": [
+            "running"
+          ],
+          "rmsMax": 0.0559,
+          "pico": 0.1624
+        }
+      },
+      "4_luta": {
+        "badBind": 0,
+        "noBuf": 0,
+        "frames": 8777,
+        "audio": {
+          "ctx": 1,
+          "starts": 80,
+          "decodeErr": 0,
+          "estados": [
+            "running"
+          ],
+          "rmsMax": 0.0874,
+          "pico": 0.2449
+        }
+      }
+    },
+    "erros_pagina": 0,
+    "console_erros": [],
+    "tela_cheia": null,
+    "disco": {
+      "localStorage": [],
+      "bancos": [
+        {
+          "nome": "/userfs",
+          "arquivos": [
+            {
+              "loja": "FILE_DATA",
+              "chaves": [],
+              "total": 0
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "pesos": {
+    "fases": {
+      "1_inicio_6s": {
+        "badBind": 0,
+        "noBuf": 0,
+        "frames": 8887,
+        "audio": {
+          "ctx": 1,
+          "starts": 10,
+          "decodeErr": 0,
+          "estados": [
+            "suspended"
+          ],
+          "rmsMax": 0,
+          "pico": 0
+        }
+      },
+      "2_parado_9s": {
+        "badBind": 0,
+        "noBuf": 0,
+        "frames": 9283,
+        "audio": {
+          "ctx": 1,
+          "starts": 11,
+          "decodeErr": 0,
+          "estados": [
+            "running"
+          ],
+          "rmsMax": 0.0535,
+          "pico": 0.1609
+        }
+      },
+      "3_andou": {
+        "badBind": 0,
+        "noBuf": 0,
+        "frames": 9768,
+        "audio": {
+          "ctx": 1,
+          "starts": 14,
+          "decodeErr": 0,
+          "estados": [
+            "running"
+          ],
+          "rmsMax": 0.0562,
+          "pico": 0.1624
+        }
+      },
+      "4_luta": {
+        "badBind": 0,
+        "noBuf": 0,
+        "frames": 10304,
+        "audio": {
+          "ctx": 1,
+          "starts": 21,
+          "decodeErr": 0,
+          "estados": [
+            "running"
+          ],
+          "rmsMax": 0.064,
+          "pico": 0.1624
+        }
+      }
+    },
+    "erros_pagina": 0,
+    "console_erros": [],
+    "tela_cheia": null,
+    "disco": {
+      "localStorage": [],
+      "bancos": [
+        {
+          "nome": "/userfs",
+          "arquivos": [
+            {
+              "loja": "FILE_DATA",
+              "chaves": [],
+              "total": 0
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

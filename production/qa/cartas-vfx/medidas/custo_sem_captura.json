@@ -1,0 +1,245 @@
+{
+ "_sobre": "Rodadas --medir (sem gravar imagem), sala casa_pesos_1, jogo a 0,25x, 1280x720 invisível. cardfx_us = microssegundos de CPU do CardFx (tick + desenho) por quadro desenhado; pico = maior média entre duas amostras. process_ms = TIME_PROCESS do jogo inteiro. Lote 4, 01/12.",
+ "rodadas": {
+  "aviso_com_opengl3": {
+   "quadros_desenhados": 2032,
+   "cardfx_us_medio": 122,
+   "cardfx_us_pico": 352,
+   "process_ms_medio": 10.13,
+   "draw_calls_medio": 166.8,
+   "draw_calls_max": 171,
+   "memoria_texturas_mb": 115.36,
+   "memoria_video_mb": 154.03
+  },
+  "aviso_com_opengl3_angle": {
+   "quadros_desenhados": 1456,
+   "cardfx_us_medio": 131,
+   "cardfx_us_pico": 338,
+   "process_ms_medio": 14.01,
+   "draw_calls_medio": 166.8,
+   "draw_calls_max": 172,
+   "memoria_texturas_mb": 115.36,
+   "memoria_video_mb": 143.88
+  },
+  "aviso_sem_opengl3": {
+   "quadros_desenhados": 2059,
+   "cardfx_us_medio": 43,
+   "cardfx_us_pico": 61,
+   "process_ms_medio": 12.12,
+   "draw_calls_medio": 166.2,
+   "draw_calls_max": 171,
+   "memoria_texturas_mb": 115.36,
+   "memoria_video_mb": 152.0
+  },
+  "aviso_sem_opengl3_angle": {
+   "quadros_desenhados": 1157,
+   "cardfx_us_medio": 57,
+   "cardfx_us_pico": 117,
+   "process_ms_medio": 17.53,
+   "draw_calls_medio": 166.2,
+   "draw_calls_max": 171,
+   "memoria_texturas_mb": 115.36,
+   "memoria_video_mb": 145.9
+  },
+  "dupla_com_opengl3": {
+   "quadros_desenhados": 1178,
+   "cardfx_us_medio": 170,
+   "cardfx_us_pico": 283,
+   "process_ms_medio": 12.02,
+   "draw_calls_medio": 169.0,
+   "draw_calls_max": 173,
+   "memoria_texturas_mb": 111.7,
+   "memoria_video_mb": 146.3
+  },
+  "dupla_com_opengl3_angle": {
+   "quadros_desenhados": 942,
+   "cardfx_us_medio": 170,
+   "cardfx_us_pico": 339,
+   "process_ms_medio": 12.35,
+   "draw_calls_medio": 169.0,
+   "draw_calls_max": 173,
+   "memoria_texturas_mb": 111.7,
+   "memoria_video_mb": 152.39
+  },
+  "dupla_sem_opengl3": {
+   "quadros_desenhados": 1215,
+   "cardfx_us_medio": 39,
+   "cardfx_us_pico": 51,
+   "process_ms_medio": 11.4,
+   "draw_calls_medio": 168.1,
+   "draw_calls_max": 172,
+   "memoria_texturas_mb": 111.7,
+   "memoria_video_mb": 148.33
+  },
+  "dupla_sem_opengl3_angle": {
+   "quadros_desenhados": 912,
+   "cardfx_us_medio": 44,
+   "cardfx_us_pico": 58,
+   "process_ms_medio": 11.8,
+   "draw_calls_medio": 168.1,
+   "draw_calls_max": 172,
+   "memoria_texturas_mb": 111.7,
+   "memoria_video_mb": 148.33
+  },
+  "lamina_com_opengl3": {
+   "quadros_desenhados": 2336,
+   "cardfx_us_medio": 415,
+   "cardfx_us_pico": 787,
+   "process_ms_medio": 12.11,
+   "draw_calls_medio": 172.6,
+   "draw_calls_max": 178,
+   "memoria_texturas_mb": 111.95,
+   "memoria_video_mb": 154.68
+  },
+  "lamina_com_opengl3_angle": {
+   "quadros_desenhados": 1683,
+   "cardfx_us_medio": 442,
+   "cardfx_us_pico": 764,
+   "process_ms_medio": 13.3,
+   "draw_calls_medio": 172.6,
+   "draw_calls_max": 178,
+   "memoria_texturas_mb": 111.95,
+   "memoria_video_mb": 156.72
+  },
+  "lamina_sem_opengl3": {
+   "quadros_desenhados": 2303,
+   "cardfx_us_medio": 42,
+   "cardfx_us_pico": 67,
+   "process_ms_medio": 11.37,
+   "draw_calls_medio": 167.3,
+   "draw_calls_max": 171,
+   "memoria_texturas_mb": 111.7,
+   "memoria_video_mb": 152.39
+  },
+  "lamina_sem_opengl3_angle": {
+   "quadros_desenhados": 1875,
+   "cardfx_us_medio": 43,
+   "cardfx_us_pico": 63,
+   "process_ms_medio": 11.13,
+   "draw_calls_medio": 167.3,
+   "draw_calls_max": 171,
+   "memoria_texturas_mb": 111.7,
+   "memoria_video_mb": 152.39
+  },
+  "mao_com_opengl3": {
+   "quadros_desenhados": 1208,
+   "cardfx_us_medio": 151,
+   "cardfx_us_pico": 363,
+   "process_ms_medio": 12.83,
+   "draw_calls_medio": 168.2,
+   "draw_calls_max": 172,
+   "memoria_texturas_mb": 111.7,
+   "memoria_video_mb": 164.58
+  },
+  "mao_com_opengl3_angle": {
+   "quadros_desenhados": 1035,
+   "cardfx_us_medio": 135,
+   "cardfx_us_pico": 312,
+   "process_ms_medio": 11.73,
+   "draw_calls_medio": 168.3,
+   "draw_calls_max": 172,
+   "memoria_texturas_mb": 111.7,
+   "memoria_video_mb": 148.33
+  },
+  "mao_sem_opengl3": {
+   "quadros_desenhados": 1120,
+   "cardfx_us_medio": 50,
+   "cardfx_us_pico": 99,
+   "process_ms_medio": 11.42,
+   "draw_calls_medio": 167.6,
+   "draw_calls_max": 171,
+   "memoria_texturas_mb": 111.7,
+   "memoria_video_mb": 134.11
+  },
+  "mao_sem_opengl3_angle": {
+   "quadros_desenhados": 1067,
+   "cardfx_us_medio": 41,
+   "cardfx_us_pico": 49,
+   "process_ms_medio": 10.88,
+   "draw_calls_medio": 167.6,
+   "draw_calls_max": 171,
+   "memoria_texturas_mb": 111.7,
+   "memoria_video_mb": 152.39
+  },
+  "muda_com_opengl3": {
+   "quadros_desenhados": 2024,
+   "cardfx_us_medio": 251,
+   "cardfx_us_pico": 572,
+   "process_ms_medio": 12.55,
+   "draw_calls_medio": 168.7,
+   "draw_calls_max": 173,
+   "memoria_texturas_mb": 111.7,
+   "memoria_video_mb": 156.46
+  },
+  "muda_com_opengl3_angle": {
+   "quadros_desenhados": 1390,
+   "cardfx_us_medio": 287,
+   "cardfx_us_pico": 822,
+   "process_ms_medio": 14.32,
+   "draw_calls_medio": 168.7,
+   "draw_calls_max": 173,
+   "memoria_texturas_mb": 111.7,
+   "memoria_video_mb": 136.14
+  },
+  "muda_sem_opengl3": {
+   "quadros_desenhados": 2072,
+   "cardfx_us_medio": 40,
+   "cardfx_us_pico": 59,
+   "process_ms_medio": 11.5,
+   "draw_calls_medio": 168.0,
+   "draw_calls_max": 172,
+   "memoria_texturas_mb": 111.7,
+   "memoria_video_mb": 146.3
+  },
+  "muda_sem_opengl3_angle": {
+   "quadros_desenhados": 1621,
+   "cardfx_us_medio": 41,
+   "cardfx_us_pico": 67,
+   "process_ms_medio": 11.62,
+   "draw_calls_medio": 168.0,
+   "draw_calls_max": 172,
+   "memoria_texturas_mb": 111.7,
+   "memoria_video_mb": 160.52
+  },
+  "passo_com_opengl3": {
+   "quadros_desenhados": 1067,
+   "cardfx_us_medio": 271,
+   "cardfx_us_pico": 873,
+   "process_ms_medio": 11.62,
+   "draw_calls_medio": 167.6,
+   "draw_calls_max": 180,
+   "memoria_texturas_mb": 109.53,
+   "memoria_video_mb": 131.94
+  },
+  "passo_com_opengl3_angle": {
+   "quadros_desenhados": 865,
+   "cardfx_us_medio": 238,
+   "cardfx_us_pico": 732,
+   "process_ms_medio": 11.78,
+   "draw_calls_medio": 167.6,
+   "draw_calls_max": 180,
+   "memoria_texturas_mb": 109.53,
+   "memoria_video_mb": 150.23
+  },
+  "passo_sem_opengl3": {
+   "quadros_desenhados": 1070,
+   "cardfx_us_medio": 48,
+   "cardfx_us_pico": 62,
+   "process_ms_medio": 10.87,
+   "draw_calls_medio": 166.3,
+   "draw_calls_max": 181,
+   "memoria_texturas_mb": 109.53,
+   "memoria_video_mb": 131.94
+  },
+  "passo_sem_opengl3_angle": {
+   "quadros_desenhados": 900,
+   "cardfx_us_medio": 44,
+   "cardfx_us_pico": 71,
+   "process_ms_medio": 11.96,
+   "draw_calls_medio": 166.3,
+   "draw_calls_max": 179,
+   "memoria_texturas_mb": 109.53,
+   "memoria_video_mb": 150.23
+  }
+ }
+}

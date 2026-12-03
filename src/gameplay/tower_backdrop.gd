@@ -155,7 +155,8 @@ var _paint_tile: Vector2 = Vector2.ZERO
 var _far: Node2D = null
 var _near: Node2D = null
 var _view_size: Vector2 = Vector2(1920.0, 1080.0)
-var _front_chains: Array[Polygon2D] = []
+var _front_chains: Array[UvQuad] = []
+var _front_layer: CanvasLayer = null
 var _front_factor: float = 1.3
 var _front_scale: float = 2.8
 var _front_width: float = 30.0
@@ -163,6 +164,12 @@ var _front_width: float = 30.0
 
 func _init() -> void:
 	layer = LAYER_INDEX
+	visibility_changed.connect(_sync_front_visibility)
+
+
+func _sync_front_visibility() -> void:
+	if _front_layer != null:
+		_front_layer.visible = visible
 
 
 ## Monta o fundo. view_size é o tamanho da tela base; kit é o kit do andar, de
@@ -236,7 +243,7 @@ func set_view(center: Vector2, tower_height: float) -> void:
 	# Corrente da frente: a textura corre na vertical, mais depressa que o mundo.
 	var run: float = (center.y - tower_height) * _front_factor / _front_scale
 	var tall: float = (_view_size.y + 200.0) / _front_scale
-	for chain: Polygon2D in _front_chains:
+	for chain: UvQuad in _front_chains:
 		chain.uv = PackedVector2Array([
 				Vector2(0.5, run), Vector2(_front_width - 0.5, run),
 				Vector2(_front_width - 0.5, run + tall), Vector2(0.5, run + tall)])
@@ -320,9 +327,11 @@ func _build_front(kit: String) -> void:
 	var front: CanvasLayer = CanvasLayer.new()
 	front.name = "Front"
 	front.layer = FRONT_LAYER_INDEX
+	front.visible = visible
 	add_child(front)
+	_front_layer = front
 	for x: float in [edge, _view_size.x - edge]:
-		var chain: Polygon2D = Polygon2D.new()
+		var chain: UvQuad = UvQuad.new()
 		chain.polygon = PackedVector2Array([
 				Vector2(x - half, -100.0), Vector2(x + half, -100.0),
 				Vector2(x + half, _view_size.y + 100.0), Vector2(x - half, _view_size.y + 100.0)])

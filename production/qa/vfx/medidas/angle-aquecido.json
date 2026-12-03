@@ -1,0 +1,938 @@
+{
+  "aparicoes": {
+    "hit_spark_2d": [
+      {
+        "ok": true,
+        "pior_quadro_ms": 41.03,
+        "quadros_ms": [
+          41.03,
+          6.79,
+          6.77,
+          5.93,
+          6.85,
+          5.58,
+          5.73,
+          6.88
+        ],
+        "spawn_ms": 4.274
+      },
+      {
+        "ok": true,
+        "pior_quadro_ms": 10.25,
+        "quadros_ms": [
+          10.25,
+          6.16,
+          6.11,
+          6.03,
+          6.68,
+          6.62,
+          6.27,
+          6.3
+        ],
+        "spawn_ms": 3.837
+      },
+      {
+        "ok": true,
+        "pior_quadro_ms": 10.06,
+        "quadros_ms": [
+          10.06,
+          6.23,
+          5.13,
+          5.84,
+          5.76,
+          5.63,
+          5.78,
+          5.43
+        ],
+        "spawn_ms": 4.033
+      }
+    ],
+    "shockwave_2d": [
+      {
+        "ok": true,
+        "pior_quadro_ms": 27.94,
+        "quadros_ms": [
+          16.4,
+          6.17,
+          5.62,
+          5.63,
+          6.41,
+          5.41,
+          27.94,
+          13.47
+        ],
+        "spawn_ms": 3.743
+      },
+      {
+        "ok": true,
+        "pior_quadro_ms": 9.09,
+        "quadros_ms": [
+          9.09,
+          5.16,
+          5.49,
+          4.8,
+          5.05,
+          4.8,
+          4.49,
+          5.29
+        ],
+        "spawn_ms": 3.825
+      },
+      {
+        "ok": true,
+        "pior_quadro_ms": 9.12,
+        "quadros_ms": [
+          9.12,
+          4.46,
+          5.71,
+          5.56,
+          5.33,
+          5.79,
+          5.56,
+          6.51
+        ],
+        "spawn_ms": 3.832
+      }
+    ],
+    "slash_smear_2d": [
+      {
+        "ok": true,
+        "pior_quadro_ms": 24.76,
+        "quadros_ms": [
+          24.76,
+          6.57,
+          20.4,
+          6.36,
+          5.56,
+          5.5,
+          6.12,
+          6.41
+        ],
+        "spawn_ms": 3.856
+      },
+      {
+        "ok": true,
+        "pior_quadro_ms": 8.94,
+        "quadros_ms": [
+          8.94,
+          5.23,
+          5.68,
+          6.45,
+          6.86,
+          5.95,
+          5.62,
+          5.3
+        ],
+        "spawn_ms": 3.707
+      },
+      {
+        "ok": true,
+        "pior_quadro_ms": 9.71,
+        "quadros_ms": [
+          9.71,
+          6.37,
+          5.86,
+          6.1,
+          5.99,
+          6.1,
+          6.55,
+          6.72
+        ],
+        "spawn_ms": 3.771
+      }
+    ]
+  },
+  "aquecer": true,
+  "base_quadro_ms": {
+    "max": 10.434,
+    "mediana": 5.716,
+    "p95": 8.516
+  },
+  "custo": {
+    "hit_spark_2d": {
+      "girando-1": {
+        "aparicoes_por_s": 1.8,
+        "desenho_cpu_ms": {
+          "max": 5.127,
+          "mediana": 3.186,
+          "p95": 4.336
+        },
+        "draw_calls": {
+          "max": 160.0,
+          "mediana": 156.0,
+          "p95": 160.0
+        },
+        "gpu_ms": {
+          "max": 0.0,
+          "mediana": 0.0,
+          "p95": 0.0
+        },
+        "nos": 369.0,
+        "process_ms": {
+          "max": 1.927,
+          "mediana": 1.136,
+          "p95": 1.633
+        },
+        "quadro_ms": {
+          "max": 11.5,
+          "mediana": 6.008,
+          "p95": 7.853
+        },
+        "render_cpu_ms": {
+          "max": 4.5,
+          "mediana": 2.76,
+          "p95": 3.755
+        },
+        "video_mem_mb": 180.6,
+        "vivos_no_fim": 1
+      },
+      "girando-10": {
+        "aparicoes_por_s": 17.7,
+        "desenho_cpu_ms": {
+          "max": 5.561,
+          "mediana": 3.927,
+          "p95": 5.122
+        },
+        "draw_calls": {
+          "max": 202.0,
+          "mediana": 192.0,
+          "p95": 201.0
+        },
+        "gpu_ms": {
+          "max": 0.0,
+          "mediana": 0.0,
+          "p95": 0.0
+        },
+        "nos": 486.0,
+        "process_ms": {
+          "max": 4.538,
+          "mediana": 2.501,
+          "p95": 3.48
+        },
+        "quadro_ms": {
+          "max": 14.86,
+          "mediana": 8.348,
+          "p95": 13.5
+        },
+        "render_cpu_ms": {
+          "max": 5.022,
+          "mediana": 3.521,
+          "p95": 4.505
+        },
+        "video_mem_mb": 180.6,
+        "vivos_no_fim": 10
+      },
+      "girando-30": {
+        "aparicoes_por_s": 52.4,
+        "desenho_cpu_ms": {
+          "max": 9.483,
+          "mediana": 5.388,
+          "p95": 6.871
+        },
+        "draw_calls": {
+          "max": 295.0,
+          "mediana": 273.0,
+          "p95": 291.0
+        },
+        "gpu_ms": {
+          "max": 0.0,
+          "mediana": 0.0,
+          "p95": 0.0
+        },
+        "nos": 746.0,
+        "process_ms": {
+          "max": 8.864,
+          "mediana": 5.24,
+          "p95": 7.053
+        },
+        "quadro_ms": {
+          "max": 34.703,
+          "mediana": 15.45,
+          "p95": 28.137
+        },
+        "render_cpu_ms": {
+          "max": 8.77,
+          "mediana": 5.012,
+          "p95": 6.366
+        },
+        "video_mem_mb": 184.7,
+        "vivos_no_fim": 30
+      },
+      "parado-0": {
+        "aparicoes_por_s": 0.0,
+        "desenho_cpu_ms": {
+          "max": 4.919,
+          "mediana": 2.795,
+          "p95": 3.546
+        },
+        "draw_calls": {
+          "max": 153.0,
+          "mediana": 152.0,
+          "p95": 152.0
+        },
+        "gpu_ms": {
+          "max": 0.0,
+          "mediana": 0.0,
+          "p95": 0.0
+        },
+        "nos": 356.0,
+        "process_ms": {
+          "max": 1.969,
+          "mediana": 0.868,
+          "p95": 1.244
+        },
+        "quadro_ms": {
+          "max": 10.529,
+          "mediana": 5.194,
+          "p95": 6.633
+        },
+        "render_cpu_ms": {
+          "max": 4.11,
+          "mediana": 2.367,
+          "p95": 3.049
+        },
+        "video_mem_mb": 70.9,
+        "vivos_no_fim": 0
+      },
+      "parado-1": {
+        "aparicoes_por_s": 0.0,
+        "desenho_cpu_ms": {
+          "max": 4.305,
+          "mediana": 2.769,
+          "p95": 3.504
+        },
+        "draw_calls": {
+          "max": 155.0,
+          "mediana": 155.0,
+          "p95": 155.0
+        },
+        "gpu_ms": {
+          "max": 0.0,
+          "mediana": 0.0,
+          "p95": 0.0
+        },
+        "nos": 369.0,
+        "process_ms": {
+          "max": 1.785,
+          "mediana": 1.027,
+          "p95": 1.425
+        },
+        "quadro_ms": {
+          "max": 9.589,
+          "mediana": 5.232,
+          "p95": 6.793
+        },
+        "render_cpu_ms": {
+          "max": 3.628,
+          "mediana": 2.384,
+          "p95": 3.006
+        },
+        "video_mem_mb": 70.9,
+        "vivos_no_fim": 1
+      },
+      "parado-10": {
+        "aparicoes_por_s": 0.0,
+        "desenho_cpu_ms": {
+          "max": 5.462,
+          "mediana": 3.543,
+          "p95": 4.296
+        },
+        "draw_calls": {
+          "max": 183.0,
+          "mediana": 182.0,
+          "p95": 182.0
+        },
+        "gpu_ms": {
+          "max": 0.0,
+          "mediana": 0.0,
+          "p95": 0.0
+        },
+        "nos": 486.0,
+        "process_ms": {
+          "max": 3.747,
+          "mediana": 2.109,
+          "p95": 2.634
+        },
+        "quadro_ms": {
+          "max": 10.51,
+          "mediana": 7.118,
+          "p95": 8.682
+        },
+        "render_cpu_ms": {
+          "max": 4.817,
+          "mediana": 3.139,
+          "p95": 3.885
+        },
+        "video_mem_mb": 105.4,
+        "vivos_no_fim": 10
+      },
+      "parado-30": {
+        "aparicoes_por_s": 0.0,
+        "desenho_cpu_ms": {
+          "max": 7.427,
+          "mediana": 4.615,
+          "p95": 5.773
+        },
+        "draw_calls": {
+          "max": 243.0,
+          "mediana": 242.0,
+          "p95": 243.0
+        },
+        "gpu_ms": {
+          "max": 0.0,
+          "mediana": 0.0,
+          "p95": 0.0
+        },
+        "nos": 746.0,
+        "process_ms": {
+          "max": 7.731,
+          "mediana": 4.507,
+          "p95": 5.385
+        },
+        "quadro_ms": {
+          "max": 16.472,
+          "mediana": 10.887,
+          "p95": 12.903
+        },
+        "render_cpu_ms": {
+          "max": 6.904,
+          "mediana": 4.192,
+          "p95": 5.298
+        },
+        "video_mem_mb": 180.6,
+        "vivos_no_fim": 30
+      }
+    },
+    "shockwave_2d": {
+      "girando-1": {
+        "aparicoes_por_s": 0.9,
+        "desenho_cpu_ms": {
+          "max": 5.527,
+          "mediana": 3.264,
+          "p95": 4.183
+        },
+        "draw_calls": {
+          "max": 161.0,
+          "mediana": 159.0,
+          "p95": 161.0
+        },
+        "gpu_ms": {
+          "max": 0.0,
+          "mediana": 0.0,
+          "p95": 0.0
+        },
+        "nos": 369.0,
+        "process_ms": {
+          "max": 2.692,
+          "mediana": 1.233,
+          "p95": 1.859
+        },
+        "quadro_ms": {
+          "max": 11.255,
+          "mediana": 6.13,
+          "p95": 8.107
+        },
+        "render_cpu_ms": {
+          "max": 4.864,
+          "mediana": 2.795,
+          "p95": 3.516
+        },
+        "video_mem_mb": 184.6,
+        "vivos_no_fim": 1
+      },
+      "girando-10": {
+        "aparicoes_por_s": 9.3,
+        "desenho_cpu_ms": {
+          "max": 7.798,
+          "mediana": 4.277,
+          "p95": 5.866
+        },
+        "draw_calls": {
+          "max": 221.0,
+          "mediana": 190.0,
+          "p95": 215.0
+        },
+        "gpu_ms": {
+          "max": 0.0,
+          "mediana": 0.0,
+          "p95": 0.0
+        },
+        "nos": 486.0,
+        "process_ms": {
+          "max": 4.038,
+          "mediana": 2.393,
+          "p95": 3.466
+        },
+        "quadro_ms": {
+          "max": 17.978,
+          "mediana": 8.386,
+          "p95": 13.034
+        },
+        "render_cpu_ms": {
+          "max": 7.111,
+          "mediana": 3.79,
+          "p95": 5.283
+        },
+        "video_mem_mb": 184.6,
+        "vivos_no_fim": 10
+      },
+      "girando-30": {
+        "aparicoes_por_s": 30.3,
+        "desenho_cpu_ms": {
+          "max": 11.705,
+          "mediana": 7.926,
+          "p95": 9.99
+        },
+        "draw_calls": {
+          "max": 293.0,
+          "mediana": 279.0,
+          "p95": 290.0
+        },
+        "gpu_ms": {
+          "max": 0.0,
+          "mediana": 0.0,
+          "p95": 0.0
+        },
+        "nos": 746.0,
+        "process_ms": {
+          "max": 9.13,
+          "mediana": 5.451,
+          "p95": 7.184
+        },
+        "quadro_ms": {
+          "max": 31.749,
+          "mediana": 17.481,
+          "p95": 24.861
+        },
+        "render_cpu_ms": {
+          "max": 10.62,
+          "mediana": 7.357,
+          "p95": 9.167
+        },
+        "video_mem_mb": 184.7,
+        "vivos_no_fim": 30
+      },
+      "parado-0": {
+        "aparicoes_por_s": 0.0,
+        "desenho_cpu_ms": {
+          "max": 3.57,
+          "mediana": 2.557,
+          "p95": 3.154
+        },
+        "draw_calls": {
+          "max": 153.0,
+          "mediana": 152.0,
+          "p95": 153.0
+        },
+        "gpu_ms": {
+          "max": 0.0,
+          "mediana": 0.0,
+          "p95": 0.0
+        },
+        "nos": 356.0,
+        "process_ms": {
+          "max": 2.036,
+          "mediana": 0.759,
+          "p95": 0.966
+        },
+        "quadro_ms": {
+          "max": 8.81,
+          "mediana": 4.564,
+          "p95": 5.665
+        },
+        "render_cpu_ms": {
+          "max": 3.076,
+          "mediana": 2.218,
+          "p95": 2.695
+        },
+        "video_mem_mb": 184.6,
+        "vivos_no_fim": 0
+      },
+      "parado-1": {
+        "aparicoes_por_s": 0.0,
+        "desenho_cpu_ms": {
+          "max": 5.756,
+          "mediana": 3.453,
+          "p95": 4.813
+        },
+        "draw_calls": {
+          "max": 161.0,
+          "mediana": 160.0,
+          "p95": 161.0
+        },
+        "gpu_ms": {
+          "max": 0.0,
+          "mediana": 0.0,
+          "p95": 0.0
+        },
+        "nos": 369.0,
+        "process_ms": {
+          "max": 3.33,
+          "mediana": 1.36,
+          "p95": 2.026
+        },
+        "quadro_ms": {
+          "max": 10.621,
+          "mediana": 6.529,
+          "p95": 9.6
+        },
+        "render_cpu_ms": {
+          "max": 5.007,
+          "mediana": 3.003,
+          "p95": 4.127
+        },
+        "video_mem_mb": 184.6,
+        "vivos_no_fim": 1
+      },
+      "parado-10": {
+        "aparicoes_por_s": 0.0,
+        "desenho_cpu_ms": {
+          "max": 9.473,
+          "mediana": 5.703,
+          "p95": 6.636
+        },
+        "draw_calls": {
+          "max": 233.0,
+          "mediana": 232.0,
+          "p95": 233.0
+        },
+        "gpu_ms": {
+          "max": 0.0,
+          "mediana": 0.0,
+          "p95": 0.0
+        },
+        "nos": 486.0,
+        "process_ms": {
+          "max": 5.121,
+          "mediana": 3.147,
+          "p95": 3.869
+        },
+        "quadro_ms": {
+          "max": 19.404,
+          "mediana": 10.459,
+          "p95": 13.092
+        },
+        "render_cpu_ms": {
+          "max": 8.678,
+          "mediana": 5.241,
+          "p95": 6.037
+        },
+        "video_mem_mb": 184.6,
+        "vivos_no_fim": 10
+      },
+      "parado-30": {
+        "aparicoes_por_s": 0.0,
+        "desenho_cpu_ms": {
+          "max": 20.28,
+          "mediana": 11.562,
+          "p95": 14.142
+        },
+        "draw_calls": {
+          "max": 393.0,
+          "mediana": 392.0,
+          "p95": 393.0
+        },
+        "gpu_ms": {
+          "max": 0.0,
+          "mediana": 0.0,
+          "p95": 0.0
+        },
+        "nos": 746.0,
+        "process_ms": {
+          "max": 11.37,
+          "mediana": 7.386,
+          "p95": 9.454
+        },
+        "quadro_ms": {
+          "max": 32.86,
+          "mediana": 20.638,
+          "p95": 24.874
+        },
+        "render_cpu_ms": {
+          "max": 19.292,
+          "mediana": 10.868,
+          "p95": 13.246
+        },
+        "video_mem_mb": 184.7,
+        "vivos_no_fim": 30
+      }
+    },
+    "slash_smear_2d": {
+      "girando-1": {
+        "aparicoes_por_s": 2.6,
+        "desenho_cpu_ms": {
+          "max": 5.719,
+          "mediana": 3.073,
+          "p95": 3.838
+        },
+        "draw_calls": {
+          "max": 159.0,
+          "mediana": 157.0,
+          "p95": 159.0
+        },
+        "gpu_ms": {
+          "max": 0.0,
+          "mediana": 0.0,
+          "p95": 0.0
+        },
+        "nos": 364.0,
+        "process_ms": {
+          "max": 2.726,
+          "mediana": 1.219,
+          "p95": 1.875
+        },
+        "quadro_ms": {
+          "max": 14.736,
+          "mediana": 5.932,
+          "p95": 8.835
+        },
+        "render_cpu_ms": {
+          "max": 4.858,
+          "mediana": 2.638,
+          "p95": 3.238
+        },
+        "video_mem_mb": 184.6,
+        "vivos_no_fim": 1
+      },
+      "girando-10": {
+        "aparicoes_por_s": 30.0,
+        "desenho_cpu_ms": {
+          "max": 8.665,
+          "mediana": 3.777,
+          "p95": 5.293
+        },
+        "draw_calls": {
+          "max": 209.0,
+          "mediana": 201.0,
+          "p95": 207.0
+        },
+        "gpu_ms": {
+          "max": 0.0,
+          "mediana": 0.0,
+          "p95": 0.0
+        },
+        "nos": 436.0,
+        "process_ms": {
+          "max": 9.104,
+          "mediana": 2.852,
+          "p95": 4.726
+        },
+        "quadro_ms": {
+          "max": 26.246,
+          "mediana": 9.603,
+          "p95": 18.046
+        },
+        "render_cpu_ms": {
+          "max": 7.763,
+          "mediana": 3.254,
+          "p95": 4.648
+        },
+        "video_mem_mb": 184.6,
+        "vivos_no_fim": 10
+      },
+      "girando-30": {
+        "aparicoes_por_s": 88.7,
+        "desenho_cpu_ms": {
+          "max": 5.841,
+          "mediana": 4.041,
+          "p95": 4.934
+        },
+        "draw_calls": {
+          "max": 328.0,
+          "mediana": 298.0,
+          "p95": 324.0
+        },
+        "gpu_ms": {
+          "max": 0.0,
+          "mediana": 0.0,
+          "p95": 0.0
+        },
+        "nos": 596.0,
+        "process_ms": {
+          "max": 8.744,
+          "mediana": 5.252,
+          "p95": 6.512
+        },
+        "quadro_ms": {
+          "max": 43.539,
+          "mediana": 12.127,
+          "p95": 38.761
+        },
+        "render_cpu_ms": {
+          "max": 5.098,
+          "mediana": 3.651,
+          "p95": 4.327
+        },
+        "video_mem_mb": 184.6,
+        "vivos_no_fim": 30
+      },
+      "parado-0": {
+        "aparicoes_por_s": 0.0,
+        "desenho_cpu_ms": {
+          "max": 5.731,
+          "mediana": 3.118,
+          "p95": 4.392
+        },
+        "draw_calls": {
+          "max": 153.0,
+          "mediana": 152.0,
+          "p95": 153.0
+        },
+        "gpu_ms": {
+          "max": 0.0,
+          "mediana": 0.0,
+          "p95": 0.0
+        },
+        "nos": 356.0,
+        "process_ms": {
+          "max": 2.602,
+          "mediana": 1.024,
+          "p95": 1.585
+        },
+        "quadro_ms": {
+          "max": 10.291,
+          "mediana": 5.984,
+          "p95": 8.609
+        },
+        "render_cpu_ms": {
+          "max": 4.877,
+          "mediana": 2.625,
+          "p95": 3.745
+        },
+        "video_mem_mb": 184.6,
+        "vivos_no_fim": 0
+      },
+      "parado-1": {
+        "aparicoes_por_s": 0.0,
+        "desenho_cpu_ms": {
+          "max": 5.529,
+          "mediana": 2.726,
+          "p95": 3.894
+        },
+        "draw_calls": {
+          "max": 160.0,
+          "mediana": 159.0,
+          "p95": 160.0
+        },
+        "gpu_ms": {
+          "max": 0.0,
+          "mediana": 0.0,
+          "p95": 0.0
+        },
+        "nos": 364.0,
+        "process_ms": {
+          "max": 2.774,
+          "mediana": 1.085,
+          "p95": 1.666
+        },
+        "quadro_ms": {
+          "max": 14.441,
+          "mediana": 5.235,
+          "p95": 7.209
+        },
+        "render_cpu_ms": {
+          "max": 5.0,
+          "mediana": 2.368,
+          "p95": 3.456
+        },
+        "video_mem_mb": 184.6,
+        "vivos_no_fim": 1
+      },
+      "parado-10": {
+        "aparicoes_por_s": 0.0,
+        "desenho_cpu_ms": {
+          "max": 4.859,
+          "mediana": 3.279,
+          "p95": 3.712
+        },
+        "draw_calls": {
+          "max": 223.0,
+          "mediana": 222.0,
+          "p95": 222.0
+        },
+        "gpu_ms": {
+          "max": 0.0,
+          "mediana": 0.0,
+          "p95": 0.0
+        },
+        "nos": 436.0,
+        "process_ms": {
+          "max": 4.092,
+          "mediana": 2.657,
+          "p95": 3.378
+        },
+        "quadro_ms": {
+          "max": 12.424,
+          "mediana": 7.316,
+          "p95": 8.667
+        },
+        "render_cpu_ms": {
+          "max": 4.181,
+          "mediana": 2.888,
+          "p95": 3.467
+        },
+        "video_mem_mb": 184.6,
+        "vivos_no_fim": 10
+      },
+      "parado-30": {
+        "aparicoes_por_s": 0.0,
+        "desenho_cpu_ms": {
+          "max": 8.412,
+          "mediana": 4.429,
+          "p95": 5.328
+        },
+        "draw_calls": {
+          "max": 363.0,
+          "mediana": 362.0,
+          "p95": 362.0
+        },
+        "gpu_ms": {
+          "max": 0.0,
+          "mediana": 0.0,
+          "p95": 0.0
+        },
+        "nos": 596.0,
+        "process_ms": {
+          "max": 9.927,
+          "mediana": 6.288,
+          "p95": 7.476
+        },
+        "quadro_ms": {
+          "max": 23.536,
+          "mediana": 12.374,
+          "p95": 14.329
+        },
+        "render_cpu_ms": {
+          "max": 7.749,
+          "mediana": 4.044,
+          "p95": 4.892
+        },
+        "video_mem_mb": 184.6,
+        "vivos_no_fim": 30
+      }
+    }
+  },
+  "driver": "opengl3_angle",
+  "hdr_2d": false,
+  "hz_tela": 165.0,
+  "quadros_depois_do_warm_up_ms": [
+    7.682,
+    6.776,
+    5.847,
+    7.285,
+    7.203,
+    7.168,
+    5.783,
+    5.876,
+    6.195,
+    5.375
+  ],
+  "video_mem_mb_antes_da_carga": 70.9,
+  "video_mem_mb_depois_de_soltar_tudo": 184.6,
+  "vsync": 0,
+  "warm_up_ms": {
+    "hit_spark_2d": 108.31,
+    "shockwave_2d": 62.339,
+    "slash_smear_2d": 61.71
+  }
+}

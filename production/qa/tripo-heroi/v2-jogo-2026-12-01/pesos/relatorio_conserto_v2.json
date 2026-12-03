@@ -1,0 +1,33 @@
+{
+  "modo": "ossos",
+  "n_ossos": 84,
+  "ossos_casaco": [
+    "Coat_FL",
+    "Coat_L",
+    "Coat_BL",
+    "Coat_FR",
+    "Coat_R",
+    "Coat_BR"
+  ],
+  "vertices_totais": 93986,
+  "vertices_soldados": 79940,
+  "segmentacao_vertices_soldados": {
+    "tronco_superior": 34115,
+    "calca_e_botas": 26221,
+    "saia_casaco": 4134,
+    "cinto": 1069,
+    "antebracos_e_luvas": 14401
+  },
+  "vertices_soldados_limpos_de_braco": 1342,
+  "invariantes": {
+    "sem_peso": 0,
+    "mais_de_4_ossos": 0,
+    "corpo_inferior_com_peso_braco_ou_dedo": 179,
+    "luva_com_peso_casaco_ou_perna": 0,
+    "max_desvio_soma_pesos": 5.8e-05
+  },
+  "glb_entrada": "v2-jogo-2026-12-01/malha/heroi_v2b_150k_esqueleto_tex.glb",
+  "glb_saida": "E:/TIMERUSH-rascunhos-anim3d/v2jogo/v2b_casaco.glb",
+  "tamanho_saida_mb": 10.01,
+  "meshopt": false
+}

@@ -1,0 +1,181 @@
+class_name TitleScreen
+extends CanvasLayer
+## Tela de título do jam TIMERUSH (design/versao-jam.md, parte 2, item 1): o nome,
+## "Clique para começar", os controles em 3 linhas e o botão de som/mudo.
+##
+## O clique (ou uma tecla, ou um botão do controle) começa a partida, ao soltar. No navegador
+## esse primeiro gesto também destrava o som; por isso nada toca antes dele (a
+## Main só monta a torre depois do sinal started). O botão de som não começa a
+## partida: liga e desliga o barramento Master e fica salvo (JamSave).
+## Textos por chave (locales/ui.csv): titulo.nome, titulo.clique,
+## titulo.controles.1 a 3, titulo.som, titulo.mudo.
+
+## O jogador clicou para começar.
+signal started
+## O botão de som foi apertado (para o som do clique).
+signal mute_toggled(muted: bool)
+
+const LAYER_INDEX: int = 60
+const VIEW: Vector2 = Vector2(1920.0, 1080.0)
+## Fundo do título, quando o Diretor de Arte entregar (1 imagem 1920 × 1080). Sem
+## ele, um degradê de noite.
+const BACKGROUND: String = "res://assets/art/ui/ui_titulo_fundo_1920x1080.png"
+const FONT_NAME: int = 150
+const FONT_CLICK: int = 44
+const FONT_CONTROLS: int = 30
+const FONT_MUTE: int = 28
+const OUTLINE: int = 8
+## O "Clique para começar" pulsa entre estas opacidades.
+const PULSE_LOW: float = 0.45
+const PULSE_SECONDS: float = 1.1
+const HIDE_SECONDS: float = 0.35
+
+var _begun: bool = false
+# Um botão foi apertado na tela de título; começa quando ele for solto.
+var _armed: bool = false
+var _mute_button: Button = null
+var _click_label: Label = null
+var _root: Control = null
+var _pulse: Tween = null
+
+
+func _init() -> void:
+	layer = LAYER_INDEX
+	process_mode = Node.PROCESS_MODE_ALWAYS
+
+
+func _ready() -> void:
+	_build()
+	_apply_mute(JamSave.muted())
+	_pulse = create_tween().set_loops()
+	_pulse.tween_property(_click_label, "modulate:a", PULSE_LOW, PULSE_SECONDS * 0.5)
+	_pulse.tween_property(_click_label, "modulate:a", 1.0, PULSE_SECONDS * 0.5)
+
+
+# Começa ao soltar o botão (do mouse, a tecla, o do controle) que foi apertado aqui:
+# se começasse no aperto, a sala nasceria com o botão ainda seguro e o herói daria
+# um golpe (ou uma esquiva) sozinho no primeiro quadro.
+func _unhandled_input(event: InputEvent) -> void:
+	if _begun:
+		return
+	var down: bool = false
+	if event is InputEventMouseButton:
+		down = (event as InputEventMouseButton).pressed
+	elif event is InputEventKey:
+		var key: InputEventKey = event as InputEventKey
+		if key.echo or key.keycode == KEY_ESCAPE:
+			return
+		down = key.pressed
+	elif event is InputEventJoypadButton:
+		down = (event as InputEventJoypadButton).pressed
+	else:
+		return
+	get_viewport().set_input_as_handled()
+	if down:
+		_armed = true
+	elif _armed:
+		begin()
+
+
+## Começa a partida (o clique do jogador; o robô chama direto).
+func begin() -> void:
+	if _begun:
+		return
+	_begun = true
+	_mute_button.disabled = true
+	if _pulse != null:
+		_pulse.kill()
+	started.emit()
+	var tween: Tween = create_tween()
+	tween.tween_property(_root, "modulate:a", 0.0, HIDE_SECONDS)
+	tween.tween_callback(hide)
+
+
+## Verdadeiro depois do clique.
+func has_begun() -> bool:
+	return _begun
+
+
+func _on_mute_pressed() -> void:
+	var muted: bool = not JamSave.muted()
+	JamSave.set_muted(muted)
+	_apply_mute(muted)
+	mute_toggled.emit(muted)
+
+
+func _apply_mute(muted: bool) -> void:
+	AudioServer.set_bus_mute(0, muted)
+	if _mute_button != null:
+		_mute_button.text = tr("titulo.mudo") if muted else tr("titulo.som")
+
+
+func _build() -> void:
+	_root = Control.new()
+	_root.name = "Root"
+	_root.size = VIEW
+	_root.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(_root)
+	var background: TextureRect = TextureRect.new()
+	background.name = "Background"
+	background.size = VIEW
+	background.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
+	background.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	background.texture = load(BACKGROUND) as Texture2D if ResourceLoader.exists(BACKGROUND) else _night_texture()
+	background.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_root.add_child(background)
+	_label("Name", tr("titulo.nome"), UiFonts.title(), FONT_NAME, Palette.GOLD, 230.0, 200.0)
+	_click_label = _label("Click", tr("titulo.clique"), UiFonts.title(), FONT_CLICK, Palette.IVORY, 520.0, 70.0)
+	var controls_color: Color = Palette.IVORY.lerp(Palette.NIGHT_DEEP, 0.2)
+	for i: int in 3:
+		_label("Controls%d" % (i + 1), tr("titulo.controles.%d" % (i + 1)), UiFonts.text_bold(),
+				FONT_CONTROLS, controls_color, 760.0 + 48.0 * float(i), 44.0)
+	_mute_button = Button.new()
+	_mute_button.name = "Mute"
+	_mute_button.size = Vector2(180.0, 60.0)
+	_mute_button.position = Vector2(VIEW.x - 220.0, 40.0)
+	_mute_button.focus_mode = Control.FOCUS_NONE
+	_mute_button.add_theme_font_override(&"font", UiFonts.title())
+	_mute_button.add_theme_font_size_override(&"font_size", FONT_MUTE)
+	_mute_button.add_theme_color_override(&"font_color", Palette.IVORY)
+	_mute_button.add_theme_color_override(&"font_hover_color", Palette.GOLD)
+	for state: StringName in [&"normal", &"hover", &"pressed", &"disabled"]:
+		var box: StyleBoxFlat = StyleBoxFlat.new()
+		box.bg_color = Palette.alpha(Palette.NIGHT_DEEP, 0.9)
+		box.border_color = Palette.GOLD if state == &"hover" else Palette.BRASS
+		box.set_border_width_all(2)
+		box.set_corner_radius_all(4)
+		_mute_button.add_theme_stylebox_override(state, box)
+	_mute_button.pressed.connect(_on_mute_pressed)
+	_root.add_child(_mute_button)
+
+
+func _label(label_name: String, text: String, font: Font, size_px: int, color: Color, top: float,
+		height: float) -> Label:
+	var label: Label = Label.new()
+	label.name = label_name
+	label.text = text
+	label.position = Vector2(0.0, top)
+	label.size = Vector2(VIEW.x, height)
+	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	label.add_theme_font_override(&"font", font)
+	label.add_theme_font_size_override(&"font_size", size_px)
+	label.add_theme_color_override(&"font_color", color)
+	label.add_theme_color_override(&"font_outline_color", Palette.INK)
+	label.add_theme_constant_override(&"outline_size", OUTLINE)
+	label.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_root.add_child(label)
+	return label
+
+
+func _night_texture() -> GradientTexture2D:
+	var gradient: Gradient = Gradient.new()
+	gradient.set_color(0, Palette.NIGHT)
+	gradient.set_color(1, Palette.INK)
+	var texture: GradientTexture2D = GradientTexture2D.new()
+	texture.gradient = gradient
+	texture.fill = GradientTexture2D.FILL_RADIAL
+	texture.fill_from = Vector2(0.5, 0.35)
+	texture.fill_to = Vector2(1.1, 1.1)
+	texture.width = 256
+	texture.height = 144
+	return texture

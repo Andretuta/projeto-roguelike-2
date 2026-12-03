@@ -1,0 +1,30 @@
+{
+ "gif": "badalada_muda_opengl3.gif",
+ "fps_de_jogo": 25,
+ "duracao_s": 3.2,
+ "sem_carta": {
+  "quadros": 98,
+  "cardfx_us_por_quadro": 40.9,
+  "nota_process_ms": "inclui a leitura da imagem e o PNG da captura; não é o custo do jogo",
+  "process_ms_medio": 191.68,
+  "process_ms_max": 569.81,
+  "draw_calls_medio": 168.0,
+  "draw_calls_max": 172,
+  "memoria_texturas_mb": 112.22,
+  "memoria_video_mb": 148.85
+ },
+ "com_carta": {
+  "quadros": 98,
+  "cardfx_us_por_quadro": 277.2,
+  "nota_process_ms": "inclui a leitura da imagem e o PNG da captura; não é o custo do jogo",
+  "process_ms_medio": 172.89,
+  "process_ms_max": 357.26,
+  "draw_calls_medio": 168.6,
+  "draw_calls_max": 173,
+  "memoria_texturas_mb": 112.22,
+  "memoria_video_mb": 136.66
+ },
+ "carta": "pausa_especial",
+ "cena": "muda",
+ "nivel": 2
+}

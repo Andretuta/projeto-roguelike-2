@@ -1,0 +1,42 @@
+{
+ "draw_calls": 115.0,
+ "driver": "opengl3_angle",
+ "fps": 6.0,
+ "luzes": 2,
+ "r5_lighting": {
+  "ambient": "7c90c2",
+  "ambient_mix": 0.52,
+  "amount": 1.0,
+  "body_center_px": 96,
+  "enabled": true,
+  "head_px": [
+   96,
+   114
+  ],
+  "head_shade": 0.38,
+  "ink": "0b0c16",
+  "ink_mix": 0.65,
+  "key_rim": 0.85,
+  "light_band": [
+   0.3,
+   0.78
+  ],
+  "light_cap": 1.05,
+  "light_gain": 1.7,
+  "map_tint": 0.25,
+  "max_lights": 4,
+  "reach_scale": 2.2,
+  "rim_dark": 0.45,
+  "rim_gain": 2.8,
+  "shade_contrast": 1.05,
+  "shade_desat": 0.12,
+  "shade_gain": 1.06,
+  "signature": 1.0
+ },
+ "r5_rim": {
+  "alpha": 0.36,
+  "color": "84b0f0",
+  "width_px": 2.0
+ },
+ "vram_texturas_mb": 63.46
+}

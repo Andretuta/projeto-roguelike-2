@@ -55,6 +55,9 @@ func _ready() -> void:
 			var lighting: Dictionary = hero_cfg.get("lighting", {})
 			lighting["enabled"] = false
 			print("[sonda] luz do herói desligada (antes)")
+	if ShotGuard.refuses(_shots):
+		get_tree().quit(2)
+		return
 	_main = (load(MAIN_SCENE) as PackedScene).instantiate()
 	add_child(_main)
 	_main.connect(&"room_started", _on_room_started)

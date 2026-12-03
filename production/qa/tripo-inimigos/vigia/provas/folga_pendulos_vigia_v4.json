@@ -1,0 +1,392 @@
+{
+ "base_area": {
+  "se": 0.009147735000000018,
+  "ne": 0.009592710000000039
+ },
+ "quadros": {
+  "idle_0": {
+   "pendulo_corpo": 0.0917,
+   "laminas_corpo": 0.1215,
+   "peso_rel_se": 1.0,
+   "peso_rel_ne": 1.0
+  },
+  "idle_1": {
+   "pendulo_corpo": 0.0885,
+   "laminas_corpo": 0.1218,
+   "peso_rel_se": 1.03,
+   "peso_rel_ne": 0.97
+  },
+  "idle_2": {
+   "pendulo_corpo": 0.0908,
+   "laminas_corpo": 0.1132,
+   "peso_rel_se": 1.01,
+   "peso_rel_ne": 0.99
+  },
+  "idle_3": {
+   "pendulo_corpo": 0.0887,
+   "laminas_corpo": 0.114,
+   "peso_rel_se": 0.98,
+   "peso_rel_ne": 1.01
+  },
+  "andar_0": {
+   "pendulo_corpo": 0.0908,
+   "laminas_corpo": 0.1263,
+   "peso_rel_se": 0.98,
+   "peso_rel_ne": 1.01
+  },
+  "andar_1": {
+   "pendulo_corpo": 0.0816,
+   "laminas_corpo": 0.1279,
+   "peso_rel_se": 0.84,
+   "peso_rel_ne": 1.08
+  },
+  "andar_2": {
+   "pendulo_corpo": 0.0823,
+   "laminas_corpo": 0.1229,
+   "peso_rel_se": 0.83,
+   "peso_rel_ne": 1.09
+  },
+  "andar_3": {
+   "pendulo_corpo": 0.0917,
+   "laminas_corpo": 0.114,
+   "peso_rel_se": 0.97,
+   "peso_rel_ne": 1.02
+  },
+  "andar_4": {
+   "pendulo_corpo": 0.0815,
+   "laminas_corpo": 0.1648,
+   "peso_rel_se": 1.11,
+   "peso_rel_ne": 0.87
+  },
+  "andar_5": {
+   "pendulo_corpo": 0.081,
+   "laminas_corpo": 0.1656,
+   "peso_rel_se": 1.1,
+   "peso_rel_ne": 0.88
+  },
+  "despertar_0": {
+   "pendulo_corpo": 0.087,
+   "laminas_corpo": 0.1185,
+   "peso_rel_se": 0.92,
+   "peso_rel_ne": 1.05
+  },
+  "despertar_1": {
+   "pendulo_corpo": 0.0874,
+   "laminas_corpo": 0.1273,
+   "peso_rel_se": 0.92,
+   "peso_rel_ne": 1.05
+  },
+  "despertar_2": {
+   "pendulo_corpo": 0.0886,
+   "laminas_corpo": 0.1139,
+   "peso_rel_se": 0.95,
+   "peso_rel_ne": 1.03
+  },
+  "despertar_3": {
+   "pendulo_corpo": 0.09,
+   "laminas_corpo": 0.1152,
+   "peso_rel_se": 0.97,
+   "peso_rel_ne": 1.02
+  },
+  "despertar_4": {
+   "pendulo_corpo": 0.0912,
+   "laminas_corpo": 0.1183,
+   "peso_rel_se": 0.99,
+   "peso_rel_ne": 1.01
+  },
+  "despertar_5": {
+   "pendulo_corpo": 0.0917,
+   "laminas_corpo": 0.1171,
+   "peso_rel_se": 1.0,
+   "peso_rel_ne": 1.0
+  },
+  "virada_0": {
+   "pendulo_corpo": 0.0912,
+   "laminas_corpo": 0.1188,
+   "peso_rel_se": 1.0,
+   "peso_rel_ne": 1.0
+  },
+  "virada_1": {
+   "pendulo_corpo": 0.0881,
+   "laminas_corpo": 0.1323,
+   "peso_rel_se": 0.94,
+   "peso_rel_ne": 1.04
+  },
+  "virada_2": {
+   "pendulo_corpo": 0.0854,
+   "laminas_corpo": 0.1051,
+   "peso_rel_se": 0.94,
+   "peso_rel_ne": 1.03
+  },
+  "virada_3": {
+   "pendulo_corpo": 0.084,
+   "laminas_corpo": 0.1351,
+   "peso_rel_se": 0.92,
+   "peso_rel_ne": 1.05
+  },
+  "virada_4": {
+   "pendulo_corpo": 0.0882,
+   "laminas_corpo": 0.1099,
+   "peso_rel_se": 0.97,
+   "peso_rel_ne": 1.02
+  },
+  "virada_5": {
+   "pendulo_corpo": 0.0912,
+   "laminas_corpo": 0.1189,
+   "peso_rel_se": 0.99,
+   "peso_rel_ne": 1.0
+  },
+  "morte_0": {
+   "pendulo_corpo": 0.0881,
+   "laminas_corpo": 0.1187,
+   "peso_rel_se": 0.99,
+   "peso_rel_ne": 1.0
+  },
+  "morte_1": {
+   "pendulo_corpo": 0.0852,
+   "laminas_corpo": 0.1365,
+   "peso_rel_se": 0.93,
+   "peso_rel_ne": 1.05
+  },
+  "morte_2": {
+   "pendulo_corpo": 0.0817,
+   "laminas_corpo": 0.1478,
+   "peso_rel_se": 0.82,
+   "peso_rel_ne": 1.1
+  },
+  "morte_3": {
+   "pendulo_corpo": 0.0713,
+   "laminas_corpo": 0.1354,
+   "peso_rel_se": 0.92,
+   "peso_rel_ne": 1.06
+  },
+  "morte_4": {
+   "pendulo_corpo": 0.061,
+   "laminas_corpo": 0.1196,
+   "peso_rel_se": 0.97,
+   "peso_rel_ne": 0.96
+  },
+  "morte_5": {
+   "pendulo_corpo": 0.0429,
+   "laminas_corpo": 0.1154,
+   "peso_rel_se": 0.99,
+   "peso_rel_ne": 0.88
+  },
+  "brecha_0": {
+   "pendulo_corpo": 0.0912,
+   "laminas_corpo": 0.1445,
+   "peso_rel_se": 0.91,
+   "peso_rel_ne": 1.05
+  },
+  "brecha_1": {
+   "pendulo_corpo": 0.0912,
+   "laminas_corpo": 0.1352,
+   "peso_rel_se": 0.92,
+   "peso_rel_ne": 1.05
+  },
+  "aviso_a_0": {
+   "pendulo_corpo": 0.0881,
+   "laminas_corpo": 0.0761,
+   "peso_rel_se": 1.05,
+   "peso_rel_ne": 0.95
+  },
+  "aviso_a_1": {
+   "pendulo_corpo": 0.0867,
+   "laminas_corpo": 0.1726,
+   "peso_rel_se": 1.0,
+   "peso_rel_ne": 0.95
+  },
+  "aviso_a_2": {
+   "pendulo_corpo": 0.0872,
+   "laminas_corpo": 0.2188,
+   "peso_rel_se": 0.95,
+   "peso_rel_ne": 0.96
+  },
+  "aviso_a_3": {
+   "pendulo_corpo": 0.0854,
+   "laminas_corpo": 0.2091,
+   "peso_rel_se": 1.04,
+   "peso_rel_ne": 0.94
+  },
+  "ataque_a_0": {
+   "pendulo_corpo": 0.0854,
+   "laminas_corpo": 0.2518,
+   "peso_rel_se": 1.09,
+   "peso_rel_ne": 0.89
+  },
+  "ataque_a_1": {
+   "pendulo_corpo": 0.0859,
+   "laminas_corpo": 0.2543,
+   "peso_rel_se": 1.14,
+   "peso_rel_ne": 0.73
+  },
+  "ataque_a_2": {
+   "pendulo_corpo": 0.0882,
+   "laminas_corpo": 0.2285,
+   "peso_rel_se": 1.09,
+   "peso_rel_ne": 0.9
+  },
+  "aviso_b_0": {
+   "pendulo_corpo": 0.0892,
+   "laminas_corpo": 0.113,
+   "peso_rel_se": 1.06,
+   "peso_rel_ne": 0.92
+  },
+  "aviso_b_1": {
+   "pendulo_corpo": 0.0989,
+   "laminas_corpo": 0.0911,
+   "peso_rel_se": 1.04,
+   "peso_rel_ne": 0.84
+  },
+  "aviso_b_2": {
+   "pendulo_corpo": 0.0554,
+   "laminas_corpo": 0.0595,
+   "peso_rel_se": 1.01,
+   "peso_rel_ne": 0.93
+  },
+  "aviso_b_3": {
+   "pendulo_corpo": 0.0192,
+   "laminas_corpo": 0.0543,
+   "peso_rel_se": 0.91,
+   "peso_rel_ne": 1.03
+  },
+  "ataque_b_0": {
+   "pendulo_corpo": 0.0263,
+   "laminas_corpo": 0.123,
+   "peso_rel_se": 0.86,
+   "peso_rel_ne": 1.16
+  },
+  "ataque_b_1": {
+   "pendulo_corpo": 0.0513,
+   "laminas_corpo": 0.1164,
+   "peso_rel_se": 0.81,
+   "peso_rel_ne": 1.0
+  },
+  "ataque_b_2": {
+   "pendulo_corpo": 0.0826,
+   "laminas_corpo": 0.1203,
+   "peso_rel_se": 1.06,
+   "peso_rel_ne": 0.85
+  },
+  "ataque_b_3": {
+   "pendulo_corpo": 0.0532,
+   "laminas_corpo": 0.1219,
+   "peso_rel_se": 1.12,
+   "peso_rel_ne": 0.6
+  },
+  "ataque_b_4": {
+   "pendulo_corpo": 0.0237,
+   "laminas_corpo": 0.1267,
+   "peso_rel_se": 1.04,
+   "peso_rel_ne": 0.62
+  },
+  "ataque_b_5": {
+   "pendulo_corpo": 0.0273,
+   "laminas_corpo": 0.123,
+   "peso_rel_se": 0.83,
+   "peso_rel_ne": 1.15
+  },
+  "aviso_c_0": {
+   "pendulo_corpo": 0.0853,
+   "laminas_corpo": 0.1129,
+   "peso_rel_se": 0.98,
+   "peso_rel_ne": 0.99
+  },
+  "aviso_c_1": {
+   "pendulo_corpo": 0.0857,
+   "laminas_corpo": 0.0914,
+   "peso_rel_se": 1.03,
+   "peso_rel_ne": 0.7
+  },
+  "aviso_c_2": {
+   "pendulo_corpo": 0.0421,
+   "laminas_corpo": 0.0601,
+   "peso_rel_se": 0.59,
+   "peso_rel_ne": 0.58
+  },
+  "aviso_c_3": {
+   "pendulo_corpo": 0.0363,
+   "laminas_corpo": 0.0638,
+   "peso_rel_se": 0.65,
+   "peso_rel_ne": 0.58
+  },
+  "ataque_c_0": {
+   "pendulo_corpo": 0.0779,
+   "laminas_corpo": 0.1346,
+   "peso_rel_se": 1.13,
+   "peso_rel_ne": 0.77
+  },
+  "ataque_c_1": {
+   "pendulo_corpo": 0.0775,
+   "laminas_corpo": 0.1279,
+   "peso_rel_se": 1.1,
+   "peso_rel_ne": 0.84
+  },
+  "ataque_c_2": {
+   "pendulo_corpo": 0.0846,
+   "laminas_corpo": 0.1202,
+   "peso_rel_se": 1.05,
+   "peso_rel_ne": 0.94
+  },
+  "aviso_d_0": {
+   "pendulo_corpo": 0.0912,
+   "laminas_corpo": 0.1727,
+   "peso_rel_se": 1.02,
+   "peso_rel_ne": 0.98
+  },
+  "aviso_d_1": {
+   "pendulo_corpo": 0.0912,
+   "laminas_corpo": 0.2025,
+   "peso_rel_se": 0.99,
+   "peso_rel_ne": 1.0
+  },
+  "aviso_d_2": {
+   "pendulo_corpo": 0.0912,
+   "laminas_corpo": 0.2069,
+   "peso_rel_se": 0.96,
+   "peso_rel_ne": 1.01
+  },
+  "aviso_d_3": {
+   "pendulo_corpo": 0.0912,
+   "laminas_corpo": 0.2129,
+   "peso_rel_se": 0.97,
+   "peso_rel_ne": 0.99
+  },
+  "ataque_d_0": {
+   "pendulo_corpo": 0.0912,
+   "laminas_corpo": 0.1747,
+   "peso_rel_se": 1.07,
+   "peso_rel_ne": 0.92
+  },
+  "ataque_d_1": {
+   "pendulo_corpo": 0.0912,
+   "laminas_corpo": 0.1946,
+   "peso_rel_se": 0.86,
+   "peso_rel_ne": 1.07
+  },
+  "ataque_d_2": {
+   "pendulo_corpo": 0.0912,
+   "laminas_corpo": 0.1739,
+   "peso_rel_se": 1.06,
+   "peso_rel_ne": 0.94
+  },
+  "ataque_d_3": {
+   "pendulo_corpo": 0.0912,
+   "laminas_corpo": 0.1781,
+   "peso_rel_se": 0.84,
+   "peso_rel_ne": 1.07
+  },
+  "ataque_d_4": {
+   "pendulo_corpo": 0.0912,
+   "laminas_corpo": 0.1739,
+   "peso_rel_se": 1.06,
+   "peso_rel_ne": 0.94
+  },
+  "ataque_d_5": {
+   "pendulo_corpo": 0.0912,
+   "laminas_corpo": 0.1825,
+   "peso_rel_se": 0.84,
+   "peso_rel_ne": 1.07
+  }
+ }
+}

@@ -1,0 +1,70 @@
+{
+ "resumo": {
+  "outro": {
+   "n": 1,
+   "contorno_px": null,
+   "contorno_fecha_pct": null,
+   "tinta_preto_puro_pct": 0.0,
+   "tinta_azul_menos_vermelho": 3.3,
+   "aureola_delta_L": null,
+   "borda_clara_pct": null,
+   "cores_95": 34.0,
+   "degrade_pct": 7.3,
+   "borda_dura_pct": 4.8,
+   "nitidez": 22.3,
+   "b_medio": 0.9,
+   "claros_b": 1.0,
+   "vermelho_perigo_pct": 0.0,
+   "ciano_tempo_pct": 0.5,
+   "margem_px": null
+  },
+  "_veredito": {
+   "arquivos": 1,
+   "reprovados": 1,
+   "por_grupo": {
+    "outro": {
+     "total": 1,
+     "reprovados": 1
+    }
+   }
+  }
+ },
+ "arquivos": [
+  {
+   "arquivo": "heroi_v2b_frente_gemini.png",
+   "grupo": "outro",
+   "largura": 1792,
+   "altura": 2400,
+   "modo": "RGB",
+   "erros_nome": [
+    "nome sem tamanho"
+   ],
+   "tem_transparencia": false,
+   "tinta_pct": 3.1,
+   "tinta_rgb_media": [
+    19.3,
+    14.0,
+    22.5
+   ],
+   "tinta_preto_puro_pct": 0.0,
+   "tinta_azul_menos_vermelho": 3.3,
+   "cores_95": 34,
+   "cores_exatas": 147719,
+   "chapado_pct": 87.9,
+   "degrade_pct": 7.3,
+   "borda_dura_pct": 4.8,
+   "nitidez": 22.3,
+   "L_medio": 84.2,
+   "a_medio": 1.0,
+   "b_medio": 0.9,
+   "claros_pct": 86.3,
+   "claros_a": 0.1,
+   "claros_b": 1.0,
+   "vermelho_perigo_pct": 0.0,
+   "ciano_tempo_pct": 0.48,
+   "falhas": [
+    "nome sem tamanho"
+   ]
+  }
+ ]
+}

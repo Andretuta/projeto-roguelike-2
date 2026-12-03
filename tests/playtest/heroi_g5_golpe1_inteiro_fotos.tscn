@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://tests/playtest/heroi_g5_golpe1_inteiro_fotos.gd" id="1"]
+
+[node name="HeroiG5Golpe1InteiroFotos" type="Node"]
+script = ExtResource("1")

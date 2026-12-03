@@ -1,0 +1,10 @@
+# Pico do arquivo (python, wave) contra o pico do que o registro de amostra da Godot guarda (mix_audio no desktop, headless, 01/12/2026)
+ARQUIVO sfx_heroi_acerto_01 canais 1 bits 16 taxa 44100 pico 0.8912
+ARQUIVO sfx_heroi_acerto_02 canais 1 bits 16 taxa 44100 pico 0.8912
+ARQUIVO sfx_heroi_acerto_03 canais 1 bits 16 taxa 44100 pico 0.8912
+ARQUIVO sfx_ui_comecar canais 1 bits 16 taxa 44100 pico 0.8912
+SONDA mix_rate do servidor: 44100 Hz
+SONDA sfx_heroi_acerto_01.wav formato=3 estereo=false taxa_arquivo=44100 dur=0.624 s quadros=27511 (pedidos 27514) pico_L=0.8853 pico_R=0.8853 rms_L=0.0620
+SONDA sfx_heroi_acerto_02.wav formato=3 estereo=false taxa_arquivo=44100 dur=0.694 s quadros=30592 (pedidos 30596) pico_L=0.9041 pico_R=0.9041 rms_L=0.0721
+SONDA sfx_heroi_acerto_03.wav formato=3 estereo=false taxa_arquivo=44100 dur=0.691 s quadros=30477 (pedidos 30481) pico_L=0.8906 pico_R=0.8906 rms_L=0.0587
+SONDA sfx_ui_comecar.wav formato=3 estereo=false taxa_arquivo=44100 dur=2.469 s quadros=108887 (pedidos 108891) pico_L=0.8429 pico_R=0.8429 rms_L=0.0762

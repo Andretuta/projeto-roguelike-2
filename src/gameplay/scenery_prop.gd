@@ -9,6 +9,18 @@ extends Sprite2D
 var ground_pos: Vector2 = Vector2.ZERO
 ## Raio do corpo no chão, em U; 0 = sem corpo.
 var solid_radius: float = 0.0
+## Sombra projetada no chão, em U, para o lado oposto ao da luz mais próxima.
+var cast: Vector2 = Vector2(0.18, 0.18)
+## Força da sombra projetada conforme o mapa de luz da sala.
+var shadow_strength: float = 1.0
+
+
+## Sombra de contato e sombra projetada no chão (mesma linguagem dos pilares e
+## personagens, para objetos em pé assentarem no piso da sala fechada).
+func draw_ground(canvas: CanvasItem) -> void:
+	var radius: float = maxf(solid_radius, 0.42)
+	GroundDraw.contact_shadow(canvas, ground_pos + cast * 0.12, radius * 1.12, 0.38)
+	GroundDraw.cast_shadow(canvas, ground_pos, radius * 0.98, cast, 0.24 * shadow_strength)
 
 
 ## art é a imagem; at a posição no chão (U); pivot_up_px quantos px o pivô fica

@@ -1,0 +1,208 @@
+extends Node
+## Cena inicial: o título, a tentativa na torre (TowerRun), o HUD, as telas da
+## tentativa (abertura, morte com "Dia {n}." e final "Continua.") e a pausa. É o
+## único lugar que conhece ao mesmo tempo o jogo, o HUD, as telas e o JamSave.
+##
+## Ordem do jogo do jam (design/versao-jam.md): título -> clique -> sala 1 -> subida
+## -> ... -> sala 4 -> "Continua." -> jogar de novo. Morrer: a queda do herói (0,8 s), tela escura
+## depois de 0,55 s, "Dia {n}.", fala do Relojoeiro e o herói de pé na sala 1 em 3,5 s. Nada toca antes do clique
+## do título (no navegador o clique é o que destrava o som).
+##
+## Argumentos depois de "--" na linha de comando:
+##   --debug-ai          mostra o estado de cada inimigo e registra as transições
+##   --start-floor=N     começa a tentativa no andar N (a partir de 1), para testes
+##   --room=<sala>       abre só essa sala de combat_rooms.json (por exemplo casa_pesos_1);
+##                       o mesmo vale pelo dado "tower.start_room" (o argumento ganha)
+##   --torre=<nome>      usa outra torre de tower.variants (salao: o salão de antes)
+##   --seed=N            a semente da primeira tentativa (as outras usam N+1, N+2...); sem
+##                       ela, cada tentativa sorteia a sua. Ela fica no log: "[tentativa]"
+##   --sem-titulo        começa direto, sem a tela de título
+##   --sem-salvar        não grava mortes nem o mudo (o robô já liga sozinho)
+##   --autoplay=<modo>   liga o robô de playtest (tests/playtest/autoplay_bot.gd)
+## Quando outra cena instancia esta (sondas e testes), o título não aparece.
+## Na página (web), "?audio_teste=1" troca a partida pela medida de som (AudioProbe).
+
+## Uma sala nova começou: no começo, depois de cada recomeço e na troca de sala
+## da cena de subida.
+signal room_started(room: CombatRoom)
+
+const HUD_SCENE: PackedScene = preload("res://scenes/ui/combat_hud.tscn")
+const AUTOPLAY_SCRIPT: String = "res://tests/playtest/autoplay_bot.gd"
+const AUTOPLAY_ARG: String = "--autoplay"
+const START_FLOOR_ARG: String = "--start-floor="
+const ROOM_ARG: String = "--room="
+const TOWER_ARG: String = "--torre="
+const SEED_ARG: String = "--seed="
+const NO_TITLE_ARG: String = "--sem-titulo"
+const SAVE_ARG: String = "--salvar"
+
+var run: TowerRun = null
+var room: CombatRoom = null
+var hud: CombatHud = null
+var audio: AudioDirector = null
+var screens: RunScreens = null
+## A tela de título (null quando a partida começa direto).
+var title: TitleScreen = null
+## A sonda de medida do som no navegador (só com ?audio_teste=1 na página; senão null).
+var probe: AudioProbe = null
+
+
+func _ready() -> void:
+	process_mode = Node.PROCESS_MODE_ALWAYS
+	RenderingServer.set_default_clear_color(Palette.NIGHT_DEEP)
+	if _has_arg(AUTOPLAY_ARG) and not _has_arg(SAVE_ARG):
+		# O robô não mexe no dia nem no mudo de quem joga nesta máquina.
+		JamSave.persist = false
+	AudioServer.set_bus_mute(0, JamSave.muted())
+	_start_autoplay_if_asked()
+	run = TowerRun.new()
+	run.name = "Run"
+	run.process_mode = Node.PROCESS_MODE_PAUSABLE
+	run.tower_name = _arg_value(TOWER_ARG)
+	run.hero_damage_scale = JamSave.mercy_scale()
+	run.final_screen = true
+	# Cada tentativa sorteia a ordem e as ondas; --seed=N repete a partida.
+	run.enable_draw(int(_arg_value(SEED_ARG)) if _has_arg(SEED_ARG) else -1)
+	add_child(run)
+	var grade: ScreenGrade = ScreenGrade.new()
+	grade.name = "ScreenGrade"
+	grade.setup(GameData.screen_finish())
+	add_child(grade)
+	hud = HUD_SCENE.instantiate()
+	add_child(hud)
+	hud.bind_run(run)
+	screens = RunScreens.new()
+	screens.name = "Screens"
+	add_child(screens)
+	audio = AudioDirector.new()
+	audio.name = "Audio"
+	add_child(audio)
+	audio.bind_run(run)
+	audio.bind_screens(screens)
+	run.room_started.connect(_on_room_started)
+	run.hero_fell.connect(_on_hero_fell)
+	run.run_finished.connect(_on_run_finished)
+	screens.play_again_pressed.connect(run.restart)
+	if _wants_title():
+		title = TitleScreen.new()
+		title.name = "Title"
+		add_child(title)
+		audio.bind_title(title)
+		if AudioProbe.wanted():
+			# Medida de som no navegador (?audio_teste=1): no lugar da partida, a sonda.
+			_start_audio_probe()
+		else:
+			title.started.connect(_begin, CONNECT_ONE_SHOT)
+	else:
+		_begin(false)
+
+
+func _unhandled_input(event: InputEvent) -> void:
+	if title != null and not title.has_begun():
+		return
+	if event.is_action_pressed(&"pause"):
+		get_tree().paused = not get_tree().paused
+		hud.set_paused(get_tree().paused)
+
+
+# Modo de teste do som (src/audio/audio_probe.gd): depois do clique do título a torre não começa;
+# a sonda toca o golpe do herói 30 vezes, sem música, sem ambiente e sem inimigos.
+func _start_audio_probe() -> void:
+	probe = AudioProbe.new()
+	probe.name = "AudioProbe"
+	add_child(probe)
+	probe.bind(audio)
+	hud.visible = false
+	title.started.connect(probe.begin, CONNECT_ONE_SHOT)
+
+
+# Monta a torre e começa a tentativa. Na primeira partida do save (nenhuma morte,
+# nenhuma chegada ao fim), a abertura: "Dia 4.381." e "De novo você.".
+func _begin(with_opening: bool = true) -> void:
+	var only_room: String = _start_room()
+	if only_room != "":
+		run.start_room(only_room)
+	else:
+		run.start(_start_floor())
+	if with_opening and JamSave.deaths() == 0 and JamSave.wins() == 0:
+		var cfg: Dictionary = GameData.jam()
+		screens.show_opening(JamSave.day(), str(cfg.get("opening_line", "hist.abertura")),
+				GameData.num(cfg, "opening_seconds", 3.0))
+
+
+func _on_room_started(new_room: CombatRoom) -> void:
+	room = new_room
+	hud.bind(new_room)
+	audio.bind_room(new_room)
+	# Recomeço depois da morte ou da tela final: a sala nova já está montada atrás.
+	screens.hide_screens(GameData.num(GameData.tower(run.tower_name).get("restart", {}), "fade_in", 0.3))
+	room_started.emit(new_room)
+
+
+# Morte: o dia sobe e fica salvo na hora, a misericórdia da próxima tentativa é calculada
+# e a tela escura mostra o dia e a fala do Relojoeiro, depois de "death_screen_delay" s:
+# a queda do herói (0,8 s) aparece antes do véu.
+func _on_hero_fell(_stats: Dictionary) -> void:
+	var old_day: int = JamSave.day()
+	var deaths: int = JamSave.add_death()
+	run.hero_damage_scale = JamSave.mercy_scale()
+	var cfg: Dictionary = GameData.jam()
+	screens.show_death(old_day, JamSave.day(), JamSave.death_line_key(deaths, JamSave.wins()),
+			GameData.num(cfg, "death_screen_fade", 0.25), GameData.num(cfg, "death_screen_delay", 0.0))
+
+
+# Fim da torre: "Continua." e o dia; vencer não mexe no dia.
+func _on_run_finished(_stats: Dictionary) -> void:
+	JamSave.add_win()
+	screens.show_final(JamSave.day())
+
+
+# O título aparece no jogo de verdade (esta cena é a principal); some quando outra
+# cena a instancia (sondas, testes) ou com --sem-titulo.
+func _wants_title() -> bool:
+	if _has_arg(NO_TITLE_ARG):
+		return false
+	return get_tree().current_scene == self
+
+
+func _start_floor() -> int:
+	var value: String = _arg_value(START_FLOOR_ARG)
+	return maxi(0, int(value) - 1) if value != "" else 0
+
+
+# A sala única pedida pelo argumento --room= ou, sem ele, por "tower.start_room" nos
+# dados. Vazio: o jogo de sempre, que começa no andar 1 da torre.
+func _start_room() -> String:
+	var value: String = _arg_value(ROOM_ARG)
+	if value != "":
+		return value
+	return str(GameData.tower(run.tower_name).get("start_room", ""))
+
+
+func _has_arg(prefix: String) -> bool:
+	for argument: String in OS.get_cmdline_user_args():
+		if argument.begins_with(prefix):
+			return true
+	return false
+
+
+func _arg_value(prefix: String) -> String:
+	for argument: String in OS.get_cmdline_user_args():
+		if argument.begins_with(prefix):
+			return argument.trim_prefix(prefix)
+	return ""
+
+
+func _start_autoplay_if_asked() -> void:
+	for argument: String in OS.get_cmdline_user_args():
+		if not argument.begins_with(AUTOPLAY_ARG):
+			continue
+		if not ResourceLoader.exists(AUTOPLAY_SCRIPT):
+			push_warning("Main: robô de playtest não encontrado em %s" % AUTOPLAY_SCRIPT)
+			return
+		var script: GDScript = load(AUTOPLAY_SCRIPT)
+		var bot: Node = script.new()
+		bot.name = "AutoplayBot"
+		add_child(bot)
+		bot.call(&"begin", self, argument.trim_prefix(AUTOPLAY_ARG).trim_prefix("="))
+		return

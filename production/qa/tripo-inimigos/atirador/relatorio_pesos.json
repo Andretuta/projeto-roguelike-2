@@ -1,0 +1,29 @@
+{
+ "verts": 79376,
+ "unicos": 72121,
+ "casaco_vertices": 7832,
+ "dominante_depois": {
+  "L_Hand": 13202,
+  "Pelvis": 10093,
+  "Head": 8061,
+  "Spine01": 4594,
+  "L_Forearm": 3957,
+  "L_Thigh": 3812,
+  "L_Foot": 3794,
+  "R_Thigh": 3703,
+  "R_Foot": 3562,
+  "L_Upperarm": 3088,
+  "R_Upperarm": 2950,
+  "R_Calf": 2845
+ },
+ "parametros": {
+  "max_coxa": 0.4,
+  "z_topo": 0.62,
+  "z_fundo": 0.12,
+  "d0": 0.04,
+  "d1": 0.09,
+  "iters": 14,
+  "alfa": 0.45
+ },
+ "tamanho_mb": 2.13
+}

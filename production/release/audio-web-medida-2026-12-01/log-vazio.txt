@@ -1,0 +1,49 @@
+{
+ "latencia_contexto_ms": 66.0,
+ "contexto_estado": [
+  "running",
+  "suspended"
+ ],
+ "primeiro_som_depois_do_clique_ms": 13.6,
+ "golpes_com_som": "30 de 30",
+ "atraso_golpe_ms_todos_p50": 791.5,
+ "atraso_golpe_ms_todos_p95": 5268.7,
+ "atraso_golpe_ms_todos_max": 14653.2,
+ "atraso_golpe_ms_10s_p50": 1602.0,
+ "atraso_golpe_ms_10s_p95": 5268.7,
+ "atraso_golpe_ms_10s_max": 14653.2,
+ "atrasos_brutos": [
+  14653.2,
+  623.9,
+  378.7,
+  3345.6,
+  2831.3,
+  56.5,
+  999.1,
+  1291.9,
+  774.0,
+  255.9,
+  2427.4,
+  1912.0,
+  5268.7,
+  885.7,
+  369.3,
+  3721.4,
+  3208.5,
+  2690.3,
+  2174.5,
+  364.3,
+  1140.4,
+  93.2,
+  71.8,
+  809.1,
+  295.3,
+  60.8,
+  11.6,
+  -29.2,
+  206.8,
+  187.5
+ ]
+}
+console audio: []
+erros: []

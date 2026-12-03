@@ -1,0 +1,45 @@
+{
+  "_sobre": "O Vigia, chefe da sala 4 do jam (design/versao-jam-dados.md, secao 4; production/hora-parada-e-vigia-espec.md, secao 2). Os numeros do bloco 'vigia' sao copia da secao 4; 'body' e 'walk' sao do Programador de Gameplay (corpo provisorio). Dono: [2] Programador de Gameplay. Tempos em segundos; distancias em U.",
+  "schema_version": 1,
+  "body": {
+    "_sobre": "Corpo provisorio (plano B de versao-jam.md, risco 6): as tiras do Corda-Curta ampliadas. Quando as poses do Vigia chegarem, a troca e so de dado: 'art': 'vigia' (+ actor_sprites.json) e 'scale': 1.0.",
+    "art": "corda_curta",
+    "scale": 1.8
+  },
+  "walk": {
+    "_sobre": "Andar rumo ao herói na pausa entre golpes: para a esta distancia do corpo do herói (U), para nao encostar.",
+    "stop_distance_u": 3.0
+  },
+  "min_telegraph": 0.7,
+  "vigia": {
+    "max_health": 2400,
+    "move_speed": 2.0,
+    "body_radius": 1.5,
+    "leash_radius": 9.0,
+    "wake_delay": 2.0,
+    "cancellable": false,
+    "pushable": false,
+    "phases": [
+      { "from_health": 1.00, "to_health": 0.50, "attacks": ["A", "B", "C"], "pause": 2.0, "glass": "inteiro" },
+      { "from_health": 0.50, "to_health": 0.00, "attacks": ["A", "B", "C", "D"], "pause": 1.5, "glass": "trincado",
+        "on_enter": { "idle_time": 2.0, "takes_damage": true } }
+    ],
+    "attacks": {
+      "A": { "name": "Varredura", "telegraph": 1.0, "aim_lock": 0.25, "shape": "sector", "arc_degrees": 100, "radius": 6.5,
+             "damage": 20, "strike_time": 0.20, "recovery": 1.2, "needs_hero_within": 8.5 },
+      "B": { "name": "Pendulo", "telegraph": 1.1, "aim_lock": 0.30, "shape": "sector", "arc_degrees": 180, "radius": 5.5,
+             "hits": [ { "damage": 22, "at": 0.0 }, { "damage": 14, "at": 0.9 } ], "strike_time": 0.15, "recovery": 1.3, "needs_hero_within": 7.5 },
+      "C": { "name": "Badalada", "telegraph": 1.2, "shape": "ring", "ring_width": 1.0, "ring_speed": 7.0, "ring_max_radius": 18.0,
+             "pulse_radius": 2.5, "damage": 18, "recovery": 1.0, "needs_hero_within": null },
+      "D": { "name": "Estocada de Ponteiros", "telegraph": 0.9, "aim_lock": 0.35, "shape": "circles", "count": 5, "interval": 0.4,
+             "radius": 1.4, "damage": 18, "strike_time": 0.15, "recovery": 1.5, "needs_hero_within": null }
+    },
+    "choice": {
+      "pick": "random_equal_weight_among_eligible",
+      "never_repeat_previous": true,
+      "eligible_if": "needs_hero_within is null or distance(hero, centro_do_corpo) <= needs_hero_within",
+      "walk_to_hero_during_pause": true
+    },
+    "hora_parada": { "freezes": true, "estalo_cap_fraction_of_max_health": 0.12 }
+  }
+}

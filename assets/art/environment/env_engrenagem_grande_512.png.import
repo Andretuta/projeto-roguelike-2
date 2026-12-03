@@ -3,20 +3,19 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://cg6k7p28jarie"
-path.bptc="res://.godot/imported/env_engrenagem_grande_512.png-07a584c798813a8f684b9a0f7ba7602a.bptc.ctex"
+path="res://.godot/imported/env_engrenagem_grande_512.png-07a584c798813a8f684b9a0f7ba7602a.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
-"vram_texture": true
+"vram_texture": false
 }
 
 [deps]
 
 source_file="res://assets/art/environment/env_engrenagem_grande_512.png"
-dest_files=["res://.godot/imported/env_engrenagem_grande_512.png-07a584c798813a8f684b9a0f7ba7602a.bptc.ctex"]
+dest_files=["res://.godot/imported/env_engrenagem_grande_512.png-07a584c798813a8f684b9a0f7ba7602a.ctex"]
 
 [params]
 
-compress/mode=2
+compress/mode=1
 compress/high_quality=true
 compress/lossy_quality=0.7
 compress/uastc_level=0

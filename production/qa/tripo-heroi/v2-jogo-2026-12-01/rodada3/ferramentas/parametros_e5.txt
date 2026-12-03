@@ -1,0 +1,5 @@
+Base: etapa4/parametros_e4.txt (aprovado). Só muda:
+5a (ataque1, meio caminho): a1_fonte=1,34.5,47,49.4,52.15,56.6,59.15,59.9,60.4,60.9,61.3,75  a1_idle_w=1,0.3,0,0,0,0,0,0,0.1,0.35,0.65,1
+5b (ataque1, menos armada): a1_fonte=1,49.4,49.4,51.3,54,57.2,59.15,59.9,60.4,60.9,61.3,75  a1_idle_w=1,0.5,0,0,0,0,0,0,0.1,0.35,0.65,1
+ataque3 e5: a3_giro_se=5 (era 30; o corpo gira 25 graus para o outro lado, só na frente se; costas iguais)
+Render: etapa4/ferramentas/render_e4.py (sem mudança de código).

@@ -1,0 +1,363 @@
+extends Node
+## Sonda do [2] Artista Técnico (30/11/2026), SÓ NA CÓPIA DE RASCUNHO: testa o
+## maneki-vfx 0.2.0 no salão do jogo, em gl_compatibility.
+##   --modo=fotos  --shots=<pasta absoluta>
+##       congela a sala e fotografa hit_spark_2d, slash_smear_2d e shockwave_2d
+##       (estilo ink) em tempos fixos, e os placeholders do CombatFx no mesmo lugar;
+##       depois toca cada efeito em tempo real e anota hit_stop, shake e cue.
+##   --modo=medir  --saida=<arquivo json absoluto>  [--aquecer]
+##       tempo da 1ª aparição e das seguintes, quadros logo depois (travada),
+##       custo por quadro com 0, 1, 10 e 30 efeitos vivos; --aquecer chama
+##       ManekiVfx.warm_up nos três antes de tudo.
+## Rodar sempre escondido: python tools/run_hidden.py --timeout 240 -- --windowed
+##   --resolution 1280x720 --rendering-driver opengl3 res://tests/playtest/maneki_probe.tscn -- --modo=...
+
+const Mvfx := preload("res://addons/maneki_vfx/maneki_vfx.gd")
+const MAIN_SCENE: String = "res://scenes/main.tscn"
+const EFFECTS: Array[Dictionary] = [
+	{"name": "hit_spark_2d", "path": "res://addons/maneki_vfx/examples/hit_spark_2d.vfx.json", "placeholder": "spark"},
+	{"name": "slash_smear_2d", "path": "res://addons/maneki_vfx/examples/slash_smear_2d.vfx.json", "placeholder": "slash"},
+	{"name": "shockwave_2d", "path": "res://addons/maneki_vfx/examples/combat/shockwave_2d.vfx.json", "placeholder": "ring"},
+]
+const TIMES: Array[float] = [0.02, 0.05, 0.08, 0.12, 0.18, 0.26, 0.4, 0.6]
+const STYLE: Dictionary = {"style": "ink"}
+
+var _main: Node = null
+var _room: CombatRoom = null
+var _mode: String = "fotos"
+var _shots: String = ""
+var _out: String = ""
+var _warm: bool = false
+var _stamps: Array[int] = []
+var _report: Dictionary = {}
+var _clocks: Array[Node] = []
+var _pre_draw: int = 0
+var _live: Array[Node] = []
+var _churning: bool = false
+var _spawned: int = 0
+
+
+func _ready() -> void:
+	for argument: String in OS.get_cmdline_user_args():
+		if argument.begins_with("--modo="):
+			_mode = argument.trim_prefix("--modo=")
+		elif argument.begins_with("--shots="):
+			_shots = argument.trim_prefix("--shots=")
+		elif argument.begins_with("--saida="):
+			_out = argument.trim_prefix("--saida=")
+		elif argument == "--aquecer":
+			_warm = true
+	Engine.max_fps = 0
+	DisplayServer.window_set_vsync_mode(DisplayServer.VSYNC_DISABLED)
+	for priority: int in [-1000000, 1000000]:
+		var clock: Node = (load("res://tests/playtest/maneki_clock.gd") as GDScript).new()
+		clock.process_priority = priority
+		add_child(clock)
+		_clocks.append(clock)
+	RenderingServer.frame_pre_draw.connect(func() -> void: _pre_draw = Time.get_ticks_usec())
+	_main = (load(MAIN_SCENE) as PackedScene).instantiate()
+	add_child(_main)
+	RenderingServer.frame_post_draw.connect(func() -> void: _stamps.append(Time.get_ticks_usec()))
+	get_tree().create_timer(200.0).timeout.connect(func() -> void: _finish("TEMPO ESGOTADO"))
+	var first: CombatRoom = _main.get(&"room")
+	if first != null:
+		_on_room.call_deferred(first)
+	else:
+		_main.connect(&"room_started", _on_room)
+
+
+func _on_room(room: CombatRoom) -> void:
+	if _room != null:
+		return
+	_room = room
+	room.world.hold_enemies(9999.0)
+	var hdr: bool = get_viewport().use_hdr_2d
+	print("[sonda] driver=%s hdr_2d=%s viewport=%s janela=%s" % [RenderingServer.get_current_rendering_driver_name(),
+			str(hdr), str(get_viewport().get_visible_rect().size), str(DisplayServer.window_get_size())])
+	_report["driver"] = RenderingServer.get_current_rendering_driver_name()
+	_report["hdr_2d"] = hdr
+	_report["aquecer"] = _warm
+	_report["vsync"] = DisplayServer.window_get_vsync_mode()
+	_report["hz_tela"] = DisplayServer.screen_get_refresh_rate()
+	await get_tree().create_timer(1.5).timeout
+	room.world.hero.ground_pos = room.world.size * Vector2(0.45, 0.5)
+	await get_tree().create_timer(1.5).timeout
+	if _mode == "fotos":
+		await _photos()
+		await _signals()
+	else:
+		await _measure()
+	_finish("OK")
+
+
+# ---------------------------------------------------------------- lugares
+
+func _hero_ground() -> Vector2:
+	return _room.world.hero.ground_pos
+
+
+func _hero_height() -> float:
+	return _room.world.hero.center_height_px()
+
+
+## Ponto do efeito (coordenadas do Fx) e o ponto de chão do placeholder.
+func _spot(kind: String) -> Dictionary:
+	var hero: Vector2 = _hero_ground()
+	var side: Vector2 = Iso.screen_dir_to_ground(Vector2.RIGHT)
+	match kind:
+		"spark":
+			var ground: Vector2 = hero + side * 1.3
+			return {"at": Iso.to_screen(ground) - Vector2(0.0, _hero_height()), "ground": ground}
+		"slash":
+			return {"at": Iso.to_screen(hero) - Vector2(0.0, _hero_height()), "ground": hero}
+		_:
+			return {"at": Iso.to_screen(hero), "ground": hero}
+
+
+func _to_image(local: Vector2) -> Vector2:
+	var fx: Node2D = _room.world.fx
+	var canvas: Vector2 = fx.get_global_transform_with_canvas() * local
+	return get_viewport().get_final_transform() * canvas
+
+
+# ---------------------------------------------------------------- fotos
+
+func _photos() -> void:
+	var world: Node2D = _room.world
+	world.process_mode = Node.PROCESS_MODE_DISABLED
+	await _shoot("00-sem-efeito")
+	var spots: Dictionary = {}
+	for effect: Dictionary in EFFECTS:
+		var spot: Dictionary = _spot(str(effect["placeholder"]))
+		spots[effect["name"]] = {"imagem": _to_image(spot["at"]), "tela_px": [get_viewport().get_texture().get_size().x, get_viewport().get_texture().get_size().y]}
+		var player: Node = Mvfx.spawn(str(effect["path"]), world.fx, spot["at"], STYLE)
+		if player == null:
+			print("[sonda] %s: spawn devolveu null" % effect["name"])
+			continue
+		player.autofree = false
+		player.stop()
+		for t: float in TIMES:
+			player.seek(t)
+			await _shoot("%s-maneki-%03d" % [effect["name"], int(round(t * 1000.0))])
+		player.queue_free()
+		await RenderingServer.frame_post_draw
+		for t: float in TIMES:
+			_placeholder(str(effect["placeholder"]), spot["ground"], t)
+			await _shoot("%s-placeholder-%03d" % [effect["name"], int(round(t * 1000.0))])
+		(world.fx.get(&"_items") as Array).clear()
+		world.fx.queue_redraw()
+	_report["pontos"] = {}
+	for key: String in spots:
+		var v: Vector2 = spots[key]["imagem"]
+		_report["pontos"][key] = [v.x, v.y]
+	_write_json(_shots.path_join("pontos.json"))
+	world.process_mode = Node.PROCESS_MODE_INHERIT
+
+
+func _placeholder(kind: String, ground: Vector2, t: float) -> void:
+	var fx: CombatFx = _room.world.fx
+	var items: Array = fx.get(&"_items")
+	items.clear()
+	match kind:
+		"spark":
+			fx.spark(ground, _hero_height(), false)
+		"slash":
+			fx.slash(ground, Iso.screen_dir_to_ground(Vector2.RIGHT), 1.6, 120.0, false)
+		_:
+			fx.ring(ground, 2.4)
+	var item: Dictionary = items[items.size() - 1]
+	item["age"] = t
+	if kind == "spark":
+		item["angle"] = 0.3
+	if t >= float(item["time"]):
+		items.clear()
+	fx.queue_redraw()
+
+
+func _shoot(shot_name: String) -> void:
+	await RenderingServer.frame_post_draw
+	await RenderingServer.frame_post_draw
+	var path: String = _shots.path_join(shot_name + ".png")
+	DirAccess.make_dir_recursive_absolute(path.get_base_dir())
+	var error: Error = get_viewport().get_texture().get_image().save_png(path)
+	if error != OK:
+		print("[sonda] foto %s falhou" % shot_name)
+
+
+# ---------------------------------------------------------------- sinais
+
+func _signals() -> void:
+	var lines: Array = []
+	for effect: Dictionary in EFFECTS:
+		var spot: Dictionary = _spot(str(effect["placeholder"]))
+		await _frames(30)
+		var start: int = Time.get_ticks_usec()
+		var player: Node = Mvfx.spawn(str(effect["path"]), _room.world.fx, spot["at"], STYLE)
+		var name_: String = str(effect["name"])
+		player.hit_stop.connect(func(duration: float) -> void:
+			lines.append("%s hit_stop em %.3f s: %.3f s" % [name_, (Time.get_ticks_usec() - start) / 1e6, duration]))
+		player.shake.connect(func(amplitude: float, duration: float) -> void:
+			lines.append("%s shake em %.3f s: amplitude %.1f, %.2f s" % [name_, (Time.get_ticks_usec() - start) / 1e6, amplitude, duration]))
+		player.cue.connect(func(cue_name: String) -> void:
+			lines.append("%s cue '%s' em %.3f s" % [name_, cue_name, (Time.get_ticks_usec() - start) / 1e6]))
+		await get_tree().create_timer(1.2).timeout
+	for line: String in lines:
+		print("[sonda] sinal: " + line)
+	_report["sinais"] = lines
+	_report["hud_layer"] = _hud_layers()
+	_write_json(_shots.path_join("sinais.json"))
+
+
+func _hud_layers() -> Array:
+	var out: Array = []
+	for node: Node in get_tree().root.find_children("*", "CanvasLayer", true, false):
+		out.append("%s layer=%d" % [str(node.get_path()), (node as CanvasLayer).layer])
+	return out
+
+
+# ---------------------------------------------------------------- medidas
+
+func _frames(count: int) -> Array[float]:
+	_stamps.clear()
+	for i: int in count + 1:
+		await RenderingServer.frame_post_draw
+	var out: Array[float] = []
+	for i: int in range(1, _stamps.size()):
+		out.append((_stamps[i] - _stamps[i - 1]) / 1000.0)
+	return out
+
+
+func _stats(values: Array) -> Dictionary:
+	var sorted: Array = values.duplicate()
+	sorted.sort()
+	if sorted.is_empty():
+		return {}
+	return {"mediana": snappedf(sorted[sorted.size() / 2], 0.001), "p95": snappedf(sorted[int(sorted.size() * 0.95)], 0.001),
+			"max": snappedf(sorted[sorted.size() - 1], 0.001)}
+
+
+func _measure() -> void:
+	var fx: Node2D = _room.world.fx
+	var rid: RID = get_viewport().get_viewport_rid()
+	RenderingServer.viewport_set_measure_render_time(rid, true)
+	await _frames(60)
+	if _warm:
+		var warm: Dictionary = {}
+		for effect: Dictionary in EFFECTS:
+			var t0: int = Time.get_ticks_usec()
+			Mvfx.warm_up(str(effect["path"]), fx, STYLE)
+			warm[effect["name"]] = snappedf((Time.get_ticks_usec() - t0) / 1000.0, 0.001)
+		var after: Array[float] = await _frames(10)
+		_report["warm_up_ms"] = warm
+		_report["quadros_depois_do_warm_up_ms"] = after
+		await _frames(60)
+	var base: Array[float] = await _frames(120)
+	_report["base_quadro_ms"] = _stats(base)
+	var spawns: Dictionary = {}
+	for effect: Dictionary in EFFECTS:
+		var rows: Array = []
+		for round_: int in 3:
+			var spot: Dictionary = _spot(str(effect["placeholder"]))
+			await RenderingServer.frame_post_draw
+			_stamps.clear()
+			_stamps.append(Time.get_ticks_usec())
+			var t0: int = Time.get_ticks_usec()
+			var player: Node = Mvfx.spawn(str(effect["path"]), fx, spot["at"], STYLE)
+			var spawn_ms: float = (Time.get_ticks_usec() - t0) / 1000.0
+			for i: int in 8:
+				await RenderingServer.frame_post_draw
+			var frames: Array[float] = []
+			for i: int in range(1, _stamps.size()):
+				frames.append(snappedf((_stamps[i] - _stamps[i - 1]) / 1000.0, 0.01))
+			rows.append({"spawn_ms": snappedf(spawn_ms, 0.001), "quadros_ms": frames, "pior_quadro_ms": frames.max(),
+					"ok": player != null})
+			await get_tree().create_timer(1.0).timeout
+		spawns[effect["name"]] = rows
+		print("[sonda] %s: %s" % [effect["name"], str(rows)])
+	_report["aparicoes"] = spawns
+	var load_rows: Dictionary = {}
+	_report["video_mem_mb_antes_da_carga"] = snappedf(Performance.get_monitor(Performance.RENDER_VIDEO_MEM_USED) / 1048576.0, 0.1)
+	for effect: Dictionary in EFFECTS:
+		var row: Dictionary = {}
+		for key: String in ["parado-0", "parado-1", "parado-10", "parado-30", "girando-1", "girando-10", "girando-30"]:
+			var count: int = int(key.get_slice("-", 1))
+			var frozen: bool = key.begins_with("parado")
+			var center: Vector2 = Iso.to_screen(_hero_ground())
+			_live.clear()
+			_spawned = 0
+			_churning = not frozen
+			for i: int in count:
+				var offset: Vector2 = Vector2((i % 6 - 2.5) * 140.0, (i / 6 - 2.0) * 110.0)
+				if frozen:
+					var player: Node = Mvfx.spawn(str(effect["path"]), fx, center + offset, STYLE)
+					player.autofree = false
+					player.seek(0.1)
+					player.speed = 0.0
+					_live.append(player)
+				else:
+					_churn_spawn(str(effect["path"]), center + offset, randf())
+			await _frames(30)
+			_spawned = 0
+			var start_us: int = Time.get_ticks_usec()
+			var frames: Array[float] = []
+			var process_ms: Array = []
+			var render_ms: Array = []
+			var calls: Array = []
+			var gpu: Array = []
+			var cpu: Array = []
+			_stamps.clear()
+			for i: int in 181:
+				await RenderingServer.frame_post_draw
+				process_ms.append((_clocks[1].stamp - _clocks[0].stamp) / 1000.0)
+				render_ms.append((Time.get_ticks_usec() - _pre_draw) / 1000.0)
+				calls.append(Performance.get_monitor(Performance.RENDER_TOTAL_DRAW_CALLS_IN_FRAME))
+				gpu.append(RenderingServer.viewport_get_measured_render_time_gpu(rid))
+				cpu.append(RenderingServer.viewport_get_measured_render_time_cpu(rid))
+			for i: int in range(1, _stamps.size()):
+				frames.append((_stamps[i] - _stamps[i - 1]) / 1000.0)
+			var alive: int = 0
+			for player: Node in _live:
+				if is_instance_valid(player) and player.is_playing():
+					alive += 1
+			row[key] = {"vivos_no_fim": alive, "aparicoes_por_s": snappedf(_spawned / ((Time.get_ticks_usec() - start_us) / 1e6), 0.1), "quadro_ms": _stats(frames), "process_ms": _stats(process_ms), "desenho_cpu_ms": _stats(render_ms), "draw_calls": _stats(calls),
+					"gpu_ms": _stats(gpu), "render_cpu_ms": _stats(cpu),
+					"video_mem_mb": snappedf(Performance.get_monitor(Performance.RENDER_VIDEO_MEM_USED) / 1048576.0, 0.1),
+					"nos": Performance.get_monitor(Performance.OBJECT_NODE_COUNT)}
+			print("[sonda] %s %s: %s" % [effect["name"], key, str(row[key])])
+			_churning = false
+			for player: Node in _live:
+				if is_instance_valid(player):
+					player.queue_free()
+			_live.clear()
+			await _frames(30)
+		load_rows[effect["name"]] = row
+	_report["custo"] = load_rows
+	await _frames(120)
+	_report["video_mem_mb_depois_de_soltar_tudo"] = snappedf(Performance.get_monitor(Performance.RENDER_VIDEO_MEM_USED) / 1048576.0, 0.1)
+	_write_json(_out)
+
+
+## Mantém um efeito sempre vivo naquele ponto: quando acaba, nasce outro.
+func _churn_spawn(path: String, at: Vector2, start_fraction: float = 0.0) -> void:
+	if not _churning:
+		return
+	var player: Node = Mvfx.spawn(path, _room.world.fx, at, STYLE)
+	_spawned += 1
+	if start_fraction > 0.0:
+		player.seek(start_fraction * player.duration())
+	_live.append(player)
+	player.finished.connect(func() -> void: _churn_spawn.call_deferred(path, at))
+
+
+func _write_json(path: String) -> void:
+	if path == "":
+		return
+	DirAccess.make_dir_recursive_absolute(path.get_base_dir())
+	var file: FileAccess = FileAccess.open(path, FileAccess.WRITE)
+	file.store_string(JSON.stringify(_report, "  "))
+	file.close()
+
+
+func _finish(reason: String) -> void:
+	print("[sonda] FIM: %s  driver=%s" % [reason, RenderingServer.get_current_rendering_driver_name()])
+	get_tree().quit(0 if reason == "OK" else 1)

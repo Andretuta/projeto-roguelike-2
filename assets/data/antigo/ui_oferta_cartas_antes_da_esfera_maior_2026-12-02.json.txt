@@ -1,0 +1,45 @@
+{
+  "_comment": "A tela de oferta de cartas em movimento ([2] Programador de UI e HUD, 02/12/2026; direção em design/direcao-de-arte.md, seção 9). Cada bloco tem a chave liga/desliga \"ligado\" (falso = o comportamento de antes: as cartas sobem com fade e a escolha some com fade). entrada: as 3 cartas caem VIRADAS (verso) em leque, escalonadas escalona_s, em cai_s com ease-out e uma mola de 'mola' (0,10 = 10%); sobe_px é de onde caem e leque_graus a abertura do leque. virada: viram uma a uma (comeca_s depois de abrir, intervalo_s entre cartas, duracao_s cada; escala em x 1 > 0 > 1, a face troca no ponto zero), lampejo marfim de lampejo_s e 'faiscas' faíscas na cor do naipe. foco: a carta em foco sobe sobe_px, inclina inclina_graus e brilha na cor do naipe; as outras escurecem a 'escurece' (1 = não escurecem); suavidade é a velocidade da transição. escolha: halo do naipe e a carta encolhe em encolhe_s e vira esfera de luz (núcleo marfim, rastro do naipe) que voa em voo_s em curva (curva_px) até o herói (heroi_acima_px acima dos pés), ease-in; as outras 2 escurecem a 'outras_escurecem' e descem outras_descem_px em outras_s (outras_viram: viram de costas ao descer); veu_some_s é o fade do véu; chegada_s é o tempo do rastro sumir depois que a luz chega. A soma encolhe_s + voo_s fica abaixo de 0,9 s. verso: a textura do verso da carta (se o arquivo não existe, um verso desenhado em código). clique_pula_guarda_s: depois que um clique pula a virada, ninguém escolhe por mais esse tempo.",
+  "entrada": {
+    "ligado": true,
+    "cai_s": 0.35,
+    "escalona_s": 0.09,
+    "sobe_px": 320.0,
+    "leque_graus": 9.0,
+    "mola": 0.1
+  },
+  "virada": {
+    "ligado": true,
+    "comeca_s": 0.3,
+    "intervalo_s": 0.15,
+    "duracao_s": 0.28,
+    "lampejo_s": 0.06,
+    "lampejo_alfa": 0.5,
+    "faiscas": 10
+  },
+  "foco": {
+    "ligado": true,
+    "sobe_px": 12.0,
+    "inclina_graus": 1.2,
+    "escurece": 0.62,
+    "suavidade": 14.0
+  },
+  "escolha": {
+    "ligado": true,
+    "encolhe_s": 0.2,
+    "voo_s": 0.45,
+    "curva_px": 170.0,
+    "heroi_acima_px": 90.0,
+    "rastro_s": 0.3,
+    "chegada_s": 0.3,
+    "outras_escurecem": 0.35,
+    "outras_descem_px": 520.0,
+    "outras_s": 0.4,
+    "outras_viram": false,
+    "veu_some_s": 0.3
+  },
+  "verso": {
+    "textura": "res://assets/art/ui/ui_carta_verso_480x720.png"
+  },
+  "clique_pula_guarda_s": 0.12
+}

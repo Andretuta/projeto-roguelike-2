@@ -1,0 +1,370 @@
+{
+ "adaptador": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 (0x00002487) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.16.1714)",
+ "camera_e_arena_chegada": [
+  -396.5,
+  823.5,
+  -543.1,
+  1086.1
+ ],
+ "camera_f_arena_centro": [
+  -80.5,
+  855.7,
+  -226.3,
+  927.7
+ ],
+ "camera_g_arena_borda": [
+  -216.6,
+  561.6,
+  -362.0,
+  633.6
+ ],
+ "camera_h_arena_aviso": [
+  9.8,
+  833.1,
+  -135.8,
+  905.1
+ ],
+ "cenas": {
+  "e_arena_chegada": {
+   "chamadas_desenho": {
+    "media": 104.975,
+    "mediana": 105.0,
+    "p95": 106.0,
+    "pior": 106.0
+   },
+   "memoria_texturas_mb": 133.22,
+   "memoria_video_mb": 182.05,
+   "quadro_ms": {
+    "media": 4.589,
+    "mediana": 4.567,
+    "p95": 6.034,
+    "pior": 8.273
+   },
+   "render_cpu_ms": {
+    "media": 2.824,
+    "mediana": 2.749,
+    "p95": 3.574,
+    "pior": 3.873
+   },
+   "render_gpu_ms": {
+    "media": 0.0,
+    "mediana": 0.0,
+    "p95": 0.0,
+    "pior": 0.0
+   }
+  },
+  "f_arena_centro": {
+   "chamadas_desenho": {
+    "media": 107.0,
+    "mediana": 107.0,
+    "p95": 107.0,
+    "pior": 107.0
+   },
+   "memoria_texturas_mb": 133.22,
+   "memoria_video_mb": 182.05,
+   "quadro_ms": {
+    "media": 5.176,
+    "mediana": 5.184,
+    "p95": 6.75,
+    "pior": 11.355
+   },
+   "render_cpu_ms": {
+    "media": 3.054,
+    "mediana": 3.106,
+    "p95": 3.798,
+    "pior": 5.572
+   },
+   "render_gpu_ms": {
+    "media": 0.0,
+    "mediana": 0.0,
+    "p95": 0.0,
+    "pior": 0.0
+   }
+  },
+  "g_arena_borda": {
+   "chamadas_desenho": {
+    "media": 106.0,
+    "mediana": 106.0,
+    "p95": 106.0,
+    "pior": 106.0
+   },
+   "memoria_texturas_mb": 133.22,
+   "memoria_video_mb": 182.05,
+   "quadro_ms": {
+    "media": 5.331,
+    "mediana": 5.299,
+    "p95": 6.703,
+    "pior": 9.463
+   },
+   "render_cpu_ms": {
+    "media": 3.185,
+    "mediana": 3.178,
+    "p95": 4.078,
+    "pior": 6.01
+   },
+   "render_gpu_ms": {
+    "media": 0.0,
+    "mediana": 0.0,
+    "p95": 0.0,
+    "pior": 0.0
+   }
+  },
+  "h_arena_aviso": {
+   "chamadas_desenho": {
+    "media": 109.531,
+    "mediana": 110.0,
+    "p95": 110.0,
+    "pior": 110.0
+   },
+   "memoria_texturas_mb": 134.55,
+   "memoria_video_mb": 183.38,
+   "quadro_ms": {
+    "media": 4.923,
+    "mediana": 4.818,
+    "p95": 6.739,
+    "pior": 8.612
+   },
+   "render_cpu_ms": {
+    "media": 2.864,
+    "mediana": 2.758,
+    "p95": 3.868,
+    "pior": 4.502
+   },
+   "render_gpu_ms": {
+    "media": 0.0,
+    "mediana": 0.0,
+    "p95": 0.0,
+    "pior": 0.0
+   }
+  }
+ },
+ "driver": "opengl3_angle",
+ "sala": "mostrador_iv",
+ "texturas_cenario": {
+  "lista": [
+   {
+    "arquivo": "res://assets/art/environment/env_fundo_torre_longe_1920x1080.png",
+    "formato": 4,
+    "mb": 10.547,
+    "mipmaps": true,
+    "tam": [
+     1920,
+     1080
+    ]
+   },
+   {
+    "arquivo": "res://assets/art/environment/env_engrenagem_grande_512.png",
+    "formato": 5,
+    "mb": 1.333,
+    "mipmaps": true,
+    "tam": [
+     512,
+     512
+    ]
+   },
+   {
+    "arquivo": "res://assets/art/environment/n1/env_torre01_massa_tile_512.png",
+    "formato": 5,
+    "mb": 1.333,
+    "mipmaps": true,
+    "tam": [
+     512,
+     512
+    ]
+   },
+   {
+    "arquivo": "res://assets/art/environment/env_n1_parede_vigas_tile_1152x1152.png",
+    "formato": 4,
+    "mb": 6.75,
+    "mipmaps": true,
+    "tam": [
+     1152,
+     1152
+    ]
+   },
+   {
+    "arquivo": "res://assets/art/environment/n1_3d/env_torre01_piso_laje_tile_1024.png",
+    "formato": 5,
+    "mb": 5.333,
+    "mipmaps": true,
+    "tam": [
+     1024,
+     1024
+    ]
+   },
+   {
+    "arquivo": "res://assets/art/environment/n1_3d/env_torre01_piso_b_tile_1024.png",
+    "formato": 5,
+    "mb": 5.333,
+    "mipmaps": true,
+    "tam": [
+     1024,
+     1024
+    ]
+   },
+   {
+    "arquivo": "res://assets/art/environment/n1/env_torre01_piso_madeira_tile_1024.png",
+    "formato": 5,
+    "mb": 5.333,
+    "mipmaps": true,
+    "tam": [
+     1024,
+     1024
+    ]
+   },
+   {
+    "arquivo": "res://assets/art/environment/n1_3d/env_torre01_piso_c_tile_1024.png",
+    "formato": 5,
+    "mb": 5.333,
+    "mipmaps": true,
+    "tam": [
+     1024,
+     1024
+    ]
+   },
+   {
+    "arquivo": "res://assets/art/environment/env_torre01_piso_chapa_tile_1024.png",
+    "formato": 5,
+    "mb": 5.333,
+    "mipmaps": true,
+    "tam": [
+     1024,
+     1024
+    ]
+   },
+   {
+    "arquivo": "res://assets/art/environment/n1_3d/env_n1_mostrador_iv_2048.png",
+    "formato": 5,
+    "mb": 21.333,
+    "mipmaps": true,
+    "tam": [
+     2048,
+     2048
+    ]
+   },
+   {
+    "arquivo": "res://assets/art/environment/env_torre01_decal_arrasto_a_160.png",
+    "formato": 5,
+    "mb": 0.13,
+    "mipmaps": true,
+    "tam": [
+     160,
+     160
+    ]
+   },
+   {
+    "arquivo": "res://assets/art/environment/env_torre01_decal_azinhavre_a_160.png",
+    "formato": 5,
+    "mb": 0.13,
+    "mipmaps": true,
+    "tam": [
+     160,
+     160
+    ]
+   },
+   {
+    "arquivo": "res://assets/art/environment/env_torre01_decal_rachadura_a_160.png",
+    "formato": 5,
+    "mb": 0.13,
+    "mipmaps": true,
+    "tam": [
+     160,
+     160
+    ]
+   },
+   {
+    "arquivo": "res://assets/art/environment/env_torre01_decal_oleo_b_160.png",
+    "formato": 5,
+    "mb": 0.13,
+    "mipmaps": true,
+    "tam": [
+     160,
+     160
+    ]
+   },
+   {
+    "arquivo": "res://assets/art/environment/env_torre01_decal_ralo_a_128.png",
+    "formato": 5,
+    "mb": 0.083,
+    "mipmaps": true,
+    "tam": [
+     128,
+     128
+    ]
+   },
+   {
+    "arquivo": "res://assets/art/environment/env_torre01_decal_oleo_a_160.png",
+    "formato": 5,
+    "mb": 0.13,
+    "mipmaps": true,
+    "tam": [
+     160,
+     160
+    ]
+   },
+   {
+    "arquivo": "res://assets/art/environment/env_torre01_decal_rachadura_b_160.png",
+    "formato": 5,
+    "mb": 0.13,
+    "mipmaps": true,
+    "tam": [
+     160,
+     160
+    ]
+   },
+   {
+    "arquivo": "res://assets/art/environment/env_torre01_decal_rachadura_c_160.png",
+    "formato": 5,
+    "mb": 0.13,
+    "mipmaps": true,
+    "tam": [
+     160,
+     160
+    ]
+   },
+   {
+    "arquivo": "res://assets/art/environment/env_torre01_decal_azinhavre_b_160.png",
+    "formato": 5,
+    "mb": 0.13,
+    "mipmaps": true,
+    "tam": [
+     160,
+     160
+    ]
+   },
+   {
+    "arquivo": "res://assets/art/environment/n1/env_torre01_parede_frente_arcos_tile_768x448.png",
+    "formato": 5,
+    "mb": 1.75,
+    "mipmaps": true,
+    "tam": [
+     768,
+     448
+    ]
+   },
+   {
+    "arquivo": "res://assets/art/environment/n1/env_torre01_tampo_blocos_tile_1024x96.png",
+    "formato": 5,
+    "mb": 0.5,
+    "mipmaps": true,
+    "tam": [
+     1024,
+     96
+    ]
+   },
+   {
+    "arquivo": "res://assets/art/environment/n1/env_torre01_quina_128x488.png",
+    "formato": 5,
+    "mb": 0.318,
+    "mipmaps": true,
+    "tam": [
+     128,
+     488
+    ]
+   }
+  ],
+  "n": 22,
+  "total_mb": 71.66
+ },
+ "zoom_jogo": 0.85
+}

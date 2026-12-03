@@ -1,0 +1,244 @@
+{
+  "antes": {
+    "poses": {
+      "bracos_no_alto": {
+        "casaco_max_razao": 239.156,
+        "casaco_p995_razao": 21.729,
+        "casaco_max_aresta_mm": 332.99,
+        "casaco_gt2x": 11771,
+        "casaco_gt3x": 5619,
+        "cinto_max_razao": 3.277
+      },
+      "passo_fundo": {
+        "casaco_max_razao": 60.648,
+        "casaco_p995_razao": 4.977,
+        "casaco_max_aresta_mm": 86.04,
+        "casaco_gt2x": 1117,
+        "casaco_gt3x": 593,
+        "cinto_max_razao": 9.201
+      },
+      "corrida": {
+        "casaco_max_razao": 129.061,
+        "casaco_p995_razao": 11.517,
+        "casaco_max_aresta_mm": 172.34,
+        "casaco_gt2x": 3358,
+        "casaco_gt3x": 1505,
+        "cinto_max_razao": 6.974
+      },
+      "torcao": {
+        "casaco_max_razao": 64.203,
+        "casaco_p995_razao": 8.598,
+        "casaco_max_aresta_mm": 198.28,
+        "casaco_gt2x": 2119,
+        "casaco_gt3x": 1020,
+        "cinto_max_razao": 3.528
+      }
+    },
+    "slash": {
+      "f35": {
+        "casaco_max_razao": 78.017,
+        "casaco_p995_razao": 11.134,
+        "casaco_max_aresta_mm": 217.39,
+        "casaco_gt2x": 2496,
+        "casaco_gt3x": 1321,
+        "cinto_max_razao": 5.03
+      },
+      "f45": {
+        "casaco_max_razao": 214.145,
+        "casaco_p995_razao": 19.689,
+        "casaco_max_aresta_mm": 290.64,
+        "casaco_gt2x": 7994,
+        "casaco_gt3x": 3307,
+        "cinto_max_razao": 3.847
+      },
+      "f48": {
+        "casaco_max_razao": 198.261,
+        "casaco_p995_razao": 17.337,
+        "casaco_max_aresta_mm": 257.62,
+        "casaco_gt2x": 7051,
+        "casaco_gt3x": 2802,
+        "cinto_max_razao": 5.867
+      },
+      "f51": {
+        "casaco_max_razao": 72.066,
+        "casaco_p995_razao": 5.539,
+        "casaco_max_aresta_mm": 90.81,
+        "casaco_gt2x": 1912,
+        "casaco_gt3x": 807,
+        "cinto_max_razao": 7.151
+      }
+    },
+    "run": {
+      "f12": {
+        "casaco_max_razao": 182.912,
+        "casaco_p995_razao": 15.353,
+        "casaco_max_aresta_mm": 237.88,
+        "casaco_gt2x": 4749,
+        "casaco_gt3x": 1991,
+        "cinto_max_razao": 8.369
+      },
+      "f15": {
+        "casaco_max_razao": 35.421,
+        "casaco_p995_razao": 2.638,
+        "casaco_max_aresta_mm": 43.73,
+        "casaco_gt2x": 434,
+        "casaco_gt3x": 212,
+        "cinto_max_razao": 4.502
+      },
+      "f19": {
+        "casaco_max_razao": 137.932,
+        "casaco_p995_razao": 15.219,
+        "casaco_max_aresta_mm": 269.81,
+        "casaco_gt2x": 4783,
+        "casaco_gt3x": 2045,
+        "cinto_max_razao": 8.437
+      },
+      "f24": {
+        "casaco_max_razao": 115.631,
+        "casaco_p995_razao": 10.874,
+        "casaco_max_aresta_mm": 161.86,
+        "casaco_gt2x": 2700,
+        "casaco_gt3x": 1390,
+        "cinto_max_razao": 5.17
+      }
+    },
+    "ossos_casaco_ligados": 0,
+    "pesos": {
+      "n_ossos": 78,
+      "vertices": 82925,
+      "sem_peso": 0,
+      "mais_de_4_ossos": 0,
+      "com_osso_longe_demais": 3291,
+      "longe_por_osso": {
+        "R_Pinky3": 1678,
+        "L_Pinky3": 1613
+      },
+      "corpo_inferior_com_peso_braco_ou_dedo": 13035,
+      "luva_com_peso_casaco_ou_perna": 0,
+      "max_diff_costura_uv": 0.0
+    }
+  },
+  "depois": {
+    "poses": {
+      "bracos_no_alto": {
+        "casaco_max_razao": 1.0,
+        "casaco_p995_razao": 1.0,
+        "casaco_max_aresta_mm": 18.63,
+        "casaco_gt2x": 0,
+        "casaco_gt3x": 0,
+        "cinto_max_razao": 1.0
+      },
+      "passo_fundo": {
+        "casaco_max_razao": 13.301,
+        "casaco_p995_razao": 3.638,
+        "casaco_max_aresta_mm": 22.13,
+        "casaco_gt2x": 1140,
+        "casaco_gt3x": 461,
+        "cinto_max_razao": 7.906
+      },
+      "corrida": {
+        "casaco_max_razao": 8.86,
+        "casaco_p995_razao": 2.669,
+        "casaco_max_aresta_mm": 18.64,
+        "casaco_gt2x": 674,
+        "casaco_gt3x": 174,
+        "cinto_max_razao": 5.174
+      },
+      "torcao": {
+        "casaco_max_razao": 2.69,
+        "casaco_p995_razao": 1.065,
+        "casaco_max_aresta_mm": 18.63,
+        "casaco_gt2x": 6,
+        "casaco_gt3x": 0,
+        "cinto_max_razao": 4.021
+      }
+    },
+    "slash": {
+      "f35": {
+        "casaco_max_razao": 7.784,
+        "casaco_p995_razao": 2.587,
+        "casaco_max_aresta_mm": 18.42,
+        "casaco_gt2x": 602,
+        "casaco_gt3x": 152,
+        "cinto_max_razao": 4.643
+      },
+      "f45": {
+        "casaco_max_razao": 5.236,
+        "casaco_p995_razao": 2.045,
+        "casaco_max_aresta_mm": 18.49,
+        "casaco_gt2x": 291,
+        "casaco_gt3x": 28,
+        "cinto_max_razao": 3.417
+      },
+      "f48": {
+        "casaco_max_razao": 10.131,
+        "casaco_p995_razao": 2.734,
+        "casaco_max_aresta_mm": 18.33,
+        "casaco_gt2x": 635,
+        "casaco_gt3x": 214,
+        "cinto_max_razao": 5.87
+      },
+      "f51": {
+        "casaco_max_razao": 17.409,
+        "casaco_p995_razao": 3.976,
+        "casaco_max_aresta_mm": 18.67,
+        "casaco_gt2x": 1263,
+        "casaco_gt3x": 575,
+        "cinto_max_razao": 9.561
+      }
+    },
+    "run": {
+      "f12": {
+        "casaco_max_razao": 15.291,
+        "casaco_p995_razao": 4.432,
+        "casaco_max_aresta_mm": 21.12,
+        "casaco_gt2x": 1117,
+        "casaco_gt3x": 595,
+        "cinto_max_razao": 6.968
+      },
+      "f15": {
+        "casaco_max_razao": 10.496,
+        "casaco_p995_razao": 3.568,
+        "casaco_max_aresta_mm": 18.46,
+        "casaco_gt2x": 872,
+        "casaco_gt3x": 400,
+        "cinto_max_razao": 5.276
+      },
+      "f19": {
+        "casaco_max_razao": 13.584,
+        "casaco_p995_razao": 3.954,
+        "casaco_max_aresta_mm": 19.45,
+        "casaco_gt2x": 973,
+        "casaco_gt3x": 490,
+        "cinto_max_razao": 8.532
+      },
+      "f24": {
+        "casaco_max_razao": 9.108,
+        "casaco_p995_razao": 3.287,
+        "casaco_max_aresta_mm": 18.42,
+        "casaco_gt2x": 932,
+        "casaco_gt3x": 365,
+        "cinto_max_razao": 4.535
+      }
+    },
+    "ossos_casaco_ligados": 6,
+    "pesos": {
+      "n_ossos": 84,
+      "vertices": 82934,
+      "sem_peso": 0,
+      "mais_de_4_ossos": 0,
+      "com_osso_longe_demais": 2452,
+      "longe_por_osso": {
+        "Coat_L": 1215,
+        "Coat_R": 1142,
+        "Coat_BL": 1130,
+        "Coat_BR": 1083,
+        "Coat_FR": 421,
+        "Coat_FL": 393
+      },
+      "corpo_inferior_com_peso_braco_ou_dedo": 0,
+      "luva_com_peso_casaco_ou_perna": 0,
+      "max_diff_costura_uv": 0.05207
+    }
+  }
+}

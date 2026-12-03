@@ -1,0 +1,19 @@
+[remap]
+
+importer="csv_translation"
+type="Translation"
+uid="uid://c1abmomfwx8b8"
+
+[deps]
+
+files=["res://locales/narrativa.pt.translation", "res://locales/narrativa.en.translation"]
+
+source_file="res://locales/narrativa.csv"
+dest_files=["res://locales/narrativa.pt.translation", "res://locales/narrativa.en.translation"]
+
+[params]
+
+compress=1
+delimiter=0
+unescape_keys=false
+unescape_translations=true

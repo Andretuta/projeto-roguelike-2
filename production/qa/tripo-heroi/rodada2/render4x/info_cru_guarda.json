@@ -1,0 +1,15 @@
+{
+ "anim": "guarda",
+ "estilo": "cru",
+ "fatores": {
+  "cabeca": 1.22,
+  "tronco": 0.9,
+  "perna": 0.88,
+  "braco": 0.9,
+  "mao": 1.25,
+  "pe": 1.25
+ },
+ "cabecas_descanso": 4.434487753347886,
+ "cabecas_guarda": 4.321511106749313,
+ "fator": 1.6712242008159783
+}

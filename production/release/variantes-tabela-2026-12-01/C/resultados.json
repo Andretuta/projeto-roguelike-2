@@ -1,0 +1,52 @@
+{
+  "console": [
+    "log: Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org",
+    "log: OpenGL API OpenGL ES 3.0 (WebGL 2.0 (OpenGL ES 3.0 Chromium)) - Compatibility - Using Device: WebKit - WebKit WebGL",
+    "log: Build configuration: Emscripten 4.0.20, single-threaded, no GDExtension support."
+  ],
+  "page_errors": [],
+  "failed_requests": [],
+  "medidas": {
+    "carregou_pagina_s": 0.4,
+    "motor_iniciou_s": 1.5,
+    "renderizador_webgl": {
+      "vendor": "WebKit",
+      "renderer": "WebKit WebGL",
+      "unmasked": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 (0x00002487) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "versao": "WebGL 2.0 (OpenGL ES 3.0 Chromium)"
+    },
+    "fps_parado": 165.3,
+    "memoria_mb": 120,
+    "fps_andando": 153,
+    "fps_luta": 157.7,
+    "memoria_mb_luta": 98,
+    "recursos": [
+      {
+        "nome": "index.png",
+        "bytes": 21443,
+        "ms": 15
+      },
+      {
+        "nome": "index.js",
+        "bytes": 279815,
+        "ms": 45
+      },
+      {
+        "nome": "index.wasm",
+        "bytes": 39514754,
+        "ms": 332
+      },
+      {
+        "nome": "index.pck",
+        "bytes": 57930720,
+        "ms": 732
+      },
+      {
+        "nome": "index.icon.png",
+        "bytes": 5700,
+        "ms": 21
+      }
+    ],
+    "tempo_total_s": 26.15
+  }
+}

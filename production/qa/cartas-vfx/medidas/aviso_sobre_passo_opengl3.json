@@ -1,0 +1,30 @@
+{
+ "gif": "aviso_sobre_passo_opengl3.gif",
+ "fps_de_jogo": 25,
+ "duracao_s": 2.61,
+ "sem_carta": {
+  "quadros": 82,
+  "cardfx_us_por_quadro": 44.4,
+  "nota_process_ms": "inclui a leitura da imagem e o PNG da captura; não é o custo do jogo",
+  "process_ms_medio": 344.85,
+  "process_ms_max": 475.32,
+  "draw_calls_medio": 166.6,
+  "draw_calls_max": 183,
+  "memoria_texturas_mb": 114.7,
+  "memoria_video_mb": 143.2
+ },
+ "com_carta": {
+  "quadros": 82,
+  "cardfx_us_por_quadro": 137.4,
+  "nota_process_ms": "inclui a leitura da imagem e o PNG da captura; não é o custo do jogo",
+  "process_ms_medio": 364.29,
+  "process_ms_max": 499.93,
+  "draw_calls_medio": 167.4,
+  "draw_calls_max": 183,
+  "memoria_texturas_mb": 114.7,
+  "memoria_video_mb": 145.23
+ },
+ "carta": "pressa_esquiva",
+ "cena": "aviso_passo",
+ "nivel": 2
+}

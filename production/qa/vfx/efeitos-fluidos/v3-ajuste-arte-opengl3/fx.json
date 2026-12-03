@@ -1,0 +1,108 @@
+{
+ "custo": {
+  "antes": {
+   "badalada": {
+    "chamadas": 203.0,
+    "gpu_ms": 1.2,
+    "quadro_ms": 1.39
+   },
+   "combo": {
+    "chamadas": 210.0,
+    "gpu_ms": 1.23,
+    "quadro_ms": 1.39
+   },
+   "corte": {
+    "chamadas": 156.0,
+    "gpu_ms": 1.05,
+    "quadro_ms": 1.31
+   },
+   "corte_forte": {
+    "chamadas": 156.0,
+    "gpu_ms": 1.05,
+    "quadro_ms": 1.15
+   },
+   "faisca": {
+    "chamadas": 155.0,
+    "gpu_ms": 1.05,
+    "quadro_ms": 1.39
+   },
+   "faisca_forte": {
+    "chamadas": 155.0,
+    "gpu_ms": 1.07,
+    "quadro_ms": 1.39
+   },
+   "morte": {
+    "chamadas": 156.0,
+    "gpu_ms": 1.07,
+    "quadro_ms": 1.18
+   },
+   "nada": {
+    "chamadas": 154.0,
+    "gpu_ms": 1.09,
+    "quadro_ms": 1.39
+   },
+   "poeira": {
+    "chamadas": 154.0,
+    "gpu_ms": 1.07,
+    "quadro_ms": 1.39
+   }
+  },
+  "depois": {
+   "badalada": {
+    "chamadas": 155.0,
+    "gpu_ms": 1.04,
+    "quadro_ms": 1.17
+   },
+   "combo": {
+    "chamadas": 156.0,
+    "gpu_ms": 1.11,
+    "quadro_ms": 1.52
+   },
+   "corte": {
+    "chamadas": 155.0,
+    "gpu_ms": 1.05,
+    "quadro_ms": 1.21
+   },
+   "corte_forte": {
+    "chamadas": 156.0,
+    "gpu_ms": 1.07,
+    "quadro_ms": 1.25
+   },
+   "faisca": {
+    "chamadas": 155.0,
+    "gpu_ms": 1.13,
+    "quadro_ms": 1.52
+   },
+   "faisca_forte": {
+    "chamadas": 155.0,
+    "gpu_ms": 1.14,
+    "quadro_ms": 1.39
+   },
+   "morte": {
+    "chamadas": 155.0,
+    "gpu_ms": 1.22,
+    "quadro_ms": 1.52
+   },
+   "nada": {
+    "chamadas": 154.0,
+    "gpu_ms": 1.04,
+    "quadro_ms": 1.39
+   },
+   "poeira": {
+    "chamadas": 155.0,
+    "gpu_ms": 1.2,
+    "quadro_ms": 1.52
+   }
+  }
+ },
+ "driver": "opengl3",
+ "suave_ligado_no_json": true,
+ "tela_heroi": [
+  513.042724609375,
+  408.0
+ ],
+ "tela_inimigo": [
+  694.061950683594,
+  664.443908691406
+ ]
+}

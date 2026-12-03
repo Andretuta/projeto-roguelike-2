@@ -1,0 +1,5 @@
+passa     01-sala-vazia.png {'arquivo': '01-sala-vazia.png', 'pedra_pct': np.float64(93.4), 'pedra_luz': 17.1, 'pedra_croma': 12.0, 'pedra_matiz': 259.0, 'claro_pct': np.float64(0.01), 'latao_pct': np.float64(2.1)} -> ok
+passa     02-parede-vigas-e-riscos.png {'arquivo': '02-parede-vigas-e-riscos.png', 'pedra_pct': np.float64(93.6), 'pedra_luz': 18.0, 'pedra_croma': 11.7, 'pedra_matiz': 258.0, 'claro_pct': np.float64(0.01), 'latao_pct': np.float64(1.9)} -> ok
+passa     03-luta.png {'arquivo': '03-luta.png', 'pedra_pct': np.float64(93.4), 'pedra_luz': 17.3, 'pedra_croma': 11.9, 'pedra_matiz': 259.0, 'claro_pct': np.float64(0.01), 'latao_pct': np.float64(2.0)} -> ok
+
+3 capturas do nivel 1 (noite, andar 1 (noite)), 0 reprovadas

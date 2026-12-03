@@ -1,0 +1,248 @@
+extends GutTest
+## Máquina de estados do herói de verdade (a sala de combate, com comandos falsos), sem janela:
+## reproduz os achados da revisão de src/gameplay/hero.gd (production/qa/revisao-codigo/
+## hero-golpes-2026-12-01.md, Programador de Gameplay) conferidos pelo Programador Líder em 01/12/2026.
+## Cada teste abaixo FALHA no código de antes do conserto e passa depois dele. A numeração é a do
+## resumo da revisão: achado 3 (pedido guardado), 4 (morte), 1 (saída da esquiva), 5 (cartas e dados).
+## O mundo anda à mão em passos de 1/120 s, como o combat_sim_check.
+
+const STEP: float = 1.0 / 120.0
+const ROOM_SCENE: String = "res://scenes/rooms/combat_room.tscn"
+## Sala pequena e vazia, a mesma do combat_sim_check.
+const TEST_ROOM: Dictionary = {
+	"size_u": [20, 12],
+	"hero_start": [10, 6],
+	"attack_tokens": {"melee": 2, "ranged": 1},
+	"token_rest": 0.0,
+	"waves": [],
+}
+
+
+class FakeInput extends HeroInputSource:
+	var next: HeroInput = HeroInput.new()
+
+	func read(_hero: Hero) -> HeroInput:
+		var current: HeroInput = next
+		next = HeroInput.new()
+		next.move = current.move
+		next.aim = current.aim
+		next.attack_held = current.attack_held
+		return current
+
+
+## Carta de teste: a esquiva leva 0,9 s para voltar (como o Passo Duplo N1).
+class SlowDodge extends CombatModifier:
+	func modify_spec(kind: StringName, spec: Dictionary, _hero: Hero) -> void:
+		if kind == Strike.KIND_DODGE:
+			spec["cooldown"] = 0.9
+
+
+var _room: CombatRoom = null
+var _input: FakeInput = null
+var _hero: Hero = null
+var _sprite: ActorSprite = null
+var _clock: float = 0.0
+var _names: Array[String] = []
+var _started: Array[int] = []
+
+
+func before_each() -> void:
+	_input = FakeInput.new()
+	_room = (load(ROOM_SCENE) as PackedScene).instantiate()
+	_room.hero_input_source = _input
+	_room.room_override = GameData.merged(TEST_ROOM, {})
+	add_child_autofree(_room)
+	_room.set_process(false)
+	_room.world.set_process(false)
+	_hero = _room.hero
+	_hero.max_health = 100000.0
+	_hero.health = 100000.0
+	_sprite = _hero.get_node_or_null(^"Sprite") as ActorSprite
+	_clock = 0.0
+	_names.clear()
+	_started.clear()
+	_hero.attack_started.connect(func(index: int) -> void: _started.append(index))
+	_input.next.aim = Vector2.RIGHT
+
+
+# Anda a simulação por seconds. events: lista de [instante em s, Callable]; cada um roda no primeiro passo
+# em que o relógio chega ao instante (os comandos falsos entram no passo seguinte). O nome da animação
+# do herói a cada passo fica em _names.
+func _play(seconds: float, events: Array = []) -> void:
+	var pending: Array = events.duplicate()
+	var end: float = _clock + seconds
+	while _clock < end - 0.0001:
+		while not pending.is_empty() and _clock >= float(pending[0][0]) - 0.0001:
+			(pending[0][1] as Callable).call()
+			pending.pop_front()
+		_room.world.step(STEP)
+		_clock += STEP
+		if _sprite != null:
+			_names.append(_sprite.animation_name())
+
+
+func _dedupe(names: Array[String]) -> Array[String]:
+	var result: Array[String] = []
+	for name: String in names:
+		if result.is_empty() or result[-1] != name:
+			result.append(name)
+	return result
+
+
+func _lethal_blow() -> Strike:
+	var blow: Strike = Strike.new()
+	blow.shape = Strike.Shape.CIRCLE
+	blow.origin = _hero.ground_pos
+	blow.reach = 1.0
+	blow.damage = 999999.0
+	return blow
+
+
+# ------------------------------------------------------------------ achado 3: pedido guardado
+
+func test_special_on_cooldown_does_not_erase_a_buffered_attack() -> void:
+	_hero._special_cd_left = 2.0
+	_hero._special_cd_total = 4.0
+	_play(0.0, [])
+	_input.next.attack_pressed = true
+	_play(0.50, [
+		[0.20, func() -> void: _input.next.attack_pressed = true],
+		[0.21, func() -> void: _input.next.special_pressed = true],
+	])
+	assert_eq(_started, [0, 1], "o ataque guardado vira o golpe 2; o especial em recarga não o apaga (%s)" % str(_dedupe(_names)))
+
+
+func test_dodge_without_a_charge_does_not_erase_a_buffered_attack() -> void:
+	_hero._dodge_charges = 0
+	_hero._dodge_recharge_left = 2.0
+	_input.next.attack_pressed = true
+	_play(0.50, [
+		[0.20, func() -> void: _input.next.attack_pressed = true],
+		[0.21, func() -> void: _input.next.dodge_pressed = true],
+	])
+	assert_eq(_started, [0, 1], "a esquiva sem carga não apaga o ataque guardado (%s)" % str(_dedupe(_names)))
+
+
+func test_a_late_dodge_charge_does_not_cut_a_new_attack() -> void:
+	# O pedido de esquiva sem carga, dado 0,06 s antes de a carga voltar, é trocado pelo ataque que vem em
+	# seguida: quando a carga volta, ninguém corta o golpe com uma esquiva que o jogador não pediu mais.
+	_hero._dodge_charges = 0
+	_hero._dodge_recharge_left = 0.06
+	_input.next.dodge_pressed = true
+	_play(0.02, [[0.01, func() -> void: _input.next.attack_pressed = true]])
+	_play(0.25)
+	assert_ne(_hero.state, Hero.State.DODGE, "nenhuma esquiva sai por cima do ataque (%s)" % str(_dedupe(_names)))
+	assert_eq(_started.size(), 1, "o ataque saiu uma vez")
+
+
+func test_special_almost_ready_is_buffered_and_fires_when_ready() -> void:
+	var fired: Array[int] = [0]
+	_hero.special_started.connect(func() -> void: fired[0] += 1)
+	_hero._special_cd_left = 0.05
+	_hero._special_cd_total = 4.0
+	_input.next.special_pressed = true
+	_play(0.10)
+	assert_eq(fired[0], 1, "especial que fica pronto em 0,05 s entra no buffer e sai assim que zera a recarga")
+	assert_eq(_hero.state, Hero.State.SPECIAL)
+
+
+func test_dodge_charge_almost_ready_is_buffered_and_fires_when_ready() -> void:
+	var dodged_count: Array[int] = [0]
+	_hero.dodged.connect(func(_o: Vector2, _d: Vector2) -> void: dodged_count[0] += 1)
+	_hero._dodge_charges = 0
+	_hero._dodge_recharge_left = 0.05
+	_input.next.dodge_pressed = true
+	_play(0.10)
+	assert_eq(dodged_count[0], 1, "esquiva cuja carga volta em 0,05 s entra no buffer e sai assim que a carga volta")
+	assert_eq(_hero.state, Hero.State.DODGE)
+
+
+# ------------------------------------------------------------------ achado 4: morte
+
+func test_a_dead_hero_is_opaque_and_not_invulnerable() -> void:
+	_play(0.05)
+	assert_true(_hero.take_hit(_lethal_blow()), "o golpe grande derruba o herói")
+	_play(0.1)
+	assert_false(_hero.is_alive())
+	assert_false(_hero.is_invulnerable(), "um herói caído não fica 'invencível' por causa do dano que o derrubou")
+	assert_almost_eq(_hero._hurt_opacity(), 1.0, 0.0001, "e cai inteiro, sem a opacidade do pulso do dano (era 0,84)")
+
+
+func test_death_clears_the_buffer_and_the_motion() -> void:
+	_input.next.attack_pressed = true
+	_play(0.12, [[0.10, func() -> void: _input.next.attack_pressed = true]])
+	assert_eq(_hero._buffer, &"attack", "o próximo golpe estava guardado")
+	_input.next.move = Vector2.RIGHT
+	assert_true(_hero.take_hit(_lethal_blow()))
+	_play(0.05)
+	assert_eq(_hero._buffer, &"", "morrer limpa o pedido guardado")
+	assert_false(_hero._is_moving, "e o movimento")
+
+
+# ------------------------------------------------------------------ achado 1: saída da esquiva
+
+func test_dodge_end_without_moving_does_not_flash_a_run_frame() -> void:
+	_input.next.move = Vector2.RIGHT
+	_play(0.1)
+	_input.next.dodge_pressed = true
+	_play(0.02)
+	_input.next.move = Vector2.ZERO
+	_play(0.5)
+	assert_eq(_dedupe(_names), ["corrida", "esquiva", "idle"] as Array[String],
+			"correndo, esquiva e solta a tecla: da esquiva vai direto ao idle, sem 1 passo de corrida parada")
+
+
+func test_dodge_end_holding_move_goes_straight_to_the_run() -> void:
+	_input.next.move = Vector2.RIGHT
+	_input.next.dodge_pressed = true
+	_play(0.5)
+	assert_eq(_dedupe(_names), ["esquiva", "corrida"] as Array[String],
+			"esquivando parado e segurando andar: da esquiva vai direto à corrida, sem 1 passo de idle")
+
+
+func test_dodge_end_with_a_buffered_attack_goes_straight_to_the_swing() -> void:
+	_input.next.dodge_pressed = true
+	_play(0.17, [[0.15, func() -> void: _input.next.attack_pressed = true]])
+	_play(0.6)
+	assert_eq(_dedupe(_names), ["esquiva", "ataque1", "idle"] as Array[String],
+			"o ataque guardado na esquiva começa no passo em que ela acaba, sem 1 passo de idle")
+
+
+func test_transition_step_to_run_does_not_advance_run_clock() -> void:
+	_input.next.move = Vector2.RIGHT
+	_input.next.attack_pressed = true
+	_room.world.step(STEP)
+	assert_eq(_hero.state, Hero.State.ATTACK)
+	var guard: int = 0
+	while _hero.state == Hero.State.ATTACK and guard < 200:
+		_room.world.step(STEP)
+		guard += 1
+	assert_eq(_hero.state, Hero.State.FREE, "ataque1 acabou")
+	assert_eq(_sprite.animation_name(), "corrida", "a corrida já começa no passo de transição")
+	assert_almost_eq(_hero._run_clock, 0.0, 0.0001, "o passo de transição sem deslocamento não adianta _run_clock")
+
+
+# ------------------------------------------------------------------ achado 5: cartas e dados
+
+func test_dodge_recharge_follows_the_current_cards_after_the_charges_refill() -> void:
+	_hero.equip_modifier(CombatModifier.SLOT_DODGE, SlowDodge.new())
+	_input.next.dodge_pressed = true
+	_play(1.6)
+	assert_eq(_hero.dodge_charges(), 1, "a carga voltou depois de 0,9 s")
+	_hero.clear_modifiers()
+	_input.next.dodge_pressed = true
+	_play(0.25)
+	assert_lte(_hero.dodge_recharge_left(), 0.56, "sem a carta a recarga é a dos dados (0,55 s), não a 0,9 s da carta de antes")
+
+
+func test_death_animation_follows_the_sprite_data() -> void:
+	if _sprite == null or not _sprite.has("morte"):
+		pending("o herói não tem a animação 'morte'")
+		return
+	# Uma cópia funda: o dicionário dos dados é compartilhado com os outros testes.
+	_sprite._animations = _sprite._animations.duplicate(true)
+	(_sprite._animations["morte"] as Dictionary)["seconds"] = 1.6
+	_play(0.05)
+	assert_true(_hero.take_hit(_lethal_blow()))
+	_play(0.8)
+	assert_lt(_sprite.frame_index(), 14, "aos 0,8 s de uma queda de 1,6 s o herói está no meio dela, não no último quadro")

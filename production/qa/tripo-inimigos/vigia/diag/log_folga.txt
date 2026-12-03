@@ -1,0 +1,22 @@
+02:15:51 | INFO: Data are loaded, start creating Blender stuff
+02:15:51 | INFO: Blender create Mesh node Vigia_Malha
+02:15:52 | INFO: glTF import finished in 1.49s
+N 2578 1643 2713 79747
+F idle
+F andar
+F despertar
+F virada
+F morte
+F brecha
+F aviso_a
+F ataque_a
+F aviso_b
+F ataque_b
+F aviso_c
+F ataque_c
+F aviso_d
+F ataque_d
+FOLGA_OK
+Blender 5.2.5 LTS (hash 5f2fd03c4701 built 2026-11-24 01:34:44)
+
+Blender quit

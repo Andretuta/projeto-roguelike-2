@@ -1,0 +1,73 @@
+class_name CardDeck
+extends RefCounted
+## As cartas que o herói tem na partida: uma carta por vaga (ataque, especial, esquiva).
+##
+## take(id, bônus) aplica a carta escolhida na oferta:
+##   - carta que o herói já tem: melhoria, sobe 1 nível;
+##   - vaga vazia: nova, entra no nível 1;
+##   - vaga ocupada por outra carta: troca, a antiga sai e a nova entra no nível da que saiu.
+## Depois soma o bônus ("Na hora") e limita ao nível máximo.
+## bind(hero) entrega as cartas ao herói (clear_modifiers + equip_modifier). Morrer: clear().
+
+signal changed
+
+const SLOTS: Array[StringName] = [&"attack", &"special", &"dodge"]
+
+# vaga -> {id: StringName, level: int}
+var _cards: Dictionary = {}
+
+
+## Carta equipada na vaga (&"" se vazia).
+func card_in(slot: StringName) -> StringName:
+	var entry: Dictionary = _cards.get(slot, {})
+	return entry.get("id", &"")
+
+
+## Nível da carta no baralho (0 se não tem).
+func level_of(id: StringName) -> int:
+	if id == &"":
+		return 0
+	for slot: Variant in _cards:
+		var entry: Dictionary = _cards[slot]
+		if entry["id"] == id:
+			return int(entry["level"])
+	return 0
+
+
+## Aplica a carta escolhida. Devolve {id, slot, level, kind}; kind é &"nova", &"melhoria" ou &"troca".
+func take(id: StringName, bonus_levels: int = 0) -> Dictionary:
+	var slot: StringName = CardFactory.slot_of(id)
+	if slot == &"":
+		push_error("CardDeck.take: carta desconhecida '%s'." % id)
+		return {}
+	var owned: int = level_of(id)
+	var level: int = 1
+	var kind: StringName = &"nova"
+	if owned > 0:
+		kind = &"melhoria"
+		level = owned + 1
+	elif _cards.has(slot):
+		kind = &"troca"
+		level = int(_cards[slot]["level"])
+	level = clampi(level + bonus_levels, 1, CardFactory.max_level())
+	_cards[slot] = {"id": id, "level": level}
+	changed.emit()
+	return {"id": id, "slot": slot, "level": level, "kind": kind}
+
+
+## Esvazia o baralho (morrer zera as cartas).
+func clear() -> void:
+	_cards.clear()
+	changed.emit()
+
+
+## Entrega as cartas ao herói: tira as antigas e equipa as atuais, no nível de cada uma.
+func bind(hero: Hero) -> void:
+	hero.clear_modifiers()
+	for slot: StringName in SLOTS:
+		if not _cards.has(slot):
+			continue
+		var entry: Dictionary = _cards[slot]
+		var modifier: CombatModifier = CardFactory.make(entry["id"], int(entry["level"]))
+		if modifier != null:
+			hero.equip_modifier(slot, modifier)

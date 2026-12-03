@@ -1,0 +1,25 @@
+GIMP Palette
+Name: Torre das Horas
+Columns: 6
+# Fonte: design/direcao-de-arte.md, secao 2. Quem muda uma cor e o [2] Diretor de Arte, la e aqui.
+# Abre em Aseprite, LibreSprite, Krita e GIMP.
+ 11  12  22	tinta do contorno 0B0C16
+ 14  20  48	cenario azul-noite 0E1430
+ 30  42  85	cenario azul 1E2A55
+ 59  74 122	cenario ardosia iluminada 3B4A7A
+107  74  30	torre latao escuro 6B4A1E
+184 134  47	torre latao B8862F
+242 201  76	torre ouro so brilhos F2C94C
+ 58  40  16	lateral de engrenagem 3A2810
+244 234 213	heroi marfim F4EAD5
+ 35  43  92	heroi azul-marinho 232B5C
+ 74  79  92	inimigo ferro 4A4F5C
+165  82  42	inimigo cobre queimado A5522A
+229  56  59	perigo vermelho E5383B
+ 63 224 232	tempo ciano 3FE0E8
+201 251 255	tempo brilho C9FBFF
+255 226 168	luz principal quente FFE2A8
+220 230 255	luz do andar DCE6FF
+255 159  28	naipe Pressa FF9F1C
+155 107 255	naipe Eco 9B6BFF
+ 95 191 122	naipe Ferrugem 5FBF7A

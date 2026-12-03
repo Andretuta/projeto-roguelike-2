@@ -1,0 +1,30 @@
+{
+ "gif": "passo_duplo_opengl3_angle.gif",
+ "fps_de_jogo": 25,
+ "duracao_s": 1.8,
+ "sem_carta": {
+  "quadros": 56,
+  "cardfx_us_por_quadro": 57.3,
+  "nota_process_ms": "inclui a leitura da imagem e o PNG da captura; não é o custo do jogo",
+  "process_ms_medio": 384.05,
+  "process_ms_max": 539.22,
+  "draw_calls_medio": 166.2,
+  "draw_calls_max": 180,
+  "memoria_texturas_mb": 109.53,
+  "memoria_video_mb": 138.04
+ },
+ "com_carta": {
+  "quadros": 55,
+  "cardfx_us_por_quadro": 176.2,
+  "nota_process_ms": "inclui a leitura da imagem e o PNG da captura; não é o custo do jogo",
+  "process_ms_medio": 365.23,
+  "process_ms_max": 558.32,
+  "draw_calls_medio": 167.4,
+  "draw_calls_max": 179,
+  "memoria_texturas_mb": 109.53,
+  "memoria_video_mb": 133.97
+ },
+ "carta": "pressa_esquiva",
+ "cena": "passo",
+ "nivel": 2
+}

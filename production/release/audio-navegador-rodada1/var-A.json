@@ -1,0 +1,22 @@
+{
+  "variante": "var-A",
+  "erros": [],
+  "avisos": [],
+  "medidas": {
+    "contextos_antes_do_clique": [
+      "suspended"
+    ],
+    "contextos": [
+      "running"
+    ],
+    "pico_master_dbfs": -15.8,
+    "clique_ate_primeiro_som_ms": 662,
+    "golpe_ate_som_ms": [
+      1585,
+      870,
+      152
+    ],
+    "musica_antes_badalada_db": -27.7,
+    "depois_badalada_db": -27.1
+  }
+}

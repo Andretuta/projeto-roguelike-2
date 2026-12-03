@@ -1,0 +1,19 @@
+{
+ "anim": "run",
+ "fatores": {
+  "cabeca": 1.3,
+  "tronco": 0.9,
+  "perna": 0.86,
+  "braco": 0.9,
+  "mao": 1.22,
+  "pe": 1.22
+ },
+ "taa": 16,
+ "filter_size": 1.5,
+ "cabecas_descanso": 4.1731829556874604,
+ "cabecas_guarda": 4.1260868918610765,
+ "fator": 1.6245440693013646,
+ "inclinacao_antes_graus": 30.553500757820654,
+ "inclinacao_depois_graus": 12.720335772084866,
+ "desce_corrida": -0.014834702014923096
+}

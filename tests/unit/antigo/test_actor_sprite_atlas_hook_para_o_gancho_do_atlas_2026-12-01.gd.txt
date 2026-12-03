@@ -1,0 +1,82 @@
+extends GutTest
+## O gancho de reserva do atlas de inimigo em ActorSprite (A2 de production/inimigos-3d-e-tiros-plano.md, 01/12/2026):
+##   (a) atlas que bate com os dados segue como está;
+##   (b) atlas cujas fases não somam os quadros é recusado e a decisão fica guardada (as tiras de hoje valem);
+##   (c) o herói não passa pela conferência (não tem tiras de reserva);
+##   (d) inimigos de hoje, em tiras, continuam ganhando desenho.
+## Sem janela: só dicionários na memória, nada de arquivo de arte novo.
+
+const ART_GOOD: String = "prova_atlas_bom"
+const ART_BAD: String = "prova_atlas_ruim"
+const CFG: Dictionary = {
+	"frame_px": 256,
+	"animations": {
+		"idle": {"fps": 6, "loop": true},
+		"ataque": {"phases": [0, 1, 3], "tail": 0.3},
+	},
+}
+
+
+func after_each() -> void:
+	ActorSprite._atlases.erase(ART_GOOD)
+	ActorSprite._atlases.erase(ART_BAD)
+
+
+func _frames(count: int) -> Array:
+	var list: Array = []
+	for i: int in count:
+		list.append({"region": Rect2(float(i) * 64.0, 0.0, 60.0, 100.0), "origin": Vector2(90.0, 120.0)})
+	return list
+
+
+func _atlas(attack_frames: int) -> Dictionary:
+	return {
+		"size": Vector2(512.0, 512.0),
+		"animations": {
+			"idle": {"se": _frames(2), "ne": _frames(2)},
+			"ataque": {"se": _frames(attack_frames), "ne": _frames(attack_frames)},
+		},
+	}
+
+
+func test_atlas_que_bate_com_os_dados_segue_como_esta() -> void:
+	var atlas: Dictionary = _atlas(4)
+	ActorSprite._atlases[ART_GOOD] = atlas
+	var got: Dictionary = ActorSprite._vetted(ART_GOOD, atlas, CFG)
+	assert_eq(got, atlas, "Regra: fases 0+1+3 = 4 quadros nos dois lados passam.")
+	assert_false(ActorSprite._atlas_of(ART_GOOD).is_empty(), "Regra: o atlas bom segue guardado.")
+
+
+func test_atlas_com_quadros_a_menos_e_recusado_e_a_decisao_fica_guardada() -> void:
+	var atlas: Dictionary = _atlas(3)
+	ActorSprite._atlases[ART_BAD] = atlas
+	var got: Dictionary = ActorSprite._vetted(ART_BAD, atlas, CFG)
+	assert_true(got.is_empty(), "Regra: fases somam 4 e o atlas tem 3 quadros: recusado.")
+	assert_true(ActorSprite._atlas_of(ART_BAD).is_empty(), "Regra: o ActorSprite não volta a ler o atlas recusado.")
+
+
+func test_atlas_com_costas_de_outra_quantidade_e_recusado() -> void:
+	var atlas: Dictionary = _atlas(4)
+	atlas["animations"]["ataque"]["ne"] = _frames(3)
+	ActorSprite._atlases[ART_BAD] = atlas
+	assert_true(ActorSprite._vetted(ART_BAD, atlas, CFG).is_empty(), "Regra: frente e costas com quantidades diferentes desencontram o tempo.")
+
+
+func test_sem_atlas_nada_muda() -> void:
+	assert_true(ActorSprite._vetted(ART_GOOD, {}, CFG).is_empty(), "Regra: arte em tiras não é tocada.")
+
+
+func test_o_heroi_nao_passa_pela_conferencia() -> void:
+	var sprite: ActorSprite = ActorSprite.make(ActorSprite.HERO_ID)
+	assert_not_null(sprite, "Regra: o herói continua com desenho.")
+	assert_false(ActorSprite._atlas_of("heroi").is_empty(), "Regra: o atlas do herói não é descartado pelo gancho.")
+	if sprite != null:
+		sprite.free()
+
+
+func test_os_inimigos_de_hoje_em_tiras_continuam_ganhando_desenho() -> void:
+	for actor: String in ["corda_curta", "atirador_ponteiros"]:
+		var sprite: ActorSprite = ActorSprite.make(actor)
+		assert_not_null(sprite, "Regra: %s ainda tem desenho." % actor)
+		if sprite != null:
+			sprite.free()

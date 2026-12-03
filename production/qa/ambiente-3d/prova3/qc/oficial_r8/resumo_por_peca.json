@@ -1,0 +1,410 @@
+{
+ "laje/casa": {
+  "porta1_rc": 0,
+  "reprovadas": [
+   "0"
+  ],
+  "pedra_luz": [
+   14.5,
+   18.4
+  ],
+  "pedra_matiz": [
+   259.0,
+   267.0
+  ],
+  "claro_pct_max": 0.17,
+  "latao_pct": [
+   1.5,
+   12.5
+  ],
+  "porta3_1_normal": {
+   "rc": 0,
+   "pares": 4,
+   "ruido_x": [
+    0.95,
+    0.96
+   ],
+   "dL": [
+    -0.35,
+    -0.18
+   ],
+   "margem_heroi": [
+    41.5,
+    48.0
+   ]
+  },
+  "porta3_2_perto": {
+   "rc": 0,
+   "pares": 4,
+   "ruido_x": [
+    0.76,
+    0.98
+   ],
+   "dL": [
+    -0.21,
+    0.4
+   ],
+   "margem_heroi": [
+    42.8,
+    55.4
+   ]
+  }
+ },
+ "b/casa": {
+  "porta1_rc": 0,
+  "reprovadas": [
+   "0"
+  ],
+  "pedra_luz": [
+   14.4,
+   17.8
+  ],
+  "pedra_matiz": [
+   258.0,
+   267.0
+  ],
+  "claro_pct_max": 0.17,
+  "latao_pct": [
+   1.5,
+   12.5
+  ],
+  "porta3_1_normal": {
+   "rc": 0,
+   "pares": 4,
+   "ruido_x": [
+    1.0,
+    1.01
+   ],
+   "dL": [
+    -0.04,
+    0.0
+   ],
+   "margem_heroi": [
+    41.6,
+    47.9
+   ]
+  },
+  "porta3_2_perto": {
+   "rc": 0,
+   "pares": 4,
+   "ruido_x": [
+    0.99,
+    1.0
+   ],
+   "dL": [
+    -0.03,
+    0.0
+   ],
+   "margem_heroi": [
+    42.7,
+    55.3
+   ]
+  }
+ },
+ "c/casa": {
+  "porta1_rc": 0,
+  "reprovadas": [
+   "0"
+  ],
+  "pedra_luz": [
+   15.1,
+   17.1
+  ],
+  "pedra_matiz": [
+   259.0,
+   265.0
+  ],
+  "claro_pct_max": 0.14,
+  "latao_pct": [
+   2.4,
+   9.9
+  ],
+  "porta3_1_normal": {
+   "rc": 0,
+   "pares": 4,
+   "ruido_x": [
+    0.97,
+    1.01
+   ],
+   "dL": [
+    -0.62,
+    0.48
+   ],
+   "margem_heroi": [
+    42.4,
+    48.1
+   ]
+  },
+  "porta3_2_perto": {
+   "rc": 0,
+   "pares": 4,
+   "ruido_x": [
+    0.77,
+    0.96
+   ],
+   "dL": [
+    -1.88,
+    1.23
+   ],
+   "margem_heroi": [
+    43.4,
+    54.5
+   ]
+  }
+ },
+ "pilar/casa": {
+  "porta1_rc": 0,
+  "reprovadas": [
+   "0"
+  ],
+  "pedra_luz": [
+   14.5,
+   17.2
+  ],
+  "pedra_matiz": [
+   259.0,
+   265.0
+  ],
+  "claro_pct_max": 0.14,
+  "latao_pct": [
+   2.7,
+   9.9
+  ],
+  "porta3_1_normal": {
+   "rc": 0,
+   "pares": 4,
+   "ruido_x": [
+    0.99,
+    1.04
+   ],
+   "dL": [
+    -0.57,
+    0.5
+   ],
+   "margem_heroi": [
+    42.5,
+    48.4
+   ]
+  },
+  "porta3_2_perto": {
+   "rc": 0,
+   "pares": 4,
+   "ruido_x": [
+    0.84,
+    1.02
+   ],
+   "dL": [
+    -1.97,
+    1.26
+   ],
+   "margem_heroi": [
+    43.6,
+    55.5
+   ]
+  }
+ },
+ "peso/casa": {
+  "porta1_rc": 0,
+  "reprovadas": [
+   "0"
+  ],
+  "pedra_luz": [
+   14.4,
+   18.0
+  ],
+  "pedra_matiz": [
+   258.0,
+   266.0
+  ],
+  "claro_pct_max": 0.17,
+  "latao_pct": [
+   1.5,
+   12.4
+  ],
+  "porta3_1_normal": {
+   "rc": 0,
+   "pares": 4,
+   "ruido_x": [
+    0.97,
+    0.99
+   ],
+   "dL": [
+    -0.03,
+    -0.02
+   ],
+   "margem_heroi": [
+    41.7,
+    48.3
+   ]
+  },
+  "porta3_2_perto": {
+   "rc": 0,
+   "pares": 4,
+   "ruido_x": [
+    0.96,
+    0.99
+   ],
+   "dL": [
+    -0.16,
+    -0.06
+   ],
+   "margem_heroi": [
+    43.0,
+    55.6
+   ]
+  }
+ },
+ "mostrador/arena": {
+  "porta1_rc": 0,
+  "reprovadas": [
+   "0"
+  ],
+  "pedra_luz": [
+   15.3,
+   15.7
+  ],
+  "pedra_matiz": [
+   260.0,
+   264.0
+  ],
+  "claro_pct_max": 0.2,
+  "latao_pct": [
+   0.7,
+   3.0
+  ],
+  "porta3_1_normal": {
+   "rc": 0,
+   "pares": 4,
+   "ruido_x": [
+    0.94,
+    0.96
+   ],
+   "dL": [
+    -0.54,
+    -0.44
+   ],
+   "margem_heroi": [
+    39.2,
+    41.4
+   ]
+  },
+  "porta3_2_perto": {
+   "rc": 0,
+   "pares": 4,
+   "ruido_x": [
+    0.54,
+    0.72
+   ],
+   "dL": [
+    -2.08,
+    -0.94
+   ],
+   "margem_heroi": [
+    38.2,
+    42.7
+   ]
+  }
+ },
+ "TODAS/casa": {
+  "porta1_rc": 0,
+  "reprovadas": [
+   "0"
+  ],
+  "pedra_luz": [
+   15.3,
+   18.5
+  ],
+  "pedra_matiz": [
+   259.0,
+   267.0
+  ],
+  "claro_pct_max": 0.17,
+  "latao_pct": [
+   1.7,
+   12.7
+  ],
+  "porta3_1_normal": {
+   "rc": 0,
+   "pares": 4,
+   "ruido_x": [
+    0.9,
+    0.95
+   ],
+   "dL": [
+    -0.38,
+    -0.19
+   ],
+   "margem_heroi": [
+    42.1,
+    48.7
+   ]
+  },
+  "porta3_2_perto": {
+   "rc": 0,
+   "pares": 4,
+   "ruido_x": [
+    0.69,
+    0.9
+   ],
+   "dL": [
+    -0.25,
+    0.22
+   ],
+   "margem_heroi": [
+    42.9,
+    56.9
+   ]
+  }
+ },
+ "TODAS/arena": {
+  "porta1_rc": 0,
+  "reprovadas": [
+   "0"
+  ],
+  "pedra_luz": [
+   15.3,
+   15.8
+  ],
+  "pedra_matiz": [
+   261.0,
+   264.0
+  ],
+  "claro_pct_max": 0.2,
+  "latao_pct": [
+   0.7,
+   3.0
+  ],
+  "porta3_1_normal": {
+   "rc": 0,
+   "pares": 4,
+   "ruido_x": [
+    0.93,
+    0.94
+   ],
+   "dL": [
+    -0.8,
+    -0.74
+   ],
+   "margem_heroi": [
+    39.2,
+    41.4
+   ]
+  },
+  "porta3_2_perto": {
+   "rc": 0,
+   "pares": 4,
+   "ruido_x": [
+    0.54,
+    0.6
+   ],
+   "dL": [
+    -2.07,
+    -1.33
+   ],
+   "margem_heroi": [
+    38.2,
+    42.7
+   ]
+  }
+ }
+}

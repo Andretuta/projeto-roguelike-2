@@ -21,6 +21,13 @@ Uso (na raiz do projeto):
 
 Teste que nao depende de imagem nao precisa deste script: use `--headless`.
 
+Trava de fotos (01/12/2026): o script RECUSA (codigo de saida 2, antes de abrir a Godot) gravar fotos onde ja ha
+fotos: `--shot ARQUIVO.png` num arquivo que ja existe, ou `--shots=PASTA` (do robo e das sondas, depois do `--`)
+numa pasta que ja tem .png. Motivo: em 30/11/2026 uma rodada sem pasta propria escreveu por cima de duas fotos que
+nao voltaram. Use sempre uma pasta nova; se for de proposito (refazer as mesmas fotos), repita o comando com
+`--sobrescrever` ANTES do `--` (o script repassa a opcao ao robo). O robo e as sondas tem a mesma trava por dentro
+(tests/playtest/shot_guard.gd), que tambem pega a pasta padrao quando falta `--shots=`.
+
 A saida da Godot e impressa no fim. A ultima linha (`run_hidden: ...`) diz
 quantas janelas do processo apareceram na tela do usuario e se ele pegou o
 foco: o esperado e sempre `janelas_na_tela=0 pegou_foco=nao`. O codigo de saida
@@ -153,6 +160,58 @@ def foreground_pid() -> int:
     return owner.value
 
 
+def seed_note(godot_args: list[str]) -> str:
+    # " semente=N" se a rodada recebe --seed=N (a torre sorteia a partida por ela); senão "".
+    for argument in godot_args:
+        if argument.startswith("--seed="):
+            return f" semente={argument[len('--seed='):]}"
+    return ""
+
+
+def resolve_photo_path(value: str) -> Path | None:
+    """Caminho do disco de um `res://...` ou caminho solto (relativo a raiz do projeto). `user://` nao se resolve aqui."""
+    if value.startswith("user://"):
+        return None
+    if value.startswith("res://"):
+        return ROOT / value[len("res://"):]
+    path = Path(value)
+    return path if path.is_absolute() else ROOT / path
+
+
+def photo_refusal(godot_args: list[str], shot: str, overwrite: bool, cwd: Path | None = None) -> str:
+    """Motivo (em portugues) de recusar a rodada porque ela gravaria por cima de fotos, ou "" se pode seguir.
+
+    Olha o arquivo de `--shot` e as pastas de cada `--shots=` entre os argumentos da Godot. Pasta "com fotos" =
+    tem .png direto dentro (subpastas, como antigo/, nao contam).
+    """
+    if overwrite:
+        return ""
+    problems: list[str] = []
+    if shot:
+        target = Path(shot)
+        if not target.is_absolute():
+            target = (cwd or Path.cwd()) / target
+        if target.exists():
+            problems.append(f"o arquivo {target} ja existe")
+    for argument in godot_args:
+        if not argument.startswith("--shots="):
+            continue
+        folder = resolve_photo_path(argument[len("--shots="):])
+        if folder is None or not folder.is_dir():
+            continue
+        names = sorted(p.name for p in folder.iterdir() if p.is_file() and p.suffix.lower() == ".png")
+        if names:
+            shown = ", ".join(names[:3]) + (", ..." if len(names) > 3 else "")
+            problems.append(f"a pasta {folder} ja tem {len(names)} foto(s) ({shown})")
+    if not problems:
+        return ""
+    return (
+        "run_hidden: RODADA RECUSADA, gravaria por cima de fotos que nao voltam: " + "; ".join(problems) + ".\n"
+        "  Use uma pasta nova:  --shots=res://production/qa/evidence/<pasta-nova>   (ou outro nome em --shot)\n"
+        "  Se e de proposito (refazer as mesmas fotos), repita com --sobrescrever antes do `--`."
+    )
+
+
 def run_hidden(godot_args: list[str], timeout_s: float) -> tuple[int, str, int, bool]:
     """Roda a Godot na area de trabalho oculta.
 
@@ -232,8 +291,15 @@ def main() -> int:
     parser.add_argument("--frames", type=int, default=90, help="quadros antes do screenshot (60 = 1 s de jogo); padrao 90")
     parser.add_argument("--scene", default="", help="cena a abrir no modo --shot; padrao: a cena inicial do projeto")
     parser.add_argument("--timeout", type=float, default=180.0, help="tempo limite em segundos; padrao 180")
+    parser.add_argument("--sobrescrever", action="store_true",
+                        help="libera gravar fotos onde ja ha fotos (so de proposito; sem isto a rodada e recusada)")
     parser.add_argument("godot_args", nargs="*", help="depois de `--`: argumentos passados direto para a Godot")
     options = parser.parse_args()
+
+    refusal = photo_refusal(options.godot_args, options.shot or "", options.sobrescrever)
+    if refusal:
+        print(refusal, file=sys.stderr)
+        return 2
 
     args = ["--path", str(ROOT), "--audio-driver", "Dummy"]
     movie_dir = ""
@@ -253,6 +319,9 @@ def main() -> int:
         if not options.godot_args:
             parser.error("passe --shot ARQUIVO.png, ou os argumentos da Godot depois de `--`")
         args += options.godot_args
+        if options.sobrescrever:
+            # O robo e as sondas leem a opcao entre os argumentos do jogo (depois do segundo `--`).
+            args += ([] if "--" in options.godot_args else ["--"]) + ["--sobrescrever"]
 
     exit_code, output, max_windows, took_focus = run_hidden(args, options.timeout)
     sys.stdout.write(output)
@@ -278,7 +347,7 @@ def main() -> int:
     sys.stdout.flush()
     print(
         f"run_hidden: saida={exit_code} janelas_na_tela={max_windows} "
-        f"pegou_foco={'SIM' if took_focus else 'nao'}{shot_note}",
+        f"pegou_foco={'SIM' if took_focus else 'nao'}{seed_note(options.godot_args)}{shot_note}",
         file=sys.stderr,
     )
     if invaded and exit_code == 0:

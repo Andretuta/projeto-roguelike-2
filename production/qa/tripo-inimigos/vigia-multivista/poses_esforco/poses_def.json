@@ -1,0 +1,433 @@
+{
+ "poses": {
+  "00_repouso": {
+   "giros": {},
+   "dz_chao": 0.0,
+   "folga": 0.0735,
+   "folga_cm_a_1m80": 13.2,
+   "mais_perto": "Tronco"
+  },
+  "01_pendulo_frente_90_puro": {
+   "giros": {
+    "Pendulo": [
+     [
+      "Y",
+      -90
+     ]
+    ]
+   },
+   "dz_chao": 0.0,
+   "folga": 0.0222,
+   "folga_cm_a_1m80": 4.0,
+   "mais_perto": "Tronco"
+  },
+  "01b_pendulo_frente_90_com_abertura_14": {
+   "giros": {
+    "Pendulo": [
+     [
+      "X",
+      -14
+     ],
+     [
+      "Y",
+      -90
+     ]
+    ]
+   },
+   "dz_chao": 0.0,
+   "folga": 0.0353,
+   "folga_cm_a_1m80": 6.3,
+   "mais_perto": "Tronco"
+  },
+  "02_pendulo_tras_90_puro": {
+   "giros": {
+    "Pendulo": [
+     [
+      "Y",
+      90
+     ]
+    ]
+   },
+   "dz_chao": 0.0,
+   "folga": 0.0268,
+   "folga_cm_a_1m80": 4.8,
+   "mais_perto": "Tronco"
+  },
+  "02b_pendulo_tras_90_com_abertura_10": {
+   "giros": {
+    "Pendulo": [
+     [
+      "X",
+      -10
+     ],
+     [
+      "Y",
+      90
+     ]
+    ]
+   },
+   "dz_chao": 0.0,
+   "folga": 0.0345,
+   "folga_cm_a_1m80": 6.2,
+   "mais_perto": "Tronco"
+  },
+  "03_pendulo_fora_45": {
+   "giros": {
+    "Pendulo": [
+     [
+      "X",
+      -45
+     ]
+    ]
+   },
+   "dz_chao": 0.0,
+   "folga": 0.053,
+   "folga_cm_a_1m80": 9.5,
+   "mais_perto": "Tronco"
+  },
+  "04_pendulo_dentro_20": {
+   "giros": {
+    "Pendulo": [
+     [
+      "X",
+      20
+     ]
+    ]
+   },
+   "dz_chao": 0.0,
+   "folga": 0.0611,
+   "folga_cm_a_1m80": 11.0,
+   "mais_perto": "Canela_D"
+  },
+  "05_laminas_abertas": {
+   "giros": {
+    "Lamina_hora": [
+     [
+      "X",
+      -22
+     ]
+    ],
+    "Lamina_minuto": [
+     [
+      "X",
+      20
+     ]
+    ]
+   },
+   "dz_chao": 0.0,
+   "folga": 0.0735,
+   "folga_cm_a_1m80": 13.2,
+   "mais_perto": "Tronco"
+  },
+  "06_laminas_fechadas": {
+   "giros": {
+    "Lamina_hora": [
+     [
+      "X",
+      17.736481422562406
+     ]
+    ],
+    "Lamina_minuto": [
+     [
+      "X",
+      -27.65730842712486
+     ]
+    ]
+   },
+   "dz_chao": 0.0,
+   "folga": 0.0735,
+   "folga_cm_a_1m80": 13.2,
+   "mais_perto": "Tronco"
+  },
+  "07_estocada_cubo_frente_75": {
+   "giros": {
+    "CuboLaminas": [
+     [
+      "Y",
+      -75
+     ]
+    ],
+    "Lamina_hora": [
+     [
+      "X",
+      17.736481422562406
+     ]
+    ],
+    "Lamina_minuto": [
+     [
+      "X",
+      -27.65730842712486
+     ]
+    ],
+    "Tronco": [
+     [
+      "Y",
+      18
+     ]
+    ],
+    "Coxa_D": [
+     [
+      "Y",
+      -40
+     ]
+    ],
+    "Canela_D": [
+     [
+      "Y",
+      45
+     ]
+    ],
+    "Pe_D": [
+     [
+      "Y",
+      -5
+     ]
+    ],
+    "Coxa_E": [
+     [
+      "Y",
+      25
+     ]
+    ],
+    "Canela_E": [
+     [
+      "Y",
+      20
+     ]
+    ],
+    "Pe_E": [
+     [
+      "Y",
+      -45
+     ]
+    ]
+   },
+   "dz_chao": -0.0387,
+   "folga": 0.0735,
+   "folga_cm_a_1m80": 13.2,
+   "mais_perto": "Tronco"
+  },
+  "08_cabeca_+40": {
+   "giros": {
+    "Cabeca": [
+     [
+      "Z",
+      40
+     ]
+    ]
+   },
+   "dz_chao": 0.0,
+   "folga": 0.0735,
+   "folga_cm_a_1m80": 13.2,
+   "mais_perto": "Tronco"
+  },
+  "09_cabeca_-40": {
+   "giros": {
+    "Cabeca": [
+     [
+      "Z",
+      -40
+     ]
+    ]
+   },
+   "dz_chao": 0.0,
+   "folga": 0.0735,
+   "folga_cm_a_1m80": 13.2,
+   "mais_perto": "Tronco"
+  },
+  "10_agachado": {
+   "giros": {
+    "Tronco": [
+     [
+      "Y",
+      20
+     ]
+    ],
+    "Coxa_E": [
+     [
+      "Y",
+      -55
+     ]
+    ],
+    "Canela_E": [
+     [
+      "Y",
+      95
+     ]
+    ],
+    "Pe_E": [
+     [
+      "Y",
+      -40
+     ]
+    ],
+    "Coxa_D": [
+     [
+      "Y",
+      -55
+     ]
+    ],
+    "Canela_D": [
+     [
+      "Y",
+      95
+     ]
+    ],
+    "Pe_D": [
+     [
+      "Y",
+      -40
+     ]
+    ],
+    "Pendulo": [
+     [
+      "Y",
+      -15
+     ]
+    ],
+    "CuboLaminas": [
+     [
+      "Y",
+      -15
+     ]
+    ]
+   },
+   "dz_chao": -0.1194,
+   "folga": 0.0699,
+   "folga_cm_a_1m80": 12.6,
+   "mais_perto": "Tronco"
+  },
+  "11_passo": {
+   "giros": {
+    "Coxa_D": [
+     [
+      "Y",
+      -35
+     ]
+    ],
+    "Canela_D": [
+     [
+      "Y",
+      10
+     ]
+    ],
+    "Pe_D": [
+     [
+      "Y",
+      25
+     ]
+    ],
+    "Coxa_E": [
+     [
+      "Y",
+      20
+     ]
+    ],
+    "Canela_E": [
+     [
+      "Y",
+      25
+     ]
+    ],
+    "Pe_E": [
+     [
+      "Y",
+      -45
+     ]
+    ],
+    "Bacia": [
+     [
+      "Z",
+      6
+     ]
+    ],
+    "Tronco": [
+     [
+      "Z",
+      -10
+     ]
+    ],
+    "Pendulo": [
+     [
+      "Y",
+      25
+     ]
+    ],
+    "CuboLaminas": [
+     [
+      "Y",
+      -25
+     ]
+    ]
+   },
+   "dz_chao": -0.0494,
+   "folga": 0.0643,
+   "folga_cm_a_1m80": 11.6,
+   "mais_perto": "Tronco"
+  },
+  "12_chave_giro_90": {
+   "giros": {
+    "Chave": [
+     [
+      "Y",
+      90
+     ]
+    ]
+   },
+   "dz_chao": 0.0,
+   "folga": 0.0735,
+   "folga_cm_a_1m80": 13.2,
+   "mais_perto": "Tronco"
+  },
+  "13_esforco_pendulo_tras_tronco_torcido": {
+   "giros": {
+    "Tronco": [
+     [
+      "Z",
+      25
+     ],
+     [
+      "Y",
+      12
+     ]
+    ],
+    "Pendulo": [
+     [
+      "X",
+      -10
+     ],
+     [
+      "Y",
+      70
+     ]
+    ],
+    "CuboLaminas": [
+     [
+      "Y",
+      -35
+     ]
+    ],
+    "Cabeca": [
+     [
+      "Z",
+      -25
+     ]
+    ]
+   },
+   "dz_chao": 0.0,
+   "folga": 0.0434,
+   "folga_cm_a_1m80": 7.8,
+   "mais_perto": "Tronco"
+  }
+ },
+ "limites_6cm": {
+  "frente (Ry-)": 78,
+  "tras (Ry+)": 82,
+  "fora (Rx-)": 88,
+  "dentro (Rx+)": 23
+ },
+ "abertura_extra": {
+  "frente": 14,
+  "tras": 10
+ }
+}

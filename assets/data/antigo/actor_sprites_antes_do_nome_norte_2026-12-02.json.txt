@@ -1,0 +1,133 @@
+{
+  "_comment": "Como a arte de cada personagem entra (design/direcao-de-arte.md, secao 3). A chave e o nome do ator no codigo (heroi, ou o id do inimigo em combat_enemies.json). art = nome nos arquivos char_<art>_<animacao>_<se|ne>_<frame_px>.png de assets/art/characters/. Se existir char_<art>_atlas_unico.json (atlas recortado, schema trimmed_atlas_v1: o do heroi desde 01/12/2026), os quadros saem dele e as tiras nao sao lidas; a contagem de quadros vem do atlas e a soma de phases tem de ser igual a ela. Personagem sem a tira idle continua com o placeholder. Corrida: fps manda no ciclo (quadros / fps) e contact_frame e o quadro em que o primeiro pe toca o chao (o segundo e contact_frame + metade dos quadros); o hero.gd solta o sinal de passo (poeira) nesses dois quadros. 20 qps desde 01/12/2026: a 15 o pe deslizava 1,70 vezes a passada (production/qa/tripo-heroi/rodada5b/medida_pe_5b.json). Ver assets/data/README.md.",
+  "actors": {
+    "heroi": {
+      "_sobre": "Herói 2D (tiras de 256 px com relevo). A base veio de antigo/heroi_2d_backup_2026-12-01/ e o lote 12 acrescentou dano e morte SE/NE e Badalada NE. A Badalada SE usa o ataque3 até entrar a tira própria. Atlas 3D em assets/art/characters/antigo/3d_2026-12-02/; dados anteriores em assets/data/antigo/actor_sprites_antes_da_volta_ao_2d_2026-12-02.json.txt.",
+      "art": "heroi",
+      "frame_px": 256,
+      "pivot_px": [128, 224],
+      "roda": {
+        "_sobre": "[Chefe 02/12] Roda de vistas (actor_sprite.gd, _wheel_pick): nas animações listadas a vista sai do setor de 45° para onde o herói anda, como o jogador vê. setores, em ordem: direita, direita-baixo, baixo, esquerda-baixo, esquerda, esquerda-cima, cima, direita-cima. Em cada setor vale a primeira vista que tem arquivo char_heroi_<animação>_<vista>_256.png; espelho true/false, ou 'lado' = fica o lado em que ele já olhava. Vistas: l = perfil (10 quadros, nova), s = de frente e norte = de costas (10 quadros, provisórias), se/ne = as tiras antigas. Quando chegar a diagonal 3/4 nova, ponha 'se' na frente de 'l' nos setores 1 e 3. Apagar este bloco volta a se/ne + espelho.",
+        "animacoes": ["idle", "corrida"],
+        "margem_graus": 6,
+        "setores": [
+          [{"vista": "l", "espelho": false}, {"vista": "se", "espelho": false}],
+          [{"vista": "l", "espelho": false}, {"vista": "se", "espelho": false}],
+          [{"vista": "s", "espelho": false}, {"vista": "se", "espelho": "lado"}],
+          [{"vista": "l", "espelho": true}, {"vista": "se", "espelho": true}],
+          [{"vista": "l", "espelho": true}, {"vista": "se", "espelho": true}],
+          [{"vista": "ne", "espelho": true}],
+          [{"vista": "n", "espelho": false}, {"vista": "norte", "espelho": false}, {"vista": "ne", "espelho": "lado"}],
+          [{"vista": "ne", "espelho": false}]
+        ]
+      },
+      "rim": {"color": "6fa8ff", "alpha": 0.5, "width_px": 2},
+      "lighting": {"enabled": true, "amount": 1.0, "ambient": "566cb2", "ambient_mix": 0.82, "light_gain": 2.1, "rim_gain": 4.0, "rim_dark": 0.45, "key_rim": 1.0, "ink": "0b0c16", "ink_mix": 0.65, "reach_scale": 2.2, "max_lights": 4, "body_center_px": 96, "map_tint": 0.3, "shade_contrast": 1.12, "shade_desat": 0.35, "light_band": [0.32, 0.78], "light_cap": 1.12, "head_px": [96, 112], "head_shade": 0.45, "shade_gain": 1.18, "signature": 1.0},
+      "animations": {
+        "idle": {"fps": 12, "loop": true},
+        "corrida": {
+          "fps": 20, "loop": true, "contact_frame": 0,
+          "_sobre": "20 qps e contact_frame 0 desde 02/12/2026 ([2] Artista Técnico; production/qa/evidence/heroi-2d-movimento/rodada-1/): valem para as tiras antigas se/ne de 8 quadros, que seguem o relógio.",
+          "por_distancia": true,
+          "_por_distancia": "[Chefe 02/12] A corrida anda pela distância que o herói andou na tela (hero.gd, _advance_run_phase), não pelo relógio. Cada vista em 'vistas' diz: passada_px = px de tela por ciclo (2 passos); eixo (opcional) = só conta o que ele andou nesse eixo da tela (frente e costas: o vertical); sem eixo conta tudo o que andou (perfil: a mesma cadência na reta e na diagonal); centros = a fase do ciclo (0 a 1) em que cada quadro fica centrado, medida na sola de apoio do desenho (production/qa/evidence/heroi-2d-corrida-vistas/rodada-1/); inicios = a fase em que cada quadro entra (apoio justo em volta do centro, o resto fica com os quadros do ar); contatos = fases em que um pé pousa (poeira e som); apoio = quadros com pé no chão; trava_pe (0 a 1) e trava_max_px = quanto o desenho recua para segurar a sola enquanto o quadro dura. Vista sem passada_px usa fps. Apagar 'por_distancia' volta ao relógio.",
+          "vistas": {
+            "l": {"passada_px": 200, "centros": [0.0, 0.123, 0.2505, 0.335, 0.42, 0.5, 0.639, 0.8075, 0.87, 0.935], "inicios": [0.98375, 0.0615, 0.18675, 0.2715, 0.3775, 0.48, 0.5695, 0.72325, 0.823, 0.9025], "contatos": [0.0, 0.5], "apoio": [0, 1, 2, 5, 6, 7], "trava_pe": 0.3, "trava_max_px": 5},
+            "s": {"passada_px": 150, "eixo": [0, 1], "contatos": [0.0, 0.3, 0.7]},
+            "norte": {"passada_px": 150, "eixo": [0, 1], "contatos": [0.0, 0.5]}
+          }
+        },
+        "ataque1": {"phases": [1, 1, 2]},
+        "ataque2": {"phases": [1, 1, 2]},
+        "ataque3": {"phases": [2, 1, 3]},
+        "especial": {"phases": [2, 1, 3], "fallback": "ataque3", "fallback_by_side": true},
+        "esquiva": {},
+        "dano": {"fps": 12},
+        "morte": {"seconds": 0.8}
+      }
+    },
+    "corda_curta": {
+      "art": "cordacurta",
+      "frame_px": 256,
+      "pivot_px": [128, 238],
+      "rim": {"color": "6fa8ff", "alpha": 0.35, "width_px": 2},
+      "animations": {
+        "idle": {"fps": 6, "loop": true},
+        "andar": {"fps": 8, "loop": true},
+        "aviso": {},
+        "ataque": {"phases": [0, 1, 3], "tail": 0.3},
+        "brecha": {"fps": 5, "loop": true},
+        "dano": {"fps": 12},
+        "morte": {"seconds": 0.6}
+      }
+    },
+    "tique": {
+      "_sobre": "O Tique 3D (atlas v3 do Animador 3D de Inimigos, visto final do Diretor de Arte em 02/12/2026; plano_tique.md): quadro 128, pivo [64,92], 2 lados se/ne + espelho. Quem escolhe entre ele e o Corda-Curta a 55% e o bloco tique de combat_enemies.json (chave art_3d e bloco fallback; EnemyArt). Sem brecha propria: usa o idle (como o Atirador).",
+      "art": "tique",
+      "frame_px": 128,
+      "pivot_px": [64, 92],
+      "rim": {"color": "6fa8ff", "alpha": 0.35, "width_px": 2},
+      "lighting": {"_sobre": "Luz da sala no Tique 3D ([2] Artista Técnico, 02/12/2026; production/qa/evidence/tique-3d-no-jogo/luz/LEIA_ME.md). enabled false desliga (volta ao desenho chapado de antes). light_cap 1.0: a luz nunca passa da cor pintada (casco <= #A8803A na tela); signature_red: o vermelho dos olhos e mandíbulas fica fora da sombra; rim_dark > 1 reforça a borda azul contra o piso; map_tint 0.55 = o mesmo tinto do mapa de hoje.", "enabled": true, "amount": 1.0, "ambient": "7c90c2", "ambient_mix": 0.3, "light_gain": 2.6, "rim_gain": 2.0, "rim_dark": 1.35, "key_rim": 0.7, "ink": "0b0c16", "ink_mix": 0.5, "reach_scale": 2.4, "max_lights": 4, "body_center_px": 20, "map_tint": 0.55, "shade_contrast": 1.0, "shade_desat": 0.0, "light_band": [0.15, 0.7], "light_cap": 1.0, "head_px": [200, 210], "head_shade": 1.0, "shade_gain": 1.18, "signature": 0.0, "signature_red": 1.0},
+      "animations": {
+        "idle": {"fps": 6, "loop": true},
+        "andar": {"fps": 10, "loop": true},
+        "aviso": {},
+        "ataque": {"phases": [0, 1, 2], "tail": 0.3},
+        "brecha": {"fps": 5, "loop": true, "fallback": "idle"},
+        "dano": {"fps": 12},
+        "morte": {"seconds": 0.5}
+      }
+    },
+    "atirador_ponteiros": {
+      "_sobre": "O Atirador em 2D (tiras char_atirador_<animação>_se_256.png), como era antes do 3D: ordem do chefe em 02/12/2026. O atlas 3D (char_atirador_atlas_unico.*) está em assets/art/characters/antigo/3d_2026-12-02/ e o bloco 3D (com a luz e o muzzle_px) em assets/data/antigo/actor_sprites_antes_da_volta_ao_2d_2026-12-02.json.txt. Sem muzzle_px o tiro nasce no eixo do corpo, como antes.",
+      "art": "atirador",
+      "frame_px": 256,
+      "pivot_px": [128, 226],
+      "rim": {"color": "6fa8ff", "alpha": 0.35, "width_px": 2},
+      "animations": {
+        "idle": {"fps": 6, "loop": true},
+        "andar": {"fps": 8, "loop": true},
+        "aviso": {},
+        "ataque": {"phases": [0, 1, 2], "tail": 0.3},
+        "brecha": {"fps": 5, "loop": true, "fallback": "idle"},
+        "dano": {"fps": 12},
+        "morte": {"seconds": 0.6}
+      }
+    },
+    "vigia": {
+      "_sobre": "O Vigia (chefe) com arte propria: DORMENTE ate existir assets/art/characters/char_vigia_atlas_unico.* (quadro 512, pivo nos pes, 2 lados se/ne + espelho; plano_vigia.md). Sem o atlas, ou com ele recusado pelo EnemyAtlas, o jogo fica no corpo provisorio (boss_vigia.json). Quadros por animacao: numeros da opcao ENXUTA do plano (A e C 3 quadros [0,1,2]); se o atlas vier com outra contagem, ajustar aqui. 'span': o golpe toca inteiro sobre a duracao dele (B Pendulo e D Estocada). 'fallback' so serve a conferencia do atlas: o Enemy usa o aviso/ataque generico quando falta o par do golpe.",
+      "art": "vigia",
+      "frame_px": 512,
+      "pivot_px": [256, 468],
+      "rim": {"color": "6fa8ff", "alpha": 0.35, "width_px": 2},
+      "animations": {
+        "idle": {"fps": 6, "loop": true},
+        "andar": {"fps": 6, "loop": true},
+        "despertar": {"fallback": "idle"},
+        "virada": {"fallback": "brecha"},
+        "aviso": {},
+        "aviso_a": {"fallback": "aviso"},
+        "aviso_b": {"fallback": "aviso"},
+        "aviso_c": {"fallback": "aviso"},
+        "aviso_d": {"fallback": "aviso"},
+        "ataque": {"phases": [0, 1, 2], "tail": 0.3},
+        "ataque_a": {"phases": [0, 1, 2], "tail": 0.3, "fallback": "ataque"},
+        "ataque_b": {"span": true, "fallback": "ataque"},
+        "ataque_c": {"phases": [0, 1, 2], "tail": 0.3, "fallback": "ataque"},
+        "ataque_d": {"span": true, "fallback": "ataque"},
+        "brecha": {"fps": 5, "loop": true, "fallback": "idle"},
+        "dano": {"fps": 12, "fallback": "idle"},
+        "morte": {"seconds": 1.6}
+      }
+    },
+    "vigia_cabeca_f2": {
+      "_sobre": "Camada da cabeca com o vidro trincado (fase 2 do Vigia): char_vigia_cabeca_f2_atlas_unico.*, mesmos nomes de animacao e mesmos quadros do corpo, so no lado se; desenhada por cima do quadro igual do corpo (ActorSprite.follow). Sem o arquivo, nada e desenhado.",
+      "art": "vigia_cabeca_f2",
+      "frame_px": 512,
+      "pivot_px": [256, 468],
+      "rim": {"color": "6fa8ff", "alpha": 0.0, "width_px": 2},
+      "animations": {
+        "idle": {"fps": 6, "loop": true}
+      }
+    }
+  }
+}

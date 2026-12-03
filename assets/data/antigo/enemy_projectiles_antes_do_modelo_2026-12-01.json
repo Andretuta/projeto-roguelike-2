@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "source": "design/inimigos-tiros.md, secoes 1, 2.3 e 4. Numeros de jogo (velocidade, alcance, raio, dano) ficam em combat_enemies.json; aqui so o que o tiro faz e como termina. Distancias em U, tempos em segundos.",
+  "kinds": {
+    "ponteiro": {
+      "_comment": "Ponteiro de Besta do Atirador. Voa a 84 px. Cravado ou caido NAO fere. Cravar no pilar: 0,5 s; cair no fim do alcance ou na borda da sala: 0,3 s (ponteiro do chao some). Rastro vermelho fino de 1 U atras da ponta, no maximo 0,2 s de vida. 'model': desenho 3D em 16 direcoes (production/qa/tripo-inimigos/ponteiro); sem ele o desenho e o traco vermelho.",
+      "height_px": 84,
+      "trail": { "length_u": 1.0, "max_seconds": 0.2, "width_px": 3.0, "color": "danger" },
+      "on_pillar": { "action": "stick", "seconds": 0.5 },
+      "on_range_end": { "action": "fall", "seconds": 0.3 },
+      "model": { "atlas": "proj_ponteiro", "fallback": "dash" }
+    }
+  }
+}

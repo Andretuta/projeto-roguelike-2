@@ -15,6 +15,11 @@ extends Node2D
 ## Ela sobe do chão no engate (o portão fecha) e desce na chegada (o portão
 ## abre). Os lados do fundo ficam atrás do herói e os da frente na frente dele.
 
+## O elevador acendeu (sala limpa): o portão abriu. Quem escuta: o áudio.
+signal gate_opened
+## O elevador apagou (o herói engatou ou a sala recomeçou): o portão fechou.
+signal gate_closed
+
 const SKIRT_PX: float = 28.0
 const PLATE_COLOR: Color = Color("2c3566")
 const PLATE_INNER: Color = Color("222a55")
@@ -24,8 +29,14 @@ var rect: Rect2 = Rect2(0.0, 0.0, 8.0, 8.0)
 ## Aceso: pronto para o herói subir.
 var active: bool = false:
 	set(value):
+		var changed: bool = value != active
 		active = value
 		queue_redraw()
+		if changed:
+			if value:
+				gate_opened.emit()
+			else:
+				gate_closed.emit()
 
 var _clock: float = 0.0
 var _plate: Texture2D = null

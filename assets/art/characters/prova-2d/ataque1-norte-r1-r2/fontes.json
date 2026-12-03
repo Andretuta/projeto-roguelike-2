@@ -1,0 +1,141 @@
+{
+  "pivo": [
+    128,
+    224
+  ],
+  "quadros": [
+    {
+      "quadro": 1,
+      "fonte": "assets\\art\\concept\\brutos-ilustrador\\char_heroi_ataque1_norte_r1.png",
+      "caixa": [
+        0,
+        0,
+        512,
+        512
+      ],
+      "sha256": "e9e23d164d51ce76c269b9c39aad699fd9a37cd557a931df2a8b385b8bb0f15f",
+      "coroa_ate_fivela_bruto_px": 210.82,
+      "escala": 0.336775,
+      "sola_bruto": [
+        238.5,
+        459
+      ],
+      "ajuste_y_px": 0,
+      "sola_y": 224,
+      "sola_x_mediana": 128.0,
+      "altura_px": 142,
+      "alfa_parcial_px": 0
+    },
+    {
+      "quadro": 2,
+      "fonte": "assets\\art\\concept\\brutos-ilustrador\\char_heroi_ataque1_norte_r1.png",
+      "caixa": [
+        512,
+        0,
+        1024,
+        512
+      ],
+      "sha256": "e9e23d164d51ce76c269b9c39aad699fd9a37cd557a931df2a8b385b8bb0f15f",
+      "coroa_ate_fivela_bruto_px": 204.8,
+      "escala": 0.34668,
+      "sola_bruto": [
+        228.0,
+        457
+      ],
+      "ajuste_y_px": 0,
+      "sola_y": 224,
+      "sola_x_mediana": 128.5,
+      "altura_px": 143,
+      "alfa_parcial_px": 0
+    },
+    {
+      "quadro": 3,
+      "fonte": "assets\\art\\concept\\brutos-ilustrador\\char_heroi_ataque1_norte_r1.png",
+      "caixa": [
+        1024,
+        0,
+        1536,
+        512
+      ],
+      "sha256": "e9e23d164d51ce76c269b9c39aad699fd9a37cd557a931df2a8b385b8bb0f15f",
+      "coroa_ate_fivela_bruto_px": 212.83,
+      "escala": 0.333597,
+      "sola_bruto": [
+        203.0,
+        459
+      ],
+      "ajuste_y_px": 0,
+      "sola_y": 224,
+      "sola_x_mediana": 128.0,
+      "altura_px": 139,
+      "alfa_parcial_px": 0
+    },
+    {
+      "quadro": 4,
+      "fonte": "assets\\art\\concept\\brutos-ilustrador\\char_heroi_ataque1_norte_r2.png",
+      "caixa": [
+        0,
+        0,
+        768,
+        1024
+      ],
+      "sha256": "90b05a1ecea6e288887c9b601fbe8773b41fa7f54cb2c1e000be71bce801b5a3",
+      "coroa_ate_fivela_bruto_px": 367.44,
+      "escala": 0.193231,
+      "sola_bruto": [
+        397.0,
+        882
+      ],
+      "ajuste_y_px": 0,
+      "sola_y": 224,
+      "sola_x_mediana": 128.0,
+      "altura_px": 145,
+      "alfa_parcial_px": 0
+    },
+    {
+      "quadro": 5,
+      "fonte": "assets\\art\\concept\\brutos-ilustrador\\char_heroi_ataque1_norte_r2.png",
+      "caixa": [
+        768,
+        0,
+        1536,
+        1024
+      ],
+      "sha256": "90b05a1ecea6e288887c9b601fbe8773b41fa7f54cb2c1e000be71bce801b5a3",
+      "coroa_ate_fivela_bruto_px": 373.46,
+      "escala": 0.190115,
+      "sola_bruto": [
+        343.0,
+        882
+      ],
+      "ajuste_y_px": 0,
+      "sola_y": 224,
+      "sola_x_mediana": 128.0,
+      "altura_px": 141,
+      "alfa_parcial_px": 0
+    },
+    {
+      "quadro": 6,
+      "fonte": "assets\\art\\concept\\brutos-ilustrador\\char_heroi_ataque1_norte_r1.png",
+      "caixa": [
+        1024,
+        512,
+        1536,
+        1024
+      ],
+      "sha256": "e9e23d164d51ce76c269b9c39aad699fd9a37cd557a931df2a8b385b8bb0f15f",
+      "coroa_ate_fivela_bruto_px": 196.77,
+      "escala": 0.36083,
+      "sola_bruto": [
+        226.0,
+        463
+      ],
+      "ajuste_y_px": 0,
+      "sola_y": 224,
+      "sola_x_mediana": 128.0,
+      "altura_px": 149,
+      "alfa_parcial_px": 0
+    }
+  ],
+  "ajuste_nitidez": "sigma=0.45 ganho=0"
+}

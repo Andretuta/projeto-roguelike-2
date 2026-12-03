@@ -1,0 +1,73 @@
+{
+ "anim": "g_parado",
+ "clip": "Idle_Loop",
+ "frames_clipe": [
+  0,
+  15,
+  30,
+  45
+ ],
+ "quadros": {
+  "0": {
+   "quadro_clipe": 0,
+   "contato_D": true,
+   "contato_E": false,
+   "pe_de_apoio": "D",
+   "tornozelo_D_px": [
+    212.2,
+    434.7
+   ],
+   "tornozelo_E_px": [
+    297.7,
+    428.8
+   ]
+  },
+  "1": {
+   "quadro_clipe": 15,
+   "contato_D": true,
+   "contato_E": false,
+   "pe_de_apoio": "D",
+   "tornozelo_D_px": [
+    212.2,
+    433.6
+   ],
+   "tornozelo_E_px": [
+    297.1,
+    428.1
+   ]
+  },
+  "2": {
+   "quadro_clipe": 30,
+   "contato_D": true,
+   "contato_E": false,
+   "pe_de_apoio": "D",
+   "tornozelo_D_px": [
+    212.1,
+    434.5
+   ],
+   "tornozelo_E_px": [
+    297.7,
+    428.7
+   ]
+  },
+  "3": {
+   "quadro_clipe": 45,
+   "contato_D": true,
+   "contato_E": false,
+   "pe_de_apoio": "D",
+   "tornozelo_D_px": [
+    212.2,
+    433.6
+   ],
+   "tornozelo_E_px": [
+    297.2,
+    428.1
+   ]
+  }
+ },
+ "recuo_pe_apoio_px_por_quadro_amostrado": [
+  0.0,
+  -0.1,
+  0.1
+ ]
+}

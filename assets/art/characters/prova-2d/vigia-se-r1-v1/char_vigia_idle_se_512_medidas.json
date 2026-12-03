@@ -1,0 +1,81 @@
+{
+  "animacao": "idle",
+  "quadros": 4,
+  "pivo": [
+    256,
+    448
+  ],
+  "altura_em_pe_alvo_px": 300,
+  "ajuste_nitidez": "sigma=0 ganho=0.45",
+  "impacto_q": null,
+  "quadros_detalhe": [
+    {
+      "quadro": 1,
+      "fonte": "assets\\art\\concept\\brutos-ilustrador\\char_vigia_idle_se_r2.png",
+      "fonte_quadro": 1,
+      "sha256_fonte": "ef19a6f0e9cbf36784f7377ff96dc83f4f9eb6036cd3047a827c75dfbc5096b7",
+      "escala": 0.701754,
+      "caixa": [
+        139,
+        154,
+        374,
+        449
+      ],
+      "altura_px": 295,
+      "sola_y": 448,
+      "margem_px": 63,
+      "alfa_parcial_px": 0
+    },
+    {
+      "quadro": 2,
+      "fonte": "assets\\art\\concept\\brutos-ilustrador\\char_vigia_idle_se_r2.png",
+      "fonte_quadro": 2,
+      "sha256_fonte": "ef19a6f0e9cbf36784f7377ff96dc83f4f9eb6036cd3047a827c75dfbc5096b7",
+      "escala": 0.701754,
+      "caixa": [
+        134,
+        148,
+        379,
+        449
+      ],
+      "altura_px": 301,
+      "sola_y": 448,
+      "margem_px": 63,
+      "alfa_parcial_px": 0
+    },
+    {
+      "quadro": 3,
+      "fonte": "assets\\art\\concept\\brutos-ilustrador\\char_vigia_idle_se_r2.png",
+      "fonte_quadro": 3,
+      "sha256_fonte": "ef19a6f0e9cbf36784f7377ff96dc83f4f9eb6036cd3047a827c75dfbc5096b7",
+      "escala": 0.701754,
+      "caixa": [
+        123,
+        141,
+        389,
+        449
+      ],
+      "altura_px": 308,
+      "sola_y": 448,
+      "margem_px": 63,
+      "alfa_parcial_px": 0
+    },
+    {
+      "quadro": 4,
+      "fonte": "assets\\art\\concept\\brutos-ilustrador\\char_vigia_idle_se_r2.png",
+      "fonte_quadro": 4,
+      "sha256_fonte": "ef19a6f0e9cbf36784f7377ff96dc83f4f9eb6036cd3047a827c75dfbc5096b7",
+      "escala": 0.701754,
+      "caixa": [
+        138,
+        150,
+        375,
+        449
+      ],
+      "altura_px": 299,
+      "sola_y": 448,
+      "margem_px": 63,
+      "alfa_parcial_px": 0
+    }
+  ]
+}

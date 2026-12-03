@@ -1,0 +1,31 @@
+{
+ "original": {
+  "triangulos": 976998,
+  "vertices": 510473,
+  "grupos": 78,
+  "arestas_abertas": 43806,
+  "arestas_nao_variedade": 0
+ },
+ "reduzida": {
+  "triangulos": 149999,
+  "vertices": 93986,
+  "grupos": 78,
+  "arestas_abertas": 37727,
+  "arestas_nao_variedade": 0
+ },
+ "mesmos_nomes_de_osso": true,
+ "osso_dominante_igual_ao_vertice_mais_proximo": 0.9977,
+ "dist_media_ao_original_mm": 0.296,
+ "dist_max_ao_original_mm": 2.035,
+ "soma_pesos_min": 1.0,
+ "soma_pesos_max": 1.0,
+ "vertices_sem_peso": 0,
+ "influencias_max": 4,
+ "influencias_media": 2.608,
+ "cor_uv_dif_media_0a1": 0.0201,
+ "cor_uv_dif_p99": 0.3634,
+ "textura": [
+  2048,
+  2048
+ ]
+}

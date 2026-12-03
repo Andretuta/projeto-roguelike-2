@@ -1,0 +1,30 @@
+{
+  "fontes": [
+    {
+      "arquivo": "assets\\art\\characters\\prova-2d\\badalada-se-r2-r3\\char_heroi_especial_se_256.png",
+      "sha256": "5b895f42fa50ac96ede47f1f26efec2c94ddfbf5d3c4f496ab4ed5cb6a7f0815",
+      "quadros": [
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "arquivo": "assets\\art\\characters\\char_heroi_idle_se_256.png",
+      "sha256": "22ecabe3e2d2abdc7efef31124a5e2897f7b030ab081d6008663d37f84688a12",
+      "quadros_fonte": [
+        1,
+        4
+      ],
+      "quadros_saida": [
+        5,
+        6
+      ],
+      "deslocamento_y_px": -2,
+      "alfa": "binario",
+      "contorno": "2px"
+    }
+  ],
+  "decisao": "Recuperacao q5/q6 usa guarda do idle SE instalado; a r3 desenhada foi reprovada."
+}

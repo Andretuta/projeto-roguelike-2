@@ -1,0 +1,23 @@
+{
+  "console": [
+    "log: Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org",
+    "log: OpenGL API OpenGL ES 3.0 (WebGL 2.0 (OpenGL ES 3.0 Chromium)) - Compatibility - Using Device: WebKit - WebKit WebGL",
+    "log: Build configuration: Emscripten 4.0.20, single-threaded, no GDExtension support."
+  ],
+  "page_errors": [],
+  "failed_requests": [],
+  "medidas": {
+    "pagina_carregou_s": 0.79,
+    "motor_iniciou_s": 0.22,
+    "tela_inicial_s": 7.37,
+    "salvo_antes_da_morte": null,
+    "morte1_detectada_em_s": 180.1,
+    "morte1_arquivo": null,
+    "morte1_chaves": [],
+    "tempo_total_s": 192.2
+  },
+  "eventos": [
+    "clique no titulo: partida",
+    "morte 1 nao apareceu no limite de tempo"
+  ]
+}

@@ -1,0 +1,34 @@
+{
+ "casco_L_mediana": 43.4,
+ "casco_L_p10": 26.1,
+ "casco_pct_abaixo_L30": 16.1,
+ "quentes_pct_acima_A8803A": 2.9,
+ "patas_L_mediana": 26.8,
+ "azul_vivo_px": 0,
+ "px_acima_L72_6": 0,
+ "vermelho_px_por_quadro": {
+  "aviso_se_q0": 49,
+  "aviso_se_q1": 53,
+  "aviso_se_q2": 110,
+  "aviso_ne_q0": 18,
+  "aviso_ne_q1": 23,
+  "aviso_ne_q2": 68,
+  "ataque_se_q0": 86,
+  "ataque_se_q1": 57,
+  "ataque_se_q2": 56,
+  "ataque_ne_q0": 50,
+  "ataque_ne_q1": 22,
+  "ataque_ne_q2": 20
+ },
+ "alvo_1x": {
+  "casco_L_mediana": 40.9,
+  "casco_L_p10": 30.0,
+  "casco_pct_abaixo_L30": 12.7,
+  "quentes_pct_acima_A8803A": 15.8,
+  "patas_L_mediana": 30.2,
+  "azul_vivo_px": 222,
+  "px_acima_L72_6": 51
+ },
+ "patas_espessura_px_media_ferro_e_tinta": 2.74,
+ "patas_espessura_px_v2_mesmo_metodo": 2.5
+}

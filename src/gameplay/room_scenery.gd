@@ -49,6 +49,11 @@ const RIM_WIDTH_U: float = 1.4
 const EDGE_FADE_PX: float = 260.0
 const MAX_SPRITES: int = 72
 const MAX_MACHINE_PARTS: int = 48
+## Mecanismos de parede que fazem barulho: o nome do enfeite na receita e o evento de ambiente.
+const WALL_SOUND_KINDS: Dictionary = {
+	"engrenagens": &"gear", "par_engrenagens": &"gear", "trem_engrenagens": &"gear",
+	"guincho": &"winch",
+}
 const MAX_DECALS: int = 48
 const MAX_LIGHTS: int = 48
 const MAX_WINDOWS: int = 6
@@ -149,6 +154,7 @@ var _lanterns: Array[Dictionary] = []
 var _windows: Array[Dictionary] = []
 var _fires: Array[Vector2] = []
 var _prop_spots: Array[Vector2] = []
+var _prop_radii: Array[float] = []
 var _steam_spots: Array[Vector2] = []
 var _glows: Array[Sprite2D] = []
 var _shines: Array[Sprite2D] = []
@@ -159,6 +165,8 @@ var _cast_range: float = 12.0
 var _cast_length: float = 1.3
 var _reliefs: Array[WallRelief] = []
 var _machines: Array[WallMachine] = []
+# Fontes de som de parede (engrenagens e guinchos): {"kind", "wall" (pé da parede, U), "height_px"}.
+var _wall_sounds: Array[Dictionary] = []
 # Mecanismos ainda por montar (spread_build): um por quadro.
 var _pending: Array[Dictionary] = []
 var _swings: Array[Sprite2D] = []
@@ -174,6 +182,8 @@ var _parallax: float = 0.0
 var _sprite_count: int = 0
 # Nome da sala nos avisos de teto.
 var _room_name: String = ""
+## Verdadeiro na arena do Vigia (sala de kind "mostrador"): a única que recebe o mostrador grande da arte 3D.
+var _is_arena: bool = false
 var _decal_count: int = 0
 var _light_count: int = 0
 # Sala fechada: o bloco "interior" do kit (vazio se desligado).
@@ -181,12 +191,23 @@ var _interior: Dictionary = {}
 var _light_map: RoomLightMap = null
 var _floor_material: ShaderMaterial = null
 var _flicker_gain: float = 0.0
+# Relevo de luz (mapas de normais "_n_<tamanho>" ao lado da cor; scenery_kits.json, bloco "relief"):
+# null com o relevo desligado, que é o padrão.
+var _relief: SceneryRelief = null
+var _relief_sources: Array[Dictionary] = []
+var _relief_origin: Vector2 = Vector2.ZERO
+# A parede que está sendo montada é a que corre ao longo de +gx (o quadro da parede muda de uma para a outra).
+var _wall_is_gx: bool = true
+# Força do brilho aditivo da lanterna ("glow_alpha" da lanterna no kit; o N1 usa menos, para a chama
+# não passar do marfim do herói).
+var _glow_alpha: float = 0.42
 # Decalques que recebem a luz do mapa quando ele fica pronto: {"node", "at"}.
 var _lit_decals: Array[Dictionary] = []
 # Vista de fora de cada janela: {"shape", "points" (px do mundo), "base"}.
 var _views: Array[Dictionary] = []
 var _view_scale: float = 1.0
 var _view_parallax: float = 0.08
+var _room_center: Vector2 = Vector2.ZERO
 var _window_count: int = 0
 # Fachos e poças da sala fechada ([2] Artista Técnico); null na sala aberta.
 var _light_fx: RoomLightFx = null
@@ -212,9 +233,12 @@ static func ground_quad(area: Rect2) -> PackedVector2Array:
 ## semente fixa da sala.
 func setup(cfg: Dictionary, size: Vector2, seed_value: int) -> void:
 	_size = size
+	_room_center = Iso.to_screen(size * 0.5)
 	_room_name = "%s do andar %d" % [str(cfg.get("kind", "sala")), int(GameData.num(cfg, "floor", 0.0))]
+	_is_arena = str(cfg.get("kind", "")) == "mostrador"
 	_kit = str(cfg.get("kit", "torre01"))
 	_kit_cfg = GameData.scenery_kit(_kit)
+	_relief = SceneryRelief.from_kit(_kit_cfg)
 	_recipe = cfg.get("scenery", {})
 	_interior = _kit_cfg.get("interior", {})
 	if not bool(_interior.get("enabled", false)):
@@ -239,6 +263,7 @@ func setup(cfg: Dictionary, size: Vector2, seed_value: int) -> void:
 		_prop_spots.append(spot)
 		_avoid_points.append(spot)
 		var prop_cfg: Dictionary = _prop_cfg(str(entry[0]))
+		_prop_radii.append(maxf(GameData.num(prop_cfg, "solid_radius_u", 0.55), 0.45))
 		if prop_cfg.has("fire_px"):
 			_fires.append(spot)
 	_additive = CanvasItemMaterial.new()
@@ -270,6 +295,7 @@ func setup(cfg: Dictionary, size: Vector2, seed_value: int) -> void:
 		_reserve_interior_pieces()
 		_setup_light_fx()
 		_feed_light_map(cfg)
+	_feed_relief()
 
 
 func _process(delta: float) -> void:
@@ -281,9 +307,15 @@ func _process(delta: float) -> void:
 	if _light_map != null:
 		if _light_map.step():
 			_light_decals()
-		_floor_material.set_shader_parameter("flicker", (_flicker(0.0) - 1.0) * _flicker_gain)
+		_floor_param("flicker", (_flicker(0.0) - 1.0) * _flicker_gain)
+	if _relief != null:
+		_relief.set_flicker(_flicker(0.0) - 1.0)
+		# A sala andou no mundo (a subida desloca o cenário): as luzes dos objetos em pé a seguem.
+		if is_inside_tree() and global_position.distance_squared_to(_relief_origin) > 0.25:
+			_relief_origin = global_position
+			_relief.set_lights(_relief_sources, _relief_origin)
 	for i: int in _glows.size():
-		_glows[i].modulate.a = 0.42 * _flicker(float(i) * 1.7)
+		_glows[i].modulate.a = _glow_alpha * _flicker(float(i) * 1.7)
 	for i: int in _shines.size():
 		_shines[i].modulate.a = _shine_alpha * _flicker(float(i) * 1.7)
 	for relief: WallRelief in _reliefs:
@@ -305,25 +337,31 @@ func _flicker(phase: float) -> float:
 func set_view_center(center: Vector2) -> void:
 	if _dust != null:
 		_dust.global_position = center
-	# A vista de fora anda uma fração da câmera: parece longe, atrás do vidro.
+	# A vista de fora anda na tela uma fração (_view_parallax) do deslocamento da
+	# câmera em X (parece longe, atrás do vidro); em Y o deslocamento é leve e
+	# limitado para a textura de 512 px nunca cruzar a emenda de topo/base.
+	var cam_delta: Vector2 = center - _room_center
+	var drift: Vector2 = Vector2(
+			cam_delta.x * (1.0 - _view_parallax) / _view_scale,
+			clampf(cam_delta.y * 0.12 / _view_scale, -54.0, 54.0))
 	for view: Dictionary in _views:
-		var shape: Polygon2D = view["shape"]
+		var shape: UvQuad = view["shape"]
 		var points: PackedVector2Array = view["points"]
 		var base: Vector2 = view["base"]
 		var uvs: PackedVector2Array = PackedVector2Array()
 		for point: Vector2 in points:
-			uvs.append(point / _view_scale + base - center * _view_parallax)
+			uvs.append(point / _view_scale + base - drift)
 		shape.uv = uvs
 	# Paralaxe leve das peças salientes: quanto mais longe do centro da tela, mais
-	# a face se desloca em relação à parede.
+	# a face se desloca em relação à parede (limitado para nunca recortar o quad).
 	for relief: WallRelief in _reliefs:
 		var holder: Node2D = relief.get_parent()
-		var away: Vector2 = holder.transform * relief.position - center
-		relief.set_lean(holder.transform.affine_inverse().basis_xform(away * _parallax))
+		var away: Vector2 = (holder.transform * relief.position - center) * _parallax
+		relief.set_lean(holder.transform.affine_inverse().basis_xform(away.limit_length(0.26)))
 	for machine: WallMachine in _machines:
 		var wall: Node2D = machine.get_parent()
-		var apart: Vector2 = wall.transform * machine.position - center
-		machine.set_lean(wall.transform.affine_inverse().basis_xform(apart * _parallax))
+		var apart: Vector2 = (wall.transform * machine.position - center) * _parallax
+		machine.set_lean(wall.transform.affine_inverse().basis_xform(apart.limit_length(0.26)))
 
 
 ## O que a sala usa do orçamento do TIME.md: {"pecas" (peças de cenário, com os
@@ -409,6 +447,43 @@ func light_sources() -> Array[Dictionary]:
 	return sources
 
 
+## Fontes de som do cenário, para o áudio (AudioDirector): cada uma com "kind"
+## (gear, winch, lantern, brazier ou steam_vent) e "at", o ponto em px no espaço
+## deste nó. Só leitura.
+func ambience_sources() -> Array[Dictionary]:
+	var sources: Array[Dictionary] = []
+	for sound: Dictionary in _wall_sounds:
+		var wall_at: Vector2 = sound["wall"]
+		sources.append({"kind": sound["kind"],
+				"at": Iso.to_screen(wall_at) - Vector2(0.0, float(sound["height_px"]))})
+	var lantern: Dictionary = (_kit_cfg.get("wall", {}) as Dictionary).get("lantern", {})
+	var lantern_height: float = GameData.num(lantern, "center_px", 168.0)
+	for spot: Dictionary in _lanterns:
+		var foot: Vector2 = spot["wall"]
+		sources.append({"kind": &"lantern", "at": Iso.to_screen(foot) - Vector2(0.0, lantern_height)})
+	for fire: Vector2 in _fires:
+		sources.append({"kind": &"brazier", "at": Iso.to_screen(fire) - Vector2(0.0, 40.0)})
+	for vent: Vector2 in _steam_spots:
+		sources.append({"kind": &"steam_vent", "at": Iso.to_screen(vent)})
+	return sources
+
+
+## Verdadeiro se o relevo de luz está ligado nos dados do kit (scenery_kits.json, "relief.enabled").
+func relief_enabled() -> bool:
+	return _relief != null
+
+
+## O relevo da sala (null se desligado), para quem liga o relevo em material próprio (o dos pilares) e para os testes.
+func relief() -> SceneryRelief:
+	return _relief
+
+
+## A luz do herói no relevo (bloco "relief.hero_light" do kit, desligado por padrão): o pé do herói, em U.
+func set_hero_light(ground: Vector2) -> void:
+	if _relief != null:
+		_relief.set_hero_light(ground)
+
+
 ## Sombra projetada de quem está no ponto do chão dado (U): o deslocamento, em U,
 ## para o lado oposto ao da luz mais próxima; mais comprida perto da luz, nenhuma
 ## fora do alcance.
@@ -435,13 +510,17 @@ func make_props() -> Array[SceneryProp]:
 	for value: Variant in prop_list:
 		var entry: Array = value
 		var prop_cfg: Dictionary = _prop_cfg(str(entry[0]))
-		var art: Texture2D = RoomKit.shared(str(prop_cfg.get("file", "")))
+		var art: Texture2D = RoomKit.shared(str(prop_cfg.get("file", "")), _kit)
 		if art == null:
 			continue
 		var prop: SceneryProp = SceneryProp.new()
 		prop.name = str(entry[0]).capitalize()
 		prop.setup(art, Vector2(float(entry[1]), float(entry[2])),
 				GameData.num(prop_cfg, "pivot_up_px", 14.0))
+		if _relief != null:
+			var lit_material: ShaderMaterial = _relief.upright_material(art)
+			if lit_material != null:
+				prop.material = lit_material
 		prop.solid_radius = GameData.num(prop_cfg, "solid_radius_u", 0.0)
 		if prop_cfg.has("fire_px"):
 			prop.add_fire(GameData.num(prop_cfg, "fire_px", 96.0), _glow_texture, _additive,
@@ -453,10 +532,11 @@ func make_props() -> Array[SceneryProp]:
 ## A arte do pilar do kit: {"texture", "pivot"}; vazio se o kit não tem.
 func pillar_art() -> Dictionary:
 	var pillar: Dictionary = _kit_cfg.get("pillar", {})
-	var art: Texture2D = RoomKit.shared(str(pillar.get("file", "")))
+	var art: Texture2D = RoomKit.shared(str(pillar.get("file", "")), _kit)
 	if art == null:
 		return {}
-	return {"texture": art, "pivot": GameData.vec2(pillar, "pivot_px", Vector2(96.0, 416.0))}
+	return {"texture": art, "pivot": GameData.vec2(pillar, "pivot_px", Vector2(96.0, 416.0)),
+			"normal": RoomKit.normal_for(art) if _relief != null else null}
 
 
 ## A placa do elevador do kit, vista de cima; null se o kit não tem.
@@ -489,6 +569,7 @@ func _build_wall(along_gx: bool) -> void:
 	holder.name = "WallGx" if along_gx else "WallGy"
 	holder.transform = Iso.wall_transform(Vector2.ZERO, along_gx)
 	add_child(holder)
+	_wall_is_gx = along_gx
 	var surface: Texture2D = RoomKit.texture(_kit, str(wall.get("surface", "")))
 	var surface_alt: Texture2D = RoomKit.texture(_kit, str(wall.get("surface_alt", "")))
 	var dark_from: float = GameData.num(wall, "darken_from_px", 330.0)
@@ -566,7 +647,8 @@ func _build_wall(along_gx: bool) -> void:
 		if kind.has("gears"):
 			_wall_gears(holder, at, kind, bright, along_gx, lanterns)
 			continue
-		var art: Texture2D = RoomKit.texture(_kit, str(kind.get("piece", "")))
+		var art: Texture2D = MarkSheet.compose(_kit, kind["marks"]) if kind.has("marks") \
+				else RoomKit.texture(_kit, str(kind.get("piece", "")))
 		if art == null:
 			continue
 		if kind.has("glass") or kind.has("view_rect_px"):
@@ -575,7 +657,7 @@ func _build_wall(along_gx: bool) -> void:
 		if kind.has("relief"):
 			_wall_relief(holder, at, kind, art, bright, along_gx, lanterns)
 			continue
-		_wall_ornament(holder, at, GameData.num(kind, "base_px", 0.0), art, lit, lit)
+		_wall_ornament(holder, at, GameData.num(kind, "base_px", 0.0), art, lit, lit, GameData.num(kind, "scale", 1.0))
 	# A parede escurece até a tinta. Na sala fechada a tinta emenda na massa do
 	# prédio e há névoa leve no alto; fora dela, a parede some no alto.
 	var no_ink: Color = Palette.alpha(INK, 0.0)
@@ -671,7 +753,7 @@ func _window_view(holder: Node2D, at: float, base: float, kind: Dictionary, art:
 		return
 	_view_scale = maxf(GameData.num(window_cfg, "view_scale", 1.0), 0.05)
 	_view_parallax = GameData.num(window_cfg, "parallax", 0.08)
-	var shape: Polygon2D = Polygon2D.new()
+	var shape: UvQuad = UvQuad.new()
 	shape.name = "WindowView"
 	shape.polygon = local
 	shape.texture = view_art
@@ -754,6 +836,15 @@ func _auto_spots(length: float, first: float, step: float, with_end: bool) -> Ar
 	return spots
 
 
+# Guarda a fonte de som de um mecanismo de parede, se for de engrenagem ou guincho.
+func _remember_wall_sound(kind_name: String, along: float, height: float, along_gx: bool) -> void:
+	var sound_kind: StringName = WALL_SOUND_KINDS.get(kind_name, &"")
+	if sound_kind == &"":
+		return
+	_wall_sounds.append({"kind": sound_kind, "wall": _wall_spot(along, along_gx)["wall"],
+			"height_px": height})
+
+
 # Um ponto no pé de uma parede, com a direção para dentro da sala.
 func _wall_spot(along: float, along_gx: bool) -> Dictionary:
 	return {
@@ -783,6 +874,11 @@ func _wall_piece(holder: Node2D, x0: float, x1: float, h0: float, h1: float, tex
 		quad.texture_repeat = CanvasItem.TEXTURE_REPEAT_ENABLED if tiled \
 				else CanvasItem.TEXTURE_REPEAT_DISABLED
 		quad.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
+		# Relevo de luz (desligado por padrão): só a peça que tem mapa de normais leva o material.
+		if _relief != null:
+			var lit_material: ShaderMaterial = _relief.wall_material(texture, _wall_is_gx)
+			if lit_material != null:
+				quad.material = lit_material
 	quad.vertex_colors = PackedColorArray([bottom, bottom, top, top])
 	holder.add_child(quad)
 
@@ -829,6 +925,10 @@ func _wall_relief(holder: Node2D, along: float, kind: Dictionary, art: Texture2D
 	_light_relief(relief, along, middle, lanterns)
 	_reliefs.append(relief)
 	_sprite_count += 1
+	# Relevo de luz da face (desligado por padrão): só o enfeite que tem mapa de normais.
+	if _relief != null:
+		_relief.attach_wall_relief(relief.relief_material(), RoomKit.normal_for(art), along_gx,
+				Vector2(relief.position.x, -relief.position.y))
 
 
 # Materiais da lateral do WallRelief (bloco "relief_sides" do kit), com as faixas
@@ -877,6 +977,8 @@ func _wall_gears(holder: Node2D, along: float, kind: Dictionary, bright: float, 
 			gear.spin(GameData.num(cfg, "turn_seconds", 36.0))
 		holder.add_child(gear)
 		_light_relief(gear, gear.position.x / Iso.UNIT_PX, -gear.position.y, lanterns)
+		if made.is_empty():
+			_remember_wall_sound("engrenagens", along, -gear.position.y, along_gx)
 		made.append(gear)
 		_reliefs.append(gear)
 		_sprite_count += 1
@@ -912,6 +1014,7 @@ func _wall_machine(holder: Node2D, kind_name: String, along: float, kind: Dictio
 		job["lamp"] = Vector2((nearest - along) * Iso.UNIT_PX,
 				base - GameData.num(lantern, "center_px", 168.0))
 	_machines.append(machine)
+	_remember_wall_sound(kind_name, along, base, along_gx)
 	_part_count += parts.size()
 	_sprite_count += 1
 	if spread_build:
@@ -1042,6 +1145,41 @@ func _build_floor() -> void:
 		var tint: Color = Color(dim, dim, dim)
 		_floor_zone(_rect_points(Rect2(0.0, _size.y - curb, _size.x, curb)), worn, tint)
 		_floor_zone(_rect_points(Rect2(_size.x - curb, 0.0, curb, _size.y - curb)), worn, tint)
+	_build_arena_dial()
+
+
+# A peça do mostrador grande da arena, ou null (não é a arena, o kit não pede, ou a peça não existe).
+func _arena_dial_piece() -> Texture2D:
+	if not _is_arena:
+		return null
+	var piece: String = str(_kit_cfg.get("arena_dial", {}).get("piece", ""))
+	return RoomKit.texture(_kit, piece) if piece != "" else null
+
+
+# O mostrador IV da arena em arte 3D: um quadrado (o tamanho da textura em U) centrado em "medallion", por
+# cima do piso e sem repetir. Com a peça faltando nada é desenhado.
+func _build_arena_dial() -> void:
+	var dial: Texture2D = _arena_dial_piece()
+	if dial == null:
+		return
+	var side_u: float = float(dial.get_width()) / Iso.UNIT_PX
+	var center_u: Vector2 = GameData.vec2(_recipe, "medallion", _size * 0.5)
+	var rect_u: Rect2 = Rect2(center_u - Vector2(side_u, side_u) * 0.5, Vector2(side_u, side_u))
+	var world_points: PackedVector2Array = PackedVector2Array()
+	var uvs: PackedVector2Array = PackedVector2Array()
+	for point: Vector2 in _rect_points(rect_u):
+		world_points.append(Iso.to_screen(point))
+		uvs.append((point - rect_u.position) * Iso.UNIT_PX)
+	var zone: Polygon2D = Polygon2D.new()
+	zone.name = "MostradorIV3D"
+	zone.polygon = world_points
+	zone.uv = uvs
+	zone.texture = dial
+	zone.color = Color.WHITE
+	zone.texture_repeat = CanvasItem.TEXTURE_REPEAT_DISABLED
+	zone.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
+	zone.material = _floor_material if _relief == null else _relief.floor_material(_floor_material, dial)
+	add_child(zone)
 
 
 func _floor_zone(points: PackedVector2Array, texture: Texture2D, tint: Color) -> void:
@@ -1057,7 +1195,7 @@ func _floor_zone(points: PackedVector2Array, texture: Texture2D, tint: Color) ->
 	zone.color = tint
 	zone.texture_repeat = CanvasItem.TEXTURE_REPEAT_ENABLED
 	zone.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
-	zone.material = _floor_material
+	zone.material = _floor_material if _relief == null else _relief.floor_material(_floor_material, texture)
 	add_child(zone)
 
 
@@ -1159,7 +1297,9 @@ func _build_decals() -> void:
 	var middle: Vector2 = GameData.vec2(_recipe, "medallion", _size * 0.5)
 	var medallion_cfg: Dictionary = _kit_cfg.get("medallion", {})
 	var medallion: Texture2D = RoomKit.texture(_kit, str(medallion_cfg.get("piece", "")))
-	if medallion != null and _recipe.has("medallion"):
+	if _arena_dial_piece() != null:
+		keep_out = GameData.num(_kit_cfg.get("arena_dial", {}), "keep_out_u", 16.0)
+	elif medallion != null and _recipe.has("medallion"):
 		var plate: Sprite2D = _floor_sprite(medallion, middle, 0, false)
 		holder.add_child(plate)
 		_lit_decals.append({"node": plate, "at": middle})
@@ -1295,6 +1435,7 @@ func _build_lanterns() -> void:
 	_swing_speed = TAU / maxf(GameData.num(lantern, "sway_seconds", 3.4), 0.1)
 	var center_px: float = GameData.num(lantern, "center_px", 168.0)
 	var flame: Vector2 = GameData.vec2(lantern, "flame_offset_px", Vector2.ZERO)
+	_glow_alpha = GameData.num(lantern, "glow_alpha", _glow_alpha)
 	var pool_radius: float = GameData.num(light, "pool_radius_u", 4.2)
 	_shine_alpha = GameData.num(light, "floor_shine_alpha", 0.1)
 	_cast_range = GameData.num(light, "cast_range_u", 12.0)
@@ -1325,7 +1466,7 @@ func _build_lanterns() -> void:
 		var glow: Sprite2D = Sprite2D.new()
 		glow.texture = _glow_texture
 		glow.material = _additive
-		glow.modulate = Color(GLOW_COLOR.r, GLOW_COLOR.g, GLOW_COLOR.b, 0.42)
+		glow.modulate = Color(GLOW_COLOR.r, GLOW_COLOR.g, GLOW_COLOR.b, _glow_alpha)
 		var glass: Vector2 = hang + Vector2(-flame.x if mirror else flame.x, flame.y)
 		var spot_name: String = "lanterna em %s" % str(spot.get("wall", Vector2.ZERO))
 		if arm != null and body != null and _piece_ok(spot_name):
@@ -1523,14 +1664,31 @@ func _feed_light_map(cfg: Dictionary) -> void:
 	var pillar_list: Array = cfg.get("pillars", [])
 	for value: Variant in pillar_list:
 		_light_map.add_solid(GameData.pair(value), pillar_radius)
-	for spot: Vector2 in _prop_spots:
-		_light_map.add_solid(spot, 0.55)
+	for i: int in _prop_spots.size():
+		var radius: float = _prop_radii[i] if i < _prop_radii.size() else 0.55
+		_light_map.add_solid(_prop_spots[i], radius)
+
+
+# Repassa um valor do piso (flicker, mapa de luz) ao material de base e às cópias com mapa de normais.
+func _floor_param(param: StringName, value: Variant) -> void:
+	_floor_material.set_shader_parameter(param, value)
+	if _relief != null:
+		for copy: ShaderMaterial in _relief.floor_materials():
+			copy.set_shader_parameter(param, value)
+
+
+# Entrega ao relevo as luzes da sala (as mesmas dos personagens, light_sources) e onde a sala está no mundo.
+func _feed_relief() -> void:
+	if _relief == null:
+		return
+	_relief_sources = light_sources()
+	_relief.set_lights(_relief_sources, _relief_origin)
 
 
 # Mapa de luz pronto: os decalques do chão (que não passam pelo shader do piso)
 # recebem a luz do ponto onde estão.
 func _light_decals() -> void:
-	_floor_material.set_shader_parameter("light_map", _light_map.texture)
+	_floor_param("light_map", _light_map.texture)
 	for entry: Dictionary in _lit_decals:
 		var node: CanvasItem = entry["node"]
 		if not is_instance_valid(node):

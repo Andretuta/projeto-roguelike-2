@@ -1,0 +1,118 @@
+{
+ "anim": "g_golpe_b",
+ "clip": "Melee_Hook",
+ "frames_clipe": [
+  0,
+  2,
+  4,
+  6,
+  8,
+  10,
+  11
+ ],
+ "quadros": {
+  "0": {
+   "quadro_clipe": 0,
+   "contato_D": false,
+   "contato_E": false,
+   "pe_de_apoio": "D",
+   "tornozelo_D_px": [
+    191.9,
+    426.9
+   ],
+   "tornozelo_E_px": [
+    276.2,
+    423.3
+   ]
+  },
+  "1": {
+   "quadro_clipe": 2,
+   "contato_D": false,
+   "contato_E": false,
+   "pe_de_apoio": "E",
+   "tornozelo_D_px": [
+    198.8,
+    421.4
+   ],
+   "tornozelo_E_px": [
+    311.7,
+    427.1
+   ]
+  },
+  "2": {
+   "quadro_clipe": 4,
+   "contato_D": false,
+   "contato_E": false,
+   "pe_de_apoio": "E",
+   "tornozelo_D_px": [
+    194.6,
+    418.4
+   ],
+   "tornozelo_E_px": [
+    335.3,
+    439.3
+   ]
+  },
+  "3": {
+   "quadro_clipe": 6,
+   "contato_D": false,
+   "contato_E": true,
+   "pe_de_apoio": "E",
+   "tornozelo_D_px": [
+    181.9,
+    418.6
+   ],
+   "tornozelo_E_px": [
+    336.4,
+    452.4
+   ]
+  },
+  "4": {
+   "quadro_clipe": 8,
+   "contato_D": false,
+   "contato_E": true,
+   "pe_de_apoio": "E",
+   "tornozelo_D_px": [
+    184.3,
+    413.6
+   ],
+   "tornozelo_E_px": [
+    331.0,
+    449.5
+   ]
+  },
+  "5": {
+   "quadro_clipe": 10,
+   "contato_D": false,
+   "contato_E": true,
+   "pe_de_apoio": "E",
+   "tornozelo_D_px": [
+    192.0,
+    415.4
+   ],
+   "tornozelo_E_px": [
+    326.9,
+    449.8
+   ]
+  },
+  "6": {
+   "quadro_clipe": 11,
+   "contato_D": false,
+   "contato_E": true,
+   "pe_de_apoio": "E",
+   "tornozelo_D_px": [
+    193.9,
+    416.1
+   ],
+   "tornozelo_E_px": [
+    325.9,
+    450.0
+   ]
+  }
+ },
+ "recuo_pe_apoio_px_por_quadro_amostrado": [
+  -5.4,
+  -4.1,
+  -1.0
+ ]
+}

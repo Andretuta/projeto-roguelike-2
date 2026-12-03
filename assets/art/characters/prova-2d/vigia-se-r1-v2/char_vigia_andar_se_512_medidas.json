@@ -1,0 +1,115 @@
+{
+  "animacao": "andar",
+  "quadros": 6,
+  "pivo": [
+    256,
+    468
+  ],
+  "altura_em_pe_alvo_px": 300,
+  "ajuste_nitidez": "sigma=0 ganho=0.45 > original",
+  "impacto_q": null,
+  "quadros_detalhe": [
+    {
+      "quadro": 1,
+      "fonte": "assets\\art\\concept\\brutos-ilustrador\\char_vigia_andar_se_r2.png",
+      "fonte_quadro": 1,
+      "sha256_fonte": "6425468a9d52ea79632a2bb1f235c760097de69b5271a544b85ab686b947e498",
+      "escala": 0.686499,
+      "caixa": [
+        138,
+        169,
+        375,
+        469
+      ],
+      "altura_px": 300,
+      "sola_y": 468,
+      "margem_px": 43,
+      "alfa_parcial_px": 0
+    },
+    {
+      "quadro": 2,
+      "fonte": "assets\\art\\concept\\brutos-ilustrador\\char_vigia_andar_se_r2.png",
+      "fonte_quadro": 2,
+      "sha256_fonte": "6425468a9d52ea79632a2bb1f235c760097de69b5271a544b85ab686b947e498",
+      "escala": 0.686499,
+      "caixa": [
+        135,
+        185,
+        378,
+        469
+      ],
+      "altura_px": 284,
+      "sola_y": 468,
+      "margem_px": 43,
+      "alfa_parcial_px": 0
+    },
+    {
+      "quadro": 3,
+      "fonte": "assets\\art\\concept\\brutos-ilustrador\\char_vigia_andar_se_r2.png",
+      "fonte_quadro": 3,
+      "sha256_fonte": "6425468a9d52ea79632a2bb1f235c760097de69b5271a544b85ab686b947e498",
+      "escala": 0.686499,
+      "caixa": [
+        124,
+        174,
+        389,
+        469
+      ],
+      "altura_px": 295,
+      "sola_y": 468,
+      "margem_px": 43,
+      "alfa_parcial_px": 0
+    },
+    {
+      "quadro": 4,
+      "fonte": "assets\\art\\concept\\brutos-ilustrador\\char_vigia_andar_se_r2.png",
+      "fonte_quadro": 4,
+      "sha256_fonte": "6425468a9d52ea79632a2bb1f235c760097de69b5271a544b85ab686b947e498",
+      "escala": 0.686499,
+      "caixa": [
+        122,
+        165,
+        391,
+        469
+      ],
+      "altura_px": 304,
+      "sola_y": 468,
+      "margem_px": 43,
+      "alfa_parcial_px": 0
+    },
+    {
+      "quadro": 5,
+      "fonte": "assets\\art\\concept\\brutos-ilustrador\\char_vigia_andar_se_r2.png",
+      "fonte_quadro": 5,
+      "sha256_fonte": "6425468a9d52ea79632a2bb1f235c760097de69b5271a544b85ab686b947e498",
+      "escala": 0.686499,
+      "caixa": [
+        129,
+        168,
+        384,
+        469
+      ],
+      "altura_px": 301,
+      "sola_y": 468,
+      "margem_px": 43,
+      "alfa_parcial_px": 0
+    },
+    {
+      "quadro": 6,
+      "fonte": "assets\\art\\concept\\brutos-ilustrador\\char_vigia_andar_se_r2.png",
+      "fonte_quadro": 6,
+      "sha256_fonte": "6425468a9d52ea79632a2bb1f235c760097de69b5271a544b85ab686b947e498",
+      "escala": 0.686499,
+      "caixa": [
+        126,
+        165,
+        387,
+        469
+      ],
+      "altura_px": 304,
+      "sola_y": 468,
+      "margem_px": 43,
+      "alfa_parcial_px": 0
+    }
+  ]
+}

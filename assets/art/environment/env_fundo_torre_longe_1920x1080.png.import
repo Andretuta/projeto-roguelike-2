@@ -3,20 +3,19 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://ndvk543ni00n"
-path.bptc="res://.godot/imported/env_fundo_torre_longe_1920x1080.png-cc117538c5df4cf7cd672638506e1beb.bptc.ctex"
+path="res://.godot/imported/env_fundo_torre_longe_1920x1080.png-cc117538c5df4cf7cd672638506e1beb.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
-"vram_texture": true
+"vram_texture": false
 }
 
 [deps]
 
 source_file="res://assets/art/environment/env_fundo_torre_longe_1920x1080.png"
-dest_files=["res://.godot/imported/env_fundo_torre_longe_1920x1080.png-cc117538c5df4cf7cd672638506e1beb.bptc.ctex"]
+dest_files=["res://.godot/imported/env_fundo_torre_longe_1920x1080.png-cc117538c5df4cf7cd672638506e1beb.ctex"]
 
 [params]
 
-compress/mode=2
+compress/mode=1
 compress/high_quality=true
 compress/lossy_quality=0.7
 compress/uastc_level=0

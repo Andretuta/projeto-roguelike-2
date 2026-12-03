@@ -10,10 +10,24 @@ const _BODY_RADIUS_PX: float = 36.0
 const _BODY_HEIGHT: float = 112.0
 
 var _strafe_sign: float = 1.0
+var _rng: RandomNumberGenerator = RandomNumberGenerator.new()
+var _seeded: bool = false
 
 
 func _ready() -> void:
-	_strafe_sign = 1.0 if randf() < 0.5 else -1.0
+	if not _seeded:
+		var qx: int = int(roundf(ground_pos.x * 100.0))
+		var qy: int = int(roundf(ground_pos.y * 100.0))
+		var base: int = int(GameData.num(config, "seed", 1.0))
+		_rng.seed = (base * 1103515245) ^ (qx * 73856093) ^ (qy * 19349663)
+		_strafe_sign = 1.0 if _rng.randf() < 0.5 else -1.0
+
+
+## Troca a semente do sorteio de lado (a sala pode passar a de spawn_rng, como no Vigia).
+func reseed(value: int) -> void:
+	_rng.seed = value
+	_seeded = true
+	_strafe_sign = 1.0 if _rng.randf() < 0.5 else -1.0
 
 
 func _tick_moving(delta: float) -> void:
@@ -81,7 +95,7 @@ func _base_color() -> Color:
 
 
 func _body_height_px() -> float:
-	return _BODY_HEIGHT
+	return body_height_px if body_height_px > 0.0 else _BODY_HEIGHT
 
 
 func _build_strike() -> Strike:

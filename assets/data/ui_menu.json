@@ -1,0 +1,216 @@
+{
+  "_sobre": "Menu animado, tela de carregamento e telas de fim de run (02/12/2026; [2] Programador Líder, pedido do chefe: 'um menu mais bonito com animações e uma tela de loading melhor'; direção de arte em design/direcao-de-arte.md seção 9). Código: src/ui/title_screen.gd, title_backdrop.gd, title_menu_item.gd, iris_wipe.gd, loading_screen.gd, run_screens.gd. Cada bloco tem a chave 'enabled': false volta ao que havia antes, sem outra mudança. 'arte' é o arquivo do Ilustrador; enquanto ele não existe vale a 'reserva' (arte que já está no jogo) ou um desenho de código. Cores em hexadecimal sem #. Posições em pixels da tela de 1920 x 1080. Tempos em segundos.",
+  "titulo": {
+    "enabled": true,
+    "paralaxe": {
+      "enabled": true,
+      "_sobre": "A tela anda com o mouse (atraso 'suaviza') e, sem mouse, vai e volta sozinha ('deriva': 0 a 1 do curso, uma ida e volta em 'deriva_s'). Cada camada anda 'paralaxe_px' (horizontal; a vertical é metade). As camadas têm 110% da tela, então o máximo seguro é 60.",
+      "suaviza": 5.0,
+      "deriva": 0.35,
+      "deriva_s": 18.0,
+      "escala": 1.1
+    },
+    "ceu": {
+      "arte": "res://assets/art/ui/ui_menu_fundo_ceu_2112x1188.png",
+      "reserva": "res://assets/art/environment/env_fundo_torre_longe_1920x1080.png",
+      "paralaxe_px": 10.0,
+      "escurece": 0.25
+    },
+    "camadas": [
+      {"id": "torre", "arte": "res://assets/art/ui/ui_menu_fundo_torre_2112x1188.png", "paralaxe_px": 24.0},
+      {"id": "vigas", "arte": "res://assets/art/ui/ui_menu_fundo_vigas_2112x1188.png", "paralaxe_px": 40.0},
+      {"id": "frente", "arte": "res://assets/art/ui/ui_menu_fundo_frente_2112x1188.png", "paralaxe_px": 60.0}
+    ],
+    "engrenagens": {
+      "enabled": true,
+      "_sobre": "Peças soltas girando devagar (DA: 1 volta a cada 60 a 90 s, vizinhas em sentidos opostos, 20 a 35% de opacidade). 'px' é o diâmetro; 'sentido' 1 ou -1; sem a arte do Ilustrador vale a reserva, tingida de latão.",
+      "tinta_reserva": "b8862f",
+      "reserva": "res://assets/art/environment/env_engrenagem_grande_512.png",
+      "lista": [
+        {"arte": "res://assets/art/ui/ui_carga_engrenagem_grande_304.png", "px": 304, "pos": [170, 930], "volta_s": 90, "sentido": 1, "alfa": 0.30, "paralaxe_px": 16},
+        {"arte": "res://assets/art/ui/ui_carga_engrenagem_media_256.png", "px": 256, "pos": [420, 790], "volta_s": 75, "sentido": -1, "alfa": 0.28, "paralaxe_px": 16},
+        {"arte": "res://assets/art/ui/ui_carga_engrenagem_pequena_160.png", "px": 160, "pos": [520, 640], "volta_s": 60, "sentido": 1, "alfa": 0.26, "paralaxe_px": 16},
+        {"arte": "res://assets/art/ui/ui_carga_engrenagem_grande_304.png", "px": 304, "pos": [1790, 940], "volta_s": 85, "sentido": -1, "alfa": 0.30, "paralaxe_px": 16},
+        {"arte": "res://assets/art/ui/ui_carga_engrenagem_media_256.png", "px": 256, "pos": [1500, 990], "volta_s": 70, "sentido": 1, "alfa": 0.28, "paralaxe_px": 16},
+        {"arte": "res://assets/art/ui/ui_carga_engrenagem_pequena_160.png", "px": 160, "pos": [110, 170], "volta_s": 60, "sentido": -1, "alfa": 0.24, "paralaxe_px": 16}
+      ]
+    },
+    "ponteiros": {
+      "enabled": true,
+      "_sobre": "O relógio da torre: o ponteiro de minuto anda 'tique_grau' a cada 'tique_s' (um tique com um pulinho de 10%) e o de hora anda 1/12 disso. Sem a camada 'torre' do Ilustrador, um mostrador fantasma de código ('mostrador_fantasma') aparece embaixo dos ponteiros.",
+      "centro": [1690, 320],
+      "raio_px": 190,
+      "tique_s": 1.0,
+      "tique_grau": 6.0,
+      "tique_anim_s": 0.14,
+      "alfa": 0.55,
+      "mostrador_fantasma": true,
+      "mostrador_na_arte": {"_sobre": "Com a camada ui_menu_fundo_torre do Ilustrador, os ponteiros giram no mostrador gigante dela: centro e raio medidos no arquivo de 'arte_px' (Diretor de Arte, 02/12, +-15 px). Se ficar torto, é só trocar estes números.", "arte_px": [2112, 1188], "centro": [1790, 665], "raio_px": 130, "alfa": 0.9},
+      "minuto": {"arte": "res://assets/art/ui/ui_carga_ponteiro_minuto_512.png", "px": 512, "pivo": [256, 256], "comprimento_px": 165},
+      "hora": {"arte": "res://assets/art/ui/ui_carga_ponteiro_hora_512.png", "px": 512, "pivo": [256, 256], "comprimento_px": 105}
+    },
+    "faiscas": {
+      "enabled": true,
+      "_sobre": "Faíscas douradas subindo (DA: 12 a 20, 20 a 35% de opacidade). Uma CPUParticles2D só.",
+      "quantidade": 16,
+      "cor": "f2c94c",
+      "alfa": 0.32,
+      "sobe_px_s": [18, 36],
+      "vida_s": 11.0,
+      "tamanho_px": 14
+    },
+    "nome": {
+      "_sobre": "TIMERUSH entra letra por letra, caindo como uma badalada (DA: entrada de 0,25 a 0,40 s, escalonada em 80 a 100 ms, no máximo 12% de mola); cada pouso dá um tranco leve e o brilho passa 1 vez a cada 'brilho_a_cada_s'.",
+      "fonte_px": 150,
+      "cor": "f2c94c",
+      "contorno_px": 6,
+      "topo_px": 210,
+      "espaco_letras_px": 8,
+      "atraso_s": 0.3,
+      "letra_s": 0.34,
+      "escalonar_s": 0.08,
+      "queda_px": 110,
+      "tranco_px": 4,
+      "tranco_s": 0.09,
+      "brilho_s": 0.8,
+      "brilho_a_cada_s": 7.0,
+      "brilho_primeiro_s": 1.8,
+      "brilho_intensidade": 1.55
+    },
+    "botoes": {
+      "_sobre": "Painel #0E1430 a 88%, borda de latão 3 px, texto marfim (DA). Foco (mouse em cima ou teclado) = borda de ouro e sobe 4 px; clique afunda 2 px. Entram em sequência depois do nome.",
+      "painel_alfa": 0.88,
+      "borda_px": 3,
+      "largura_px": 640,
+      "jogar_topo_px": 586,
+      "jogar_altura_px": 92,
+      "jogar_fonte_px": 44,
+      "som_topo_px": 700,
+      "som_altura_px": 72,
+      "som_fonte_px": 34,
+      "sugestoes_altura_px": 64,
+      "sugestoes_fonte_px": 32,
+      "sugestoes_espaco_px": 16,
+      "entrada_s": 0.35,
+      "escalonar_s": 0.15,
+      "sobe_px": 36,
+      "foco_sobe_px": 4,
+      "clique_afunda_px": 2,
+      "foco_s": 0.12,
+      "pulso_s": 1.4,
+      "ponteiro_px": 30,
+      "ponteiro_balanca_px": 6
+    },
+    "controles": {
+      "topo_px": 830,
+      "desce_com_sugestoes_px": 46,
+      "linha_px": 46,
+      "fonte_px": 30,
+      "entrada_s": 0.5,
+      "atraso_s": 1.7
+    }
+  },
+  "carga": {
+    "enabled": true,
+    "_sobre": "A tela de carregamento (src/ui/loading_screen.gd). O clique do título fecha uma íris em forma de mostrador; se o aquecimento da 1ª sala ainda não acabou, o mostrador enche com o progresso REAL; com tudo pronto a sala é montada atrás da íris e ela abre. Nenhuma espera inventada: só 'iris_fecha_s' e, quando a tela de carregamento de fato aparece, 'visivel_min_s' (para não piscar). Se o progresso parar por 'parado_max_s', ou passar 'espera_max_s' no total, o jogo segue sem esperar (a sala lê o que faltar sozinha, como antes do aquecimento).",
+    "iris_fecha_s": 0.4,
+    "iris_abre_s": 0.4,
+    "iris_centro": [960, 640],
+    "visivel_min_s": 0.4,
+    "espera_max_s": 12.0,
+    "parado_max_s": 5.0,
+    "suaviza_s": 0.2,
+    "entra_s": 0.3,
+    "sai_s": 0.3,
+    "ceu_escurece": 0.5,
+    "titulo_atraso_s": 0.2,
+    "_titulo_atraso": "Quando a tela de carregamento apareceu, a abertura do jogo (\"Dia 4.381.\") espera esse tempo depois de a íris começar a abrir, para o título não embaralhar com o mostrador que sai (pedido do Diretor de Arte, 02/12/2026). 0 = como antes. Sem tela de carregamento nada muda.",
+    "mostrador": {
+      "enabled": true,
+      "_sobre": "O mostrador do centro: o ponteiro de minuto dá a volta inteira de 0 a 100% do progresso REAL e o de hora anda 1/12 dele. A arte é a do Ilustrador (512 px, ponteiros apontando para cima com o cubo no centro do arquivo); sem ela vale um desenho de código com o arco do progresso.",
+      "centro": [960, 290],
+      "diametro_px": 400,
+      "arte": "res://assets/art/ui/ui_carga_mostrador_512.png",
+      "ponteiros": {
+        "minuto": {"arte": "res://assets/art/ui/ui_carga_ponteiro_minuto_512.png"},
+        "hora": {"arte": "res://assets/art/ui/ui_carga_ponteiro_hora_512.png", "fracao_da_volta": 0.083333, "_sobre": "O ponteiro de hora (o curto, de ponta de seta) anda essa fração da volta do de minuto: 1/12 como num relógio de verdade, então em 100% ele marca I; 0 o deixa parado no XII."}
+      },
+      "porcentagem": true,
+      "porcentagem_px": 34,
+      "porcentagem_topo_px": 580,
+      "tique": {
+        "enabled": true,
+        "_sobre": "Ao chegar em 100% o ponteiro de minuto para no XII e o mostrador dá um tique curto com brilho dourado (pedido do Diretor de Arte): um anel de brilho que sobe e some em duracao_s, e um pulo de escala. Só uma vez por carregamento.",
+        "cor": "F2C94C",
+        "duracao_s": 0.15,
+        "pulo": 0.04,
+        "alfa": 0.9
+      }
+    },
+    "engrenagens": {
+      "enabled": true,
+      "_sobre": "Duas correntes de 3 engrenagens ENGATADAS, uma de cada lado (espelhar: false deixa só a da esquerda). A 1ª gira 'volta_s' por volta; as vizinhas, em sentido oposto e na razão inversa dos dentes, com a fase dos dentes calculada para um dente sempre cair no vão do outro. 'escala' multiplica o arquivo (os 304/256/160 px do Ilustrador). 'passo_px' é o raio do círculo primitivo na arte (medido: (ponta + raiz) / 2), 'dentes' e 'fase_grau' (o ângulo de uma ponta de dente na arte) também; a distância entre os centros é (passo anterior + passo) x escala. 'angulo_grau' é a direção da engrenagem anterior para esta (graus de tela, y para baixo).",
+      "escala": 2.0,
+      "volta_s": 14,
+      "alfa": 0.85,
+      "espelhar": true,
+      "lista": [
+        {"arte": "res://assets/art/ui/ui_carga_engrenagem_grande_304.png", "px": 304, "dentes": 19, "passo_px": 67.0, "fase_grau": 14.19, "pos": [200, 880]},
+        {"arte": "res://assets/art/ui/ui_carga_engrenagem_media_256.png", "px": 256, "dentes": 16, "passo_px": 55.5, "fase_grau": 0.01, "angulo_grau": -40},
+        {"arte": "res://assets/art/ui/ui_carga_engrenagem_pequena_160.png", "px": 160, "dentes": 10, "passo_px": 33.75, "fase_grau": 17.96, "angulo_grau": -75}
+      ]
+    },
+    "heroi": {
+      "enabled": true,
+      "_sobre": "O herói correndo no lugar: a tira de perfil da corrida (10 quadros de 256 px, de frente para a direita) a 20 quadros por segundo, como no jogo. O trilho passa para trás em 'chao_px_s' (a passada de perfil é 200 px por ciclo de 0,5 s a escala 1: 400 px/s; na escala 1,5, 600). 'pos_pes' é onde fica a sola; 'pe_no_quadro' é onde a sola está no quadro (o pivô do herói). 'entra_px' e 'sai_px': de onde ele vem e quanto corre na saída.",
+      "arte": "res://assets/art/characters/char_heroi_corrida_l_256.png",
+      "quadros": 10,
+      "quadro_px": [256, 256],
+      "pe_no_quadro": [128, 224],
+      "qps": 20,
+      "escala": 1.5,
+      "pos_pes": [960, 860],
+      "chao_px_s": 600,
+      "trilho_largura_px": 900,
+      "entra_px": 360,
+      "sai_px": 640
+    },
+    "titulo": {
+      "_sobre": "'Carregando' em Cinzel, com 3 pontinhos que andam a cada 'pontos_s'. O texto vem de carga.titulo.",
+      "fonte_px": 52,
+      "topo_px": 505,
+      "pontos_s": 0.35
+    },
+    "dicas": {
+      "enabled": true,
+      "_sobre": "Dicas de jogo (carga.dica.1 a carga.dica.N de locales/ui.csv, até 'quantas'; chave que falta é pulada). Começa numa sorteada e troca a cada 'troca_s' segundos (some em 'some_s', volta em 'aparece_s'). Só aparece se a sala ainda estiver carregando.",
+      "quantas": 8,
+      "troca_s": 4.0,
+      "some_s": 0.2,
+      "aparece_s": 0.3,
+      "fonte_px": 34,
+      "topo_px": 940,
+      "largura_px": 1100
+    }
+  },
+  "fim": {
+    "enabled": true,
+    "_comment": "Telas de morte e vitória (src/ui/run_screens.gd, src/ui/roll_label.gd): o número do dia entra rolando, dígito por dígito, como um odômetro. O texto e o tempo das telas NÃO mudam (a linha do tempo de run_screens.gd segue a mesma); desligar qualquer chave 'enabled' volta ao número que só aparece (fade) de antes. entra_s: tempo que cada dígito rola; escalonar_s: atraso de um dígito para o próximo (da esquerda para a direita na entrada); giro: quantos algarismos cada dígito percorre até pousar; troca_s/troca_escalonar_s: a troca do dia que sobe 1 (só rolam os dígitos que mudam, das unidades para a esquerda).",
+    "morte": {
+      "enabled": true,
+      "entra_s": 0.3,
+      "escalonar_s": 0.07,
+      "giro": 4,
+      "troca_s": 0.22,
+      "troca_escalonar_s": 0.05
+    },
+    "final": {
+      "enabled": true,
+      "veu_alfa": 0.85,
+      "_veu_alfa": "Opacidade do véu da tela final (era 0,78 no código): o jogo parado e o HUD aparecem por baixo e o texto de Cinzel não pode disputar com as letras do HUD (pedido do Diretor de Arte, 02/12/2026). Com fim.final.enabled falso volta a 0,78.",
+      "entra_s": 0.4,
+      "escalonar_s": 0.08,
+      "giro": 6
+    }
+  }
+}

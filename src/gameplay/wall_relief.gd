@@ -85,6 +85,11 @@ func setup_part(art: Texture2D, normal: Texture2D, pivot: Vector2, depth: float,
 	set_process(false)
 
 
+## O material desta peça (o SceneryRelief liga nele o relevo de luz da face).
+func relief_material() -> ShaderMaterial:
+	return _material
+
+
 ## Lateral no material dado (chave de sides): faixa ou cor, mais escura ao fundo
 ## e com a luz da sala. Sem material conhecido, fica a lateral de sempre.
 func set_side(side: String) -> void:
@@ -255,7 +260,7 @@ func _fit() -> void:
 	if not _shadow_only:
 		var face: Rect2 = area
 		face.position += out_dir * _depth
-		cover = cover.merge(face.grow(_depth * 0.2 + 3.0))
+		cover = cover.merge(face.grow(_depth * 0.45 + 6.0))
 	if _fall > 0.0:
 		var shade: Rect2 = area
 		shade.position += -_light * _fall * SHADOW_REACH

@@ -1,0 +1,63 @@
+class_name AudioBuses
+extends RefCounted
+## Os barramentos de áudio do jogo, montados a partir do bloco "buses" e "ducking" de
+## assets/data/audio_events.json (design/direcao-de-audio.md, seção 2). Montar em código, pelo
+## mesmo dado, evita um default_bus_layout.tres que pudesse sair diferente do manifesto.
+##
+## Ordem de montagem: Master (limitador no fim, teto em "limiter_ceiling_db"); Music e Ambience
+## com um compressor de sidechain no SFX (abaixam uns 4 dB durante golpes e acertos); Warnings
+## vai para o SFX, não direto ao Master, para a música também abaixar durante um anúncio, e
+## nunca leva efeito; UI fora do abaixamento.
+##
+## Chamar de novo é seguro: um barramento que já existe não é refeito.
+
+
+## Monta os barramentos que faltam e acerta volume e envio de cada um. Devolve quantos criou.
+static func build(cfg: Dictionary) -> int:
+	var buses: Dictionary = cfg.get("buses", {})
+	var created: int = 0
+	for bus_name: String in buses:
+		if bus_name == "Master":
+			continue
+		if AudioServer.get_bus_index(bus_name) == -1:
+			AudioServer.add_bus()
+			AudioServer.set_bus_name(AudioServer.bus_count - 1, bus_name)
+			created += 1
+	for bus_name: String in buses:
+		var index: int = AudioServer.get_bus_index(bus_name)
+		var spec: Dictionary = buses[bus_name]
+		AudioServer.set_bus_volume_db(index, GameData.num(spec, "volume_db", 0.0))
+		if spec.has("send"):
+			AudioServer.set_bus_send(index, StringName(str(spec["send"])))
+	_limit_master(buses.get("Master", {}))
+	var ducking: Dictionary = cfg.get("ducking", {})
+	for bus_name: String in buses:
+		var spec: Dictionary = buses[bus_name]
+		if spec.has("duck_by"):
+			_duck(AudioServer.get_bus_index(bus_name), StringName(str(spec["duck_by"])), ducking)
+	return created
+
+
+# Limitador no fim do Master: nenhum pico passa do teto.
+static func _limit_master(spec: Dictionary) -> void:
+	var master: int = AudioServer.get_bus_index("Master")
+	for i: int in AudioServer.get_bus_effect_count(master):
+		if AudioServer.get_bus_effect(master, i) is AudioEffectHardLimiter:
+			return
+	var limiter: AudioEffectHardLimiter = AudioEffectHardLimiter.new()
+	limiter.ceiling_db = GameData.num(spec, "limiter_ceiling_db", -1.0)
+	AudioServer.add_bus_effect(master, limiter)
+
+
+# Compressor do barramento, escutando o sidechain: abaixa quando o outro toca.
+static func _duck(bus: int, side: StringName, ducking: Dictionary) -> void:
+	for i: int in AudioServer.get_bus_effect_count(bus):
+		if AudioServer.get_bus_effect(bus, i) is AudioEffectCompressor:
+			return
+	var compressor: AudioEffectCompressor = AudioEffectCompressor.new()
+	compressor.sidechain = side
+	compressor.threshold = GameData.num(ducking, "threshold_db", -18.0)
+	compressor.ratio = GameData.num(ducking, "ratio", 3.0)
+	compressor.attack_us = GameData.num(ducking, "attack_us", 10000.0)
+	compressor.release_ms = GameData.num(ducking, "release_ms", 250.0)
+	AudioServer.add_bus_effect(bus, compressor)

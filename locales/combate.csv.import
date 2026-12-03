@@ -1,0 +1,19 @@
+[remap]
+
+importer="csv_translation"
+type="Translation"
+uid="uid://dpqy37seqljnt"
+
+[deps]
+
+files=["res://locales/combate.pt.translation", "res://locales/combate.en.translation"]
+
+source_file="res://locales/combate.csv"
+dest_files=["res://locales/combate.pt.translation", "res://locales/combate.en.translation"]
+
+[params]
+
+compress=1
+delimiter=0
+unescape_keys=false
+unescape_translations=true

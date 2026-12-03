@@ -1,0 +1,29 @@
+{
+ "resto_texels": 409233,
+ "resto_L_mediana": 16.485107331425304,
+ "resto_L_p25_p75": [
+  6.476079657456792,
+  25.02712246874168
+ ],
+ "front_so_L_mediana": 17.502701968114465,
+ "alvo_L_p25_p50_p75": [
+  19.872139702593344,
+  23.9227077589836,
+  26.19425485033507
+ ],
+ "texels_costas": 937203,
+ "L_mediana_costas_depois": 23.9227077589836,
+ "L_mediana_frente_ferro_depois": 17.502701968114465,
+ "arestas_de_tinta_ombreira": 1183,
+ "texels_dobras": 6857,
+ "texels_mostrador": 41903,
+ "texels_latao_v5": 149323,
+ "arestas_tinta_frente": 1966,
+ "texels_latao_extra_virou_ferro": 151670,
+ "params": {
+  "resto_g": "1.0",
+  "ganho": "0.80",
+  "tons": "0.85,1.0,1.0",
+  "crease_back_deg": "25"
+ }
+}

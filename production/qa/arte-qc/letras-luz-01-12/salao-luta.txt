@@ -1,0 +1,28 @@
+passa     01-inicio.png {'arquivo': '01-inicio.png', 'tamanho': '1920x1080', 'azul_pct': np.float64(90.7), 'latao_pct': np.float64(4.24), 'pedra_luz': 14.7, 'pedra_croma': 24.9} -> ok
+passa     02-anuncio.png {'arquivo': '02-anuncio.png', 'tamanho': '1920x1080', 'azul_pct': np.float64(89.5), 'latao_pct': np.float64(4.77), 'pedra_luz': 15.1, 'pedra_croma': 25.2} -> ok
+passa     03-combate.png {'arquivo': '03-combate.png', 'tamanho': '1920x1080', 'azul_pct': np.float64(90.0), 'latao_pct': np.float64(5.01), 'pedra_luz': 15.0, 'pedra_croma': 25.0} -> ok
+passa     04-badalada.png {'arquivo': '04-badalada.png', 'tamanho': '1920x1080', 'azul_pct': np.float64(90.6), 'latao_pct': np.float64(4.5), 'pedra_luz': 14.8, 'pedra_croma': 25.0} -> ok
+passa     04b-esquiva-recarregando.png {'arquivo': '04b-esquiva-recarregando.png', 'tamanho': '1920x1080', 'azul_pct': np.float64(89.6), 'latao_pct': np.float64(4.68), 'pedra_luz': 14.9, 'pedra_croma': 25.1} -> ok
+passa     04c-badalada-recarregando.png {'arquivo': '04c-badalada-recarregando.png', 'tamanho': '1920x1080', 'azul_pct': np.float64(90.6), 'latao_pct': np.float64(4.52), 'pedra_luz': 14.8, 'pedra_croma': 24.9} -> ok
+passa     05a-aviso-de-surgimento.png {'arquivo': '05a-aviso-de-surgimento.png', 'tamanho': '1920x1080', 'azul_pct': np.float64(84.8), 'latao_pct': np.float64(7.59), 'pedra_luz': 14.4, 'pedra_croma': 24.1} -> ok
+passa     05b-onda2.png {'arquivo': '05b-onda2.png', 'tamanho': '1920x1080', 'azul_pct': np.float64(83.5), 'latao_pct': np.float64(7.72), 'pedra_luz': 15.0, 'pedra_croma': 24.7} -> ok
+passa     05c-onda3.png {'arquivo': '05c-onda3.png', 'tamanho': '1920x1080', 'azul_pct': np.float64(84.3), 'latao_pct': np.float64(7.32), 'pedra_luz': 14.3, 'pedra_croma': 24.0} -> ok
+passa     06-vitoria.png {'arquivo': '06-vitoria.png', 'tamanho': '1920x1080', 'azul_pct': np.float64(86.4), 'latao_pct': np.float64(6.56), 'pedra_luz': 14.5, 'pedra_croma': 24.3} -> ok
+passa     08-elevador-aceso.png {'arquivo': '08-elevador-aceso.png', 'tamanho': '1920x1080', 'azul_pct': np.float64(86.8), 'latao_pct': np.float64(6.42), 'pedra_luz': 14.5, 'pedra_croma': 24.3} -> ok
+passa     09-subida-sala-descendo.png {'arquivo': '09-subida-sala-descendo.png', 'tamanho': '1920x1080', 'azul_pct': np.float64(79.3), 'latao_pct': np.float64(9.87), 'pedra_luz': 16.3, 'pedra_croma': 24.6} -> ok
+REPROVADO 10-subida-poco.png {'arquivo': '10-subida-poco.png', 'tamanho': '1920x1080', 'azul_pct': np.float64(93.8), 'latao_pct': np.float64(3.95), 'pedra_luz': 6.1, 'pedra_croma': 15.7} -> pedra escura demais (luz 6.1, minimo 14; o alvo mede 16 a 22); pouco latao (4.0%, piso por foto 4%; a media do passeio tem de dar 6%)
+REPROVADO 11-subida-chegando.png {'arquivo': '11-subida-chegando.png', 'tamanho': '1920x1080', 'azul_pct': np.float64(95.4), 'latao_pct': np.float64(2.44), 'pedra_luz': 4.8, 'pedra_croma': 16.6} -> pedra escura demais (luz 4.8, minimo 14; o alvo mede 16 a 22); pouco latao (2.4%, piso por foto 4%; a media do passeio tem de dar 6%)
+REPROVADO 12-andar-de-cima.png {'arquivo': '12-andar-de-cima.png', 'tamanho': '1920x1080', 'azul_pct': np.float64(90.4), 'latao_pct': np.float64(4.27), 'pedra_luz': 14.0, 'pedra_croma': 26.2} -> azul saturado demais (croma 26.2, maximo 26; o alvo mede 14 a 21)
+passa     inimigo-atirador_ponteiros-1-aviso.png {'arquivo': 'inimigo-atirador_ponteiros-1-aviso.png', 'tamanho': '1920x1080', 'azul_pct': np.float64(83.1), 'latao_pct': np.float64(7.53), 'pedra_luz': 14.9, 'pedra_croma': 24.6} -> ok
+passa     inimigo-atirador_ponteiros-2-ataque.png {'arquivo': 'inimigo-atirador_ponteiros-2-ataque.png', 'tamanho': '1920x1080', 'azul_pct': np.float64(84.1), 'latao_pct': np.float64(7.42), 'pedra_luz': 14.8, 'pedra_croma': 24.6} -> ok
+passa     inimigo-atirador_ponteiros-3-brecha.png {'arquivo': 'inimigo-atirador_ponteiros-3-brecha.png', 'tamanho': '1920x1080', 'azul_pct': np.float64(84.7), 'latao_pct': np.float64(7.16), 'pedra_luz': 14.8, 'pedra_croma': 24.6} -> ok
+passa     inimigo-atirador_ponteiros-4-dano.png {'arquivo': 'inimigo-atirador_ponteiros-4-dano.png', 'tamanho': '1920x1080', 'azul_pct': np.float64(86.3), 'latao_pct': np.float64(6.4), 'pedra_luz': 14.4, 'pedra_croma': 24.2} -> ok
+passa     inimigo-atirador_ponteiros-5-morte.png {'arquivo': 'inimigo-atirador_ponteiros-5-morte.png', 'tamanho': '1920x1080', 'azul_pct': np.float64(85.0), 'latao_pct': np.float64(7.67), 'pedra_luz': 14.4, 'pedra_croma': 24.1} -> ok
+passa     inimigo-corda_curta-1-aviso.png {'arquivo': 'inimigo-corda_curta-1-aviso.png', 'tamanho': '1920x1080', 'azul_pct': np.float64(89.3), 'latao_pct': np.float64(4.8), 'pedra_luz': 15.1, 'pedra_croma': 25.1} -> ok
+passa     inimigo-corda_curta-2-ataque.png {'arquivo': 'inimigo-corda_curta-2-ataque.png', 'tamanho': '1920x1080', 'azul_pct': np.float64(89.7), 'latao_pct': np.float64(4.67), 'pedra_luz': 14.8, 'pedra_croma': 25.0} -> ok
+passa     inimigo-corda_curta-3-brecha.png {'arquivo': 'inimigo-corda_curta-3-brecha.png', 'tamanho': '1920x1080', 'azul_pct': np.float64(90.2), 'latao_pct': np.float64(4.68), 'pedra_luz': 14.8, 'pedra_croma': 25.1} -> ok
+passa     inimigo-corda_curta-4-dano.png {'arquivo': 'inimigo-corda_curta-4-dano.png', 'tamanho': '1920x1080', 'azul_pct': np.float64(89.9), 'latao_pct': np.float64(4.58), 'pedra_luz': 14.9, 'pedra_croma': 25.1} -> ok
+passa     inimigo-corda_curta-5-morte.png {'arquivo': 'inimigo-corda_curta-5-morte.png', 'tamanho': '1920x1080', 'azul_pct': np.float64(90.1), 'latao_pct': np.float64(4.67), 'pedra_luz': 14.8, 'pedra_croma': 24.9} -> ok
+
+25 capturas, 3 reprovadas
+media do latao do passeio: 5.74% (minimo 6%) -> REPROVADO

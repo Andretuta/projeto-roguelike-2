@@ -1,0 +1,86 @@
+{
+  "serve_dir": "build/itch-vibejam/pasta",
+  "dead_detected": true,
+  "capture_done": true,
+  "shots_count": 9,
+  "gl_info": {
+    "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 (0x00002487) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)"
+  },
+  "saves_antes": null,
+  "saves_depois": "[jam]\n\ntimerush_mortes=1\ntimerush_vitorias=0\nsom_mudo=false\n",
+  "console_errors": [],
+  "page_errors": [],
+  "failed_requests": [],
+  "items": [
+    {
+      "label": "antes (vivo)",
+      "actual_ms": -1,
+      "luma": 47.13,
+      "file": "web-00-antes-da-morte.png"
+    },
+    {
+      "label": "+0 ms",
+      "target_ms": 0,
+      "actual_ms": 0,
+      "luma": 45.75,
+      "file": "web-morte-00-0ms.png"
+    },
+    {
+      "label": "+122 ms",
+      "target_ms": 120,
+      "actual_ms": 122,
+      "luma": 44.89,
+      "file": "web-morte-01-122ms.png"
+    },
+    {
+      "label": "+246 ms",
+      "target_ms": 240,
+      "actual_ms": 246,
+      "luma": 44.64,
+      "file": "web-morte-02-246ms.png"
+    },
+    {
+      "label": "+363 ms",
+      "target_ms": 360,
+      "actual_ms": 363,
+      "luma": 44.61,
+      "file": "web-morte-03-363ms.png"
+    },
+    {
+      "label": "+487 ms",
+      "target_ms": 480,
+      "actual_ms": 487,
+      "luma": 42.02,
+      "file": "web-morte-04-487ms.png"
+    },
+    {
+      "label": "+629 ms",
+      "target_ms": 620,
+      "actual_ms": 629,
+      "luma": 25.66,
+      "file": "web-morte-05-629ms.png"
+    },
+    {
+      "label": "+770 ms",
+      "target_ms": 760,
+      "actual_ms": 770,
+      "luma": 15.0,
+      "file": "web-morte-06-770ms.png"
+    },
+    {
+      "label": "+958 ms",
+      "target_ms": 950,
+      "actual_ms": 958,
+      "luma": 17.12,
+      "file": "web-morte-07-958ms.png"
+    },
+    {
+      "label": "+1357 ms",
+      "target_ms": 1350,
+      "actual_ms": 1357,
+      "luma": 17.34,
+      "file": "web-morte-08-1357ms.png"
+    }
+  ]
+}

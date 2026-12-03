@@ -1,0 +1,110 @@
+{
+ "resumo": {
+  "heroi": {
+   "n": 2,
+   "contorno_px": 2.0,
+   "contorno_fecha_pct": 97.6,
+   "tinta_preto_puro_pct": 0.0,
+   "tinta_azul_menos_vermelho": 10.9,
+   "aureola_delta_L": 6.5,
+   "borda_clara_pct": 11.0,
+   "cores_95": 212.0,
+   "degrade_pct": 28.0,
+   "borda_dura_pct": 55.8,
+   "nitidez": 1872.4,
+   "b_medio": 7.4,
+   "claros_b": 14.5,
+   "vermelho_perigo_pct": 0.0,
+   "ciano_tempo_pct": 2.7,
+   "margem_px": null
+  },
+  "_veredito": {
+   "arquivos": 2,
+   "reprovados": 1,
+   "por_grupo": {
+    "heroi": {
+     "total": 2,
+     "reprovados": 1
+    }
+   }
+  }
+ },
+ "arquivos": [
+  {
+   "arquivo": "char_heroi_atlas_unico.png",
+   "grupo": "heroi",
+   "largura": 1532,
+   "altura": 2416,
+   "modo": "RGBA",
+   "erros_nome": [],
+   "tem_transparencia": true,
+   "contorno_px": 2,
+   "contorno_fecha_pct": 99.4,
+   "borda_meia_pct": 11.37,
+   "aureola_delta_L": -3.5,
+   "borda_clara_pct": 0.1,
+   "tinta_pct": 19.5,
+   "tinta_rgb_media": [
+    13.0,
+    13.8,
+    23.9
+   ],
+   "tinta_preto_puro_pct": 0.0,
+   "tinta_azul_menos_vermelho": 10.9,
+   "cores_95": 212,
+   "cores_exatas": 173754,
+   "chapado_pct": 16.2,
+   "degrade_pct": 28.0,
+   "borda_dura_pct": 55.8,
+   "nitidez": 1872.4,
+   "L_medio": 53.3,
+   "a_medio": 4.4,
+   "b_medio": 7.4,
+   "claros_pct": 39.7,
+   "claros_a": 1.9,
+   "claros_b": 14.5,
+   "vermelho_perigo_pct": 0.0,
+   "ciano_tempo_pct": 2.7,
+   "falhas": []
+  },
+  {
+   "arquivo": "char_heroi_atlas_unico.png",
+   "grupo": "heroi",
+   "largura": 1532,
+   "altura": 2432,
+   "modo": "RGBA",
+   "erros_nome": [],
+   "tem_transparencia": true,
+   "contorno_px": 2,
+   "contorno_fecha_pct": 95.7,
+   "borda_meia_pct": 14.44,
+   "aureola_delta_L": 16.5,
+   "borda_clara_pct": 21.9,
+   "tinta_pct": 19.5,
+   "tinta_rgb_media": [
+    13.0,
+    13.8,
+    23.9
+   ],
+   "tinta_preto_puro_pct": 0.0,
+   "tinta_azul_menos_vermelho": 10.9,
+   "cores_95": 212,
+   "cores_exatas": 173782,
+   "chapado_pct": 16.2,
+   "degrade_pct": 28.0,
+   "borda_dura_pct": 55.8,
+   "nitidez": 1872.4,
+   "L_medio": 53.3,
+   "a_medio": 4.4,
+   "b_medio": 7.4,
+   "claros_pct": 39.7,
+   "claros_a": 1.9,
+   "claros_b": 14.5,
+   "vermelho_perigo_pct": 0.0,
+   "ciano_tempo_pct": 2.7,
+   "falhas": [
+    "aureola clara na borda"
+   ]
+  }
+ ]
+}

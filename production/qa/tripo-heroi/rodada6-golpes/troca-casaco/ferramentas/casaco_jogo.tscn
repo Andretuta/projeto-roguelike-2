@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://production/qa/tripo-heroi/rodada6-golpes/troca-casaco/ferramentas/casaco_jogo.gd" id="1"]
+
+[node name="CasacoJogo" type="Node"]
+script = ExtResource("1")

@@ -1,0 +1,62 @@
+{
+ "fontes_usadas": {
+  "sfx_cordacurta_solta": [
+   "creak1",
+   "spring01",
+   "spring09",
+   "steam2"
+  ],
+  "sfx_atirador_ponteiro_crava": [
+   "metal_light0",
+   "metal_light1",
+   "mhit03",
+   "mspring01",
+   "stones3"
+  ],
+  "sfx_vigia_estocada_crava": [
+   "kbell_h3",
+   "mslam01",
+   "punch_h0"
+  ],
+  "sfx_heroi_esquiva_certa": [
+   "int_glass3",
+   "swish13",
+   "tick1",
+   "vib1"
+  ]
+ },
+ "medidas": [
+  {
+   "arquivo": "assets/audio/sfx/sfx_atirador_ponteiro_crava.wav",
+   "tipo": "sfx",
+   "duracao_s": 0.956,
+   "canais": 1,
+   "pico_dbfs": -1.0,
+   "rms_dbfs": -24.1
+  },
+  {
+   "arquivo": "assets/audio/sfx/sfx_cordacurta_solta.wav",
+   "tipo": "sfx",
+   "duracao_s": 0.886,
+   "canais": 1,
+   "pico_dbfs": -1.0,
+   "rms_dbfs": -19.7
+  },
+  {
+   "arquivo": "assets/audio/sfx/sfx_heroi_esquiva_certa.wav",
+   "tipo": "sfx",
+   "duracao_s": 0.331,
+   "canais": 1,
+   "pico_dbfs": -1.0,
+   "rms_dbfs": -18.4
+  },
+  {
+   "arquivo": "assets/audio/sfx/sfx_vigia_estocada_crava.wav",
+   "tipo": "sfx",
+   "duracao_s": 0.492,
+   "canais": 1,
+   "pico_dbfs": -1.0,
+   "rms_dbfs": -15.5
+  }
+ ]
+}

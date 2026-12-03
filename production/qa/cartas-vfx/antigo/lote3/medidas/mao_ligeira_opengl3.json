@@ -1,0 +1,30 @@
+{
+ "gif": "mao_ligeira_opengl3.gif",
+ "fps_de_jogo": 25,
+ "duracao_s": 2.02,
+ "sem_carta": {
+  "quadros": 63,
+  "cardfx_us_por_quadro": 45.5,
+  "nota_process_ms": "inclui a leitura da imagem e o PNG da captura; não é o custo do jogo",
+  "process_ms_medio": 348.96,
+  "process_ms_max": 494.84,
+  "draw_calls_medio": 167.4,
+  "draw_calls_max": 171,
+  "memoria_texturas_mb": 111.7,
+  "memoria_video_mb": 134.11
+ },
+ "com_carta": {
+  "quadros": 64,
+  "cardfx_us_por_quadro": 391.1,
+  "nota_process_ms": "inclui a leitura da imagem e o PNG da captura; não é o custo do jogo",
+  "process_ms_medio": 350.7,
+  "process_ms_max": 499.58,
+  "draw_calls_medio": 168.1,
+  "draw_calls_max": 172,
+  "memoria_texturas_mb": 111.7,
+  "memoria_video_mb": 150.36
+ },
+ "carta": "pressa_ataque",
+ "cena": "mao",
+ "nivel": 2
+}

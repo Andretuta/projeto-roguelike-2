@@ -1,0 +1,108 @@
+{
+ "resumo": {
+  "heroi": {
+   "n": 2,
+   "contorno_px": 2.0,
+   "contorno_fecha_pct": 99.5,
+   "tinta_preto_puro_pct": 0.0,
+   "tinta_azul_menos_vermelho": 10.9,
+   "aureola_delta_L": -3.7,
+   "borda_clara_pct": 0.1,
+   "cores_95": 208.5,
+   "degrade_pct": 29.1,
+   "borda_dura_pct": 53.8,
+   "nitidez": 1669.2,
+   "b_medio": 7.9,
+   "claros_b": 13.4,
+   "vermelho_perigo_pct": 0.0,
+   "ciano_tempo_pct": 3.9,
+   "margem_px": null
+  },
+  "_veredito": {
+   "arquivos": 2,
+   "reprovados": 0,
+   "por_grupo": {
+    "heroi": {
+     "total": 2,
+     "reprovados": 0
+    }
+   }
+  }
+ },
+ "arquivos": [
+  {
+   "arquivo": "char_heroi_atlas_unico.png",
+   "grupo": "heroi",
+   "largura": 360,
+   "altura": 1664,
+   "modo": "RGBA",
+   "erros_nome": [],
+   "tem_transparencia": true,
+   "contorno_px": 2,
+   "contorno_fecha_pct": 99.6,
+   "borda_meia_pct": 11.97,
+   "aureola_delta_L": -3.5,
+   "borda_clara_pct": 0.1,
+   "tinta_pct": 19.5,
+   "tinta_rgb_media": [
+    12.9,
+    13.8,
+    23.8
+   ],
+   "tinta_preto_puro_pct": 0.0,
+   "tinta_azul_menos_vermelho": 10.9,
+   "cores_95": 207,
+   "cores_exatas": 44525,
+   "chapado_pct": 17.8,
+   "degrade_pct": 28.9,
+   "borda_dura_pct": 53.3,
+   "nitidez": 1688.2,
+   "L_medio": 55.5,
+   "a_medio": 3.3,
+   "b_medio": 7.5,
+   "claros_pct": 44.0,
+   "claros_a": 0.1,
+   "claros_b": 12.6,
+   "vermelho_perigo_pct": 0.0,
+   "ciano_tempo_pct": 5.21,
+   "falhas": []
+  },
+  {
+   "arquivo": "char_heroi_atlas_unico.png",
+   "grupo": "heroi",
+   "largura": 996,
+   "altura": 636,
+   "modo": "RGBA",
+   "erros_nome": [],
+   "tem_transparencia": true,
+   "contorno_px": 2,
+   "contorno_fecha_pct": 99.4,
+   "borda_meia_pct": 11.16,
+   "aureola_delta_L": -3.9,
+   "borda_clara_pct": 0.1,
+   "tinta_pct": 17.8,
+   "tinta_rgb_media": [
+    13.1,
+    13.9,
+    23.9
+   ],
+   "tinta_preto_puro_pct": 0.0,
+   "tinta_azul_menos_vermelho": 10.9,
+   "cores_95": 210,
+   "cores_exatas": 56669,
+   "chapado_pct": 16.3,
+   "degrade_pct": 29.4,
+   "borda_dura_pct": 54.4,
+   "nitidez": 1650.1,
+   "L_medio": 56.1,
+   "a_medio": 4.6,
+   "b_medio": 8.3,
+   "claros_pct": 42.8,
+   "claros_a": 2.5,
+   "claros_b": 14.3,
+   "vermelho_perigo_pct": 0.0,
+   "ciano_tempo_pct": 2.52,
+   "falhas": []
+  }
+ ]
+}

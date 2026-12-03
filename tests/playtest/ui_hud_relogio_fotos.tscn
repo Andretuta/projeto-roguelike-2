@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://tests/playtest/ui_hud_relogio_fotos.gd" id="1"]
+
+[node name="UiHudRelogioFotos" type="Node"]
+script = ExtResource("1")

@@ -1,4 +1,5 @@
-# Game Brief: Torre das Horas *(provisional)*
+# Game Brief: TIMERUSH
+*(Nome decidido pelo usuário, jam e itch.io. "Torre das Horas" era o título de trabalho e fica só como nome do cofre de controle e da pasta de dados. Ajustado pelo Diretor Criativo em 01/12/2026.)*
 
 ## In your words
 - "QUERO QUE SEJA UM ROGUE LIKE QUE NEM HADES"

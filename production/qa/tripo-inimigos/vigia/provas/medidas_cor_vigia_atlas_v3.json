@@ -1,0 +1,24 @@
+{
+ "quadros": 128,
+ "ferro_L_p5_p50_p90": [
+  20.9,
+  36.9,
+  53.1
+ ],
+ "ferro_pct_abaixo_L24": 9.3,
+ "ferro_pct_luz_>=#6B7285": 18.3,
+ "latao_L_p50_p95": [
+  51.4,
+  59.7
+ ],
+ "latao_pct_acima_#B8862F": 3.39,
+ "latao_pct_do_boneco": 11.2,
+ "mostrador_rgb_mediana": [
+  178.0,
+  173.0,
+  152.0
+ ],
+ "vermelho_px_total": 8643,
+ "azul_vivo_px": 0,
+ "px_acima_L72_6_sem_vermelho": 0
+}

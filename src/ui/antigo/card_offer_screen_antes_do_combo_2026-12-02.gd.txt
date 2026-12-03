@@ -1,0 +1,600 @@
+class_name CardOfferScreen
+extends CanvasLayer
+## A tela de oferta de cartas (design/fase-2-mecanicas-e-roguelike.md, 3.2; L3): depois de cada sala
+## vencida o jogo para, escurece e mostra 3 cartas; o jogador escolhe uma e a subida segue.
+##
+## Cada carta é a moldura 480x720 de design/direcao-de-arte.md ("Moldura das cartas"), no tamanho do arquivo:
+## ilustração atrás (ou a placa com o ícone do naipe, quando o arquivo ui_carta_arte_<id>_392x256.png não
+## existe), base, faixa do título na cor do naipe, ícone do naipe e da vaga, título, pinos de nível e a
+## descrição. A carta de combo (2 naipes) leva a faixa e os ícones divididos nas duas cores.
+## Sobre a tela de 1920 x 1080 as 3 cartas ocupam 1560 px; na janela de 1280 x 720 tudo encolhe a 2/3.
+##
+## Só mostra e avisa: quem sorteia e quem põe a carta no baralho é o TowerRun (offer_opened e
+## choose_card). A Main liga uma coisa à outra e para o tempo do jogo enquanto a tela está aberta.
+## Escolher: setas (ou A e D) e Enter, E ou o botão de interagir do controle; as teclas 1, 2 e 3; ou
+## o clique. O Espaço e o botão da esquiva não escolhem (quem estava apertando esquiva não escolhe sem
+## querer), e nada escolhe nos "input_lock" segundos depois de abrir (jam.json, bloco offer_screen).
+## Todo texto vem de locales/ por chave; os números passam por UiFonts.integer.
+## Letras: Cinzel Bold só em palavra curta; Alegreya Sans no resto; nada abaixo de 22 px (a descrição
+## desce até 20 px só se não couber em 5 linhas).
+## O dono é o [2] Programador de UI e HUD (pacote P6 do plano da fase 2).
+
+## O jogador escolheu a carta de índice index (a Main chama TowerRun.choose_card).
+signal card_chosen(index: int)
+## O foco passou para a carta de índice index (som de passagem, quando existir o evento).
+signal focus_moved(index: int)
+## A tela abriu (som de abertura, quando existir o evento).
+signal shown
+## A tela abriu com count cartas; on_time = true quando a oferta é a do "Na hora" (+1 nível na carta escolhida).
+## Só aviso, para o som (ui_card_na_hora); sai logo depois de shown.
+signal offer_shown(on_time: bool, count: int)
+## O jogador escolheu: {index, id, slot, kind, level, on_time, leveled_up}. kind é "nova", "melhoria" ou "troca";
+## level é o nível que a carta mostrava na tela (já com o "Na hora"); leveled_up é verdadeiro se a escolha sobe
+## o nível (melhoria ou "Na hora"). Só aviso, para o som (ui_card_sobe_nivel e ui_card_troca); sai junto com
+## card_chosen, antes dele. Quem põe a carta no baralho continua sendo o TowerRun.
+signal card_picked(info: Dictionary)
+
+const LAYER_INDEX: int = 45
+const VIEW: Vector2 = Vector2(1920.0, 1080.0)
+const CARD_SIZE: Vector2 = CardArt.CARD_SIZE
+const SEAL_CENTER: Vector2 = Vector2(392.0, 433.0)
+const SEAL_SIZE: float = 56.0
+const SEAL_FONT: int = 28
+const CARD_GAP: float = 60.0
+const CARDS_TOP: float = 158.0
+const TITLE_AT: float = 36.0
+const BANNER_AT: float = 104.0
+const HINT_AT: float = 1010.0
+const FONT_TITLE: int = 60
+const FONT_BANNER: int = 34
+const FONT_KIND: int = 30
+const FONT_CARD_TITLE: int = 32
+const FONT_CARD_TITLE_MIN: int = 22
+const FONT_DESC: int = 24
+const FONT_DESC_MIN: int = 20
+const FONT_SMALL: int = 24
+const FONT_HINT: int = 26
+const OUTLINE: int = 5
+const FOCUS_SCALE: float = 1.04
+const DIM: float = 0.78
+const RISE_PX: float = 28.0
+const CARD_STAGGER: float = 0.06
+const DESC_MARGIN: float = 12.0
+const DESC_MAX_LINES: int = 5
+const KIND_COLORS: Dictionary = {
+	"nova": Color("3fe0e8"),
+	"melhoria": Color("f2c94c"),
+	"troca": Color("c8683a"),
+}
+
+var _open: bool = false
+var _lock_left: float = 0.0
+var _focus: int = 0
+var _veil: ColorRect = null
+var _title: Label = null
+var _banner: Label = null
+var _hint: Label = null
+var _cards: Array[Dictionary] = []
+var _tweens: Array[Tween] = []
+var _cfg: Dictionary = {}
+var _on_time: bool = false
+
+
+func _init() -> void:
+	layer = LAYER_INDEX
+	process_mode = Node.PROCESS_MODE_ALWAYS
+
+
+func _ready() -> void:
+	_cfg = GameData.jam().get("offer_screen", {})
+	_build()
+	_hide_all()
+	# Pacote de teste do navegador (feature "teste_web"): deixa o robô provar esta tela. Fora dele nada acontece.
+	if WebTestHook.wanted():
+		var hook: WebTestHook = WebTestHook.new()
+		hook.name = "WebTestHook"
+		add_child(hook)
+		hook.bind(get_parent(), self)
+
+
+func _process(delta: float) -> void:
+	if _open and _lock_left > 0.0:
+		_lock_left = maxf(0.0, _lock_left - delta)
+
+
+func _unhandled_input(event: InputEvent) -> void:
+	if not _open:
+		return
+	if event is InputEventKey and event.pressed and not event.echo:
+		var number: int = _number_key(event as InputEventKey)
+		if number >= 1 and number <= _cards.size():
+			get_viewport().set_input_as_handled()
+			_try_choose(number - 1)
+			return
+	if not event.is_pressed() or event.is_echo():
+		return
+	if event.is_action_pressed(&"ui_left") or event.is_action_pressed(&"move_left"):
+		get_viewport().set_input_as_handled()
+		_move_focus(-1)
+	elif event.is_action_pressed(&"ui_right") or event.is_action_pressed(&"move_right"):
+		get_viewport().set_input_as_handled()
+		_move_focus(1)
+	elif (event.is_action_pressed(&"ui_accept") and not event.is_action_pressed(&"dodge")) \
+			or event.is_action_pressed(&"interact"):
+		get_viewport().set_input_as_handled()
+		_try_choose(_focus)
+
+
+## Abre a tela com a oferta do TowerRun (itens {id, slot, kind, level_after}); deck serve para
+## dizer que carta sai numa troca. door: é a Oferta da Porta (antes da sala 1; título próprio, nunca "Na hora"). on_time: a carta escolhida entra 1 nível acima ("Na hora").
+func show_offer(offer: Array, deck: CardDeck, on_time: bool, door: bool = false) -> void:
+	_stop_tweens()
+	_clear_cards()
+	_hide_all()
+	if offer.is_empty():
+		return
+	_open = true
+	_focus = 0
+	_lock_left = GameData.num(_cfg, "input_lock", 0.6)
+	_title.text = tr("oferta.porta.titulo" if door else "oferta.titulo")
+	_banner.text = tr("oferta.na_hora")
+	_hint.text = tr("oferta.dica")
+	var count: int = offer.size()
+	var left: float = (VIEW.x - (float(count) * CARD_SIZE.x + float(count - 1) * CARD_GAP)) * 0.5
+	for index: int in count:
+		var origin: Vector2 = Vector2(left + float(index) * (CARD_SIZE.x + CARD_GAP), CARDS_TOP)
+		_cards.append(_build_card(index, offer[index], deck, on_time, origin))
+	_veil.visible = true
+	_title.visible = true
+	_hint.visible = true
+	_banner.visible = on_time
+	var fade_in: float = maxf(GameData.num(_cfg, "fade_in", 0.25), 0.001)
+	var tween: Tween = _tween()
+	_veil.color.a = 0.0
+	_title.modulate.a = 0.0
+	_banner.modulate.a = 0.0
+	_hint.modulate.a = 0.0
+	tween.tween_property(_veil, "color:a", GameData.num(_cfg, "veil_alpha", 0.74), fade_in)
+	tween.parallel().tween_property(_title, "modulate:a", 1.0, fade_in)
+	tween.parallel().tween_property(_banner, "modulate:a", 1.0, fade_in)
+	tween.parallel().tween_property(_hint, "modulate:a", 1.0, fade_in)
+	for index: int in count:
+		var panel: Control = _cards[index]["panel"]
+		panel.modulate.a = 0.0
+		var base: Vector2 = _cards[index]["origin"]
+		panel.position = base + Vector2(0.0, RISE_PX)
+		var rise: Tween = _tween()
+		rise.tween_interval(CARD_STAGGER * float(index))
+		rise.tween_property(panel, "modulate:a", 1.0, fade_in)
+		rise.parallel().tween_property(panel, "position", base, fade_in).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+	_on_time = on_time
+	_refresh_focus()
+	shown.emit()
+	offer_shown.emit(on_time, count)
+
+
+## Verdadeiro enquanto a tela está aberta.
+func is_open() -> bool:
+	return _open
+
+
+## Verdadeiro quando a tela está aberta e já passou o tempo em que nada escolhe.
+func can_choose() -> bool:
+	return _open and _lock_left <= 0.0
+
+
+## Índice da carta em foco.
+func focus_index() -> int:
+	return _focus
+
+
+## Quantas cartas a tela mostra.
+func card_count() -> int:
+	return _cards.size()
+
+
+## O meio da carta de índice index, em px da tela de 1920 × 1080 (o robô clica ali).
+func card_point(index: int) -> Vector2:
+	if index < 0 or index >= _cards.size():
+		return Vector2.ZERO
+	var panel: Control = _cards[index]["panel"]
+	return panel.get_global_rect().get_center()
+
+
+## O retângulo da carta de índice index (o corpo de 480 x 720, sem as letras de baixo), em px da tela de 1920 × 1080.
+func card_rect(index: int) -> Rect2:
+	if index < 0 or index >= _cards.size():
+		return Rect2()
+	var panel: Control = _cards[index]["panel"]
+	return panel.get_global_rect()
+
+
+## Diz o que a carta de índice index mostra, para os testes: {art: bool (ilustração de verdade), suits: Array,
+## title_size: int, desc_size: int, desc_lines: int, level: int, bicolor: bool}.
+func card_info(index: int) -> Dictionary:
+	if index < 0 or index >= _cards.size():
+		return {}
+	var card: Dictionary = _cards[index]
+	return {
+		"art": card["has_art"], "suits": card["suits"], "title_size": card["title_size"],
+		"desc_size": card["desc_size"], "desc_lines": card["desc_lines"], "level": card["level"],
+		"bicolor": (card["suits"] as Array).size() > 1,
+	}
+
+
+## O mesmo que o jogador escolher a carta de índice index (o robô usa se o clique não pegar).
+## Vale só com a tela aberta e fora dos primeiros segundos.
+func choose(index: int) -> void:
+	_try_choose(index)
+
+
+# Escolhe a carta: avisa, faz a carta escolhida crescer e a tela some. O tempo do jogo volta pela Main.
+func _try_choose(index: int) -> void:
+	if not can_choose() or index < 0 or index >= _cards.size():
+		return
+	_open = false
+	_stop_tweens()
+	var fade_out: float = maxf(GameData.num(_cfg, "fade_out", 0.2), 0.001)
+	var glow_time: float = maxf(GameData.num(CardArt.hud_cfg(), "carta_brilho_s", 0.45), 0.001)
+	for other: int in _cards.size():
+		var panel: Control = _cards[other]["panel"]
+		panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		var tween: Tween = _tween()
+		if other == index:
+			_glow_chosen(_cards[other], glow_time)
+			tween.tween_property(panel, "scale", Vector2.ONE * 1.12, fade_out * 0.6)
+			tween.parallel().tween_property(panel, "modulate:a", 0.0, maxf(fade_out, glow_time)).set_delay(maxf(0.0, glow_time - fade_out) * 0.5)
+		else:
+			tween.tween_property(panel, "modulate:a", 0.0, fade_out * 0.6)
+	var closing: Tween = _tween()
+	closing.tween_property(_veil, "color:a", 0.0, fade_out)
+	closing.parallel().tween_property(_title, "modulate:a", 0.0, fade_out)
+	closing.parallel().tween_property(_banner, "modulate:a", 0.0, fade_out)
+	closing.parallel().tween_property(_hint, "modulate:a", 0.0, fade_out)
+	closing.tween_interval(maxf(0.0, glow_time - fade_out))
+	closing.tween_callback(_finish_close)
+	var picked: Dictionary = _cards[index]["pick"]
+	card_picked.emit(picked)
+	card_chosen.emit(index)
+
+
+# Brilho da carta escolhida: a moldura e a sombra viram a cor do naipe e a sombra abre enquanto a carta some
+# (vfx_jam.json, "cartas" > "hud": carta_brilho_s e carta_brilho_px; proposta do Artista Técnico).
+func _glow_chosen(card: Dictionary, seconds: float) -> void:
+	var glow: Panel = card["glow"]
+	var color: Color = card["color"]
+	var box: StyleBoxFlat = glow.get_theme_stylebox(&"panel") as StyleBoxFlat
+	box.border_color = color
+	box.shadow_color = Palette.alpha(color, 0.85)
+	glow.visible = true
+	var spread: int = int(GameData.num(CardArt.hud_cfg(), "carta_brilho_px", 14.0)) * 3
+	_tween().tween_property(box, "shadow_size", spread, seconds)
+	card["glowing"] = true
+
+
+func _finish_close() -> void:
+	if not _open:
+		_clear_cards()
+		_hide_all()
+
+
+func _move_focus(step: int) -> void:
+	if _cards.is_empty():
+		return
+	var next: int = posmod(_focus + step, _cards.size())
+	_set_focus(next)
+
+
+func _set_focus(index: int) -> void:
+	if index == _focus or index < 0 or index >= _cards.size():
+		return
+	_focus = index
+	_refresh_focus()
+	focus_moved.emit(index)
+
+
+func _refresh_focus() -> void:
+	for index: int in _cards.size():
+		var panel: Control = _cards[index]["panel"]
+		var focused: bool = index == _focus
+		panel.pivot_offset = CARD_SIZE * 0.5
+		panel.scale = Vector2.ONE * (FOCUS_SCALE if focused else 1.0)
+		var shade: float = 1.0 if focused else DIM
+		panel.modulate = Color(shade, shade, shade, panel.modulate.a)
+		(_cards[index]["glow"] as Control).visible = focused
+		var key_label: Label = _cards[index]["key"]
+		key_label.add_theme_color_override(&"font_color", _cards[index]["kind_color"] if focused else (_cards[index]["kind_color"] as Color).lerp(Palette.SLATE, 0.45))
+
+
+func _on_card_gui_input(event: InputEvent, index: int) -> void:
+	if event is InputEventMouseButton:
+		var click: InputEventMouseButton = event
+		if click.pressed and click.button_index == MOUSE_BUTTON_LEFT:
+			get_viewport().set_input_as_handled()
+			_try_choose(index)
+
+
+func _on_card_hover(index: int) -> void:
+	if _open:
+		_set_focus(index)
+
+
+static func _number_key(event: InputEventKey) -> int:
+	match event.physical_keycode:
+		KEY_1, KEY_KP_1:
+			return 1
+		KEY_2, KEY_KP_2:
+			return 2
+		KEY_3, KEY_KP_3:
+			return 3
+	return 0
+
+
+# --- Montagem ---
+
+
+func _build() -> void:
+	_veil = ColorRect.new()
+	_veil.name = "Veil"
+	_veil.size = VIEW
+	_veil.color = Palette.INK
+	_veil.mouse_filter = Control.MOUSE_FILTER_STOP
+	add_child(_veil)
+	_title = _label(self, "Title", Rect2(0.0, TITLE_AT, VIEW.x, 80.0), UiFonts.title(), FONT_TITLE, Palette.GOLD)
+	_banner = _label(self, "Banner", Rect2(0.0, BANNER_AT, VIEW.x, 50.0), UiFonts.text_bold(), FONT_BANNER, Palette.TIME_CYAN)
+	_hint = _label(self, "Hint", Rect2(160.0, HINT_AT, VIEW.x - 320.0, 40.0), UiFonts.text(), FONT_HINT,
+			Palette.IVORY.lerp(Palette.SLATE, 0.25))
+
+
+# Uma carta, de trás para a frente: brilho do foco, ilustração (ou a placa do naipe), base, faixa na cor do
+# naipe, ícones do naipe e da vaga, título, pinos de nível e descrição. Debaixo da carta: número e tipo.
+func _build_card(index: int, item: Dictionary, deck: CardDeck, on_time: bool, origin: Vector2) -> Dictionary:
+	var id: StringName = StringName(str(item.get("id", "")))
+	var cfg: Dictionary = CardFactory.card_cfg(id)
+	var kind: String = str(item.get("kind", "nova"))
+	var suits: Array[String] = CardArt.suits_of_cfg(cfg)
+	var color: Color = Palette.suit(suits[0] if not suits.is_empty() else "")
+	var level: int = mini(int(item.get("level_after", 1)) + (1 if on_time else 0), CardFactory.max_level())
+	var name_key: String = str(cfg.get("name_key", "card.%s" % id))
+	var slot_pt: String = str(cfg.get("slot", ""))
+	var root: Control = Control.new()
+	root.name = "Card%d" % (index + 1)
+	root.size = CARD_SIZE
+	root.position = origin
+	root.mouse_filter = Control.MOUSE_FILTER_STOP
+	root.gui_input.connect(_on_card_gui_input.bind(index))
+	root.mouse_entered.connect(_on_card_hover.bind(index))
+	add_child(root)
+	root.add_child(_glow())
+	var glow: Control = root.get_child(0)
+	var art: Texture2D = CardArt.illustration(str(id))
+	if art != null:
+		var picture: TextureRect = _texture(root, "Art", art, Rect2(CardArt.ART_AT, CardArt.ART_SIZE))
+		picture.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	else:
+		_add_reserve(root, suits)
+	_texture(root, "Frame", CardArt.frame_base(), Rect2(Vector2.ZERO, CARD_SIZE))
+	_add_band(root, suits)
+	_add_suit_icons(root, suits)
+	var slot_texture: Texture2D = CardArt.slot_icon(slot_pt)
+	if slot_texture != null:
+		var slot_rect: Rect2 = Rect2(CardArt.SLOT_CENTER - Vector2.ONE * CardArt.SLOT_SIZE * 0.5, Vector2.ONE * CardArt.SLOT_SIZE)
+		_texture(root, "SlotIcon", slot_texture, slot_rect).modulate = Palette.IVORY
+	var title_label: Label = _label(root, "Name", CardArt.TITLE_RECT, UiFonts.title(), FONT_CARD_TITLE, Palette.INK)
+	title_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	title_label.add_theme_constant_override(&"outline_size", 0)
+	title_label.text = tr(name_key)
+	var title_size: int = _fit_single_line(title_label, FONT_CARD_TITLE, FONT_CARD_TITLE_MIN, CardArt.TITLE_RECT.size.x)
+	_add_pips(root, level)
+	if on_time:
+		_add_on_time_seal(root)
+	var desc_label: Label = _label(root, "Description", Rect2(CardArt.DESC_RECT.position + Vector2.ONE * DESC_MARGIN,
+			CardArt.DESC_RECT.size - Vector2.ONE * DESC_MARGIN * 2.0), UiFonts.text(), FONT_DESC, Palette.IVORY)
+	desc_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
+	desc_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	desc_label.text = tr("%s.desc.%d" % [name_key, level])
+	desc_label.add_theme_constant_override(&"outline_size", 3)
+	var desc_fit: Dictionary = _fit_wrapped(desc_label, FONT_DESC, FONT_DESC_MIN)
+	var kind_color: Color = KIND_COLORS.get(kind, Palette.IVORY)
+	var key_label: Label = _label(root, "Key", Rect2(0.0, CARD_SIZE.y + 10.0, CARD_SIZE.x, 40.0), UiFonts.title(), FONT_KIND, kind_color)
+	key_label.text = "%s  ·  %s" % [UiFonts.integer(index + 1), tr("oferta.tipo.%s" % kind).to_upper()]
+	if kind == "troca":
+		var old_id: StringName = deck.card_in(StringName(str(item.get("slot", ""))))
+		var old_name: String = tr(str(CardFactory.card_cfg(old_id).get("name_key", ""))) if old_id != &"" else ""
+		var swap_label: Label = _label(root, "Swap", Rect2(20.0, CARD_SIZE.y + 52.0, CARD_SIZE.x - 40.0, 34.0), UiFonts.text(), FONT_SMALL,
+				Palette.COPPER.lerp(Palette.IVORY, 0.4))
+		swap_label.text = tr("oferta.troca_de") % old_name
+	var pick: Dictionary = {"index": index, "id": id, "slot": StringName(str(item.get("slot", ""))), "kind": StringName(kind),
+			"level": level, "on_time": on_time, "leveled_up": kind == "melhoria" or on_time}
+	return {"pick": pick, "panel": root, "origin": origin, "color": color, "key": key_label, "glow": glow, "kind_color": kind_color,
+			"has_art": art != null, "suits": suits, "title_size": title_size, "desc_size": int(desc_fit["size"]),
+			"desc_lines": int(desc_fit["lines"]), "level": level}
+
+
+# O brilho dourado do foco: só uma borda e sombra em volta do corpo da carta.
+func _glow() -> Panel:
+	var glow: Panel = Panel.new()
+	glow.name = "Glow"
+	glow.position = Vector2(-6.0, -6.0)
+	glow.size = CARD_SIZE + Vector2(12.0, 12.0)
+	glow.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var box: StyleBoxFlat = StyleBoxFlat.new()
+	box.bg_color = Color(0.0, 0.0, 0.0, 0.0)
+	box.border_color = Palette.GOLD
+	box.set_border_width_all(5)
+	box.set_corner_radius_all(30)
+	box.shadow_color = Palette.alpha(Palette.GOLD, 0.45)
+	box.shadow_size = 22
+	glow.add_theme_stylebox_override(&"panel", box)
+	return glow
+
+
+# A reserva, sem ilustração: a janela em azul-noite com o ícone do naipe grande e apagado (2 ícones no combo).
+func _add_reserve(parent: Control, suits: Array[String]) -> void:
+	var plate: ColorRect = ColorRect.new()
+	plate.name = "Reserve"
+	plate.position = CardArt.ART_AT
+	plate.size = CardArt.ART_SIZE
+	plate.color = Palette.NIGHT_DEEP
+	plate.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	parent.add_child(plate)
+	var center: Vector2 = CardArt.ART_AT + CardArt.ART_SIZE * 0.5
+	var big: float = 150.0 if suits.size() <= 1 else 120.0
+	for slot: int in suits.size():
+		var texture: Texture2D = CardArt.suit_icon(suits[slot])
+		if texture == null:
+			continue
+		var offset: float = 0.0 if suits.size() <= 1 else (-70.0 if slot == 0 else 70.0)
+		var rect: Rect2 = Rect2(center + Vector2(offset, 0.0) - Vector2.ONE * big * 0.5, Vector2.ONE * big)
+		_texture(parent, "ReserveIcon%d" % (slot + 1), texture, rect).modulate = Palette.alpha(Palette.suit(suits[slot]), 0.5)
+
+
+# A faixa do título pintada na cor do naipe; no combo, a metade esquerda numa cor e a direita na outra.
+func _add_band(parent: Control, suits: Array[String]) -> void:
+	var band: Texture2D = CardArt.frame_band()
+	if band == null:
+		return
+	if suits.size() <= 1:
+		_texture(parent, "Band", band, Rect2(Vector2.ZERO, CARD_SIZE)).modulate = Palette.suit(suits[0] if not suits.is_empty() else "")
+		return
+	for half: int in 2:
+		var clip: Control = Control.new()
+		clip.name = "BandHalf%d" % (half + 1)
+		clip.clip_contents = true
+		clip.position = Vector2(CARD_SIZE.x * 0.5 * float(half), 0.0)
+		clip.size = Vector2(CARD_SIZE.x * 0.5, CARD_SIZE.y)
+		clip.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		parent.add_child(clip)
+		_texture(clip, "Band", band, Rect2(Vector2(-CARD_SIZE.x * 0.5 * float(half), 0.0), CARD_SIZE)).modulate = Palette.suit(suits[half])
+
+
+# O ícone de cada naipe no lugar do losango igual: no medalhão do canto, na cor do naipe (no combo, os dois lado a lado).
+func _add_suit_icons(parent: Control, suits: Array[String]) -> void:
+	for slot: int in suits.size():
+		var texture: Texture2D = CardArt.suit_icon(suits[slot])
+		if texture == null:
+			continue
+		var size_px: float = CardArt.SUIT_SIZE if suits.size() <= 1 else 36.0
+		var center: Vector2 = CardArt.SUIT_CENTER
+		if suits.size() > 1:
+			center += Vector2(-19.0 if slot == 0 else 19.0, 0.0)
+		_texture(parent, "SuitIcon%d" % (slot + 1), texture, Rect2(center - Vector2.ONE * size_px * 0.5, Vector2.ONE * size_px)).modulate = Palette.suit(suits[slot])
+
+
+# Os pinos de nível nos 3 aros da moldura: dourados até o nível da carta, o resto fica o aro vazio.
+func _add_pips(parent: Control, level: int) -> void:
+	var texture: Texture2D = CardArt.pip()
+	if texture == null:
+		return
+	for pip: int in mini(CardFactory.max_level(), CardArt.PIP_CENTERS.size()):
+		var rect: Rect2 = Rect2(CardArt.PIP_CENTERS[pip] - Vector2.ONE * CardArt.PIP_SIZE * 0.5, Vector2.ONE * CardArt.PIP_SIZE)
+		var node: TextureRect = _texture(parent, "Pip%d" % (pip + 1), texture, rect)
+		node.modulate = Palette.GOLD if pip < level else Palette.alpha(Palette.IVORY, 0.0)
+
+
+# O selo "Na hora" (+1 nível): um disco de ouro com "+1", à direita dos pontos de nível, nas 3 cartas da oferta.
+func _add_on_time_seal(parent: Control) -> void:
+	var size_px: float = SEAL_SIZE
+	var seal: Panel = Panel.new()
+	seal.name = "OnTimeSeal"
+	seal.position = Vector2(SEAL_CENTER.x - size_px * 0.5, SEAL_CENTER.y - size_px * 0.5)
+	seal.size = Vector2.ONE * size_px
+	seal.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var style: StyleBoxFlat = StyleBoxFlat.new()
+	style.bg_color = Palette.GOLD
+	style.border_color = Palette.INK
+	style.set_border_width_all(3)
+	style.set_corner_radius_all(int(size_px * 0.5))
+	seal.add_theme_stylebox_override(&"panel", style)
+	parent.add_child(seal)
+	var label: Label = _label(seal, "Plus", Rect2(Vector2.ZERO, seal.size), UiFonts.numbers_bold(), SEAL_FONT, Palette.INK)
+	label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	label.add_theme_constant_override(&"outline_size", 0)
+	label.text = "+1"
+
+
+func _texture(parent: Control, node_name: String, texture: Texture2D, rect: Rect2) -> TextureRect:
+	var node: TextureRect = TextureRect.new()
+	node.name = node_name
+	node.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	node.stretch_mode = TextureRect.STRETCH_SCALE
+	node.texture = texture
+	node.position = rect.position
+	node.size = rect.size
+	node.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	parent.add_child(node)
+	return node
+
+
+# Diminui a letra do título até caber em uma linha (nunca abaixo de min_px); devolve o tamanho usado.
+func _fit_single_line(label: Label, start_px: int, min_px: int, width: float) -> int:
+	var font: Font = label.get_theme_font(&"font")
+	var size_px: int = start_px
+	while size_px > min_px and font.get_string_size(label.text, HORIZONTAL_ALIGNMENT_LEFT, -1.0, size_px).x > width - 8.0:
+		size_px -= 1
+	label.add_theme_font_size_override(&"font_size", size_px)
+	return size_px
+
+
+# Diminui a descrição até caber em DESC_MAX_LINES linhas; devolve {size, lines}.
+func _fit_wrapped(label: Label, start_px: int, min_px: int) -> Dictionary:
+	var font: Font = label.get_theme_font(&"font")
+	var size_px: int = start_px
+	var lines: int = _wrapped_lines(font, label.text, label.size.x, size_px)
+	while size_px > min_px and lines > DESC_MAX_LINES:
+		size_px -= 1
+		lines = _wrapped_lines(font, label.text, label.size.x, size_px)
+	label.add_theme_font_size_override(&"font_size", size_px)
+	return {"size": size_px, "lines": lines}
+
+
+static func _wrapped_lines(font: Font, text: String, width: float, size_px: int) -> int:
+	var line_height: float = font.get_height(size_px)
+	var box: Vector2 = font.get_multiline_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, width, size_px)
+	return maxi(1, int(round(box.y / maxf(line_height, 1.0))))
+
+
+func _label(parent: Node, label_name: String, rect: Rect2, font: Font, size_px: int, color: Color) -> Label:
+	var label: Label = Label.new()
+	label.name = label_name
+	label.position = rect.position
+	label.size = rect.size
+	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	label.vertical_alignment = VERTICAL_ALIGNMENT_TOP
+	label.add_theme_font_override(&"font", font)
+	label.add_theme_font_size_override(&"font_size", size_px)
+	label.add_theme_color_override(&"font_color", color)
+	label.add_theme_color_override(&"font_outline_color", Palette.INK)
+	label.add_theme_constant_override(&"outline_size", OUTLINE)
+	label.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	parent.add_child(label)
+	return label
+
+
+func _clear_cards() -> void:
+	for card: Dictionary in _cards:
+		var panel: Control = card["panel"]
+		if is_instance_valid(panel):
+			panel.queue_free()
+	_cards.clear()
+
+
+func _hide_all() -> void:
+	_open = false
+	for item: CanvasItem in [_veil, _title, _banner, _hint]:
+		item.visible = false
+		item.modulate.a = 1.0
+
+
+func _tween() -> Tween:
+	var tween: Tween = create_tween()
+	tween.set_pause_mode(Tween.TWEEN_PAUSE_PROCESS)
+	_tweens.append(tween)
+	return tween
+
+
+func _stop_tweens() -> void:
+	for tween: Tween in _tweens:
+		if tween.is_valid():
+			tween.kill()
+	_tweens.clear()

@@ -1,0 +1,16 @@
+{
+  "fotos": {
+    "01-parado": "01-parado.png",
+    "02-correndo-baixo-direita": "02-correndo-baixo-direita.png",
+    "03-correndo-cima-direita-costas": "03-correndo-cima-direita-costas.png",
+    "04-ataque1-acerto": "04-ataque1-acerto.png",
+    "05-ataque3-pico": "05-ataque3-pico.png",
+    "06-esquiva": "06-esquiva.png",
+    "07-morte-1-0ms": "07-morte-1-0ms.png",
+    "07-morte-2-150ms": "07-morte-2-150ms.png",
+    "07-morte-3-300ms": "07-morte-3-300ms.png",
+    "07-morte-4-500ms": "07-morte-4-500ms.png"
+  },
+  "notas": [],
+  "morte_detectada_em_s": 20.9
+}

@@ -1,0 +1,109 @@
+class_name WebTestHook
+extends Node
+## Gancho de teste do navegador, só para o pacote de TESTE (feature de exportação "teste_web"): deixa um robô
+## de navegador provar a tela de escolha de carta no pacote web sem jogar a mão. NUNCA liga no pacote do jam
+## nem no jogo normal: sem a feature "teste_web" e sem a web, wanted() é falso e a tela nem cria este nó.
+## Não dá vantagem a ninguém: só existe no pacote de teste, que não vai para o itch.io (production/release).
+##
+## Fala com a página por duas variáveis de window (o robô escreve um comando, o jogo escreve o estado):
+##   window.timerush_teste_cmd = "limpar"   -> mata os inimigos que estão vivos pelo caminho normal de dano
+##       (CombatWorld.enemies, Actor.take_hit); a sala termina sozinha e a oferta abre pelo fluxo de verdade.
+##       Repita até a oferta abrir: a próxima onda só nasce depois que a anterior some.
+##   window.timerush_teste_estado = {...}  -> snapshot() em JSON, 10 vezes por segundo.
+## O dono é o [2] Programador de UI e HUD. Teste: tests/unit/test_ui_web_test_hook.gd.
+
+const FEATURE: StringName = &"teste_web"
+const STATE_VAR: String = "timerush_teste_estado"
+const CMD_VAR: String = "timerush_teste_cmd"
+const POLL_SECONDS: float = 0.1
+
+var _main: Node = null
+var _screen: CardOfferScreen = null
+var _clock: float = 0.0
+var _picks: Array[Dictionary] = []
+
+
+## Verdadeiro só na web com a feature "teste_web" (o pacote de teste).
+static func wanted() -> bool:
+	return allowed_for(OS.has_feature("web"), OS.has_feature(FEATURE))
+
+
+static func allowed_for(is_web: bool, has_test_feature: bool) -> bool:
+	return is_web and has_test_feature
+
+
+## Liga ao jogo (main: o nó com "run" e "hud") e à tela de oferta.
+func bind(main: Node, screen: CardOfferScreen) -> void:
+	_main = main
+	_screen = screen
+	process_mode = Node.PROCESS_MODE_ALWAYS
+	screen.card_picked.connect(_on_picked)
+
+
+func _process(delta: float) -> void:
+	_clock += delta
+	if _clock < POLL_SECONDS:
+		return
+	_clock = 0.0
+	var command: Variant = JavaScriptBridge.eval("(window.%s || '')" % CMD_VAR)
+	if str(command) != "":
+		JavaScriptBridge.eval("window.%s = ''" % CMD_VAR)
+		if str(command) == "limpar":
+			clear_enemies(_room())
+	JavaScriptBridge.eval("window.%s = %s" % [STATE_VAR, JSON.stringify(snapshot(_screen, _deck(), _room(), _picks))])
+
+
+## Mata os inimigos vivos da sala pelo dano normal (a sala acaba pelo CombatRoom, não por atalho). Devolve quantos.
+static func clear_enemies(room: CombatRoom) -> int:
+	if room == null or room.world == null:
+		return 0
+	var killed: int = 0
+	for enemy: Enemy in room.world.enemies.duplicate():
+		var strike: Strike = Strike.new()
+		strike.kind = Strike.KIND_DOT
+		strike.damage = 1000000.0
+		if enemy.take_hit(strike):
+			killed += 1
+	return killed
+
+
+## O estado que o robô lê: a tela, as vagas do baralho e a sala.
+static func snapshot(screen: CardOfferScreen, deck: CardDeck, room: CombatRoom, picks: Array = []) -> Dictionary:
+	var slots: Array[Dictionary] = []
+	for entry: Dictionary in CardSlots.SLOTS:
+		var id: StringName = deck.card_in(entry["slot"]) if deck != null else &""
+		slots.append({"vaga": str(entry["slot"]), "carta": str(id), "nivel": deck.level_of(id) if (deck != null and id != &"") else 0})
+	var state: Dictionary = {
+		"oferta_aberta": screen != null and screen.is_open(),
+		"pode_escolher": screen != null and screen.can_choose(),
+		"cartas": screen.card_count() if screen != null else 0,
+		"foco": screen.focus_index() if screen != null else -1,
+		"vagas": slots,
+		"escolhas": picks.size(),
+		"ultima_escolha": picks[picks.size() - 1] if not picks.is_empty() else {},
+		"sala_inimigos": room.world.enemies.size() if (room != null and room.world != null) else -1,
+		"sala_onda": room.wave_index if room != null else -1,
+		"pausado": screen != null and screen.is_inside_tree() and screen.get_tree().paused,
+	}
+	if screen != null and screen.is_open():
+		var points: Array[Array] = []
+		for index: int in screen.card_count():
+			var point: Vector2 = screen.card_point(index)
+			points.append([point.x, point.y])
+		state["pontos_das_cartas"] = points
+	return state
+
+
+func _room() -> CombatRoom:
+	var run: Variant = _main.get(&"run") if _main != null else null
+	return (run as TowerRun).room if run != null else null
+
+
+func _deck() -> CardDeck:
+	var run: Variant = _main.get(&"run") if _main != null else null
+	return (run as TowerRun).deck if run != null else null
+
+
+func _on_picked(info: Dictionary) -> void:
+	_picks.append({"carta": str(info.get("id", "")), "tipo": str(info.get("kind", "")), "nivel": int(info.get("level", 0)),
+			"vaga": str(info.get("slot", ""))})

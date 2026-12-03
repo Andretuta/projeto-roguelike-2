@@ -1,0 +1,44 @@
+{
+ "custo": {
+  "badalada": {
+   "chamadas": 182.0,
+   "gpu_ms": 0.0,
+   "quadro_ms": 3.03
+  },
+  "combo": {
+   "chamadas": 189.0,
+   "gpu_ms": 0.0,
+   "quadro_ms": 3.79
+  },
+  "corte": {
+   "chamadas": 135.0,
+   "gpu_ms": 0.0,
+   "quadro_ms": 3.21
+  },
+  "corte_forte": {
+   "chamadas": 135.0,
+   "gpu_ms": 0.0,
+   "quadro_ms": 2.78
+  },
+  "estouro": {
+   "chamadas": 135.0,
+   "gpu_ms": 0.0,
+   "quadro_ms": 2.38
+  },
+  "faisca": {
+   "chamadas": 134.0,
+   "gpu_ms": 0.0,
+   "quadro_ms": 2.78
+  },
+  "nada": {
+   "chamadas": 133.0,
+   "gpu_ms": 0.0,
+   "quadro_ms": 3.03
+  }
+ },
+ "driver": "opengl3_angle",
+ "tela_heroi": [
+  513.317993164063,
+  408.0
+ ]
+}

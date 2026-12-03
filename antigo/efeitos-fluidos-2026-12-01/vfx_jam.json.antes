@@ -1,0 +1,56 @@
+{
+  "_sobre": "Efeitos da versão do jam (design/versao-jam.md, itens 5 e 6). Dono: [2] Artista Técnico. Cores em hex sem #; tempos em segundos; tamanhos em px do mundo, salvo _u (unidades do chão). Desligar: enabled false.",
+  "elite_trim": {
+    "enabled": true,
+    "color": "b8862f",
+    "glint_color": "f2c94c",
+    "dark_color": "6b4a1e",
+    "alpha": 0.95,
+    "width_px": 3.5,
+    "inner": 0.85,
+    "glint_period_s": 2.4,
+    "glint_width_px": 34.0,
+    "glint_strength": 1.0
+  },
+  "hora_parada": {
+    "enabled": true,
+    "freeze": {
+      "in_s": 0.14,
+      "out_s": 0.22,
+      "tint": "9eb5e0",
+      "desaturate": 0.75,
+      "darken": 0.12,
+      "contrast": 0.92,
+      "keep_cyan": 1.0,
+      "keep_light": 0.6,
+      "fallback_multiply": "aabbd8"
+    },
+    "mark": {
+      "color": "3fe0e8",
+      "ink": "0b0c16",
+      "radius_px": 15.0,
+      "above_head_px": 30.0,
+      "pulse_hz": 1.6,
+      "pulse": 0.06,
+      "pop_s": 0.14,
+      "max_pips": 6,
+      "rim": 0.9,
+      "glaze": 0.12
+    },
+    "estalo": {
+      "color": "3fe0e8",
+      "core": "e8ffff",
+      "ink": "0b0c16",
+      "streak_s": 0.2,
+      "streak_fade_s": 0.16,
+      "streak_width_px": 14.0,
+      "burst_s": 0.3,
+      "burst_radius_u": 1.1,
+      "rays": 6,
+      "ray_px": 44.0,
+      "flash_peak": 0.4,
+      "flash_s": 0.12,
+      "flash_color": "dffcff"
+    }
+  }
+}

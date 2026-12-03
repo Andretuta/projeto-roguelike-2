@@ -40,6 +40,9 @@ func _ready() -> void:
 			_normals = argument.trim_prefix("--normais=")
 		elif argument.begins_with("--alvo="):
 			_pick = int(argument.trim_prefix("--alvo="))
+	if ShotGuard.refuses(_shots):
+		get_tree().quit(2)
+		return
 	_main = (load(MAIN_SCENE) as PackedScene).instantiate()
 	add_child(_main)
 	var first: CombatRoom = _main.get(&"room")

@@ -1,0 +1,25 @@
+# Desenho de origem do CORDA-CURTA em pose aberta (frente e costas) — para gerar o modelo 3D novo no Tripo
+
+De: [2] Diretor de Arte · 02/12/2026 · pedido do chefe (diagnóstico do Corda-Curta 3D rodada 2). Entra DEPOIS das 4 cartas do Lote 1 do Ilustrador Gemini; quem desenha: [2] Ilustrador do GPT Image (não gasta a cota do Gemini); Gemini só se o do GPT não puder. Formato, fundo, nomes, conferência e créditos: igual ao `2026-12-02_origem-tique-vigia.md` (leia lá). O 2D de hoje fica no jogo até o 3D novo passar no meu visto.
+
+## Por que um desenho novo
+O modelo atual saiu de uma referência em 3/4 (`assets/art/concept/brutos-ilustrador/ref_cordacurta_1536x1024.png`): o braço enorme esconde o tronco, a vista de costas o Tripo inventou (pés sumidos, chave de frente virando "óculos") e o tronco ficou mais fino que o do desenho. O Vigia saiu bem porque nasceu de FRENTE e COSTAS em pose aberta. Mesmo método aqui.
+
+## Formato
+- Dois arquivos: `cordacurta_frente_origem_<ilustrador>.png` e `cordacurta_costas_origem_<ilustrador>.png` em `assets/art/concept/tripo-origem/` (`_r2` se refeito). **Retrato 3:4**, ≥ 1792×2400 (gerar 896×1200 e ampliar 2x só com Lanczos). Fundo `#ECECEC` liso, um boneco inteiro, centrado, sem corte, sem sombra no chão, sem moldura, sem texto. Boneco com **86 a 92% da altura** e no máximo 90% da largura (o braço aberto conta). Luz chapada de cima e frente-esquerda. Traço do jogo: tinta `#0B0C16` de uma espessura só, 3 valores por superfície, borda dura, sem degradê.
+- Conferir: `python -I tools/arte_origem3d.py <arquivo>` e `python -I tools/arte_qc.py <arquivo>`; mandar os números.
+
+## O boneco (o mesmo da ilustração de hoje, só que em pose aberta de frente e de costas)
+Bruto compacto em forma de **barril de cobre** com cintas de ferro e rebites, **chave de corda em "8"** de latão em cima, **uma lente grande âmbar** no peito/rosto (olho único), **um braço direito enorme** (antebraço grosso com cintas, **garra de 3 dedos de ferro**) e **um braço esquerdo curto** (punho pequeno de ferro), **duas pernas curtas** com pés de ferro largos.
+- **Pose aberta (como o herói v2b e o Vigia):** em pé, **pés afastados ~1 largura de pé e meia**, joelhos levemente dobrados, tronco reto (sem tombar). **O braço enorme afastado do corpo ~30°, caindo para o lado e para baixo, a garra aberta de frente para a câmera** com os 3 dedos visíveis e separados, **sem cobrir o barril** (o tronco inteiro, a lente e as cintas ficam visíveis). O braço curto afastado ~25° do corpo, punho visível.
+- **Frente:** a lente âmbar de frente, com aro de ferro e 4 rebites; barril com 3 cintas (alta, média, baixa) e emendas verticais; a chave de corda no topo, **de frente (o "8" bem aberto, 2 furos visíveis)**.
+- **Costas (mesmo boneco, mesma altura e enquadramento, braços do mesmo jeito):** o barril por trás com as mesmas cintas e **placa de reforço central** com 6 rebites e uma fresta de ventilação; **chave de corda de costas/perfil (a haste de latão e o "8" visto de lado, achatado)**; **pés inteiros visíveis** (calcanhar de ferro, sola); o braço enorme do mesmo lado do boneco (CORRIGIDO em 02/12: se na frente o braço-garra fica à esquerda de quem olha, de costas ele fica à DIREITA de quem olha; a frente aprovada `corda_curta_frente_proporcao_jogo_v1` tem a garra à esquerda de quem olha, então as costas têm a garra à direita); a garra mostra as costas dos dedos e o dorso do antebraço. Nada de lente na vista de costas.
+- Garra: 3 dedos curvos, mesma espessura, **separados** (nada fundido).
+- **Chave de corda (exigência do chefe, 02/12):** de costas ela fica **em pé (haste vertical sobre o barril)** e **de perfil ou 3/4 (o "8" visto de lado ou com uns 45° de giro), nunca de frente nem deitada**, para o Tripo não a deitar e para a vista de costas nunca parecer um rosto com dois olhos. Na frente ela fica em pé, o "8" de frente.
+- **Braço-garra com o comprimento do 2D (exigência do chefe):** como na ilustração de hoje (`ref_cordacurta_1536x1024.png`), o braço enorme é longo: do ombro até a ponta da garra ≈ **1,3× a altura do barril**, com a garra chegando à altura dos pés ou abaixo (no ataque ela precisa ler maior que o idle: o 3D anterior perdeu aqui, 104 px contra 155 px de altura no ataque).
+
+## Cores (inimigo; no desenho de origem NÃO tem vermelho)
+Cobre queimado `#A5522A` (luz `#C06A38`, sombra `#7A3A1C`), ferro `#4A4F5C`/`#383C47`/`#6B7285`, latão escuro `#8A6A2A` na chave e no aro (luz `#A8803A` no máximo), lente âmbar apagado `#B07A24` no máximo. **Sem ouro `#F2C94C`, nada mais claro que `#B9B2A0`, sem ciano, sem vermelho** (o vermelho do aviso e do golpe é efeito do jogo). **Proibido mostrar:** XIII, data, algarismo, letra, porta, luz do dia.
+
+## Depois do desenho
+Eu dou o visto (sim / sim com consertos / não) e aviso o chefe, que só então manda ao Tripo; o modelo atual fica de reserva. Prazo desejado (para caber no jam, envio 15/12): desenhos até 05/12, Tripo 06/12, rig e atlas até 10/12, visto final até 12/12. Se não houver o 3D novo aprovado em 12/12, o 2D de hoje fica para o jam.

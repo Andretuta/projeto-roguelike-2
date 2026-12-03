@@ -1,0 +1,13 @@
+{
+ "quadros": 42,
+ "pixel_azul_vivo": 1,
+ "pixels_L_acima_72_6": 0,
+ "vermelho_px_por_quadro": {
+  "aviso_se_2": 20,
+  "aviso_ne_2": 15,
+  "ataque_se_0": 27,
+  "ataque_ne_0": 5
+ },
+ "L_mediana": 39.68739977729972,
+ "cobre_rebites": "nao aplicado (sem rebite separado no modelo)"
+}

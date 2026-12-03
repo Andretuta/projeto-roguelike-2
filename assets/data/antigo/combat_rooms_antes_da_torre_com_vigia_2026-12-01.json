@@ -1,0 +1,441 @@
+{
+  "schema_version": 2,
+  "source": "design/combate-e-cartas.md, secao 6 (salas, encontros, espaco, subida, camera) e production/TIME.md, itens Chao, mundo e camera e Cena de subida. Distancias em U (plano do chao), tempos em segundos. As POSICOES de pilares, pontos de surgimento e sentinelas foram escolhidas pelo Programador Lider seguindo as regras da secao 6: o Game Designer ainda nao deu um mapa. O andar 2 e PROVISORIO (o design so descreve a sala 1): serve para a cena de subida ter para onde chegar.",
+  "tower": {
+    "_comment": "Torre do jogo: a do jam TIMERUSH (design/versao-jam-dados.md, parte 1): uma sala por andar, o elevador entre todas, +20 de vida em cada subida. Quando a arena do Vigia (mostrador_iv, trilha B) existir, entra no fim de floors e a sala 4 sobe para ela; sem ela, a sala 4 e o final (tela Continua.). A torre do salao continua em variants.salao, para os testes (--torre=salao e o comando de console torre salao).",
+    "floors": ["casa_pesos_1", "casa_pesos_2", "casa_pesos_3", "casa_pesos_4"],
+    "shuffle": [[1, 2]],
+    "start_room": "",
+    "ascent": {
+      "leave_time": 1.2,
+      "cruise_time": 2.6,
+      "arrive_time": 1.2,
+      "cruise_speed_px": 900,
+      "heal": 20,
+      "skip_hold": 0.5,
+      "arrival_hold": 1.5
+    },
+    "restart": {
+      "fade_out": 0.25,
+      "fade_in": 0.3
+    },
+    "variants": {
+      "salao": {
+        "floors": ["salao_andar_1", "salao_andar_2"],
+        "shuffle": [],
+        "ascent": { "heal": 25 }
+      }
+    }
+  },
+  "defaults": {
+    "grid_step_u": 2,
+    "wall_height_px": 256,
+    "pillar_radius": 0.8,
+    "kit": "torre01",
+    "seed": 1,
+    "tint": "ffffff",
+    "restart_delay": 1.8,
+    "token_rest": 1.0,
+    "max_alive": 8,
+    "next_wave_at_remaining": 1,
+    "spawn": {
+      "min_distance": 8,
+      "max_distance": 14,
+      "warning": 0.8,
+      "jitter": 0.4
+    },
+    "camera": {
+      "zoom": 1.0,
+      "follow_speed": 8.3,
+      "look_factor": 0.2,
+      "look_max_u": 3.0,
+      "look_pad_u": 2.5,
+      "look_time": 0.25,
+      "edge_margin_u": 7.0,
+      "edge_margin_back_u": 3.0,
+      "front_slack_px": 20,
+      "hero_box_px": [384, 216],
+      "hero_box_edge_px": [672, 378],
+      "body_height_px": 72,
+      "shake": {"max_offset_px": [32, 22], "power": 2, "decay": 3.0, "frequency": 22, "px_gain": 2.5, "seed": 1}
+    },
+    "perception": {
+      "alert_distance": 12,
+      "chain_distance": 6,
+      "offscreen_slack_u": 1.5,
+      "steer_lookahead_u": 2.5
+    }
+  },
+  "rooms": {
+    "salao_andar_1": {
+      "kind": "salao",
+      "floor": 1,
+      "seed": 4401,
+      "tint": "dce6ff",
+      "size_u": [44, 30],
+      "hero_start": [40, 26],
+      "arrival_pad": [36, 22, 8, 8],
+      "elevator": [18, 0, 8, 8],
+      "attack_tokens": { "melee": 1, "ranged": 1 },
+      "pillars": [[10, 7.5], [34, 7.5], [9, 22.5], [33, 23.5], [22, 25]],
+      "scenery": {
+        "wall_gx": {
+          "ornaments": [
+            ["par_engrenagens", 3.2], ["janela", 8.2], ["porta", 14.2], ["painel", 17.5], ["volante", 20], ["portao_elevador", 22], ["janela", 30.2], ["guincho", 36.6], ["estandarte", 42.6]
+          ],
+          "pilasters": [0, 11.2, 33.2],
+          "chains": [],
+          "lanterns": [26.8, 40]
+        },
+        "wall_gy": {
+          "ornaments": [
+            ["guincho", 3.0], ["janela", 7.6], ["porta", 13.4], ["trem_engrenagens", 21.2], ["janela", 27.3]
+          ],
+          "pilasters": [0, 10.45],
+          "chains": [],
+          "lanterns": [16.6]
+        },
+        "medallion": [22, 15],
+        "runner": {"from": [0.6, 13.4], "to": [15.8, 13.4], "width_u": 3},
+        "chandeliers": [[2.8, 17.5], [37.8, 2.8]],
+        "props": [
+          ["braseiro", 3.2, 5], ["braseiro", 34.6, 28.5], ["braseiro", 2.2, 28.3],
+          ["caixote", 41.6, 1.8], ["caixote", 15.6, 1.7], ["engrenagem_caida", 1.6, 23.5],
+          ["automato_sentado", 39, 1.5], ["automato_caido", 9.2, 1.7], ["contrapeso", 1.7, 18.8]
+        ]
+      },
+      "spawn_points": [
+        [12, 4], [17, 10], [5, 12],
+        [28, 4], [38, 5], [30, 11], [40, 12],
+        [5, 19], [16, 18], [7, 26], [16, 27],
+        [28, 19], [38, 18], [28, 27], [34, 27]
+      ],
+      "waves": [
+        { "sentinel": true, "groups": [
+          { "enemy": "corda_curta", "positions": [[27.5, 16.5], [30, 13.5], [25, 22]] }
+        ] },
+        { "groups": [
+          { "enemy": "corda_curta", "count": 4 },
+          { "enemy": "atirador_ponteiros", "count": 2 }
+        ] },
+        { "groups": [
+          { "enemy": "corda_curta", "count": 5 },
+          { "enemy": "atirador_ponteiros", "count": 2 }
+        ] }
+      ]
+    },
+    "salao_andar_2": {
+      "kind": "salao",
+      "floor": 2,
+      "size_u": [44, 30],
+      "seed": 4402,
+      "tint": "e8dcff",
+      "hero_start": [40, 26],
+      "arrival_pad": [36, 22, 8, 8],
+      "elevator": [18, 0, 8, 8],
+      "attack_tokens": { "melee": 2, "ranged": 1 },
+      "pillars": [[11, 9], [33, 9], [9, 20], [35, 19], [22, 24.5]],
+      "scenery": {
+        "wall_gx": {
+          "ornaments": [
+            ["guincho", 3.0], ["janela", 8.2], ["porta", 14.2], ["estandarte", 17.5], ["portao_elevador", 22], ["painel", 26.5], ["janela", 30.2], ["par_engrenagens", 37.8]
+          ],
+          "pilasters": [0, 11.2, 33.2],
+          "chains": [],
+          "lanterns": [41.6]
+        },
+        "wall_gy": {
+          "ornaments": [
+            ["par_engrenagens", 3], ["janela", 7.9], ["porta", 13.6], ["painel", 19], ["guincho", 22.77], ["janela", 27.3]
+          ],
+          "pilasters": [0, 10.65],
+          "chains": [],
+          "lanterns": [16.7]
+        },
+        "medallion": [22, 15],
+        "runner": {"from": [0.6, 13.6], "to": [15.8, 13.6], "width_u": 3},
+        "chandeliers": [[2.8, 17], [40.2, 2.8]],
+        "props": [
+          ["braseiro", 3.2, 5], ["braseiro", 34.6, 28.5], ["braseiro", 2.2, 28.3],
+          ["caixote", 12.6, 1.7], ["caixote", 41.6, 1.8], ["engrenagem_caida", 1.6, 16.6],
+          ["automato_sentado", 17.2, 1.5], ["automato_caido", 1.7, 7.6], ["contrapeso", 1.7, 25.2]
+        ]
+      },
+      "spawn_points": [
+        [10, 3], [14, 4], [4, 12], [18, 12],
+        [26, 12], [36, 4], [40, 10],
+        [4, 24], [14, 16], [15, 26], [10, 27],
+        [28, 18], [30, 26], [40, 20], [26, 21]
+      ],
+      "waves": [
+        { "sentinel": true, "groups": [
+          { "enemy": "corda_curta", "positions": [[28, 15], [24, 18], [25, 22]] },
+          { "enemy": "atirador_ponteiros", "positions": [[22, 12]] }
+        ] },
+        { "groups": [
+          { "enemy": "corda_curta", "count": 4 },
+          { "enemy": "atirador_ponteiros", "count": 2 }
+        ] },
+        { "groups": [
+          { "enemy": "corda_curta", "count": 5 },
+          { "enemy": "atirador_ponteiros", "count": 3 }
+        ] }
+      ]
+    },
+    "casa_pesos_1": {
+      "_comment": "Nivel 1, Casa dos Pesos, sala 1 do jam (design/versao-jam-dados.md, parte 2; antes era a fatia do ADR-0005, item 1, com 1 onda de 4 sentinelas). Mesma geometria do salao (44 x 30 U, mesmos 5 pilares); kit n1. Os pesos grandes e o monte de corda sao cenario e obstaculo parados. E o molde das salas 2 a 4 (mold): elas herdam tudo daqui e so dizem o que muda. restart_delay 2,95 + fade_out 0,25 + fade_in 0,3 = o heroi de pe em 3,5 s depois de morrer (jam.json, restart_after_death_seconds; eram 2,45 e 3,0 s antes de o veu da morte esperar death_screen_delay). Os riscos sairam de gx 20 para gx 14,5 (o portao do elevador fica em gx 22) e os pesos grandes de (27,5; 8) e (13; 21) para (29,5; 7,5) e (14,5; 23,5): longe do elevador e dos pontos de surgimento novos. Nas salas 2 a 4 o monte de corda sai da chegada para (41,5; 17,5); na sala 4 o segundo peso volta a (13; 21), longe do pilar (17; 25); nas salas 2 e 3 o primeiro peso vai para (35,5; 12), longe dos pilares (32; 8) e (31; 9).",
+      "kind": "casa_pesos",
+      "level": 1,
+      "kit": "n1",
+      "floor": 1,
+      "seed": 4101,
+      "tint": "ffffff",
+      "size_u": [44, 30],
+      "hero_start": [16, 11],
+      "elevator": [18, 0, 8, 8],
+      "attack_tokens": { "melee": 1, "ranged": 1, "swarm": 2 },
+      "max_alive": 10,
+      "restart_delay": 2.95,
+      "pillars": [[10, 7.5], [34, 7.5], [9, 22.5], [33, 23.5], [22, 25]],
+      "scenery": {
+        "wall_gx": {
+          "ornaments": [["janela", 8.2], ["riscos", 14.5], ["portao_elevador", 22], ["janela", 30.2]],
+          "pilasters": [],
+          "chains": [],
+          "lanterns": [26.8]
+        },
+        "wall_gy": {
+          "ornaments": [["janela", 7.6], ["janela", 27.3]],
+          "pilasters": [],
+          "chains": [],
+          "lanterns": [16.6]
+        },
+        "medallion": [22, 15],
+        "chandeliers": [],
+        "props": [
+          ["monte_corda", 6.0, 5.5], ["peso_grande", 29.5, 7.5], ["peso_grande", 14.5, 23.5],
+          ["caixote", 41.6, 1.8], ["caixote", 15.6, 1.7], ["contrapeso", 1.7, 18.8],
+          ["monte_corda", 37.5, 24.0]
+        ]
+      },
+      "spawn_points": [
+        [12, 4], [17, 10], [5, 12], [28, 4], [38, 5],
+        [30, 11], [40, 12], [5, 19], [16, 18], [7, 26],
+        [16, 27], [28, 19], [38, 18], [28, 27], [34, 27],
+        [10.5, 15], [30, 15], [11.5, 21], [38.5, 15.5], [4, 15],
+        [28.5, 3.5], [3, 3], [21.5, 22], [22.5, 15]
+      ],
+      "waves": [
+        { "sentinel": true, "groups": [
+          { "enemy": "corda_curta", "positions": [[27.5, 16.5], [30, 13.5], [25, 22]] }
+        ] },
+        { "groups": [
+          { "enemy": "corda_curta", "count": 4 },
+          { "enemy": "atirador_ponteiros", "count": 2 }
+        ] },
+        { "groups": [
+          { "enemy": "corda_curta", "count": 5 },
+          { "enemy": "atirador_ponteiros", "count": 2 }
+        ] }
+      ]
+    },
+    "casa_pesos_2": {
+      "_comment": "Sala 2 do jam: estreia o Tique (design/versao-jam-dados.md, parte 2). Molde casa_pesos_1; muda andar, semente, pilares, chegada, pontos e ondas.",
+      "mold": "casa_pesos_1",
+      "floor": 2,
+      "seed": 4102,
+      "hero_start": [40, 26],
+      "arrival_pad": [36, 22, 8, 8],
+      "pillars": [[12, 8], [32, 8], [10, 22], [28, 21], [22, 15]],
+      "scenery": {
+        "props": [
+          ["monte_corda", 6.0, 5.5], ["peso_grande", 35.5, 12.0], ["peso_grande", 14.5, 23.5],
+          ["caixote", 41.6, 1.8], ["caixote", 15.6, 1.7], ["contrapeso", 1.7, 18.8],
+          ["monte_corda", 41.5, 17.5]
+        ]
+      },
+      "spawn_points": [
+        [12, 4], [17, 10], [5, 12], [28, 4], [38, 5],
+        [30, 11], [40, 12], [5, 19], [16, 18], [7, 26],
+        [16, 27], [38, 18], [28, 27], [34, 27], [31, 16],
+        [10.5, 15], [24, 17], [12, 18.5], [37, 15], [3.5, 14.5],
+        [26.5, 10.5], [28.5, 3], [3, 3], [21.5, 23.5]
+      ],
+      "waves": [
+        { "sentinel": true, "groups": [
+          { "enemy": "corda_curta", "positions": [[24, 12], [30, 12], [18, 19]] }
+        ] },
+        { "groups": [
+          { "enemy": "tique", "count": 6 },
+          { "enemy": "corda_curta", "count": 3 },
+          { "enemy": "atirador_ponteiros", "count": 1 }
+        ] },
+        { "groups": [
+          { "enemy": "tique", "count": 8 },
+          { "enemy": "corda_curta", "count": 3 },
+          { "enemy": "atirador_ponteiros", "count": 2 }
+        ] }
+      ],
+      "wave_variants": [
+        [
+          { "sentinel": true, "groups": [
+            { "enemy": "corda_curta", "positions": [[24, 12], [30, 12], [18, 19]] }
+          ] },
+          { "groups": [
+            { "enemy": "tique", "count": 6 },
+            { "enemy": "corda_curta", "count": 2 },
+            { "enemy": "atirador_ponteiros", "count": 2 }
+          ] },
+          { "groups": [
+            { "enemy": "tique", "count": 8 },
+            { "enemy": "corda_curta", "count": 2 },
+            { "enemy": "atirador_ponteiros", "count": 3 }
+          ] }
+        ]
+      ]
+    },
+    "casa_pesos_3": {
+      "_comment": "Sala 3 do jam (design/versao-jam-dados.md, parte 2). Molde casa_pesos_1.",
+      "mold": "casa_pesos_1",
+      "floor": 3,
+      "seed": 4103,
+      "hero_start": [40, 26],
+      "arrival_pad": [36, 22, 8, 8],
+      "pillars": [[22, 13], [11, 19], [31, 9], [28, 22]],
+      "scenery": {
+        "props": [
+          ["monte_corda", 6.0, 5.5], ["peso_grande", 35.5, 12.0], ["peso_grande", 14.5, 23.5],
+          ["caixote", 41.6, 1.8], ["caixote", 15.6, 1.7], ["contrapeso", 1.7, 18.8],
+          ["monte_corda", 41.5, 17.5]
+        ]
+      },
+      "spawn_points": [
+        [12, 4], [17, 10], [5, 12], [28, 4], [38, 5],
+        [40, 12], [5, 19], [16, 18], [7, 26], [16, 27],
+        [28, 19], [38, 18], [28, 27], [34, 27], [30, 13],
+        [10, 15], [30, 15], [10.5, 13], [38.5, 14.5], [11, 21.5],
+        [3, 15], [28.5, 3.5], [3, 3], [22, 23]
+      ],
+      "waves": [
+        { "sentinel": true, "groups": [
+          { "enemy": "corda_curta", "positions": [[26, 17], [32, 17]] },
+          { "enemy": "atirador_ponteiros", "positions": [[22, 19]] }
+        ] },
+        { "groups": [
+          { "enemy": "corda_curta", "count": 4 },
+          { "enemy": "atirador_ponteiros", "count": 1 },
+          { "enemy": "tique", "count": 4 }
+        ] },
+        { "groups": [
+          { "enemy": "corda_curta", "count": 4 },
+          { "enemy": "atirador_ponteiros", "count": 2 },
+          { "enemy": "tique", "count": 6 }
+        ] }
+      ],
+      "wave_variants": [
+        [
+          { "sentinel": true, "groups": [
+            { "enemy": "corda_curta", "positions": [[26, 17], [32, 17]] },
+            { "enemy": "atirador_ponteiros", "positions": [[22, 19]] }
+          ] },
+          { "groups": [
+            { "enemy": "corda_curta", "count": 3 },
+            { "enemy": "atirador_ponteiros", "count": 1 },
+            { "enemy": "tique", "count": 8 }
+          ] },
+          { "groups": [
+            { "enemy": "corda_curta", "count": 2 },
+            { "enemy": "atirador_ponteiros", "count": 2 },
+            { "enemy": "tique", "count": 6 },
+            { "enemy": "tique", "count": 8 }
+          ] }
+        ]
+      ]
+    },
+    "casa_pesos_4": {
+      "_comment": "Sala 4 do jam, a do elite (design/versao-jam-dados.md, parte 2): o grupo com mark corda_dupla e health_scale 2,5 e o Corda-Curta elite (188 de vida, friso dourado, nao treme nem e empurrado). Molde casa_pesos_1.",
+      "mold": "casa_pesos_1",
+      "floor": 4,
+      "seed": 4104,
+      "hero_start": [40, 26],
+      "arrival_pad": [36, 22, 8, 8],
+      "pillars": [[10, 9], [34, 9], [22, 15], [10, 22], [27, 21], [17, 25]],
+      "scenery": {
+        "props": [
+          ["monte_corda", 6.0, 5.5], ["peso_grande", 29.5, 7.5], ["peso_grande", 13.0, 21.0],
+          ["caixote", 41.6, 1.8], ["caixote", 15.6, 1.7], ["contrapeso", 1.7, 18.8],
+          ["monte_corda", 41.5, 17.5]
+        ]
+      },
+      "spawn_points": [
+        [12, 4], [17, 10], [5, 12], [28, 4], [38, 5],
+        [30, 11], [40, 12], [5, 19], [16, 18], [7, 26],
+        [38, 18], [28, 27], [34, 27], [12, 14.5], [30, 15],
+        [23.5, 17], [10, 17.5], [31, 20], [3, 15], [33, 12.5],
+        [3, 13], [28.5, 3.5], [18.5, 27], [3, 3]
+      ],
+      "waves": [
+        { "sentinel": true, "groups": [
+          { "enemy": "corda_curta", "positions": [[26, 12], [30, 16], [22, 20]] }
+        ] },
+        { "groups": [
+          { "enemy": "corda_curta", "count": 3 },
+          { "enemy": "atirador_ponteiros", "count": 2 },
+          { "enemy": "tique", "count": 6 }
+        ] },
+        { "groups": [
+          { "enemy": "corda_curta", "count": 1, "mark": "corda_dupla", "health_scale": 2.5 },
+          { "enemy": "corda_curta", "count": 2 },
+          { "enemy": "atirador_ponteiros", "count": 1 },
+          { "enemy": "tique", "count": 6 }
+        ] }
+      ],
+      "wave_variants": [
+        [
+          { "sentinel": true, "groups": [
+            { "enemy": "corda_curta", "positions": [[26, 12], [30, 16], [22, 20]] }
+          ] },
+          { "groups": [
+            { "enemy": "corda_curta", "count": 2 },
+            { "enemy": "atirador_ponteiros", "count": 3 },
+            { "enemy": "tique", "count": 6 }
+          ] },
+          { "groups": [
+            { "enemy": "corda_curta", "count": 1, "mark": "corda_dupla", "health_scale": 2.5 },
+            { "enemy": "corda_curta", "count": 1 },
+            { "enemy": "atirador_ponteiros", "count": 2 },
+            { "enemy": "tique", "count": 6 }
+          ] }
+        ]
+      ]
+    },
+    "mostrador_iv": {
+      "_comment": "A arena do Vigia (trilha B; design/versao-jam-dados.md parte 4): 36 x 36 U, o herói chega pelo piso de chegada e começa em (18, 32), o corpo nasce em (18, 18). Sem pilares, sem inimigos além dele, sem elevador de saída (é o fim da torre). FICA FORA de tower.floors até o Vigia andar (G2, 08/12): para ligar, acrescente \"mostrador_iv\" no fim de tower.floors (os testes da torre esperam a sala 4 como a última). O cenário é PROVISÓRIO (as peças do kit n1, sem objetos): o mostrador IV pintado no chão é do Diretor de Arte. restart_delay 2,95 como nas outras (o herói de pé em 3,5 s depois de morrer).",
+      "kind": "mostrador",
+      "level": 1,
+      "kit": "n1",
+      "floor": 5,
+      "seed": 4105,
+      "tint": "ffffff",
+      "size_u": [36, 36],
+      "hero_start": [18, 32],
+      "arrival_pad": [14, 28, 8, 8],
+      "restart_delay": 2.95,
+      "camera": { "zoom": 0.85 },
+      "pillars": [],
+      "scenery": {
+        "wall_gx": { "ornaments": [], "pilasters": [], "chains": [], "lanterns": [] },
+        "wall_gy": { "ornaments": [], "pilasters": [], "chains": [], "lanterns": [] },
+        "medallion": [18, 18],
+        "chandeliers": [],
+        "props": []
+      },
+      "spawn_points": [],
+      "waves": [
+        { "groups": [
+          { "enemy": "vigia", "positions": [[18, 18]] }
+        ] }
+      ]
+    }
+  }
+}

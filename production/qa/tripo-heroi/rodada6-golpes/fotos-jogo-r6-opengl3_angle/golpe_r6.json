@@ -1,0 +1,251 @@
+{
+ "atlas": "res://production/qa/tripo-heroi/rodada6-golpes/atlas_previa/char_heroi_atlas_unico.json",
+ "driver": "opengl3_angle",
+ "lados": {
+  "ne": [
+   {
+    "avanco_u": 0.0,
+    "escala_camera": 1.0,
+    "flip_h": false,
+    "foto": "ne-q0.png",
+    "ground_u": [
+     19.8,
+     16.5
+    ],
+    "pivo_tela_px": [
+     960.0,
+     612.0
+    ],
+    "quadro": 0
+   },
+   {
+    "avanco_u": 0.0947,
+    "escala_camera": 1.0,
+    "flip_h": false,
+    "foto": "ne-q1.png",
+    "ground_u": [
+     19.8,
+     16.4053
+    ],
+    "pivo_tela_px": [
+     963.64,
+     610.18
+    ],
+    "quadro": 1
+   },
+   {
+    "avanco_u": 0.1875,
+    "escala_camera": 1.0,
+    "flip_h": false,
+    "foto": "ne-q2.png",
+    "ground_u": [
+     19.8,
+     16.3125
+    ],
+    "pivo_tela_px": [
+     966.29,
+     608.86
+    ],
+    "quadro": 2
+   },
+   {
+    "avanco_u": 0.2948,
+    "escala_camera": 1.0,
+    "flip_h": false,
+    "foto": "ne-q3.png",
+    "ground_u": [
+     19.8,
+     16.2052
+    ],
+    "pivo_tela_px": [
+     968.54,
+     607.73
+    ],
+    "quadro": 3
+   },
+   {
+    "avanco_u": 0.4001,
+    "escala_camera": 1.0,
+    "flip_h": false,
+    "foto": "ne-q4.png",
+    "ground_u": [
+     19.8,
+     16.0999
+    ],
+    "pivo_tela_px": [
+     970.12,
+     606.94
+    ],
+    "quadro": 4
+   },
+   {
+    "avanco_u": 0.4001,
+    "escala_camera": 1.0,
+    "flip_h": false,
+    "foto": "ne-q5.png",
+    "ground_u": [
+     19.8,
+     16.0999
+    ],
+    "pivo_tela_px": [
+     967.4,
+     608.3
+    ],
+    "quadro": 5
+   },
+   {
+    "avanco_u": 0.4001,
+    "escala_camera": 1.0,
+    "flip_h": false,
+    "foto": "ne-q6.png",
+    "ground_u": [
+     19.8,
+     16.0999
+    ],
+    "pivo_tela_px": [
+     965.43,
+     609.29
+    ],
+    "quadro": 6
+   },
+   {
+    "avanco_u": 0.4001,
+    "escala_camera": 1.0,
+    "flip_h": false,
+    "foto": "ne-q7.png",
+    "ground_u": [
+     19.8,
+     16.0999
+    ],
+    "pivo_tela_px": [
+     963.97,
+     610.02
+    ],
+    "quadro": 7
+   }
+  ],
+  "se": [
+   {
+    "avanco_u": 0.0,
+    "escala_camera": 1.0,
+    "flip_h": false,
+    "foto": "se-q0.png",
+    "ground_u": [
+     19.8,
+     16.5
+    ],
+    "pivo_tela_px": [
+     960.0,
+     612.0
+    ],
+    "quadro": 0
+   },
+   {
+    "avanco_u": 0.0944,
+    "escala_camera": 1.0,
+    "flip_h": false,
+    "foto": "se-q1.png",
+    "ground_u": [
+     19.8944,
+     16.5
+    ],
+    "pivo_tela_px": [
+     963.63,
+     613.82
+    ],
+    "quadro": 1
+   },
+   {
+    "avanco_u": 0.1871,
+    "escala_camera": 1.0,
+    "flip_h": false,
+    "foto": "se-q2.png",
+    "ground_u": [
+     19.9871,
+     16.5
+    ],
+    "pivo_tela_px": [
+     966.28,
+     615.14
+    ],
+    "quadro": 2
+   },
+   {
+    "avanco_u": 0.2938,
+    "escala_camera": 1.0,
+    "flip_h": false,
+    "foto": "se-q3.png",
+    "ground_u": [
+     20.0938,
+     16.5
+    ],
+    "pivo_tela_px": [
+     968.52,
+     616.26
+    ],
+    "quadro": 3
+   },
+   {
+    "avanco_u": 0.4,
+    "escala_camera": 1.0,
+    "flip_h": false,
+    "foto": "se-q4.png",
+    "ground_u": [
+     20.2,
+     16.5
+    ],
+    "pivo_tela_px": [
+     970.12,
+     617.06
+    ],
+    "quadro": 4
+   },
+   {
+    "avanco_u": 0.4,
+    "escala_camera": 1.0,
+    "flip_h": false,
+    "foto": "se-q5.png",
+    "ground_u": [
+     20.2,
+     16.5
+    ],
+    "pivo_tela_px": [
+     967.39,
+     615.69
+    ],
+    "quadro": 5
+   },
+   {
+    "avanco_u": 0.4,
+    "escala_camera": 1.0,
+    "flip_h": false,
+    "foto": "se-q6.png",
+    "ground_u": [
+     20.2,
+     16.5
+    ],
+    "pivo_tela_px": [
+     965.41,
+     614.7
+    ],
+    "quadro": 6
+   },
+   {
+    "avanco_u": 0.4,
+    "escala_camera": 1.0,
+    "flip_h": false,
+    "foto": "se-q7.png",
+    "ground_u": [
+     20.2,
+     16.5
+    ],
+    "pivo_tela_px": [
+     963.98,
+     613.99
+    ],
+    "quadro": 7
+   }
+  ]
+ },
+ "perto": false
+}

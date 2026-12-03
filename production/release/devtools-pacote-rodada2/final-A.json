@@ -1,0 +1,18 @@
+{
+  "variante": "final-A",
+  "erros": [],
+  "medidas": {
+    "idb": {
+      "bancos": [
+        "/userfs"
+      ],
+      "arquivos": {
+        "lojas": [
+          "FILE_DATA"
+        ],
+        "chaves": []
+      }
+    },
+    "janela_console_ou_menu_visivel": "ver capturas 01 e 02"
+  }
+}

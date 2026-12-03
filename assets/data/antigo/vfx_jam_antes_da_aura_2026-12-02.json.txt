@@ -1,0 +1,220 @@
+{
+  "_sobre": "Efeitos da versão do jam (design/versao-jam.md, itens 5 e 6). Dono: [2] Artista Técnico. Cores em hex sem #; tempos em segundos; tamanhos em px do mundo, salvo _u (unidades do chão). Desligar: enabled false.",
+  "elite_trim": {
+    "enabled": true,
+    "color": "b8862f",
+    "glint_color": "f2c94c",
+    "dark_color": "6b4a1e",
+    "alpha": 0.95,
+    "width_px": 3.5,
+    "inner": 0.85,
+    "glint_period_s": 2.4,
+    "glint_width_px": 34.0,
+    "glint_strength": 1.0
+  },
+  "hora_parada": {
+    "enabled": true,
+    "freeze": {
+      "in_s": 0.14,
+      "out_s": 0.22,
+      "tint": "9eb5e0",
+      "desaturate": 0.75,
+      "darken": 0.12,
+      "contrast": 0.92,
+      "keep_cyan": 1.0,
+      "keep_light": 0.6,
+      "fallback_multiply": "aabbd8"
+    },
+    "mark": {
+      "color": "3fe0e8",
+      "ink": "0b0c16",
+      "radius_px": 15.0,
+      "above_head_px": 30.0,
+      "pulse_hz": 1.6,
+      "pulse": 0.06,
+      "pop_s": 0.14,
+      "max_pips": 6,
+      "rim": 0.9,
+      "glaze": 0.12
+    },
+    "estalo": {
+      "color": "3fe0e8",
+      "core": "e8ffff",
+      "ink": "0b0c16",
+      "streak_s": 0.2,
+      "streak_fade_s": 0.16,
+      "streak_width_px": 14.0,
+      "burst_s": 0.3,
+      "burst_radius_u": 1.1,
+      "rays": 6,
+      "ray_px": 44.0,
+      "flash_peak": 0.4,
+      "flash_s": 0.12,
+      "flash_color": "dffcff"
+    }
+  },
+  "impacto": {
+    "_nota": "[2] Artista Técnico, 02/12/2026 (pedido 4c506df4; regras do Diretor de Arte em design/direcao-de-arte.md seção 9). Só imagem e câmera (src/vfx/impact_fx.gd); dano, alcance, tempos e invulnerabilidade não mudam. enabled false em cada parte a desliga; escala_movimento (0 a 1) multiplica zoom, empurrão e tremor (para uma opção 'reduzir tremor'); teto_tremor_px: o empurrão nunca leva tremor + empurrão acima disso. A pausa (hitstop), o tremor e o piscar ficam em combat_hero.json hit_feedback.",
+    "enabled": true,
+    "escala_movimento": 1.0,
+    "teto_tremor_px": 8,
+    "camera": {"enabled": true, "zoom_leve": 0.015, "zoom_forte": 0.035, "zoom_morte": 0.045, "zoom_apanha": 0.025, "zoom_entra_s": 0.03, "zoom_sai_s": 0.14, "empurrao_leve_px": 3, "empurrao_forte_px": 5, "empurrao_apanha_px": 6, "empurrao_s": 0.12},
+    "parada_golpe3": {"enabled": true, "s": 0.1, "_nota": "golpe forte do combo (golpe 3), não o especial: o especial segue no hitstop_heavy do combat_hero.json"},
+    "parada_morte": {"enabled": true, "s": 0.11},
+    "camera_lenta": {"enabled": true, "escala": 0.3, "s": 0.35, "sai_s": 0.15},
+    "inimigo": {"enabled": true, "achata": 0.08, "achata_forte": 0.1, "inclina_graus": 6, "segura_s": 0.035, "volta_s": 0.07},
+    "heroi": {"enabled": true, "achata": 0.06, "inclina_graus": 8, "segura_s": 0.04, "volta_s": 0.12},
+    "lascas": {"enabled": true, "n_leve": 6, "n_forte": 10, "s": 0.25, "velocidade_px": [260, 420], "comprimento_px": [8, 16], "abertura_graus": 70, "px": 2, "cores": ["f4ead5", "f2c94c"]},
+    "onda": {"enabled": true, "so_forte": true, "s": 0.24, "raio_u": [0.3, 1.1], "px": 2, "alfa": 0.8},
+    "poeira": {"enabled": true, "forca": 0.8},
+    "fundo_escuro": {"enabled": true, "cor": "0e1430", "alfa": 0.22, "alfa_morte": 0.28, "entra_s": 0.03, "s": 0.22, "limpo_px": [260, 170], "escuro_px": [900, 560]},
+    "vinheta": {"enabled": true, "cor": "e5383b", "alfa": 0.25, "largura": 0.12, "entra_s": 0.04, "sai_s": 0.25, "camada": 10}
+  },
+  "vfx_livres": {
+    "_sobre": "Efeitos com arte livre CC0 (src/vfx/sprite_fx.gd; atlas em assets/art/vfx/livres/ por tools/vfx_livres/monta_atlas.py). Cada efeito: enabled (false = o desenho por código de antes) e fonte (kenney | pvfx | codigo). Desligar tudo: enabled false aqui. Cores em hex sem #; _px em px de tela; _u em U do chão.",
+    "enabled": true,
+    "corte": {
+      "enabled": true, "fonte": "kenney",
+      "kenney": {"time_s": 0.26, "tam": 0.9, "varre_graus": 70.0, "altura_px": 26.0, "cor": "f4ead5", "borda": "3fe0e8", "borda_alfa": 0.7,
+        "leve": {"_sobre": "[02/12] Golpes 1 e 2 (adaga): arco contido. largura = de lado, espessura = para a frente (1 = como antes); alcance_exato põe a borda de fora no alcance real (1,6 U; o setor de dano não muda); borda_externa é a medida do slash_01. enabled false volta ao corte leve de antes.", "enabled": true, "largura": 0.6, "espessura": 0.65, "varre_graus": 40.0, "brilho": 0.85, "borda_alfa": 0.45, "alcance_exato": true, "borda_externa": 0.32, "altura_px": 8.0}, "atras_quando_sobe": {"_sobre": "[02/12] Golpe forte (3) mirando para cima na tela: o arco vai para trás do herói (camada aditiva no y_sort, logo antes dele), e o corpo cobre o arco em vez de estourar para branco. limiar = quanto o rumo na tela sobe (0 a 1). enabled false volta ao de antes.", "enabled": true, "limiar": 0.2, "so_forte": true}},
+      "pvfx": {"ms": 32.0, "de": 4, "ate": 8, "de_heavy": 4, "ate_heavy": 10, "escala": 1.5, "escala_heavy": 2.5, "frente": 0.7, "altura_px": 26.0}
+    },
+    "impacto": {
+      "enabled": true, "fonte": "kenney",
+      "kenney": {"time_s": 0.2, "tam_px": 110.0, "tam_heavy_px": 150.0, "cor": "fffaf0", "quente": "f2c94c"},
+      "pvfx": {"ms": 32.0, "escala": 2.0, "escala_heavy": 3.0}
+    },
+    "poeira": {"enabled": true, "fonte": "kenney", "time_s": 0.45, "cor": "c3cbe6", "alfa": 0.55, "raio_u": 0.4, "cresce": 1.6, "recua_u": 0.45, "puffs": 3},
+    "esquiva": {"enabled": true, "fonte": "kenney", "time_s": 0.3, "cor": "3fe0e8", "largura_px": 46.0, "alfa": 0.8, "altura_px": 34.0},
+    "morte": {
+      "enabled": true, "fonte": "kenney", "tamanho_min_px": 30.0,
+      "kenney": {"time_s": 0.6, "terra": 3},
+      "pvfx": {"ms": 45.0}
+    }
+  },
+  "combat_fx_suave": {
+    "_sobre": "Efeitos fluidos do combate (src/vfx/combat_fx_suave.gd): corte que varre, faisca que abre, Badalada macia, lascas na morte e poeira. false = desenho de antes, sem poeira.",
+    "enabled": true,
+    "slash": {"time_s": 0.22, "sweep_s": 0.055, "tail_lag_s": 0.075, "band": 0.8, "heavy_band": 0.92, "feather_u": 0.09, "alpha": 1.0, "core": "f4ead5", "rim": "3fe0e8", "segments": 20},
+    "spark": {"time_s": 0.18, "open_s": 0.035, "ray_px": 40.0, "heavy_ray_px": 56.0, "width_px": 7.0, "heavy_width_px": 9.5, "rays": 4, "heavy_rays": 6, "spin": 0.5, "ring_px": 26.0, "core": "fffaf0", "hot": "f2c94c"},
+    "ring": {"time_s": 0.28, "echo_delay_s": 0.05, "band": 0.36, "feather_u": 0.16, "alpha": 0.95, "segments": 48, "color": "3fe0e8", "core": "f4ead5"},
+    "burst": {"time_s": 0.55, "shards_min": 5, "shards_max": 9, "speed_u": 1.7, "lift_px": 190.0, "gravity_px": 1050.0, "shard_px": 8.5, "ring_u": 0.95, "ink": "0b0c16"},
+    "dust": {"time_s": 0.4, "color": "a9b3d1", "alpha": 0.42, "radius_u": 0.2, "grow": 1.8, "drift_u": 0.3, "puffs": 3, "step_strength": 0.8, "dodge_start_strength": 1.6, "dodge_end_strength": 1.2, "heavy_strength": 1.4, "special_strength": 2.4}
+  },
+  "cartas": {
+    "_sobre": "Efeitos das cartas (design/cartas-arte.md c; Artista Técnico 01/12/2026). Muda só cor e forma, nunca tamanho nem tempo do golpe. Desligar: enabled false.",
+    "enabled": true,
+    "cores": {
+      "lento": "8bebf0",
+      "eco_numero": "c4a6ff",
+      "ferrugem_numero": "9fe0b1",
+      "tinta": "0b0c16",
+      "_sobre": "As cores dos 4 naipes vêm de Palette.suit (src/core/palette.gd); aqui só as derivadas."
+    },
+    "limites": {
+      "clarao_max": "c9d6e8",
+      "chao_alfa_max": 0.45,
+      "aviso_alfa": 0.5,
+      "aviso_raio_u": 3.2,
+      "fantasmas_eco_max": 2
+    },
+    "mao_ligeira": {
+      "fio_px": 3.0,
+      "fio_alfa": 0.95,
+      "copias": [
+        {
+          "alfa": 0.35,
+          "atraso_s": 0.06
+        },
+        {
+          "alfa": 0.15,
+          "atraso_s": 0.12
+        }
+      ],
+      "riscos": 4,
+      "risco_comp_u": 0.9,
+      "risco_larg_px": 2.5,
+      "risco_s": 0.16,
+      "risco_alfa": 0.8
+    },
+    "passo_duplo": {
+      "faixa_px": 3.0,
+      "faixa_sep_px": 9.0,
+      "faixa_alfa": 0.45,
+      "faixa_s": 0.32,
+      "pips_px": 6.0
+    },
+    "badalada_dupla": {
+      "fio_px": 2.0,
+      "alfa": 0.45,
+      "fecha_alfa": 0.7,
+      "estilhacos": 6,
+      "estilhaco_px": 6.0,
+      "numero_px": 18
+    },
+    "lamina_corroida": {
+      "pino_px": 6.0,
+      "pino_raio_px": 24.0,
+      "pino_arco_graus": 110.0,
+      "acima_cabeca_px": 44.0,
+      "mancha_u": 0.5,
+      "mancha_alfa": 0.4,
+      "clarao_s": 0.12,
+      "clarao_alfa": 0.55,
+      "gotas": 2,
+      "_numero": "false desde 02/12: o DamageNumbers da UI já mostra o pulso da Ferrugem (estilo ferrugem); com os dois o número saía dobrado",
+      "numero": false,
+      "numero_px": 18,
+      "numero_sobe_px": 26.0,
+      "numero_s": 0.7
+    },
+    "badalada_muda": {
+      "icone_px": 18.0,
+      "acima_barra_px": 14.0,
+      "aro_px": 2.0,
+      "borda_alfa": 0.9,
+      "vernizamento": 0.12
+    },
+    "lento": {
+      "_sobre": "Anel do Lento sob o inimigo (design/cartas-arte.md, Pausa): 12 marcas de relógio tracejadas, nunca linha fechada, elipse 2:1 menor que o anel do herói, 2 px, cor cores.lento. Lê EnemyStatus (seconds_left e total do LENTO). Some no Parado (sem anel no chão). Gira devagar e para na Hora Parada. Desligar: enabled false.",
+      "enabled": true,
+      "raio_extra_u": 0.35,
+      "marcas": 12,
+      "traco": 0.5,
+      "px": 2.0,
+      "marca_forte_px": 3.0,
+      "alfa": 0.45,
+      "gira_voltas_s": 0.06,
+      "entra_s": 0.15,
+      "sai_s": 0.3
+    },
+    "rastro_ferrugem": {
+      "_sobre": "Faixa do Rastro de Ferrugem (card_rastro_ferrugem.strips()). Só triângulos no chão, sem material novo. Desligar: enabled false. Alfa limitado por limites.chao_alfa_max e cai à metade perto de um aviso.",
+      "enabled": true,
+      "alfa": 0.45,
+      "chapa": 0.85,
+      "chapa_verde": 0.3,
+      "borda_px": 3.0,
+      "entra_s": 0.15,
+      "sai_s": 0.6,
+      "manchas_por_u": 2.2,
+      "mancha_u_min": 0.16,
+      "mancha_u_max": 0.32,
+      "bolha_hz": 1.2,
+      "vapor": 4,
+      "vapor_s": 1.6,
+      "vapor_sobe_px": 34.0,
+      "vapor_alfa": 0.34
+    },
+    "marca": {
+      "enabled": false,
+      "aviso_alfa": 0.5
+    },
+    "hud": {
+      "vaga_acende_s": 0.35,
+      "vaga_alfa": 0.55,
+      "carta_brilho_s": 0.45,
+      "carta_brilho_px": 14.0
+    }
+  }
+}

@@ -34,6 +34,9 @@ func _ready() -> void:
 	for argument: String in OS.get_cmdline_user_args():
 		if argument.begins_with("--shots="):
 			_shots = argument.trim_prefix("--shots=")
+	if ShotGuard.refuses(_shots):
+		get_tree().quit(2)
+		return
 	_main = (load(MAIN_SCENE) as PackedScene).instantiate()
 	add_child(_main)
 	var first: CombatRoom = _main.get(&"room")

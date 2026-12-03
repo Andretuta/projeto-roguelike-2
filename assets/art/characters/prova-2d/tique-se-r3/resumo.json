@@ -1,0 +1,112 @@
+[
+  {
+    "animacao": "idle",
+    "quadros": 4,
+    "variacao_casco_px": 7,
+    "alturas_px": [
+      36,
+      53,
+      43,
+      38
+    ],
+    "contatos_y": [
+      223,
+      224,
+      224,
+      224
+    ]
+  },
+  {
+    "animacao": "andar",
+    "quadros": 6,
+    "variacao_casco_px": 2,
+    "alturas_px": [
+      38,
+      39,
+      40,
+      45,
+      43,
+      37
+    ],
+    "contatos_y": [
+      224,
+      224,
+      223,
+      224,
+      224,
+      224
+    ]
+  },
+  {
+    "animacao": "aviso",
+    "quadros": 4,
+    "variacao_casco_px": 10,
+    "alturas_px": [
+      44,
+      43,
+      39,
+      36
+    ],
+    "contatos_y": [
+      224,
+      224,
+      224,
+      224
+    ]
+  },
+  {
+    "animacao": "ataque",
+    "quadros": 6,
+    "variacao_casco_px": 14,
+    "alturas_px": [
+      35,
+      37,
+      46,
+      45,
+      40,
+      40
+    ],
+    "contatos_y": [
+      224,
+      224,
+      224,
+      224,
+      224,
+      224
+    ]
+  },
+  {
+    "animacao": "dano",
+    "quadros": 2,
+    "variacao_casco_px": 13,
+    "alturas_px": [
+      44,
+      37
+    ],
+    "contatos_y": [
+      224,
+      224
+    ]
+  },
+  {
+    "animacao": "morte",
+    "quadros": 6,
+    "variacao_casco_px": 18,
+    "alturas_px": [
+      49,
+      55,
+      40,
+      38,
+      39,
+      31
+    ],
+    "contatos_y": [
+      224,
+      224,
+      224,
+      224,
+      224,
+      224
+    ]
+  }
+]

@@ -1,0 +1,49 @@
+{
+ "latencia_contexto_ms": 74.0,
+ "contexto_estado": [
+  "running",
+  "suspended"
+ ],
+ "primeiro_som_depois_do_clique_ms": 11.8,
+ "golpes_com_som": "30 de 30",
+ "atraso_golpe_ms_todos_p50": 1020.9,
+ "atraso_golpe_ms_todos_p95": 6254.0,
+ "atraso_golpe_ms_todos_max": 11436.4,
+ "atraso_golpe_ms_10s_p50": 1942.2,
+ "atraso_golpe_ms_10s_p95": 6254.0,
+ "atraso_golpe_ms_10s_max": 11436.4,
+ "atrasos_brutos": [
+  11436.4,
+  -50.0,
+  3898.6,
+  3387.5,
+  2867.3,
+  772.6,
+  812.0,
+  1304.7,
+  -19.9,
+  269.9,
+  6254.0,
+  1767.2,
+  5211.7,
+  317.0,
+  216.0,
+  5207.7,
+  3150.1,
+  2635.9,
+  2117.3,
+  1608.8,
+  1089.9,
+  327.4,
+  60.6,
+  1076.8,
+  135.4,
+  20.1,
+  14.3,
+  -9.3,
+  965.0,
+  126.2
+ ]
+}
+console audio: ['AudioDirector: modo de teste ?audio=sample (todos os efeitos curtos)']
+erros: []

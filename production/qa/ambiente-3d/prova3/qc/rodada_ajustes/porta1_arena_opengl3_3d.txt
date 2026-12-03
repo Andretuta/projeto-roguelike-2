@@ -1,0 +1,10 @@
+passa     e_arena_chegada_1_normal.png {'arquivo': 'e_arena_chegada_1_normal.png', 'pedra_pct': np.float64(84.6), 'pedra_luz': 15.8, 'pedra_croma': 12.3, 'pedra_matiz': 261.0, 'claro_pct': np.float64(0.09), 'latao_pct': np.float64(2.3)} -> ok
+passa     e_arena_chegada_2_perto.png {'arquivo': 'e_arena_chegada_2_perto.png', 'pedra_pct': np.float64(78.1), 'pedra_luz': 15.6, 'pedra_croma': 12.7, 'pedra_matiz': 264.0, 'claro_pct': np.float64(0.2), 'latao_pct': np.float64(3.0)} -> ok
+passa     f_arena_centro_1_normal.png {'arquivo': 'f_arena_centro_1_normal.png', 'pedra_pct': np.float64(86.1), 'pedra_luz': 15.9, 'pedra_croma': 12.3, 'pedra_matiz': 261.0, 'claro_pct': np.float64(0.09), 'latao_pct': np.float64(2.2)} -> ok
+passa     f_arena_centro_2_perto.png {'arquivo': 'f_arena_centro_2_perto.png', 'pedra_pct': np.float64(79.4), 'pedra_luz': 15.3, 'pedra_croma': 12.6, 'pedra_matiz': 263.0, 'claro_pct': np.float64(0.19), 'latao_pct': np.float64(2.0)} -> ok
+passa     g_arena_borda_1_normal.png {'arquivo': 'g_arena_borda_1_normal.png', 'pedra_pct': np.float64(85.4), 'pedra_luz': 15.6, 'pedra_croma': 12.0, 'pedra_matiz': 261.0, 'claro_pct': np.float64(0.09), 'latao_pct': np.float64(1.5)} -> ok
+passa     g_arena_borda_2_perto.png {'arquivo': 'g_arena_borda_2_perto.png', 'pedra_pct': np.float64(80.0), 'pedra_luz': 15.7, 'pedra_croma': 12.8, 'pedra_matiz': 263.0, 'claro_pct': np.float64(0.2), 'latao_pct': np.float64(1.4)} -> ok
+passa     h_arena_aviso_1_normal.png {'arquivo': 'h_arena_aviso_1_normal.png', 'pedra_pct': np.float64(85.8), 'pedra_luz': 15.9, 'pedra_croma': 12.3, 'pedra_matiz': 261.0, 'claro_pct': np.float64(0.09), 'latao_pct': np.float64(2.0)} -> ok
+passa     h_arena_aviso_2_perto.png {'arquivo': 'h_arena_aviso_2_perto.png', 'pedra_pct': np.float64(77.9), 'pedra_luz': 15.3, 'pedra_croma': 12.7, 'pedra_matiz': 264.0, 'claro_pct': np.float64(0.19), 'latao_pct': np.float64(0.7)} -> ok
+
+8 capturas do nivel 1 (noite, andar 1 (noite)), 0 reprovadas

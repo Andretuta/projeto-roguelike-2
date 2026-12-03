@@ -1,0 +1,27 @@
+extends CombatModifier
+
+# Carta Golpe em Eco (eco / ataque): repete o Ataque apos um atraso no ponto de inicio do golpe.
+var _repeat_delay: float = 0.0
+var _fraction: float = 0.0
+var _cancels_telegraph: bool = false
+
+
+func setup(level: int, cfg: Dictionary) -> void:
+	super.setup(level, cfg)
+	_repeat_delay = float(cfg.get("repeat_delay", 0.0))
+	_fraction = float(_at_level(cfg, "repeat_damage_fraction", 0.0))
+	_cancels_telegraph = bool(cfg.get("echo_cancels_telegraph", false))
+
+
+func on_strike_started(hero: Hero, strike: Strike) -> void:
+	if strike.kind != Strike.KIND_ATTACK or strike.is_echo:
+		return
+	if hero.world == null:
+		return
+	if hero.world.time_stop != null and hero.world.time_stop.is_stopped():
+		return
+	var echo: Strike = strike.duplicate_strike()
+	echo.is_echo = true
+	echo.damage = roundf(strike.damage * _fraction)
+	echo.cancels_telegraph = _cancels_telegraph
+	hero.world.schedule_strike(_repeat_delay, echo)

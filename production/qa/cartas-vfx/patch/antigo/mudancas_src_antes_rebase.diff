@@ -1,0 +1,232 @@
+--- src/gameplay/combat_fx.gd	2026-12-01 05:51:05.958230900 -0300
++++ /e/TIMERUSH-rascunhos-at/cartas-vfx/projeto-copia/src/gameplay/combat_fx.gd	2026-12-01 15:38:00.409027300 -0300
+@@ -23,6 +23,8 @@
+ var _items: Array[Dictionary] = []
+ ## O desenho suave, ou null (desligado no vfx_jam.json, ou trocado por teste).
+ var suave: CombatFxSuave = CombatFxSuave.create()
++## Efeitos das cartas (CardFx), ou null se o bloco "cartas" do vfx_jam.json estiver desligado.
++var cards: CardFx = CardFx.create()
+ var _hero: Hero = null
+ 
+ 
+@@ -87,6 +89,10 @@
+ 	if hero == null:
+ 		return
+ 	_hero = hero
++	if cards != null:
++		if cards.get_parent() == null:
++			add_child(cards)
++		cards.attach(get_parent() as CombatWorld, hero)
+ 	if not hero.stepped.is_connected(_on_hero_stepped):
+ 		hero.stepped.connect(_on_hero_stepped)
+ 	if not hero.dodged.is_connected(_on_hero_dodged):
+@@ -122,6 +128,8 @@
+ 
+ ## Desenha a forma de um golpe (usado nos golpes repetidos pelas cartas de Eco).
+ func strike_shape(strike: Strike) -> void:
++	if cards != null and cards.on_strike(strike):
++		return  # o eco da Badalada Dupla é desenhado pelo CardFx (contorno roxo)
+ 	if strike.shape == Strike.Shape.CIRCLE:
+ 		ring(strike.origin, strike.reach)
+ 	else:
+@@ -130,6 +138,8 @@
+ 
+ ## Envelhece os efeitos. Usa o tempo real: a pausa no acerto não congela efeitos.
+ func tick(delta: float) -> void:
++	if cards != null:
++		cards.tick(delta)
+ 	if _items.is_empty():
+ 		return
+ 	for item: Dictionary in _items:
+--- src/gameplay/combat_world.gd	2026-12-01 14:21:41.628988500 -0300
++++ /e/TIMERUSH-rascunhos-at/cartas-vfx/projeto-copia/src/gameplay/combat_world.gd	2026-12-01 15:38:00.477001200 -0300
+@@ -324,6 +324,9 @@
+ 		list.append(prop)
+ 	if hero != null:
+ 		list.append(hero)
++	# efeitos de chão das cartas: antes dos inimigos, para o aviso vermelho desenhar por cima
++	if fx != null and fx.cards != null:
++		list.append(fx.cards)
+ 	for enemy: Enemy in enemies:
+ 		list.append(enemy)
+ 	for enemy: Enemy in _dying:
+--- src/gameplay/hero.gd	2026-12-01 13:37:04.837515900 -0300
++++ /e/TIMERUSH-rascunhos-at/cartas-vfx/projeto-copia/src/gameplay/hero.gd	2026-12-01 15:50:34.817555900 -0300
+@@ -56,6 +56,8 @@
+ const _PULSE_HZ_DEFAULT: float = 7.0
+ const _PULSE_MIN_DEFAULT: float = 0.55
+ 
++## Cor das poças do rastro da esquiva. Com carta na vaga da esquiva, o CardFx põe a cor do naipe (design/cartas-arte.md c).
++var trail_color: Color = Palette.TIME_CYAN
+ ## De onde vêm os comandos. O jogo usa PlayerInputSource.
+ var input_source: HeroInputSource = HeroInputSource.new()
+ var state: State = State.FREE
+@@ -373,7 +375,7 @@
+ 		var fade: float = 1.0 - float(ghost["age"]) / _TRAIL_TIME
+ 		var at: Vector2 = ghost["at"]
+ 		GroundDraw.fill_circle(canvas, at, body_radius * 1.2,
+-				Palette.alpha(Palette.TIME_CYAN, 0.45 * fade))
++				Palette.alpha(trail_color, 0.45 * fade))
+ 	if _sprite != null and _sprite.is_lit():
+ 		# Sombra de contato macia (degradê), mais escura logo sob os pés, e a
+ 		# projetada também macia, para o lado oposto ao da luz.
+--- src/ui/card_slots.gd	2026-12-01 15:36:39.020844100 -0300
++++ /e/TIMERUSH-rascunhos-at/cartas-vfx/projeto-copia/src/ui/card_slots.gd	2026-12-01 15:38:27.733864900 -0300
+@@ -16,6 +16,7 @@
+ const OUTLINE: int = 5
+ const PIP_SIZE: float = 12.0
+ const PIP_GAP: float = 8.0
++## Cor do naipe: a oficial (vfx_jam.json, bloco "cartas", via CardFx.suit_color), a mesma da tela de oferta.
+ ## As vagas na ordem em que aparecem: vaga do baralho e chave do nome (locales/ui.csv).
+ const SLOTS: Array[Dictionary] = [
+ 	{"slot": &"attack", "key": "vaga.ataque"},
+@@ -29,6 +30,9 @@
+ # Por vaga: a cor do naipe e o nível (0 = vazia), para o _draw dos pontos.
+ var _colors: Array[Color] = []
+ var _levels: Array[int] = []
++## Por vaga: quanto falta da luz que acende quando a carta da vaga é usada (segundos).
++var _lit_left: Array[float] = []
++var _hero: Hero = null
+ 
+ 
+ ## Cria as vagas como filhas de parent.
+@@ -42,12 +46,14 @@
+ 
+ 
+ func _ready() -> void:
++	set_process(false)
+ 	for index: int in SLOTS.size():
+ 		var top: float = TOP_LEFT.y + float(index) * ROW_HEIGHT
+ 		_slot_labels.append(_make_label(Vector2(TOP_LEFT.x, top), FONT_SLOT, UiFonts.title()))
+ 		_card_labels.append(_make_label(Vector2(TOP_LEFT.x, top + 26.0), FONT_CARD, UiFonts.text_bold()))
+ 		_colors.append(Palette.BRASS)
+ 		_levels.append(0)
++		_lit_left.append(0.0)
+ 	_refresh()
+ 
+ 
+@@ -61,7 +67,60 @@
+ 	_refresh()
+ 
+ 
++## Liga ao herói: a vaga acende na cor do naipe quando a carta dela entra em ação (ataque, especial, esquiva).
++func bind_hero(hero: Hero) -> void:
++	if _hero != null and is_instance_valid(_hero):
++		_hero.attack_started.disconnect(_on_attack)
++		_hero.special_started.disconnect(_on_special)
++		_hero.dodged.disconnect(_on_dodge)
++	_hero = hero
++	if _hero != null:
++		_hero.attack_started.connect(_on_attack)
++		_hero.special_started.connect(_on_special)
++		_hero.dodged.connect(_on_dodge)
++
++
++func _on_attack(_combo_index: int) -> void:
++	_light(&"attack")
++
++
++func _on_special() -> void:
++	_light(&"special")
++
++
++func _on_dodge(_origin: Vector2, _direction: Vector2) -> void:
++	_light(&"dodge")
++
++
++# Acende a vaga se ela tem carta.
++func _light(slot: StringName) -> void:
++	for index: int in SLOTS.size():
++		if SLOTS[index]["slot"] == slot and _levels[index] > 0:
++			_lit_left[index] = GameData.num(CardFx.load_cfg().get("hud", {}), "vaga_acende_s", 0.35)
++	set_process(true)
++
++
++func _process(delta: float) -> void:
++	var any: bool = false
++	for index: int in _lit_left.size():
++		if _lit_left[index] > 0.0:
++			_lit_left[index] = maxf(_lit_left[index] - delta, 0.0)
++			any = true
++	queue_redraw()
++	if not any:
++		set_process(false)
++
++
+ func _draw() -> void:
++	var lit_time: float = maxf(GameData.num(CardFx.load_cfg().get("hud", {}), "vaga_acende_s", 0.35), 0.001)
++	var lit_alpha: float = GameData.num(CardFx.load_cfg().get("hud", {}), "vaga_alfa", 0.55)
++	for index: int in _lit_left.size():
++		if _lit_left[index] > 0.0:
++			var top: float = TOP_LEFT.y + float(index) * ROW_HEIGHT
++			var k: float = _lit_left[index] / lit_time
++			var box: Rect2 = Rect2(TOP_LEFT.x - 10.0, top - 2.0, ROW_WIDTH + 12.0, ROW_HEIGHT - 6.0)
++			draw_rect(box, Palette.alpha(_colors[index], lit_alpha * k * 0.35))
++			draw_rect(Rect2(box.position, Vector2(4.0, box.size.y)), Palette.alpha(_colors[index], lit_alpha * k * 1.5))
+ 	for index: int in _levels.size():
+ 		var level: int = _levels[index]
+ 		var center_y: float = TOP_LEFT.y + float(index) * ROW_HEIGHT + 40.0
+@@ -90,7 +149,7 @@
+ 		var cfg: Dictionary = CardFactory.card_cfg(id)
+ 		_card_labels[index].text = tr(str(cfg.get("name_key", "")))
+ 		_card_labels[index].add_theme_color_override(&"font_color", Palette.IVORY)
+-		_colors[index] = Palette.suit(str(cfg.get("suit", "")))
++		_colors[index] = CardFx.suit_color(str(cfg.get("suit", "")))
+ 		_levels[index] = _deck.level_of(id)
+ 	queue_redraw()
+ 
+--- src/ui/card_offer_screen.gd	2026-12-01 15:36:39.020844100 -0300
++++ /e/TIMERUSH-rascunhos-at/cartas-vfx/projeto-copia/src/ui/card_offer_screen.gd	2026-12-01 15:38:27.778863900 -0300
+@@ -42,6 +42,7 @@
+ const CARD_STAGGER: float = 0.06
+ const PIP_SIZE: float = 14.0
+ const PIP_GAP: float = 10.0
++## Cor de cada naipe: a oficial (vfx_jam.json, bloco "cartas", via CardFx.suit_color); o naipe que não está lá usa o latão.
+ const KIND_COLORS: Dictionary = {
+ 	"nova": Color("3fe0e8"),
+ 	"melhoria": Color("f2c94c"),
+@@ -191,6 +192,7 @@
+ 		panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
+ 		var tween: Tween = _tween()
+ 		if other == index:
++			_glow(panel, _cards[other]["color"])
+ 			tween.tween_property(panel, "scale", Vector2.ONE * 1.12, fade_out * 0.6)
+ 			tween.parallel().tween_property(panel, "modulate:a", 0.0, fade_out)
+ 		else:
+@@ -204,6 +206,17 @@
+ 	card_chosen.emit(index)
+ 
+ 
++# Brilho da carta escolhida: a sombra da moldura vira a cor do naipe e abre, depois some com a carta.
++func _glow(panel: Panel, color: Color) -> void:
++	var hud: Dictionary = CardFx.load_cfg().get("hud", {})
++	var box: StyleBoxFlat = _card_box(true, color)
++	box.border_color = color
++	box.shadow_color = Palette.alpha(color, 0.85)
++	panel.add_theme_stylebox_override(&"panel", box)
++	var open: Tween = _tween()
++	open.tween_property(box, "shadow_size", int(GameData.num(hud, "carta_brilho_px", 14.0)) * 3, GameData.num(hud, "carta_brilho_s", 0.45))
++
++
+ func _finish_close() -> void:
+ 	if not _open:
+ 		_clear_cards()
+@@ -282,7 +295,7 @@
+ 	var cfg: Dictionary = CardFactory.card_cfg(id)
+ 	var kind: String = str(item.get("kind", "nova"))
+ 	var suit: String = str(cfg.get("suit", ""))
+-	var color: Color = Palette.suit(suit)
++	var color: Color = CardFx.suit_color(suit)
+ 	var level: int = mini(int(item.get("level_after", 1)) + (1 if on_time else 0), CardFactory.max_level())
+ 	var name_key: String = str(cfg.get("name_key", "card.%s" % id))
+ 	var panel: Panel = Panel.new()
+--- src/ui/combat_hud.gd	2026-12-01 14:11:43.196373400 -0300
++++ /e/TIMERUSH-rascunhos-at/cartas-vfx/projeto-copia/src/ui/combat_hud.gd	2026-12-01 15:38:27.779864900 -0300
+@@ -153,6 +153,7 @@
+ 	_hero = room.hero
+ 	if not same_hero:
+ 		_shown_health = _hero.health
++		_card_slots.bind_hero(_hero)
+ 	_message_panel.visible = false
+ 	_hint_label.text = ""
+ 	_floor_label.show_parts(tr("hud.andar").to_upper(), UiFonts.integer(room.floor_number), Palette.GOLD)

@@ -1,0 +1,30 @@
+--- a/src/ui/card_offer_screen.gd (oficial de 01/12 15:52)
++++ b/src/ui/card_offer_screen.gd
+@@ -191,6 +191,7 @@
+ 		panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
+ 		var tween: Tween = _tween()
+ 		if other == index:
++			_glow(panel, _cards[other]["color"])
+ 			tween.tween_property(panel, "scale", Vector2.ONE * 1.12, fade_out * 0.6)
+ 			tween.parallel().tween_property(panel, "modulate:a", 0.0, fade_out)
+ 		else:
+@@ -204,6 +205,19 @@
+ 	card_chosen.emit(index)
+ 
+ 
++# Brilho da carta escolhida: a moldura e a sombra viram a cor do naipe e a sombra abre, depois some com a
++# carta. Tempo e tamanho em assets/data/vfx_jam.json, bloco "cartas", "hud" ([2] Artista Técnico).
++func _glow(panel: Panel, color: Color) -> void:
++	var hud: Dictionary = CardFx.load_cfg().get("hud", {})
++	var box: StyleBoxFlat = _card_box(true, color)
++	box.border_color = color
++	box.shadow_color = Palette.alpha(color, 0.85)
++	panel.add_theme_stylebox_override(&"panel", box)
++	var open: Tween = _tween()
++	open.tween_property(box, "shadow_size", int(GameData.num(hud, "carta_brilho_px", 14.0)) * 3,
++			GameData.num(hud, "carta_brilho_s", 0.45))
++
++
+ func _finish_close() -> void:
+ 	if not _open:
+ 		_clear_cards()

@@ -1,0 +1,72 @@
+{
+ "anim": "g_aviso_a",
+ "clip": "Sword_Heavy_Combo",
+ "frames_clipe": [
+  0,
+  3,
+  6,
+  9
+ ],
+ "quadros": {
+  "0": {
+   "quadro_clipe": 0,
+   "contato_D": true,
+   "contato_E": false,
+   "pe_de_apoio": "D",
+   "tornozelo_D_px": [
+    247.0,
+    433.8
+   ],
+   "tornozelo_E_px": [
+    252.7,
+    390.7
+   ]
+  },
+  "1": {
+   "quadro_clipe": 3,
+   "contato_D": true,
+   "contato_E": false,
+   "pe_de_apoio": "D",
+   "tornozelo_D_px": [
+    252.8,
+    437.8
+   ],
+   "tornozelo_E_px": [
+    241.3,
+    388.6
+   ]
+  },
+  "2": {
+   "quadro_clipe": 6,
+   "contato_D": true,
+   "contato_E": false,
+   "pe_de_apoio": "D",
+   "tornozelo_D_px": [
+    264.8,
+    436.9
+   ],
+   "tornozelo_E_px": [
+    222.7,
+    379.5
+   ]
+  },
+  "3": {
+   "quadro_clipe": 9,
+   "contato_D": false,
+   "contato_E": false,
+   "pe_de_apoio": "D",
+   "tornozelo_D_px": [
+    253.2,
+    426.2
+   ],
+   "tornozelo_E_px": [
+    216.8,
+    366.5
+   ]
+  }
+ },
+ "recuo_pe_apoio_px_por_quadro_amostrado": [
+  5.8,
+  12.0
+ ]
+}

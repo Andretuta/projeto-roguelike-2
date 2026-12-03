@@ -1,0 +1,144 @@
+# MOVIDO PARA ANTIGO em 02/12/2026: testava o Tique 3D (atlas char_tique_*), que saiu do jogo na volta dos personagens ao 2D (ordem do usuário). Não roda mais na suíte nem no vigia.
+extends SceneTree
+## Portão de QA do Tique 3D, parte sem imagem (QA Lead, 02/12/2026): atlas aprovado, pivô, reserva com a chave
+## desligada, números de combate de design/versao-jam-dados, 5 recomeços com 8 Tiques sem crescer, custo da simulação.
+##   godot --headless --path . -s res://tests/smoke/tique_3d_portao_check.gd --quit-after 9000
+const ROOM: Dictionary = {"size_u": [30, 20], "hero_start": [15, 10], "attack_tokens": {"melee": 1, "ranged": 1, "swarm": 2},
+		"token_rest": 0.0, "pillars": [[10, 8]], "waves": []}
+var _ok: int = 0
+var _bad: int = 0
+var _room: CombatRoom = null
+
+func _initialize() -> void:
+	_run.call_deferred()
+
+func _expect(c: bool, label: String, detail: String = "") -> void:
+	if c: _ok += 1
+	else: _bad += 1
+	print("  %s %s %s" % ["ok   " if c else "FALHA", label, detail])
+
+func _frames(n: int) -> void:
+	for i: int in n: await physics_frame
+
+func _cfg() -> Dictionary:
+	return (GameData._read("res://assets/data/combat_enemies.json")["enemies"] as Dictionary)["tique"]
+
+func _new_room() -> void:
+	if _room != null and is_instance_valid(_room): _room.free()
+	_room = (load("res://scenes/rooms/combat_room.tscn") as PackedScene).instantiate()
+	_room.room_override = ROOM
+	root.add_child(_room)
+	await _frames(3)
+
+func _swarm(n: int) -> Array[Enemy]:
+	var out: Array[Enemy] = []
+	var cfg: Dictionary = _cfg()
+	for i: int in n:
+		var e: Enemy = (load(str(cfg["scene"])) as PackedScene).instantiate()
+		e.setup(&"tique", cfg, 0.0)
+		_room.world.add_enemy(e, Vector2(21.0 + float(i % 4), 8.0 + float(i / 4)))
+		out.append(e)
+	return out
+
+func _run() -> void:
+	await process_frame
+	print("Atlas")
+	var cfg: Dictionary = _cfg()
+	var atlas: Dictionary = ActorSprite._atlas_of("tique")
+	_expect(not atlas.is_empty(), "atlas do Tique carregou")
+	var sprites: Dictionary = GameData._read("res://assets/data/actor_sprites.json")
+	var actors: Dictionary = sprites.get("actors", sprites)
+	var scfg: Dictionary = actors.get("tique", {})
+	_expect(not scfg.is_empty(), "bloco tique em actor_sprites.json")
+	_expect(EnemyAtlas.problems(atlas, scfg).is_empty(), "EnemyAtlas.problems vazio", str(EnemyAtlas.problems(atlas, scfg)))
+	var raw: Dictionary = GameData.load_json("res://assets/art/characters/char_tique_atlas_unico.json")
+	var pivot: Array = raw["pivot_px"]
+	_expect(int(raw["frame_px"]) == 128 and int(pivot[0]) == 64 and int(pivot[1]) == 92, "quadro 128 e pivô [64,92]", str(pivot))
+	var spread: int = 0
+	var max_w: int = 0
+	var max_h: int = 0
+	for an: String in raw["animations"]:
+		for side: String in raw["animations"][an]:
+			var cnt: int = (raw["animations"][an][side] as Array).size()
+			if cnt != (raw["animations"][an]["se"] as Array).size(): spread += 1
+			for f: Dictionary in raw["animations"][an][side]:
+				if an in ["idle", "andar", "aviso", "ataque"]:
+					max_w = maxi(max_w, int(f["w"])); max_h = maxi(max_h, int(f["h"]))
+	_expect(spread == 0, "mesma quantidade de quadros nos dois lados")
+	_expect(max_w <= 80 and max_h <= 56, "corpo em pé cabe em ~80x56 px", "(%d x %d)" % [max_w, max_h])
+	print("Dados de combate (design/versao-jam-dados.md)")
+	_expect(int(cfg["max_health"]) == 20 and int(cfg["damage"]) == 4 and str(cfg["token"]) == "swarm", "vida 20, dano 4, ficha swarm")
+	_expect(is_equal_approx(float(cfg["telegraph"]), 0.5) and is_equal_approx(float(cfg["strike_time"]), 0.1) and is_equal_approx(float(cfg["recovery"]), 0.8), "tempos 0,5 / 0,1 / 0,8")
+	_expect(is_equal_approx(float(cfg["reach"]), 1.0) and int(cfg["arc_degrees"]) == 80 and is_equal_approx(float(cfg["move_speed"]), 4.0), "alcance 1,0, arco 80, velocidade 4")
+	print("Reserva com a chave desligada")
+	var on: Dictionary = EnemyArt.resolve(cfg, "tique")
+	_expect(str(on["art"]) == "tique" and not bool(on["fallback"]), "art_3d true usa o atlas do Tique", str(on))
+	var off_cfg: Dictionary = cfg.duplicate(true)
+	off_cfg["art_3d"] = false
+	var off: Dictionary = EnemyArt.resolve(off_cfg, "tique")
+	_expect(str(off["art"]) == "corda_curta" and is_equal_approx(float(off["art_scale"]), 0.55) and bool(off["fallback"]), "art_3d false volta ao Corda-Curta a 55%", str(off))
+	print("Enxame de 8: só 2 anunciam; nenhum número muda")
+	await _new_room()
+	var list: Array[Enemy] = _swarm(8)
+	var hero: Hero = _room.hero
+	hero.max_health = 1000000.0
+	hero.health = 1000000.0
+	var max_tele: int = 0
+	var max_tokens: int = 0
+	var struck: Array[int] = [0]
+	for e: Enemy in list: e.struck.connect(func() -> void: struck[0] += 1)
+	for i: int in 600:
+		await physics_frame
+		var tele: int = 0
+		for e: Enemy in list:
+			if e.state == Enemy.State.TELEGRAPH: tele += 1
+		max_tele = maxi(max_tele, tele)
+		max_tokens = maxi(max_tokens, _room.world.tokens.in_use(&"swarm"))
+	_expect(max_tele <= 2 and max_tokens <= 2, "no máximo 2 anunciando e 2 fichas em uso", "(avisando %d, fichas %d)" % [max_tele, max_tokens])
+	_expect(struck[0] > 0, "o enxame morde de verdade", "(%d mordidas em 10 s)" % struck[0])
+	print("Morte do Tique: ele cai e some")
+	var victim: Enemy = list[0]
+	var k: Strike = Strike.new()
+	k.damage = 1000.0
+	k.origin = hero.ground_pos
+	victim.take_hit(k)
+	_expect(victim.state == Enemy.State.DYING, "vida zerada entra em DYING")
+	await _frames(120)
+	_expect(not is_instance_valid(victim) or victim.is_death_finished(), "a morte termina")
+	print("5 recomeços com 8 Tiques sem crescer")
+	await _new_room()
+	_swarm(2)
+	await _frames(30)
+	var n0: int = int(Performance.get_monitor(Performance.OBJECT_NODE_COUNT))
+	var r0: int = int(Performance.get_monitor(Performance.OBJECT_RESOURCE_COUNT))
+	var o0: int = int(Performance.get_monitor(Performance.OBJECT_ORPHAN_NODE_COUNT))
+	var m0: float = Performance.get_monitor(Performance.MEMORY_STATIC)
+	for r: int in 5:
+		await _new_room()
+		var l: Array[Enemy] = _swarm(8)
+		await _frames(120)
+		for e: Enemy in l:
+			if is_instance_valid(e): e._set_state(Enemy.State.DYING)
+		await _frames(90)
+	await _new_room()
+	await _frames(10)
+	var n1: int = int(Performance.get_monitor(Performance.OBJECT_NODE_COUNT))
+	var r1: int = int(Performance.get_monitor(Performance.OBJECT_RESOURCE_COUNT))
+	var o1: int = int(Performance.get_monitor(Performance.OBJECT_ORPHAN_NODE_COUNT))
+	var m1: float = Performance.get_monitor(Performance.MEMORY_STATIC)
+	_expect(n1 <= n0 + 10, "nós não crescem", "(%d → %d)" % [n0, n1])
+	_expect(r1 <= r0 + 20, "recursos não crescem", "(%d → %d)" % [r0, r1])
+	_expect(o1 <= o0 + 2, "órfãos não crescem", "(%d → %d)" % [o0, o1])
+	_expect(m1 <= m0 * 1.15 + 2000000.0, "memória estática sem crescer >15%", "(%.1f → %.1f MB)" % [m0 / 1048576.0, m1 / 1048576.0])
+	print("Custo da simulação com 8 Tiques")
+	await _new_room()
+	_swarm(8)
+	await _frames(10)
+	for rate: int in [60, 144]:
+		var t0: int = Time.get_ticks_usec()
+		var steps: int = rate * 3
+		for i: int in steps: _room.world.step(1.0 / rate)
+		var per: float = float(Time.get_ticks_usec() - t0) / steps / 1000.0
+		_expect(per < 4.0, "passo a %d qps" % rate, "(%.3f ms por passo)" % per)
+	print("tique_3d_portao_check: %s (%d ok, %d falhas)" % ["PASSOU" if _bad == 0 else "FALHOU", _ok, _bad])
+	quit(0 if _bad == 0 else 1)

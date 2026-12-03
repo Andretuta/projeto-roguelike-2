@@ -1,0 +1,271 @@
+{
+ "fontes_usadas": {
+  "sfx_ui_carta_vira_01": [
+   "bookflip1",
+   "int_click3"
+  ],
+  "sfx_ui_carta_vira_02": [
+   "bookflip2",
+   "int_click3"
+  ],
+  "sfx_ui_carta_vira_03": [
+   "bookflip3",
+   "int_click3"
+  ],
+  "sfx_ui_carta_luz": [
+   "air02",
+   "int_glass2",
+   "steam4",
+   "vib1"
+  ],
+  "sfx_ui_carta_aura": [
+   "air01",
+   "glass_h1",
+   "kbell_h0",
+   "tom4",
+   "vib1"
+  ],
+  "sfx_ui_menu_move_01": [
+   "int_click1",
+   "tick1"
+  ],
+  "sfx_ui_menu_move_02": [
+   "int_click1",
+   "tick2"
+  ],
+  "sfx_ui_carregado": [
+   "metallatch",
+   "spring01",
+   "spring09",
+   "tick1",
+   "tick2",
+   "vib1"
+  ],
+  "sfx_heroi_acerto_v2_01": [
+   "clash5",
+   "metal_med0",
+   "plate_light0",
+   "punch_h1",
+   "tom4"
+  ],
+  "sfx_heroi_acerto_v2_02": [
+   "clash3",
+   "metal_light1",
+   "plate_med0",
+   "punch_h1",
+   "tom4"
+  ],
+  "sfx_heroi_acerto_v2_03": [
+   "clash8",
+   "metal_med1",
+   "plate_light1",
+   "punch_h1",
+   "tom4"
+  ],
+  "sfx_heroi_acerto_pesado_v2": [
+   "kbell_h2",
+   "metal_heavy1",
+   "mslam01",
+   "plate_heavy0",
+   "punch_h0",
+   "sword8",
+   "tom4"
+  ],
+  "sfx_heroi_golpe_forte_v2": [
+   "swing",
+   "swish13",
+   "swish9",
+   "sword8"
+  ],
+  "sfx_heroi_dano_v2": [
+   "chainmail1",
+   "metal_light0",
+   "punch_h0",
+   "punch_h1",
+   "tick1",
+   "tick2",
+   "tom4"
+  ],
+  "sfx_cordacurta_morte_v2": [
+   "chain1",
+   "metal_heavy0",
+   "mfall02",
+   "plate_heavy1",
+   "punch_h0",
+   "spring09",
+   "tom4"
+  ],
+  "sfx_atirador_morte_v2": [
+   "bell01",
+   "glass03",
+   "glass_med1",
+   "mfall01",
+   "punch_h1",
+   "tom4"
+  ],
+  "sfx_tique_morte_v2_01": [
+   "int_glass3",
+   "spring03",
+   "tom4"
+  ],
+  "sfx_tique_morte_v2_02": [
+   "int_glass5",
+   "spring03",
+   "tom4"
+  ]
+ },
+ "medidas": [
+  {
+   "arquivo": "assets/audio/amb/amb_carregando_loop.ogg",
+   "tipo": "amb",
+   "duracao_s": 4.0,
+   "canais": 1,
+   "pico_dbfs": -3.6,
+   "rms_dbfs": -26.0
+  },
+  {
+   "arquivo": "assets/audio/sfx/sfx_atirador_morte_v2.wav",
+   "tipo": "sfx",
+   "duracao_s": 1.485,
+   "canais": 1,
+   "pico_dbfs": -1.0,
+   "rms_dbfs": -23.0
+  },
+  {
+   "arquivo": "assets/audio/sfx/sfx_cordacurta_morte_v2.wav",
+   "tipo": "sfx",
+   "duracao_s": 0.994,
+   "canais": 1,
+   "pico_dbfs": -1.0,
+   "rms_dbfs": -19.8
+  },
+  {
+   "arquivo": "assets/audio/sfx/sfx_heroi_acerto_pesado_v2.wav",
+   "tipo": "sfx",
+   "duracao_s": 0.869,
+   "canais": 1,
+   "pico_dbfs": -1.0,
+   "rms_dbfs": -18.3
+  },
+  {
+   "arquivo": "assets/audio/sfx/sfx_heroi_acerto_v2_01.wav",
+   "tipo": "sfx",
+   "duracao_s": 0.456,
+   "canais": 1,
+   "pico_dbfs": -1.0,
+   "rms_dbfs": -21.4
+  },
+  {
+   "arquivo": "assets/audio/sfx/sfx_heroi_acerto_v2_02.wav",
+   "tipo": "sfx",
+   "duracao_s": 0.493,
+   "canais": 1,
+   "pico_dbfs": -1.0,
+   "rms_dbfs": -19.4
+  },
+  {
+   "arquivo": "assets/audio/sfx/sfx_heroi_acerto_v2_03.wav",
+   "tipo": "sfx",
+   "duracao_s": 0.448,
+   "canais": 1,
+   "pico_dbfs": -1.0,
+   "rms_dbfs": -20.5
+  },
+  {
+   "arquivo": "assets/audio/sfx/sfx_heroi_dano_v2.wav",
+   "tipo": "sfx",
+   "duracao_s": 0.675,
+   "canais": 1,
+   "pico_dbfs": -1.0,
+   "rms_dbfs": -19.6
+  },
+  {
+   "arquivo": "assets/audio/sfx/sfx_heroi_golpe_forte_v2.wav",
+   "tipo": "sfx",
+   "duracao_s": 0.727,
+   "canais": 1,
+   "pico_dbfs": -1.0,
+   "rms_dbfs": -18.8
+  },
+  {
+   "arquivo": "assets/audio/sfx/sfx_tique_morte_v2_01.wav",
+   "tipo": "sfx",
+   "duracao_s": 0.418,
+   "canais": 1,
+   "pico_dbfs": -1.0,
+   "rms_dbfs": -21.2
+  },
+  {
+   "arquivo": "assets/audio/sfx/sfx_tique_morte_v2_02.wav",
+   "tipo": "sfx",
+   "duracao_s": 0.422,
+   "canais": 1,
+   "pico_dbfs": -1.0,
+   "rms_dbfs": -22.6
+  },
+  {
+   "arquivo": "assets/audio/sfx/sfx_ui_carregado.wav",
+   "tipo": "sfx",
+   "duracao_s": 0.976,
+   "canais": 1,
+   "pico_dbfs": -1.0,
+   "rms_dbfs": -18.4
+  },
+  {
+   "arquivo": "assets/audio/sfx/sfx_ui_carta_aura.wav",
+   "tipo": "sfx",
+   "duracao_s": 1.458,
+   "canais": 1,
+   "pico_dbfs": -1.0,
+   "rms_dbfs": -17.7
+  },
+  {
+   "arquivo": "assets/audio/sfx/sfx_ui_carta_luz.wav",
+   "tipo": "sfx",
+   "duracao_s": 0.648,
+   "canais": 1,
+   "pico_dbfs": -1.0,
+   "rms_dbfs": -17.7
+  },
+  {
+   "arquivo": "assets/audio/sfx/sfx_ui_carta_vira_01.wav",
+   "tipo": "sfx",
+   "duracao_s": 0.175,
+   "canais": 1,
+   "pico_dbfs": -1.0,
+   "rms_dbfs": -27.7
+  },
+  {
+   "arquivo": "assets/audio/sfx/sfx_ui_carta_vira_02.wav",
+   "tipo": "sfx",
+   "duracao_s": 0.205,
+   "canais": 1,
+   "pico_dbfs": -1.0,
+   "rms_dbfs": -28.1
+  },
+  {
+   "arquivo": "assets/audio/sfx/sfx_ui_carta_vira_03.wav",
+   "tipo": "sfx",
+   "duracao_s": 0.183,
+   "canais": 1,
+   "pico_dbfs": -1.0,
+   "rms_dbfs": -27.6
+  },
+  {
+   "arquivo": "assets/audio/sfx/sfx_ui_menu_move_01.wav",
+   "tipo": "sfx",
+   "duracao_s": 0.181,
+   "canais": 1,
+   "pico_dbfs": -1.0,
+   "rms_dbfs": -25.2
+  },
+  {
+   "arquivo": "assets/audio/sfx/sfx_ui_menu_move_02.wav",
+   "tipo": "sfx",
+   "duracao_s": 0.181,
+   "canais": 1,
+   "pico_dbfs": -1.0,
+   "rms_dbfs": -21.9
+  }
+ ]
+}

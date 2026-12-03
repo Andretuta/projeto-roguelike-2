@@ -1,0 +1,13 @@
+{
+ "texels_costas": 937203,
+ "L_mediana_costas_depois": 26.232681274414062,
+ "L_mediana_frente_ferro_depois": 36.593170166015625,
+ "arestas_de_tinta_ombreira": 1183,
+ "texels_dobras": 6857,
+ "texels_mostrador": 41903,
+ "params": {
+  "f_base": "#565560",
+  "f_sombra": "#484650",
+  "luz_de": "0.8"
+ }
+}

@@ -1,0 +1,143 @@
+class_name CardOffer
+extends RefCounted
+## Sorteio da oferta de cartas, depois de cada sala (design/versao-jam-dados.md §6, "Oferta").
+##
+## Sem estado global: só usa o RandomNumberGenerator recebido. Mesma semente e mesmo
+## baralho dão a mesma oferta. Todos os números vêm de cards.json (bloco "offer").
+
+## Tentativas de sorteio até achar uma oferta que cumpra as regras (com a primeira oferta).
+const ATTEMPTS: int = 200
+
+
+## Sorteia a oferta. Cada item: {id, slot, kind, level_after}; kind é &"nova", &"melhoria" ou
+## &"troca"; level_after é o nível que a carta teria sem o bônus "Na hora".
+## refused: cartas mostradas e recusadas na oferta anterior (peso × refused_scale).
+## first_offer: primeira oferta da partida (3 naipes diferentes e pelo menos 1 de Ataque).
+static func roll(deck: CardDeck, rng: RandomNumberGenerator, refused: Array[StringName] = [], first_offer: bool = false) -> Array[Dictionary]:
+	var cfg: Dictionary = CardFactory.offer_cfg()
+	var count: int = int(cfg.get("count", 3))
+	var pool: Array[Dictionary] = _pool(deck, refused, cfg)
+	if pool.is_empty():
+		return []
+	var best: Array[Dictionary] = []
+	for attempt: int in ATTEMPTS:
+		var picks: Array[Dictionary] = _draw(pool, rng, count, cfg)
+		if _valid(picks, cfg, first_offer):
+			return _clean(picks)
+		if picks.size() > best.size():
+			best = picks
+	push_warning("CardOffer: nenhuma oferta cumpriu as regras em %d tentativas." % ATTEMPTS)
+	return _clean(best)
+
+
+## Candidatas: cada carta que ainda não está no nível máximo, com o tipo da oferta e o peso.
+static func _pool(deck: CardDeck, refused: Array[StringName], cfg: Dictionary) -> Array[Dictionary]:
+	var weights: Dictionary = cfg.get("weights", {})
+	var owned_scale: float = float(cfg.get("owned_suit_scale", 1.5))
+	var refused_scale: float = float(cfg.get("refused_scale", 0.5))
+	var owned_suits: Dictionary = {}
+	for slot: StringName in CardDeck.SLOTS:
+		var id: StringName = deck.card_in(slot)
+		if id != &"":
+			owned_suits[CardFactory.suit_of(id)] = true
+	var max_level: int = CardFactory.max_level()
+	var pool: Array[Dictionary] = []
+	for id: StringName in CardFactory.ids():
+		var level: int = deck.level_of(id)
+		if level >= max_level:
+			continue
+		var slot: StringName = CardFactory.slot_of(id)
+		var kind: StringName = &"melhoria"
+		var level_after: int = level + 1
+		if level == 0:
+			var occupant: StringName = deck.card_in(slot)
+			if occupant == &"":
+				kind = &"nova"
+				level_after = 1
+			else:
+				kind = &"troca"
+				level_after = deck.level_of(occupant)
+		var suit: StringName = CardFactory.suit_of(id)
+		var weight: float = float(weights.get(String(kind), 0.0))
+		if owned_suits.has(suit):
+			weight *= owned_scale
+		if refused.has(id):
+			weight *= refused_scale
+		pool.append({"id": id, "slot": slot, "kind": kind, "level_after": level_after, "weight": weight, "suit": suit})
+	return pool
+
+
+## Um sorteio sem repetir carta, com o limite de trocas e de naipe. Cada passo escolhe por peso.
+static func _draw(pool: Array[Dictionary], rng: RandomNumberGenerator, count: int, cfg: Dictionary) -> Array[Dictionary]:
+	var max_troca: int = int(cfg.get("max_troca", 1))
+	var max_suit: int = int(cfg.get("max_same_suit", 2))
+	var remaining: Array[Dictionary] = pool.duplicate()
+	var picks: Array[Dictionary] = []
+	var troca_n: int = 0
+	var suit_n: Dictionary = {}
+	while picks.size() < count:
+		var eligible: Array[int] = []
+		var total: float = 0.0
+		for i: int in remaining.size():
+			var item: Dictionary = remaining[i]
+			if item["kind"] == &"troca" and troca_n >= max_troca:
+				continue
+			if int(suit_n.get(item["suit"], 0)) >= max_suit:
+				continue
+			eligible.append(i)
+			total += float(item["weight"])
+		if eligible.is_empty() or total <= 0.0:
+			break
+		var roll_value: float = rng.randf() * total
+		var chosen: int = eligible[eligible.size() - 1]
+		for i: int in eligible:
+			roll_value -= float(remaining[i]["weight"])
+			if roll_value < 0.0:
+				chosen = i
+				break
+		var item: Dictionary = remaining[chosen]
+		remaining.remove_at(chosen)
+		picks.append(item)
+		if item["kind"] == &"troca":
+			troca_n += 1
+		suit_n[item["suit"]] = int(suit_n.get(item["suit"], 0)) + 1
+	return picks
+
+
+## A oferta cumpre as regras? (sem repetir, no máximo 1 troca, no máximo 2 do mesmo naipe;
+## na primeira oferta, naipes diferentes e pelo menos 1 de Ataque).
+static func _valid(picks: Array[Dictionary], cfg: Dictionary, first_offer: bool) -> bool:
+	var max_troca: int = int(cfg.get("max_troca", 1))
+	var max_suit: int = int(cfg.get("max_same_suit", 2))
+	var seen: Dictionary = {}
+	var suits: Dictionary = {}
+	var troca_n: int = 0
+	var attack_n: int = 0
+	for item: Dictionary in picks:
+		if seen.has(item["id"]):
+			return false
+		seen[item["id"]] = true
+		if item["kind"] == &"troca":
+			troca_n += 1
+		if item["slot"] == CombatModifier.SLOT_ATTACK:
+			attack_n += 1
+		suits[item["suit"]] = int(suits.get(item["suit"], 0)) + 1
+	if troca_n > max_troca:
+		return false
+	for suit: Variant in suits:
+		if int(suits[suit]) > max_suit:
+			return false
+	if first_offer:
+		var first_cfg: Dictionary = cfg.get("first_offer", {})
+		var need_suits: int = mini(int(first_cfg.get("distinct_suits", 3)), picks.size())
+		var need_attack: int = mini(int(first_cfg.get("min_attack", 1)), picks.size())
+		if suits.size() < need_suits or attack_n < need_attack:
+			return false
+	return true
+
+
+static func _clean(picks: Array[Dictionary]) -> Array[Dictionary]:
+	var out: Array[Dictionary] = []
+	for item: Dictionary in picks:
+		out.append({"id": item["id"], "slot": item["slot"], "kind": item["kind"], "level_after": item["level_after"]})
+	return out

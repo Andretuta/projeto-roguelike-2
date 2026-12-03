@@ -12,9 +12,23 @@ extends SceneTree
 const STEP: float = 1.0 / 120.0
 const ROOM_SCENE: String = "res://scenes/rooms/combat_room.tscn"
 const SALAO_ID: String = "salao_andar_1"
+const CASA_ID: String = "casa_pesos_1"
+## A arena do Vigia (combat_rooms.json): sala do jam que não segue a regra das salas de combate.
+const ARENA_ID: String = "mostrador_iv"
 const DUMMY_HEALTH: float = 100000.0
 ## Quantas conferências este arquivo faz. Atualize ao acrescentar ou tirar uma.
-const EXPECTED_CHECKS: int = 136
+## 151 até 01/12; 187 com a versão do jam (salas 2 a 4 nos laços por sala, espaço do jam, torre do salão e _check_jam);
+## 195 com a morte à vista (véu depois da queda, fala 1,2 s, herói caído: 5 conferências novas em _check_dead_hero e 3 em _check_jam);
+## 202 com os golpes do herói 3D (impulso do especial e combo emendado sem quadro de idle: 3 em _check_special_lunge e 4 em _check_combo_chain);
+## 205 com a corrida no mesmo passo em que o golpe acaba (3 conferências novas em _check_combo_chain);
+## 207 com os golpes de 12 e 16 quadros da etapa 4 (golpe 2 entra no quadro 0 logo depois do último quadro do golpe 1;
+## o especial passa pelos 16 quadros em ordem);
+## 217 com a arena do Vigia nos dados (mostrador_iv, 01/12): ela sai da regra das salas do jam (24 pontos, pilares,
+## elevador) e ganha as 4 conferências dela em _check_vigia_arena; os laços por sala (cenário, pré-carga) passam a contá-la
+## (6 conferências a mais);
+## 231 com o corte do jam (02/12): as salas casa_pesos_5 e casa_pesos_6 entram nos laços por sala (7 conferências cada: lustres,
+## espaço do jam, cenário, mecanismos, decalques, luzes e janelas = 14 a mais).
+const EXPECTED_CHECKS: int = 231
 ## Sala pequena e vazia para as regras de combate: 20 x 12 U, sem ondas, com as
 ## fichas antigas (2 de perto + 1 de longe) e sem descanso de ficha.
 const TEST_ROOM: Dictionary = {
@@ -55,6 +69,8 @@ var _room: CombatRoom = null
 var _input: FakeInput = null
 var _hero_cfg: Dictionary = {}
 var _enemies_cfg: Dictionary = {}
+## O quadro do herói a cada passo da última _swing_names.
+var _swing_frames: Array[int] = []
 
 
 func _initialize() -> void:
@@ -69,9 +85,12 @@ func _run() -> void:
 	_enemies_cfg = GameData.load_json(GameData.ENEMIES_PATH)
 	_check_projection()
 	_check_combo()
+	_check_combo_chain()
 	_check_special()
+	_check_special_lunge()
 	_check_dodge()
 	_check_melee_enemy()
+	_check_dead_hero()
 	_check_enemy_art()
 	_check_cancel()
 	_check_tokens()
@@ -83,6 +102,7 @@ func _run() -> void:
 	_check_shake_and_hitstop()
 	_check_salao_data()
 	_check_scenery_budget()
+	await _check_casa_pesos()
 	_check_pillars()
 	_check_pillar_holes()
 	_check_perception()
@@ -92,6 +112,7 @@ func _run() -> void:
 	await _check_ascent()
 	_check_death_and_restart()
 	await _check_restart_fade()
+	_check_jam()
 	_check_player_input()
 	# Um erro de script interrompe uma conferência sem contar falha: por isso o
 	# total de conferências feitas também tem que bater.
@@ -200,11 +221,16 @@ func _check_combo() -> void:
 	var ended: int = 0
 	var was_attacking: bool = false
 	var guard: int = 0
+	# Com o botão segurado o golpe seguinte começa no mesmo passo em que o anterior acaba (o herói não
+	# sai de ATTACK): o fim de um golpe é sair de ATTACK ou um golpe novo começar.
+	var started: Array[int] = [0]
+	_room.hero.attack_started.connect(func(_index: int) -> void: started[0] += 1)
 	while ended < 3 and guard < 2000:
 		guard += 1
+		var started_before: int = started[0]
 		_room.world.step(STEP)
 		var attacking: bool = _room.hero.state == Hero.State.ATTACK
-		if was_attacking and not attacking:
+		if was_attacking and (not attacking or started[0] > started_before):
 			ended += 1
 		was_attacking = attacking
 	var elapsed: float = _room.world.sim_time - start
@@ -214,6 +240,113 @@ func _check_combo() -> void:
 	_input.next.attack_held = false
 	_advance(1.0)
 	_expect(_room.hero.state == Hero.State.FREE, "sem comando o herói volta a ficar livre")
+
+
+# Combo emendado (01/12/2026): com o próximo golpe já pedido (botão segurado, ou clique guardado
+# no fim da recuperação), ataque1 -> ataque2 -> ataque3 -> ataque1 se emendam. O desenho nunca cai
+# em "idle" no meio: o golpe seguinte começa no mesmo passo em que o anterior acaba.
+func _check_combo_chain() -> void:
+	print("Combo emendado: nenhum quadro de idle entre um golpe e o seguinte")
+	var held: Array[String] = _swing_names(1.45, [], true)
+	_expect(_dedupe(held).slice(0, 4) == ["ataque1", "ataque2", "ataque3", "ataque1"],
+			"botão segurado: ataque1, ataque2, ataque3 e de novo ataque1, em ordem", str(_dedupe(held)))
+	_expect(_idle_inside(held) == 0, "botão segurado: 0 quadros de idle entre os golpes",
+			"(%d passos de idle)" % _idle_inside(held))
+	# Cliques soltos, cada um dado 0,11 s antes de o golpe acabar (o pedido guardado dura 0,15 s).
+	var taps: Array[String] = _swing_names(1.75, [0.0, 0.2, 0.5, 1.05], false)
+	_expect(_dedupe(taps) == ["ataque1", "ataque2", "ataque3", "ataque1", "idle"],
+			"cliques guardados: os 4 golpes em ordem e só depois o idle", str(_dedupe(taps)))
+	_expect(_idle_inside(taps) == 0, "cliques guardados: 0 quadros de idle entre os golpes",
+			"(%d passos de idle)" % _idle_inside(taps))
+	# Golpe acabando com a tecla de andar segurada: a corrida começa no mesmo passo, sem idle no meio.
+	var then_run: Array[String] = _swing_names(0.6, [0.0], false, Vector2.RIGHT)
+	_expect(_dedupe(then_run) == ["ataque1", "corrida"], "andando: o ataque1 acaba e a corrida começa, sem idle no meio",
+			str(_dedupe(then_run)))
+	var special_run: Array[String] = _swing_names(0.8, [0.0], false, Vector2.RIGHT, true)
+	_expect(_dedupe(special_run) == ["especial", "corrida"], "andando: o especial acaba e a corrida começa, sem idle no meio",
+			str(_dedupe(special_run)))
+	var stand_still: Array[String] = _swing_names(0.6, [0.0], false)
+	_expect(_dedupe(stand_still) == ["ataque1", "idle"], "parado: o ataque1 acaba e o desenho volta ao idle",
+			str(_dedupe(stand_still)))
+	# Com os golpes de 12 quadros (etapa 4): o pedido guardado durante o golpe 1 emenda o golpe 2 sem quadro de
+	# idle: o último quadro do golpe 1 é seguido pelo quadro 0 do golpe 2.
+	var chained: Array[String] = _swing_names(0.5, [0.0, 0.2], false)
+	var chained_frames: Array[int] = _swing_frames.duplicate()
+	var seam: int = chained.find("ataque2")
+	var sprite: ActorSprite = _room.hero.get_node_or_null(^"Sprite") as ActorSprite
+	var last_frame: int = (sprite.frame_count("ataque1") - 1) if sprite != null else -1
+	_expect(seam > 0 and last_frame >= 3 and chained_frames[seam - 1] == last_frame and chained_frames[seam] == 0,
+			"golpe 1 -> golpe 2: o último quadro do golpe 1 (11 no 3D, 3 no 2D de 02/12/2026) é seguido pelo quadro 0, sem idle no meio",
+			"(quadros %d -> %d)" % [chained_frames[seam - 1] if seam > 0 else -1, chained_frames[seam] if seam >= 0 else -1])
+	# O especial sozinho usa os 16 quadros do ataque3, em ordem, do primeiro ao último.
+	var special_only: Array[String] = _swing_names(0.8, [0.0], false, Vector2.ZERO, true)
+	var played: Array[int] = []
+	for i: int in special_only.size():
+		if special_only[i] == "especial" and (played.is_empty() or played[-1] != _swing_frames[i]):
+			played.append(_swing_frames[i])
+	# 2D (02/12/2026): o especial usa os quadros do ataque3 do herói (6 nas tiras; eram 16 no atlas 3D).
+	var special_sprite: ActorSprite = _room.hero.get_node_or_null(^"Sprite") as ActorSprite
+	var special_count: int = special_sprite.frame_count("ataque3") if special_sprite != null else 16
+	var all_frames: Array[int] = []
+	for i: int in special_count:
+		all_frames.append(i)
+	_expect(played == all_frames, "o especial sozinho passa pelos %d quadros do ataque3 em ordem" % special_count, str(played))
+
+
+# O nome da animação do herói a cada passo da simulação (STEP), por seconds. taps: instantes, em s,
+# em que um clique de ataque é dado (um passo); hold: botão de ataque segurado o tempo todo; move: a
+# tecla de andar segurada; special: o primeiro clique é o do especial, não o do ataque.
+func _swing_names(seconds: float, taps: Array, hold: bool, move: Vector2 = Vector2.ZERO,
+		special: bool = false) -> Array[String]:
+	_new_room()
+	var hero: Hero = _room.hero
+	var sprite: ActorSprite = hero.get_node_or_null(^"Sprite") as ActorSprite
+	var names: Array[String] = []
+	_swing_frames.clear()
+	if sprite == null:
+		return names
+	_input.next.aim = Vector2.RIGHT
+	_input.next.move = move
+	_input.next.attack_held = hold
+	var pending: Array = taps.duplicate()
+	var first_tap: bool = true
+	var clock: float = 0.0
+	for i: int in int(round(seconds / STEP)):
+		if not pending.is_empty() and clock >= float(pending[0]) - 0.0001:
+			pending.pop_front()
+			if special and first_tap:
+				_input.next.special_pressed = true
+			else:
+				_input.next.attack_pressed = true
+			first_tap = false
+		_room.world.step(STEP)
+		clock += STEP
+		names.append(sprite.animation_name())
+		_swing_frames.append(sprite.frame_index())
+	return names
+
+
+# A lista sem repetições seguidas: ["a", "a", "b", "b", "a"] -> ["a", "b", "a"].
+func _dedupe(names: Array[String]) -> Array[String]:
+	var result: Array[String] = []
+	for name: String in names:
+		if result.is_empty() or result[-1] != name:
+			result.append(name)
+	return result
+
+
+# Quantos passos de "idle" há entre o primeiro e o último passo de um golpe.
+func _idle_inside(names: Array[String]) -> int:
+	var first: int = -1
+	var last: int = -1
+	for i: int in names.size():
+		if names[i].begins_with("ataque"):
+			first = i if first < 0 else first
+			last = i
+	var idle: int = 0
+	for i: int in range(maxi(first, 0), last + 1):
+		idle += 1 if names[i] == "idle" else 0
+	return idle
 
 
 func _check_special() -> void:
@@ -234,6 +367,36 @@ func _check_special() -> void:
 	_input.next.special_pressed = true
 	_advance(0.7)
 	_expect(_near(near.health, before, 0.01), "não sai de novo durante a recarga")
+
+
+# Impulso do especial (01/12/2026): os quadros novos do especial são os do ataque3 (o pé de trás fica
+# preso enquanto o herói avança), então ele avança a mesma distância (combat_hero.json,
+# special.lunge_distance = attack.lunge_distance), na mesma janela: do começo ao fim do ativo.
+func _check_special_lunge() -> void:
+	print("Especial: avança como o ataque3, sem mudar dano, tempos nem alcance")
+	var attack: Dictionary = _hero_cfg["attack"]
+	var special: Dictionary = _hero_cfg["special"]
+	_expect(GameData.num(special, "lunge_distance") > 0.0
+			and _near(GameData.num(special, "lunge_distance"), GameData.num(attack, "lunge_distance"), 0.0001),
+			"o especial tem o mesmo impulso do ataque nos dados",
+			"(especial %.2f U, ataque %.2f U)" % [GameData.num(special, "lunge_distance"), GameData.num(attack, "lunge_distance")])
+	_new_room()
+	var hero: Hero = _room.hero
+	hero.max_health = DUMMY_HEALTH
+	var origin: Vector2 = hero.ground_pos
+	_input.next.aim = Vector2.RIGHT
+	_input.next.special_pressed = true
+	var window: float = GameData.num(special, "windup") + GameData.num(special, "active")
+	_advance(window + 0.02)
+	var at_end_of_active: Vector2 = hero.ground_pos
+	_advance(GameData.num(special, "recovery") + 0.1)
+	_expect(_near(at_end_of_active.distance_to(origin), GameData.num(attack, "lunge_distance"), 0.02)
+			and _near(at_end_of_active.y, origin.y, 0.001),
+			"o especial avança 0,4 U para a frente até o fim do ativo",
+			"(%.3f U)" % at_end_of_active.distance_to(origin))
+	_expect(hero.ground_pos.distance_to(at_end_of_active) < 0.001 and hero.state == Hero.State.FREE,
+			"na recuperação ele para: nenhum passo depois da janela",
+			"(%.4f U a mais)" % hero.ground_pos.distance_to(at_end_of_active))
 
 
 func _check_dodge() -> void:
@@ -274,6 +437,36 @@ func _check_dodge() -> void:
 	_input.next.dodge_pressed = true
 	_advance(0.4)
 	_expect(hero.ground_pos.x <= 20.0, "não atravessa a borda do piso", "(x = %.2f)" % hero.ground_pos.x)
+
+
+# Herói caído (01/12/2026): o corpo não leva golpe, o inimigo que anunciava o golpe desiste e
+# ninguém começa outro; o herói não solta efeito de dano depois de morto.
+func _check_dead_hero() -> void:
+	print("Herói caído: sem golpe e sem aviso sobre o corpo")
+	_new_room()
+	var hero: Hero = _room.hero
+	var hurt: Array[float] = []
+	hero.damaged.connect(func(_who: Actor, _strike: Strike) -> void: hurt.append(1.0))
+	var enemy: Enemy = _spawn("corda_curta", hero.ground_pos + Vector2(1.4, 0.0), -1.0, 0.0)
+	_advance(0.5)
+	_expect(enemy.state == Enemy.State.TELEGRAPH, "o inimigo está anunciando o golpe quando o herói cai")
+	var blow: Strike = Strike.new()
+	blow.shape = Strike.Shape.CIRCLE
+	blow.origin = hero.ground_pos
+	blow.reach = 1.0
+	blow.damage = 9999.0
+	_expect(hero.take_hit(blow) and not hero.is_alive(), "o herói cai com um golpe grande")
+	var hits_at_death: int = hurt.size()
+	_advance(0.2)  # passa a pausa do golpe (hitstop_hero_hurt, 0,06 s), em que o mundo para
+	_expect(enemy.state != Enemy.State.TELEGRAPH and enemy.state != Enemy.State.STRIKING,
+			"o aviso some quando o herói cai: o golpe não sai sobre o corpo", "(estado %d)" % enemy.state)
+	var attacked: bool = false
+	for i: int in 240:
+		_room.world.step(STEP)
+		attacked = attacked or enemy.state == Enemy.State.TELEGRAPH or enemy.state == Enemy.State.STRIKING
+	_expect(not attacked, "durante a queda e depois dela ninguém anuncia nem bate no corpo (4 s)")
+	_expect(not hero.take_hit(blow) and hurt.size() == hits_at_death,
+			"o corpo não leva golpe nem solta efeito de dano", "(%d avisos de dano)" % (hurt.size() - hits_at_death))
 
 
 func _check_melee_enemy() -> void:
@@ -559,7 +752,7 @@ func _check_pillar_holes() -> void:
 # elevador; cobertura de 0,15 sobre o herói.
 func _check_chandelier_recipe() -> void:
 	print("Lustres: perto das paredes do fundo, longe do elevador")
-	var floors: Array = GameData.tower().get("floors", [])
+	var floors: Array = _all_rooms()
 	for id: Variant in floors:
 		var cfg: Dictionary = GameData.room(str(id))
 		var spots: Array = (cfg.get("scenery", {}) as Dictionary).get("chandeliers", [])
@@ -689,16 +882,21 @@ func _check_salao_data() -> void:
 			if not _near(GameData.pair(point).distance_to(entry), 16.0, 1.0):
 				sentinel_ok = false
 	_expect(sentinel_ok, "sentinelas a 16 U da entrada (mais ou menos 1 U)")
-	# As regras de espaço valem para todos os andares da torre.
+	# As regras de espaço da seção 6 valem para as salas do salão; as do jam (com
+	# "level") seguem as do [2] Game Designer em design/versao-jam-dados.md, parte 2.
+	_check_jam_space()
+	_check_vigia_arena()
 	var points_ok: bool = true
 	var clear_ok: bool = true
 	var pillars_ok: bool = true
 	var gaps_ok: bool = true
 	var keep_out_ok: bool = true
 	var core_ok: bool = true
-	var floors: Array = GameData.tower().get("floors", [])
+	var floors: Array = _all_rooms()
 	for floor_id: Variant in floors:
 		var cfg: Dictionary = GameData.room(str(floor_id))
+		if cfg.has("level"):
+			continue
 		var size: Vector2 = GameData.vec2(cfg, "size_u")
 		var radius: float = GameData.num(cfg, "pillar_radius", 0.8)
 		var pillars: Array[Vector2] = _points(cfg, "pillars")
@@ -728,12 +926,88 @@ func _check_salao_data() -> void:
 				keep_out_ok = false
 			if _distance_to_rect(pillar, core) < radius:
 				core_ok = false
-	_expect(points_ok, "12 a 16 pontos de surgimento, 3 ou mais por quadrante")
-	_expect(clear_ok, "pontos de surgimento a 2 U ou mais dos pilares")
-	_expect(pillars_ok, "4 a 6 pilares de raio 0,8 U")
-	_expect(gaps_ok, "vão de 4 U ou mais entre pilares e entre pilar e parede")
-	_expect(keep_out_ok, "nenhum pilar a menos de 6 U da entrada e do elevador")
-	_expect(core_ok, "miolo livre de 16 x 12 U no centro")
+	_expect(points_ok, "salão: 12 a 16 pontos de surgimento, 3 ou mais por quadrante")
+	_expect(clear_ok, "salão: pontos de surgimento a 2 U ou mais dos pilares")
+	_expect(pillars_ok, "salão: 4 a 6 pilares de raio 0,8 U")
+	_expect(gaps_ok, "salão: vão de 4 U ou mais entre pilares e entre pilar e parede")
+	_expect(keep_out_ok, "salão: nenhum pilar a menos de 6 U da entrada e do elevador")
+	_expect(core_ok, "salão: miolo livre de 16 x 12 U no centro")
+
+
+# Salas do jam (design/versao-jam-dados.md, parte 2): 24 pontos de surgimento; pilares
+# a 7,6 U ou mais um do outro (centro a centro) e a 4,2 U ou mais das paredes (borda);
+# nenhum ponto de surgimento nem pilar dentro do elevador ou da chegada; nenhum ponto
+# em cima de pilar (borda a borda, 1 U de folga); 4 a 6 pilares de raio 0,8 U.
+func _check_jam_space() -> void:
+	for floor_id: Variant in _all_rooms():
+		var cfg: Dictionary = GameData.room(str(floor_id))
+		if not cfg.has("level"):
+			continue
+		# A arena do Vigia não é sala de combate comum (sem pilares, pontos nem elevador, por desenho):
+		# tem as conferências dela em _check_vigia_arena.
+		if str(floor_id) == ARENA_ID:
+			continue
+		var size: Vector2 = GameData.vec2(cfg, "size_u")
+		var radius: float = GameData.num(cfg, "pillar_radius", 0.8)
+		var pillars: Array[Vector2] = _points(cfg, "pillars")
+		var spawns: Array[Vector2] = _points(cfg, "spawn_points")
+		var pads: Array[Rect2] = []
+		for key: String in ["elevator", "arrival_pad"]:
+			if cfg.has(key):
+				pads.append(GameData.rect(cfg, key))
+		var problems: Array[String] = []
+		if spawns.size() != 24:
+			problems.append("%d pontos" % spawns.size())
+		if pillars.size() < 4 or pillars.size() > 6 or not _near(radius, 0.8, 0.001):
+			problems.append("%d pilares" % pillars.size())
+		for i: int in pillars.size():
+			var pillar: Vector2 = pillars[i]
+			var to_wall: float = minf(minf(pillar.x, pillar.y), minf(size.x - pillar.x, size.y - pillar.y))
+			if to_wall - radius < 4.2 - 0.01:
+				problems.append("pilar %s a %.1f U da parede" % [pillar, to_wall - radius])
+			for j: int in range(i + 1, pillars.size()):
+				if pillar.distance_to(pillars[j]) < 7.6 - 0.01:
+					problems.append("pilares %s e %s a %.1f U" % [pillar, pillars[j], pillar.distance_to(pillars[j])])
+			for pad: Rect2 in pads:
+				if _distance_to_rect(pillar, pad) < radius:
+					problems.append("pilar %s no elevador ou na chegada" % pillar)
+		for point: Vector2 in spawns:
+			for pad: Rect2 in pads:
+				if pad.has_point(point):
+					problems.append("ponto %s no elevador ou na chegada" % point)
+			for pillar: Vector2 in pillars:
+				if point.distance_to(pillar) - radius < 1.0:
+					problems.append("ponto %s em cima do pilar %s" % [point, pillar])
+		_expect(problems.is_empty(), "%s: espaço da sala do jam (24 pontos, pilares, elevador, chegada)" % str(floor_id),
+				str(problems))
+
+
+# A arena do Vigia (mostrador_iv; design/versao-jam-dados.md, parte 4): um retângulo de 36 x 36 U sem pilares,
+# sem pontos de surgimento e sem elevador de saída (é o fim da torre); o herói chega pelo piso de chegada e
+# começa em cima dele, em (18, 32); o corpo do Vigia nasce em (18, 18) pela onda; a câmera abre a 0,85.
+func _check_vigia_arena() -> void:
+	print("Arena do Vigia (mostrador_iv)")
+	var cfg: Dictionary = GameData.room(ARENA_ID)
+	var size: Vector2 = GameData.vec2(cfg, "size_u")
+	var start: Vector2 = GameData.vec2(cfg, "hero_start")
+	var pad: Rect2 = GameData.rect(cfg, "arrival_pad")
+	var waves: Array = cfg.get("waves", [])
+	var groups: Array = []
+	if waves.size() == 1:
+		groups = (waves[0] as Dictionary).get("groups", [])
+	var group: Dictionary = groups[0] if groups.size() == 1 else {}
+	var body: Array = group.get("positions", [])
+	_expect(size == Vector2(36.0, 36.0) and start == Vector2(18.0, 32.0)
+			and _near(GameData.num(cfg.get("camera", {}), "zoom"), 0.85, 0.001)
+			and _near(GameData.num(cfg, "restart_delay"), 2.95, 0.001),
+			"arena do Vigia: 36 x 36 U, herói em (18, 32), câmera a 0,85, recomeço como nas outras salas (2,95 s)",
+			"%s %s" % [size, start])
+	_expect(_points(cfg, "pillars").is_empty() and _points(cfg, "spawn_points").is_empty() and not cfg.has("elevator"),
+			"arena do Vigia: sem pilares, sem pontos de surgimento e sem elevador de saída")
+	_expect(cfg.has("arrival_pad") and pad.has_point(start) and Rect2(Vector2.ZERO, size).encloses(pad),
+			"arena do Vigia: o piso de chegada está dentro da sala e o herói começa em cima dele", str(pad))
+	_expect(str(group.get("enemy", "")) == "vigia" and body.size() == 1 and GameData.pair(body[0]) == Vector2(18.0, 18.0),
+			"arena do Vigia: uma só onda, com o Vigia nascendo em (18, 18)", str(group))
 
 
 # Cada sala da torre, montada com o cenário do kit, cabe nos tetos do TIME.md
@@ -741,9 +1015,115 @@ func _check_salao_data() -> void:
 # 48 partes de mecanismo, 48 decalques, 48 luzes aditivas e 6 janelas. Mede
 # também o mapa de luz (o maior passo, em ms) e confere a faixa das paredes da
 # frente (quem fica atrás delas ganha buraco; quem está no meio da sala, não).
+# Os andares da torre e, junto, toda sala de combat_rooms.json que declara um nível
+# (ADR-0005, item 11): as regras de espaço, de orçamento e de ondas valem para elas.
+func _all_rooms() -> Array:
+	var ids: Array = GameData.tower().get("floors", []).duplicate()
+	for variant: String in GameData.tower_variants():
+		for room_id: Variant in GameData.tower(variant).get("floors", []):
+			if not room_id in ids:
+				ids.append(room_id)
+	for room_id: String in GameData.room_ids():
+		if GameData.room(room_id).has("level") and not room_id in ids:
+			ids.append(room_id)
+	return ids
+
+
+# Casa dos Pesos, sala 1 (nível 1): a primeira sala do nível 1 montada no jogo, sem
+# mexer no jogo de sempre (que abre o salão). As regras de espaço, os tetos de cenário e
+# a pré-carga dos inimigos dela já são conferidos pelos laços de _all_rooms().
+func _check_casa_pesos() -> void:
+	print("Casa dos Pesos, sala 1 (nível 1): kit n1, peças novas e abertura")
+	var casa: Dictionary = GameData.room(CASA_ID)
+	var salao: Dictionary = GameData.room(SALAO_ID)
+	_expect(int(GameData.num(casa, "level")) == 1 and str(casa.get("kit", "")) == "n1"
+			and GameData.vec2(casa, "size_u") == Vector2(44.0, 30.0)
+			and _points(casa, "pillars") == _points(salao, "pillars"),
+			"sala de nível 1, kit n1, 44 x 30 U e os mesmos 5 pilares do salão")
+	var waves: Array = casa.get("waves", [])
+	var counts: Array[String] = []
+	for wave: Variant in waves:
+		counts.append("%d+%d" % [_wave_count(wave, "corda_curta"), _wave_count(wave, "atirador_ponteiros")])
+	_expect(counts == (["3+0", "4+2", "5+2"] as Array[String]) and bool((waves[0] as Dictionary).get("sentinel", false)),
+			"sala 1 do jam: 3 sentinelas; 4 + 2; 5 + 2 (design/versao-jam-dados.md)", str(counts))
+	var tower: Dictionary = GameData.tower()
+	_expect((tower.get("floors", []) as Array) == ["casa_pesos_1", "casa_pesos_2", "casa_pesos_3", "casa_pesos_4", "casa_pesos_5", "casa_pesos_6", "mostrador_iv"]
+			and str(tower.get("start_room", "x")) == "" and _near(GameData.num(tower.get("ascent", {}), "heal"), 10.0, 0.001)
+			and _near(GameData.num(GameData.room("mostrador_iv"), "ascent_heal"), 100.0, 0.001),
+			"a torre do jogo é a do jam (corte v2 de 02/12): 6 salas e o Vigia, uma por andar, +10 na subida e cura total para o Vigia; tower.start_room vazio")
+	var salao_tower: Dictionary = GameData.tower("salao")
+	_expect((salao_tower.get("floors", []) as Array) == ["salao_andar_1", "salao_andar_2"]
+			and _near(GameData.num(salao_tower.get("ascent", {}), "heal"), 25.0, 0.001)
+			and _near(GameData.num(salao_tower.get("ascent", {}), "cruise_time"), 2.6, 0.001),
+			"a torre do salão continua em tower.variants.salao (2 andares, +25), com o resto da subida igual")
+	var n1: Dictionary = GameData.scenery_kit("n1")
+	var base: Dictionary = GameData.scenery_kit("torre01")
+	var n1_wall: Dictionary = n1.get("wall", {})
+	var base_wall: Dictionary = base.get("wall", {})
+	_expect(str(GameData.kit_links("n1").get("base", "")) == "torre01"
+			and str(n1_wall.get("surface", "")) == "parede_vigas_tile"
+			and GameData.num(n1_wall, "rows") == GameData.num(base_wall, "rows")
+			and (n1.get("props", {}) as Dictionary).has("caixote")
+			and (n1.get("props", {}) as Dictionary).has("peso_grande")
+			and not (base.get("props", {}) as Dictionary).has("peso_grande"),
+			"o kit n1 herda o torre01 e só traz o que muda (parede com vigas, pesos); o torre01 não ganha nada")
+	var recolored: String = RoomKit.texture("n1", "piso_laje_tile").resource_path
+	var original: String = RoomKit.texture("torre01", "piso_laje_tile").resource_path
+	# O n1 usa o piso próprio: o 3D de n1_3d/ (ambiente em arte 3D, 01/12/2026) ou, sem ele, o trocado de cor de n1/.
+	_expect((recolored.contains("/environment/n1/") or recolored.contains("/environment/n1_3d/")) and not original.contains("/n1"),
+			"o kit n1 usa o piso próprio (n1_3d/ ou n1/); o torre01 segue na original", "(%s | %s)" % [recolored, original])
+	var wanted: Array[String] = ["parede_vigas_tile"]
+	var marks: Dictionary = (n1_wall.get("ornaments", {}) as Dictionary).get("riscos", {}).get("marks", {})
+	for key: String in ["groups", "fresh"]:
+		for piece: Variant in marks.get(key, []):
+			wanted.append(str(piece))
+	var missing: Array[String] = []
+	for piece: String in wanted:
+		if RoomKit.texture("n1", piece) == null:
+			missing.append(piece)
+	for prop_name: String in ["peso_grande", "monte_corda"]:
+		var file: String = str(((n1.get("props", {}) as Dictionary).get(prop_name, {}) as Dictionary).get("file", ""))
+		if RoomKit.shared(file, "n1") == null:
+			missing.append(file)
+	_expect(missing.is_empty() and wanted.size() == 14, "todas as peças novas do nível 1 são achadas pelo kit", str(missing))
+	var sheet_a: ImageTexture = MarkSheet.compose("n1", marks, false)
+	var sheet_b: ImageTexture = MarkSheet.compose("n1", marks, false)
+	_expect(sheet_a != null and sheet_b != null and sheet_a.get_width() > 600 and sheet_a.get_height() > 400
+			and sheet_a.get_image().get_data() == sheet_b.get_image().get_data(),
+			"a folha de riscos sai igual a cada montagem (mesma semente)",
+			"(%s)" % (str(sheet_a.get_size()) if sheet_a != null else "sem folha"))
+	_new_real_room(CASA_ID)
+	var solids: Array = _room.world.get(&"_solids")
+	var heavy: int = 0
+	for solid: Variant in solids:
+		if _near((solid as Vector3).z, 1.2, 0.001):
+			heavy += 1
+	_expect(heavy == 2 and _room.world.enemies.size() == 3 and _room.hero.is_alive(),
+			"2 pesos grandes são obstáculos sólidos de raio 1,2 U; a sala nasce com o herói e 3 sentinelas",
+			"(%d pesos, %d inimigos)" % [heavy, _room.world.enemies.size()])
+	_free_room()
+	_input = FakeInput.new()
+	var run: TowerRun = TowerRun.new()
+	run.hero_input_source = _input
+	root.add_child(run)
+	run.start_room(CASA_ID)
+	await process_frame
+	_expect(run.room != null and run.room.room_id == CASA_ID and run.floor_count() == 1,
+			"start_room abre só a Casa dos Pesos, com 1 andar")
+	run.start_room()
+	await process_frame
+	_expect(run.room != null and run.room.room_id == CASA_ID and run.floor_count() == 7,
+			"start_room sem nome volta à torre do jogo: casa_pesos_1, 7 andares")
+	run.use_tower("salao")
+	await process_frame
+	_expect(run.room != null and run.room.room_id == SALAO_ID and run.floor_count() == 2,
+			"use_tower(salao) abre o salão de antes, com 2 andares (o teste e o console)")
+	run.free()
+
+
 func _check_scenery_budget() -> void:
 	print("Orçamento de cenário de cada sala pronta (TIME.md)")
-	var floors: Array = GameData.tower().get("floors", [])
+	var floors: Array = _all_rooms()
 	for value: Variant in floors:
 		var room_id: String = str(value)
 		var cfg: Dictionary = GameData.room(room_id)
@@ -1018,7 +1398,8 @@ func _check_ascent() -> void:
 	_expect(run.floor_index == 1 and second != first and second.hero == hero and second.floor_number == 2,
 			"chega ao andar 2 com o mesmo herói")
 	_expect(_near(ride_time, 5.0, 0.15), "a subida dura 5 s", "(%.2f s)" % ride_time)
-	_expect(_near(hero.health, 85.0, 0.01), "a vida sobe 25 durante a subida", "(60 -> %.1f)" % hero.health)
+	var heal: float = GameData.num(GameData.tower().get("ascent", {}), "heal", 20.0)
+	_expect(_near(hero.health, 60.0 + heal, 0.01), "a vida sobe %.0f durante a subida" % heal, "(60 -> %.1f)" % hero.health)
 	_expect(jump < 1.0, "na troca de origem o herói não pula na tela", "(maior salto: %.2f px)" % jump)
 	_expect(second.world.enemies.size() > 0 and second.world.enemies_held(), "na chegada os inimigos esperam")
 	_advance_run(run, 1.6)
@@ -1038,7 +1419,7 @@ func _check_ascent() -> void:
 	Input.action_press(&"dodge")
 	_advance_run(run, 0.7)
 	Input.action_release(&"dodge")
-	_expect(run.stage == TowerRun.Stage.NONE and run.floor_index == 1 and _near(hero.health, 75.0, 0.01),
+	_expect(run.stage == TowerRun.Stage.NONE and run.floor_index == 1 and _near(hero.health, 50.0 + heal, 0.01),
 			"segurar a esquiva 0,5 s pula a cena, com a cura inteira", "(vida %.0f)" % hero.health)
 	run.free()
 
@@ -1050,7 +1431,7 @@ func _check_enemy_scene_preload() -> void:
 	var all_loaded: bool = true
 	var no_load_on_spawn: bool = true
 	var detail: String = ""
-	var floors: Array = GameData.tower().get("floors", [])
+	var floors: Array = _all_rooms()
 	for floor_id: Variant in floors:
 		_new_real_room(str(floor_id))
 		var wanted: Array[StringName] = []
@@ -1140,6 +1521,136 @@ func _check_death_and_restart() -> void:
 	_expect(not bool(state["restart"]), "o recomeço espera um instante")
 	_advance(2.0, true)
 	_expect(bool(state["restart"]), "a sala pede o recomeço sozinha")
+
+
+# Versão do jam (design/versao-jam-dados.md): molde das salas, bando de Tiques, elite,
+# misericórdia, tempo do recomeço e os sinais de fim e de queda da tentativa.
+func _check_jam() -> void:
+	print("Versão do jam: molde, Tique, elite, misericórdia, recomeço, fim")
+	var room_1: Dictionary = GameData.room(CASA_ID)
+	var room_3: Dictionary = GameData.room("casa_pesos_3")
+	var scenery_1: Dictionary = room_1.get("scenery", {})
+	var scenery_3: Dictionary = room_3.get("scenery", {})
+	_expect(str(room_3.get("kit", "")) == "n1" and GameData.vec2(room_3, "size_u") == Vector2(44.0, 30.0)
+			and scenery_3.get("wall_gx") == scenery_1.get("wall_gx") and scenery_3.get("props") != scenery_1.get("props")
+			and _points(room_3, "pillars").size() == 4 and int(GameData.num(room_3, "floor")) == 3
+			and str(room_3.get("_comment", "")).begins_with("Sala 3"),
+			"as salas 2 a 4 herdam a sala 1 (mold) e só trocam pilares, objetos, pontos e ondas")
+	var restart: Dictionary = GameData.tower().get("restart", {})
+	var total: float = GameData.num(room_1, "restart_delay") + GameData.num(restart, "fade_out") + GameData.num(restart, "fade_in")
+	_expect(_near(total, GameData.num(GameData.jam(), "restart_after_death_seconds"), 0.001),
+			"morrer: o herói está de pé em 3,5 s (restart_delay + fade_out + fade_in)", "(%.2f s)" % total)
+	_expect(total <= 3.5 + 0.001, "o recomeço não passa de 3,5 s", "(%.2f s)" % total)
+	# Morte à vista (01/12/2026): o véu espera a queda do herói e fecha com o último quadro dela;
+	# o dia e a fala do Relojoeiro ficam 1,2 s inteiros na tela antes de a sala nova montar.
+	var jam: Dictionary = GameData.jam()
+	var veil_delay: float = GameData.num(jam, "death_screen_delay")
+	var veil_fade: float = GameData.num(jam, "death_screen_fade")
+	var fall: float = GameData.num((GameData.actor_sprite("heroi")["animations"] as Dictionary)["morte"], "seconds")
+	_expect(_near(fall, Hero._DEATH_ANIM_TIME, 0.001) and _near(veil_delay, 0.55, 0.001) and _near(veil_delay + veil_fade, fall, 0.001),
+			"morte: o véu começa aos 0,55 s e fecha com o último quadro da queda (0,8 s)",
+			"(atraso %.2f + véu %.2f, queda %.2f s)" % [veil_delay, veil_fade, fall])
+	var screen_gone: float = GameData.num(room_1, "restart_delay") + GameData.num(restart, "fade_out")
+	var line_full: float = veil_delay + RunScreens.LINE_AT + RunScreens.TEXT_FADE
+	var day_full: float = veil_delay + RunScreens.DAY_TICK_AT
+	_expect(screen_gone - line_full >= 1.2 - 0.001 and screen_gone - day_full >= 1.2 - 0.001,
+			"morte: a fala e o dia novo ficam 1,2 s inteiros na tela antes de a sala montar",
+			"(fala %.2f s, dia %.2f s)" % [screen_gone - line_full, screen_gone - day_full])
+	# Bando de Tiques: 6 nascem juntos, vizinhos a 1,0 U, e só 2 mordem por vez.
+	_new_room({"size_u": [30, 20], "hero_start": [15, 10], "max_alive": 10, "token_rest": 1.0,
+			"attack_tokens": {"melee": 1, "ranged": 1, "swarm": 2},
+			"spawn_points": [[25, 10], [5, 10], [15, 2]],
+			"waves": [{"groups": [{"enemy": "tique", "count": 6}]}]})
+	_room._process(STEP)
+	var marks: Array = _room.world.spawn_marks
+	var neighbor: float = INF
+	var spots: Dictionary = {}
+	for i: int in marks.size():
+		var here: Vector2 = (marks[i] as Dictionary)["at"]
+		spots[str(here.snapped(Vector2(0.01, 0.01)))] = true
+		var there: Vector2 = (marks[(i + 1) % marks.size()] as Dictionary)["at"]
+		neighbor = minf(neighbor, here.distance_to(there))
+	_expect(marks.size() == 6 and spots.size() == 6 and _near(neighbor, 1.0, 0.01),
+			"6 Tiques surgem juntos em volta de um ponto, vizinhos a 1,0 U", "(%d avisos, %.2f U)" % [marks.size(), neighbor])
+	_make_dummy_hero()
+	_advance(1.0, true)
+	var biting_max: int = 0
+	for i: int in 480:
+		_room.world.step(STEP)
+		_room._process(STEP)
+		var biting: int = 0
+		for enemy: Enemy in _room.world.enemies:
+			if enemy.state == Enemy.State.TELEGRAPH or enemy.state == Enemy.State.STRIKING:
+				biting += 1
+		biting_max = maxi(biting_max, biting)
+	_expect(_count("tique") == 6 and biting_max == 2 and String(_room.world.enemies[0].config.get("token", "")) == "swarm",
+			"com 6 Tiques no herói, só 2 mordem por vez (ficha swarm)", "(máximo %d)" % biting_max)
+	var tique_cfg: Dictionary = _room.world.enemies[0].config
+	var tique_reserve: Dictionary = tique_cfg.get("fallback", {})
+	_expect(_near(_room.world.enemies[0].art_scale, 1.0, 0.001) and str(tique_cfg.get("art", "")) == "tique" and bool(tique_cfg.get("art_3d", false))
+			and str(tique_reserve.get("art", "")) == "corda_curta" and _near(float(tique_reserve.get("art_scale", 0.0)), 0.55, 0.001),
+			"arte do Tique: 2D próprio (02/12/2026, tiras char_tique_*): chave ligada, escala 1, o Corda-Curta a 55% segue como reserva")
+	# Elite: o grupo da sala 4 dá 188 de vida, friso, sem tremor nem empurrão.
+	_new_room({"waves": [{"groups": [{"enemy": "corda_curta", "positions": [[14, 6]],
+			"mark": "corda_dupla", "health_scale": 2.5}]}]})
+	var elite: Enemy = _room.world.enemies[0]
+	var before: Vector2 = elite.ground_pos
+	var blow: Strike = Strike.new()
+	blow.shape = Strike.Shape.CIRCLE
+	blow.origin = before - Vector2(1.0, 0.0)
+	blow.reach = 3.0
+	blow.damage = 20.0
+	blow.knockback = 1.0
+	elite.take_hit(blow)
+	_advance(0.2)
+	_expect(elite.is_elite and _near(elite.max_health, 188.0, 0.001) and elite.mark == "corda_dupla",
+			"elite (corda_dupla, ×2,5): 188 de vida e a marca", "(%.0f)" % elite.max_health)
+	_expect(elite.ground_pos.distance_to(before) < 0.3 and is_zero_approx(elite.get(&"_shake_left")),
+			"o elite não treme nem é empurrado pelo golpe", "(andou %.2f U)" % elite.ground_pos.distance_to(before))
+	# Misericórdia: o herói leva o dano vezes damage_taken_scale.
+	_new_room()
+	var hero: Hero = _room.hero
+	hero.damage_taken_scale = 0.86
+	var hit: Strike = Strike.new()
+	hit.shape = Strike.Shape.CIRCLE
+	hit.origin = hero.ground_pos
+	hit.reach = 1.0
+	hit.damage = 10.0
+	var health_before: float = hero.health
+	hero.take_hit(hit)
+	_expect(_near(health_before - hero.health, 8.6, 0.001), "misericórdia: com 2 mortes, 10 de dano tiram 8,6",
+			"(%.2f)" % (health_before - hero.health))
+	_free_room()
+	# A tentativa avisa a queda do herói e o fim da torre (a tela "Continua.").
+	_input = FakeInput.new()
+	var run: TowerRun = TowerRun.new()
+	run.hero_input_source = _input
+	run.hero_damage_scale = 0.79
+	root.add_child(run)
+	run.set_process(false)
+	var seen: Dictionary = {"finished": 0, "fell": 0}
+	run.run_finished.connect(func(_stats: Dictionary) -> void: seen["finished"] += 1)
+	run.hero_fell.connect(func(_stats: Dictionary) -> void: seen["fell"] += 1)
+	run.start(6)
+	_expect(_near(run.room.hero.damage_taken_scale, 0.79, 0.001) and not run.room.has_next_floor and run.room.floor_number == 7,
+			"o herói novo da tentativa leva a misericórdia; o Vigia (andar 7) é o último")
+	_clear_run_room(run)
+	_advance_run(run, GameData.num(GameData.room("mostrador_iv"), "final_delay", 0.0) + 0.2)
+	_expect(int(seen["finished"]) == 1 and run.room.phase == CombatRoom.Phase.CLEARED,
+			"limpar a última sala avisa o fim da tentativa uma vez (run_finished)", "(%d)" % int(seen["finished"]))
+	run.start(0)
+	_room = run.room
+	_room.set_process(false)
+	_room.world.set_process(false)
+	var fatal: Strike = Strike.new()
+	fatal.shape = Strike.Shape.CIRCLE
+	fatal.origin = _room.hero.ground_pos
+	fatal.reach = 1.0
+	fatal.damage = 1000.0
+	_room.hero.take_hit(fatal)
+	_expect(int(seen["fell"]) == 1 and not _room.hero.is_alive(), "a morte do herói chega à tentativa (hero_fell)")
+	run.free()
+	_room = null
 
 
 func _check_player_input() -> void:

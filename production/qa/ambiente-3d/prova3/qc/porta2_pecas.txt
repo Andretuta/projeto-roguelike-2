@@ -1,0 +1,49 @@
+
+=== env_n1_mostrador_iv_2048.png ===
+grupo | n | contorno_px | contorno_fecha_pct | tinta_preto_puro_pct | tinta_azul_menos_vermelho | aureola_delta_L | borda_clara_pct | cores_95 | degrade_pct | borda_dura_pct | nitidez | b_medio | claros_b | vermelho_perigo_pct | ciano_tempo_pct | margem_px
+cenario: peca | 1 | 10.0 | 100.0 | 0.0 | 11.4 | -1.5 | 0.0 | 11.0 | 8.7 | 10.0 | 50.3 | 0.0 | None | 0.0 | 0.0 | None
+
+VEREDITO
+
+1 arquivos, 1 passam, 0 reprovados
+  cenario: peca: 1 de 1 passam
+=== env_n1_peso_grande_224x239.png ===
+grupo | n | contorno_px | contorno_fecha_pct | tinta_preto_puro_pct | tinta_azul_menos_vermelho | aureola_delta_L | borda_clara_pct | cores_95 | degrade_pct | borda_dura_pct | nitidez | b_medio | claros_b | vermelho_perigo_pct | ciano_tempo_pct | margem_px
+cenario: peca | 1 | 3.0 | 100.0 | 0.0 | 12.2 | -0.9 | 0.0 | 20.0 | 22.4 | 14.4 | 75.4 | -5.9 | None | 0.0 | 0.0 | None
+
+VEREDITO
+
+1 arquivos, 1 passam, 0 reprovados
+  cenario: peca: 1 de 1 passam
+=== env_pilar_torre01_192x448.png ===
+grupo | n | contorno_px | contorno_fecha_pct | tinta_preto_puro_pct | tinta_azul_menos_vermelho | aureola_delta_L | borda_clara_pct | cores_95 | degrade_pct | borda_dura_pct | nitidez | b_medio | claros_b | vermelho_perigo_pct | ciano_tempo_pct | margem_px
+cenario: peca | 1 | 3.0 | 100.0 | 0.0 | 10.6 | -1.1 | 0.0 | 36.0 | 27.7 | 28.2 | 266.3 | 1.6 | None | 0.0 | 0.0 | None
+
+VEREDITO
+
+1 arquivos, 1 passam, 0 reprovados
+  cenario: peca: 1 de 1 passam
+=== env_torre01_piso_b_tile_1024.png ===
+grupo | n | contorno_px | contorno_fecha_pct | tinta_preto_puro_pct | tinta_azul_menos_vermelho | aureola_delta_L | borda_clara_pct | cores_95 | degrade_pct | borda_dura_pct | nitidez | b_medio | claros_b | vermelho_perigo_pct | ciano_tempo_pct | margem_px
+cenario: textura que repete | 1 | None | None | 0.0 | 14.9 | None | None | 9.0 | 9.5 | 9.5 | 16.2 | -6.3 | None | 0.0 | 0.0 | None
+
+VEREDITO
+
+1 arquivos, 1 passam, 0 reprovados
+  cenario: textura que repete: 1 de 1 passam
+=== env_torre01_piso_c_tile_1024.png ===
+grupo | n | contorno_px | contorno_fecha_pct | tinta_preto_puro_pct | tinta_azul_menos_vermelho | aureola_delta_L | borda_clara_pct | cores_95 | degrade_pct | borda_dura_pct | nitidez | b_medio | claros_b | vermelho_perigo_pct | ciano_tempo_pct | margem_px
+cenario: textura que repete | 1 | None | None | 0.0 | 14.3 | None | None | 10.0 | 6.4 | 5.9 | 17.6 | -5.8 | None | 0.0 | 0.0 | None
+
+VEREDITO
+
+1 arquivos, 1 passam, 0 reprovados
+  cenario: textura que repete: 1 de 1 passam
+=== env_torre01_piso_laje_tile_1024.png ===
+grupo | n | contorno_px | contorno_fecha_pct | tinta_preto_puro_pct | tinta_azul_menos_vermelho | aureola_delta_L | borda_clara_pct | cores_95 | degrade_pct | borda_dura_pct | nitidez | b_medio | claros_b | vermelho_perigo_pct | ciano_tempo_pct | margem_px
+cenario: textura que repete | 1 | None | None | 0.0 | 14.0 | None | None | 9.0 | 7.3 | 6.1 | 14.0 | -6.3 | None | 0.0 | 0.0 | None
+
+VEREDITO
+
+1 arquivos, 1 passam, 0 reprovados
+  cenario: textura que repete: 1 de 1 passam

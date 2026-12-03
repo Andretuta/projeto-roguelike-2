@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "source": "design/combate-e-cartas.md, secao 1. Distancias em U (plano do chao), tempos em segundos.",
+  "hero": {
+    "max_health": 100,
+    "move_speed": 5.5,
+    "body_radius": 0.35,
+    "area_hurt_radius": 0.1,
+    "hurt_invulnerability": 0.4
+  },
+  "attack": {
+    "combo_window": 0.4,
+    "input_buffer": 0.15,
+    "lunge_distance": 0.4,
+    "steps": [
+      { "damage": 20, "reach": 1.6, "arc_degrees": 120, "windup": 0.07, "active": 0.08, "recovery": 0.15, "knockback": 0.3, "cancels_telegraph": false, "heavy": false },
+      { "damage": 20, "reach": 1.6, "arc_degrees": 120, "windup": 0.07, "active": 0.08, "recovery": 0.15, "knockback": 0.3, "cancels_telegraph": false, "heavy": false },
+      { "damage": 35, "reach": 2.0, "arc_degrees": 160, "windup": 0.14, "active": 0.10, "recovery": 0.31, "knockback": 1.5, "cancels_telegraph": true, "heavy": true }
+    ]
+  },
+  "special": {
+    "damage": 40,
+    "radius": 2.4,
+    "knockback": 2.5,
+    "cancels_telegraph": true,
+    "heavy": true,
+    "windup": 0.18,
+    "active": 0.10,
+    "recovery": 0.27,
+    "cooldown": 4.0
+  },
+  "dodge": {
+    "distance": 3.2,
+    "duration": 0.22,
+    "invulnerable_time": 0.18,
+    "cooldown": 0.55,
+    "charges": 1
+  },
+  "hit_feedback": {
+    "hitstop": 0.04,
+    "hitstop_heavy": 0.07,
+    "hitstop_hero_hurt": 0.06,
+    "hitstop_max": 0.4,
+    "enemy_shake_time": 0.12,
+    "flash_time": 0.08,
+    "knockback_time": 0.12,
+    "screen_shake_light_px": 3,
+    "screen_shake_heavy_px": 9,
+    "screen_shake_hurt_px": 12
+  }
+}

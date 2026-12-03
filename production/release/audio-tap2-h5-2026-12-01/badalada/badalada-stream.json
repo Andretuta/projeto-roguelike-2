@@ -1,0 +1,13 @@
+{
+  "modo": "stream",
+  "url": "http://127.0.0.1:8783/index.html?audio=stream",
+  "erros_pagina": [],
+  "erros_console": [],
+  "badalada_rms_antes": 0.04203508197120776,
+  "badalada_rms_depois": 0.11847826188668228,
+  "badalada_queda_dB": -9.0,
+  "pico_antes": 0.1394,
+  "pico_depois": 0.4429,
+  "amostras_acima_de_0dBFS": 0,
+  "fontes_de_amostra_iniciadas": 0
+}

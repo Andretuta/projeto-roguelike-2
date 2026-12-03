@@ -1,0 +1,81 @@
+{
+  "animacao": "aviso",
+  "quadros": 4,
+  "pivo": [
+    256,
+    448
+  ],
+  "altura_em_pe_alvo_px": 300,
+  "ajuste_nitidez": "sigma=0 ganho=0.45",
+  "impacto_q": null,
+  "quadros_detalhe": [
+    {
+      "quadro": 1,
+      "fonte": "assets\\art\\concept\\brutos-ilustrador\\char_vigia_aviso_se_r1.png",
+      "fonte_quadro": 1,
+      "sha256_fonte": "78a983eaf883e755ce53e65278cc6f1149084a3247eef328844e50a0aecfc69f",
+      "escala": 0.714286,
+      "caixa": [
+        130,
+        149,
+        383,
+        449
+      ],
+      "altura_px": 300,
+      "sola_y": 448,
+      "margem_px": 63,
+      "alfa_parcial_px": 0
+    },
+    {
+      "quadro": 2,
+      "fonte": "assets\\art\\concept\\brutos-ilustrador\\char_vigia_aviso_se_r1.png",
+      "fonte_quadro": 2,
+      "sha256_fonte": "78a983eaf883e755ce53e65278cc6f1149084a3247eef328844e50a0aecfc69f",
+      "escala": 0.714286,
+      "caixa": [
+        108,
+        149,
+        405,
+        449
+      ],
+      "altura_px": 300,
+      "sola_y": 448,
+      "margem_px": 63,
+      "alfa_parcial_px": 0
+    },
+    {
+      "quadro": 3,
+      "fonte": "assets\\art\\concept\\brutos-ilustrador\\char_vigia_aviso_se_r1.png",
+      "fonte_quadro": 3,
+      "sha256_fonte": "78a983eaf883e755ce53e65278cc6f1149084a3247eef328844e50a0aecfc69f",
+      "escala": 0.714286,
+      "caixa": [
+        119,
+        150,
+        394,
+        449
+      ],
+      "altura_px": 299,
+      "sola_y": 448,
+      "margem_px": 63,
+      "alfa_parcial_px": 0
+    },
+    {
+      "quadro": 4,
+      "fonte": "assets\\art\\concept\\brutos-ilustrador\\char_vigia_aviso_se_r1.png",
+      "fonte_quadro": 4,
+      "sha256_fonte": "78a983eaf883e755ce53e65278cc6f1149084a3247eef328844e50a0aecfc69f",
+      "escala": 0.714286,
+      "caixa": [
+        85,
+        145,
+        428,
+        449
+      ],
+      "altura_px": 304,
+      "sola_y": 448,
+      "margem_px": 63,
+      "alfa_parcial_px": 0
+    }
+  ]
+}

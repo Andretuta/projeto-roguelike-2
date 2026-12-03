@@ -1,0 +1,1494 @@
+{
+ "peso_quadro_KB": [
+  6.7579345703125,
+  3.74609375,
+  10.70556640625,
+  3.468505859375
+ ],
+ "bonecos": {
+  "heroi": {
+   "quadro": 256,
+   "dirs": 2,
+   "anims": {
+    "idle": [
+     1.0,
+     "suposto: laco de 1 s (hoje 0,5 s)"
+    ],
+    "corrida": [
+     0.667,
+     "hoje: 8 q a 12"
+    ],
+    "ataque1": [
+     0.3,
+     "0,07+0,08+0,15"
+    ],
+    "ataque2": [
+     0.3,
+     "0,07+0,08+0,15"
+    ],
+    "ataque3": [
+     0.55,
+     "0,14+0,10+0,31"
+    ],
+    "especial": [
+     0.55,
+     "0,18+0,10+0,27"
+    ],
+    "esquiva": [
+     0.22,
+     "dodge.duration"
+    ],
+    "morte": [
+     0.8,
+     "0,8 s do jogo"
+    ]
+   }
+  },
+  "corda_curta": {
+   "quadro": 256,
+   "dirs": 2,
+   "anims": {
+    "idle": [
+     0.67,
+     "hoje"
+    ],
+    "andar": [
+     0.5,
+     "hoje"
+    ],
+    "aviso": [
+     0.6,
+     "telegraph"
+    ],
+    "ataque": [
+     0.4,
+     "suposto"
+    ],
+    "brecha": [
+     0.6,
+     "laco de hoje"
+    ],
+    "dano": [
+     0.17,
+     "hoje"
+    ],
+    "morte": [
+     0.8,
+     "suposto"
+    ]
+   }
+  },
+  "atirador": {
+   "quadro": 256,
+   "dirs": 2,
+   "anims": {
+    "idle": [
+     0.67,
+     "hoje"
+    ],
+    "andar": [
+     0.5,
+     "hoje"
+    ],
+    "aviso": [
+     0.8,
+     "telegraph"
+    ],
+    "ataque": [
+     0.3,
+     "suposto"
+    ],
+    "dano": [
+     0.17,
+     "hoje"
+    ],
+    "morte": [
+     0.8,
+     "suposto"
+    ]
+   }
+  },
+  "tique": {
+   "quadro": 256,
+   "dirs": 2,
+   "anims": {
+    "idle": [
+     0.67,
+     "suposto"
+    ],
+    "andar": [
+     0.5,
+     "suposto"
+    ],
+    "aviso": [
+     0.5,
+     "telegraph"
+    ],
+    "ataque": [
+     0.4,
+     "suposto"
+    ],
+    "brecha": [
+     0.6,
+     "suposto"
+    ],
+    "dano": [
+     0.17,
+     "suposto"
+    ],
+    "morte": [
+     0.8,
+     "suposto"
+    ]
+   }
+  },
+  "vigia": {
+   "quadro": 512,
+   "dirs": 1,
+   "anims": {
+    "idle": [
+     1.0,
+     "suposto"
+    ],
+    "andar": [
+     0.67,
+     "suposto"
+    ],
+    "aviso_varre": [
+     0.8,
+     "suposto"
+    ],
+    "aviso_pendulo": [
+     0.8,
+     "suposto"
+    ],
+    "aviso_sino": [
+     0.8,
+     "suposto"
+    ],
+    "golpe_varre": [
+     0.5,
+     "suposto"
+    ],
+    "golpe_pendulo": [
+     0.5,
+     "suposto"
+    ],
+    "golpe_sino": [
+     0.5,
+     "suposto"
+    ],
+    "fase2": [
+     1.0,
+     "suposto"
+    ],
+    "dano": [
+     0.17,
+     "suposto"
+    ],
+    "queda": [
+     1.5,
+     "suposto"
+    ]
+   }
+  }
+ },
+ "linhas": [
+  {
+   "qps": "12 / 12",
+   "relevo": "não",
+   "cor": "sem perda",
+   "quadros": 490,
+   "download_MB": 5.5084195,
+   "vram_MB": 199.0,
+   "maior_tira_px": 9216,
+   "por_boneco": {
+    "heroi": {
+     "quadros": 112,
+     "download_MB": 0.775054,
+     "vram_MB": 28.0
+    },
+    "corda_curta": {
+     "quadros": 98,
+     "download_MB": 0.67817225,
+     "vram_MB": 24.5
+    },
+    "atirador": {
+     "quadros": 84,
+     "download_MB": 0.5812905,
+     "vram_MB": 21.0
+    },
+    "tique": {
+     "quadros": 94,
+     "download_MB": 0.65049175,
+     "vram_MB": 23.5
+    },
+    "vigia": {
+     "quadros": 102,
+     "download_MB": 2.823411,
+     "vram_MB": 102.0
+    }
+   }
+  },
+  {
+   "qps": "12 / 12",
+   "relevo": "não",
+   "cor": "com perda",
+   "quadros": 490,
+   "download_MB": 3.053456,
+   "vram_MB": 199.0,
+   "maior_tira_px": 9216,
+   "por_boneco": {
+    "heroi": {
+     "quadros": 112,
+     "download_MB": 0.429632,
+     "vram_MB": 28.0
+    },
+    "corda_curta": {
+     "quadros": 98,
+     "download_MB": 0.375928,
+     "vram_MB": 24.5
+    },
+    "atirador": {
+     "quadros": 84,
+     "download_MB": 0.322224,
+     "vram_MB": 21.0
+    },
+    "tique": {
+     "quadros": 94,
+     "download_MB": 0.360584,
+     "vram_MB": 23.5
+    },
+    "vigia": {
+     "quadros": 102,
+     "download_MB": 1.565088,
+     "vram_MB": 102.0
+    }
+   }
+  },
+  {
+   "qps": "12 / 12",
+   "relevo": "cheio",
+   "cor": "sem perda",
+   "quadros": 490,
+   "download_MB": 14.2345695,
+   "vram_MB": 398.0,
+   "maior_tira_px": 9216,
+   "por_boneco": {
+    "heroi": {
+     "quadros": 112,
+     "download_MB": 2.002854,
+     "vram_MB": 56.0
+    },
+    "corda_curta": {
+     "quadros": 98,
+     "download_MB": 1.75249725,
+     "vram_MB": 49.0
+    },
+    "atirador": {
+     "quadros": 84,
+     "download_MB": 1.5021405,
+     "vram_MB": 42.0
+    },
+    "tique": {
+     "quadros": 94,
+     "download_MB": 1.68096675,
+     "vram_MB": 47.0
+    },
+    "vigia": {
+     "quadros": 102,
+     "download_MB": 7.296111,
+     "vram_MB": 204.0
+    }
+   }
+  },
+  {
+   "qps": "12 / 12",
+   "relevo": "cheio",
+   "cor": "com perda",
+   "quadros": 490,
+   "download_MB": 11.779606,
+   "vram_MB": 398.0,
+   "maior_tira_px": 9216,
+   "por_boneco": {
+    "heroi": {
+     "quadros": 112,
+     "download_MB": 1.657432,
+     "vram_MB": 56.0
+    },
+    "corda_curta": {
+     "quadros": 98,
+     "download_MB": 1.450253,
+     "vram_MB": 49.0
+    },
+    "atirador": {
+     "quadros": 84,
+     "download_MB": 1.243074,
+     "vram_MB": 42.0
+    },
+    "tique": {
+     "quadros": 94,
+     "download_MB": 1.391059,
+     "vram_MB": 47.0
+    },
+    "vigia": {
+     "quadros": 102,
+     "download_MB": 6.037788,
+     "vram_MB": 204.0
+    }
+   }
+  },
+  {
+   "qps": "12 / 12",
+   "relevo": "meia",
+   "cor": "sem perda",
+   "quadros": 490,
+   "download_MB": 8.3356125,
+   "vram_MB": 248.75,
+   "maior_tira_px": 9216,
+   "por_boneco": {
+    "heroi": {
+     "quadros": 112,
+     "download_MB": 1.17285,
+     "vram_MB": 35.0
+    },
+    "corda_curta": {
+     "quadros": 98,
+     "download_MB": 1.02624375,
+     "vram_MB": 30.625
+    },
+    "atirador": {
+     "quadros": 84,
+     "download_MB": 0.8796375,
+     "vram_MB": 26.25
+    },
+    "tique": {
+     "quadros": 94,
+     "download_MB": 0.98435625,
+     "vram_MB": 29.375
+    },
+    "vigia": {
+     "quadros": 102,
+     "download_MB": 4.272525,
+     "vram_MB": 127.5
+    }
+   }
+  },
+  {
+   "qps": "12 / 12",
+   "relevo": "meia",
+   "cor": "com perda",
+   "quadros": 490,
+   "download_MB": 5.880649,
+   "vram_MB": 248.75,
+   "maior_tira_px": 9216,
+   "por_boneco": {
+    "heroi": {
+     "quadros": 112,
+     "download_MB": 0.827428,
+     "vram_MB": 35.0
+    },
+    "corda_curta": {
+     "quadros": 98,
+     "download_MB": 0.7239995,
+     "vram_MB": 30.625
+    },
+    "atirador": {
+     "quadros": 84,
+     "download_MB": 0.620571,
+     "vram_MB": 26.25
+    },
+    "tique": {
+     "quadros": 94,
+     "download_MB": 0.6944485,
+     "vram_MB": 29.375
+    },
+    "vigia": {
+     "quadros": 102,
+     "download_MB": 3.014202,
+     "vram_MB": 127.5
+    }
+   }
+  },
+  {
+   "qps": "12 / 16",
+   "relevo": "não",
+   "cor": "sem perda",
+   "quadros": 577,
+   "download_MB": 6.62947975,
+   "vram_MB": 239.5,
+   "maior_tira_px": 12288,
+   "por_boneco": {
+    "heroi": {
+     "quadros": 132,
+     "download_MB": 0.9134565,
+     "vram_MB": 33.0
+    },
+    "corda_curta": {
+     "quadros": 112,
+     "download_MB": 0.775054,
+     "vram_MB": 28.0
+    },
+    "atirador": {
+     "quadros": 98,
+     "download_MB": 0.67817225,
+     "vram_MB": 24.5
+    },
+    "tique": {
+     "quadros": 108,
+     "download_MB": 0.7473735,
+     "vram_MB": 27.0
+    },
+    "vigia": {
+     "quadros": 127,
+     "download_MB": 3.5154235,
+     "vram_MB": 127.0
+    }
+   }
+  },
+  {
+   "qps": "12 / 16",
+   "relevo": "não",
+   "cor": "com perda",
+   "quadros": 577,
+   "download_MB": 3.674888,
+   "vram_MB": 239.5,
+   "maior_tira_px": 12288,
+   "por_boneco": {
+    "heroi": {
+     "quadros": 132,
+     "download_MB": 0.506352,
+     "vram_MB": 33.0
+    },
+    "corda_curta": {
+     "quadros": 112,
+     "download_MB": 0.429632,
+     "vram_MB": 28.0
+    },
+    "atirador": {
+     "quadros": 98,
+     "download_MB": 0.375928,
+     "vram_MB": 24.5
+    },
+    "tique": {
+     "quadros": 108,
+     "download_MB": 0.414288,
+     "vram_MB": 27.0
+    },
+    "vigia": {
+     "quadros": 127,
+     "download_MB": 1.948688,
+     "vram_MB": 127.0
+    }
+   }
+  },
+  {
+   "qps": "12 / 16",
+   "relevo": "cheio",
+   "cor": "sem perda",
+   "quadros": 577,
+   "download_MB": 17.13155475,
+   "vram_MB": 479.0,
+   "maior_tira_px": 12288,
+   "por_boneco": {
+    "heroi": {
+     "quadros": 132,
+     "download_MB": 2.3605065,
+     "vram_MB": 66.0
+    },
+    "corda_curta": {
+     "quadros": 112,
+     "download_MB": 2.002854,
+     "vram_MB": 56.0
+    },
+    "atirador": {
+     "quadros": 98,
+     "download_MB": 1.75249725,
+     "vram_MB": 49.0
+    },
+    "tique": {
+     "quadros": 108,
+     "download_MB": 1.9313235,
+     "vram_MB": 54.0
+    },
+    "vigia": {
+     "quadros": 127,
+     "download_MB": 9.0843735,
+     "vram_MB": 254.0
+    }
+   }
+  },
+  {
+   "qps": "12 / 16",
+   "relevo": "cheio",
+   "cor": "com perda",
+   "quadros": 577,
+   "download_MB": 14.176963,
+   "vram_MB": 479.0,
+   "maior_tira_px": 12288,
+   "por_boneco": {
+    "heroi": {
+     "quadros": 132,
+     "download_MB": 1.953402,
+     "vram_MB": 66.0
+    },
+    "corda_curta": {
+     "quadros": 112,
+     "download_MB": 1.657432,
+     "vram_MB": 56.0
+    },
+    "atirador": {
+     "quadros": 98,
+     "download_MB": 1.450253,
+     "vram_MB": 49.0
+    },
+    "tique": {
+     "quadros": 108,
+     "download_MB": 1.598238,
+     "vram_MB": 54.0
+    },
+    "vigia": {
+     "quadros": 127,
+     "download_MB": 7.517638,
+     "vram_MB": 254.0
+    }
+   }
+  },
+  {
+   "qps": "12 / 16",
+   "relevo": "meia",
+   "cor": "sem perda",
+   "quadros": 577,
+   "download_MB": 10.03205625,
+   "vram_MB": 299.375,
+   "maior_tira_px": 12288,
+   "por_boneco": {
+    "heroi": {
+     "quadros": 132,
+     "download_MB": 1.3822875,
+     "vram_MB": 41.25
+    },
+    "corda_curta": {
+     "quadros": 112,
+     "download_MB": 1.17285,
+     "vram_MB": 35.0
+    },
+    "atirador": {
+     "quadros": 98,
+     "download_MB": 1.02624375,
+     "vram_MB": 30.625
+    },
+    "tique": {
+     "quadros": 108,
+     "download_MB": 1.1309625,
+     "vram_MB": 33.75
+    },
+    "vigia": {
+     "quadros": 127,
+     "download_MB": 5.3197125,
+     "vram_MB": 158.75
+    }
+   }
+  },
+  {
+   "qps": "12 / 16",
+   "relevo": "meia",
+   "cor": "com perda",
+   "quadros": 577,
+   "download_MB": 7.0774645,
+   "vram_MB": 299.375,
+   "maior_tira_px": 12288,
+   "por_boneco": {
+    "heroi": {
+     "quadros": 132,
+     "download_MB": 0.975183,
+     "vram_MB": 41.25
+    },
+    "corda_curta": {
+     "quadros": 112,
+     "download_MB": 0.827428,
+     "vram_MB": 35.0
+    },
+    "atirador": {
+     "quadros": 98,
+     "download_MB": 0.7239995,
+     "vram_MB": 30.625
+    },
+    "tique": {
+     "quadros": 108,
+     "download_MB": 0.797877,
+     "vram_MB": 33.75
+    },
+    "vigia": {
+     "quadros": 127,
+     "download_MB": 3.752977,
+     "vram_MB": 158.75
+    }
+   }
+  },
+  {
+   "qps": "16 / 16",
+   "relevo": "não",
+   "cor": "sem perda",
+   "quadros": 627,
+   "download_MB": 7.10004825,
+   "vram_MB": 256.5,
+   "maior_tira_px": 12288,
+   "por_boneco": {
+    "heroi": {
+     "quadros": 144,
+     "download_MB": 0.996498,
+     "vram_MB": 36.0
+    },
+    "corda_curta": {
+     "quadros": 124,
+     "download_MB": 0.8580955,
+     "vram_MB": 31.0
+    },
+    "atirador": {
+     "quadros": 106,
+     "download_MB": 0.73353325,
+     "vram_MB": 26.5
+    },
+    "tique": {
+     "quadros": 120,
+     "download_MB": 0.830415,
+     "vram_MB": 30.0
+    },
+    "vigia": {
+     "quadros": 133,
+     "download_MB": 3.6815065,
+     "vram_MB": 133.0
+    }
+   }
+  },
+  {
+   "qps": "16 / 16",
+   "relevo": "não",
+   "cor": "com perda",
+   "quadros": 627,
+   "download_MB": 3.935736,
+   "vram_MB": 256.5,
+   "maior_tira_px": 12288,
+   "por_boneco": {
+    "heroi": {
+     "quadros": 144,
+     "download_MB": 0.552384,
+     "vram_MB": 36.0
+    },
+    "corda_curta": {
+     "quadros": 124,
+     "download_MB": 0.475664,
+     "vram_MB": 31.0
+    },
+    "atirador": {
+     "quadros": 106,
+     "download_MB": 0.406616,
+     "vram_MB": 26.5
+    },
+    "tique": {
+     "quadros": 120,
+     "download_MB": 0.46032,
+     "vram_MB": 30.0
+    },
+    "vigia": {
+     "quadros": 133,
+     "download_MB": 2.040752,
+     "vram_MB": 133.0
+    }
+   }
+  },
+  {
+   "qps": "16 / 16",
+   "relevo": "cheio",
+   "cor": "sem perda",
+   "quadros": 627,
+   "download_MB": 18.34757325,
+   "vram_MB": 513.0,
+   "maior_tira_px": 12288,
+   "por_boneco": {
+    "heroi": {
+     "quadros": 144,
+     "download_MB": 2.575098,
+     "vram_MB": 72.0
+    },
+    "corda_curta": {
+     "quadros": 124,
+     "download_MB": 2.2174455,
+     "vram_MB": 62.0
+    },
+    "atirador": {
+     "quadros": 106,
+     "download_MB": 1.89555825,
+     "vram_MB": 53.0
+    },
+    "tique": {
+     "quadros": 120,
+     "download_MB": 2.145915,
+     "vram_MB": 60.0
+    },
+    "vigia": {
+     "quadros": 133,
+     "download_MB": 9.5135565,
+     "vram_MB": 266.0
+    }
+   }
+  },
+  {
+   "qps": "16 / 16",
+   "relevo": "cheio",
+   "cor": "com perda",
+   "quadros": 627,
+   "download_MB": 15.183261,
+   "vram_MB": 513.0,
+   "maior_tira_px": 12288,
+   "por_boneco": {
+    "heroi": {
+     "quadros": 144,
+     "download_MB": 2.130984,
+     "vram_MB": 72.0
+    },
+    "corda_curta": {
+     "quadros": 124,
+     "download_MB": 1.835014,
+     "vram_MB": 62.0
+    },
+    "atirador": {
+     "quadros": 106,
+     "download_MB": 1.568641,
+     "vram_MB": 53.0
+    },
+    "tique": {
+     "quadros": 120,
+     "download_MB": 1.77582,
+     "vram_MB": 60.0
+    },
+    "vigia": {
+     "quadros": 133,
+     "download_MB": 7.872802,
+     "vram_MB": 266.0
+    }
+   }
+  },
+  {
+   "qps": "16 / 16",
+   "relevo": "meia",
+   "cor": "sem perda",
+   "quadros": 627,
+   "download_MB": 10.74414375,
+   "vram_MB": 320.625,
+   "maior_tira_px": 12288,
+   "por_boneco": {
+    "heroi": {
+     "quadros": 144,
+     "download_MB": 1.50795,
+     "vram_MB": 45.0
+    },
+    "corda_curta": {
+     "quadros": 124,
+     "download_MB": 1.2985125,
+     "vram_MB": 38.75
+    },
+    "atirador": {
+     "quadros": 106,
+     "download_MB": 1.11001875,
+     "vram_MB": 33.125
+    },
+    "tique": {
+     "quadros": 120,
+     "download_MB": 1.256625,
+     "vram_MB": 37.5
+    },
+    "vigia": {
+     "quadros": 133,
+     "download_MB": 5.5710375,
+     "vram_MB": 166.25
+    }
+   }
+  },
+  {
+   "qps": "16 / 16",
+   "relevo": "meia",
+   "cor": "com perda",
+   "quadros": 627,
+   "download_MB": 7.5798315,
+   "vram_MB": 320.625,
+   "maior_tira_px": 12288,
+   "por_boneco": {
+    "heroi": {
+     "quadros": 144,
+     "download_MB": 1.063836,
+     "vram_MB": 45.0
+    },
+    "corda_curta": {
+     "quadros": 124,
+     "download_MB": 0.916081,
+     "vram_MB": 38.75
+    },
+    "atirador": {
+     "quadros": 106,
+     "download_MB": 0.7831015,
+     "vram_MB": 33.125
+    },
+    "tique": {
+     "quadros": 120,
+     "download_MB": 0.88653,
+     "vram_MB": 37.5
+    },
+    "vigia": {
+     "quadros": 133,
+     "download_MB": 3.930283,
+     "vram_MB": 166.25
+    }
+   }
+  },
+  {
+   "qps": "12 / 24",
+   "relevo": "não",
+   "cor": "sem perda",
+   "quadros": 786,
+   "download_MB": 9.2176065,
+   "vram_MB": 333.0,
+   "maior_tira_px": 18432,
+   "por_boneco": {
+    "heroi": {
+     "quadros": 182,
+     "download_MB": 1.25946275,
+     "vram_MB": 45.5
+    },
+    "corda_curta": {
+     "quadros": 146,
+     "download_MB": 1.01033825,
+     "vram_MB": 36.5
+    },
+    "atirador": {
+     "quadros": 136,
+     "download_MB": 0.941137,
+     "vram_MB": 34.0
+    },
+    "tique": {
+     "quadros": 140,
+     "download_MB": 0.9688175,
+     "vram_MB": 35.0
+    },
+    "vigia": {
+     "quadros": 182,
+     "download_MB": 5.037851,
+     "vram_MB": 182.0
+    }
+   }
+  },
+  {
+   "qps": "12 / 24",
+   "relevo": "não",
+   "cor": "com perda",
+   "quadros": 786,
+   "download_MB": 5.109552,
+   "vram_MB": 333.0,
+   "maior_tira_px": 18432,
+   "por_boneco": {
+    "heroi": {
+     "quadros": 182,
+     "download_MB": 0.698152,
+     "vram_MB": 45.5
+    },
+    "corda_curta": {
+     "quadros": 146,
+     "download_MB": 0.560056,
+     "vram_MB": 36.5
+    },
+    "atirador": {
+     "quadros": 136,
+     "download_MB": 0.521696,
+     "vram_MB": 34.0
+    },
+    "tique": {
+     "quadros": 140,
+     "download_MB": 0.53704,
+     "vram_MB": 35.0
+    },
+    "vigia": {
+     "quadros": 182,
+     "download_MB": 2.792608,
+     "vram_MB": 182.0
+    }
+   }
+  },
+  {
+   "qps": "12 / 24",
+   "relevo": "cheio",
+   "cor": "sem perda",
+   "quadros": 786,
+   "download_MB": 23.8196565,
+   "vram_MB": 666.0,
+   "maior_tira_px": 18432,
+   "por_boneco": {
+    "heroi": {
+     "quadros": 182,
+     "download_MB": 3.25463775,
+     "vram_MB": 91.0
+    },
+    "corda_curta": {
+     "quadros": 146,
+     "download_MB": 2.61086325,
+     "vram_MB": 73.0
+    },
+    "atirador": {
+     "quadros": 136,
+     "download_MB": 2.432037,
+     "vram_MB": 68.0
+    },
+    "tique": {
+     "quadros": 140,
+     "download_MB": 2.5035675,
+     "vram_MB": 70.0
+    },
+    "vigia": {
+     "quadros": 182,
+     "download_MB": 13.018551,
+     "vram_MB": 364.0
+    }
+   }
+  },
+  {
+   "qps": "12 / 24",
+   "relevo": "cheio",
+   "cor": "com perda",
+   "quadros": 786,
+   "download_MB": 19.711602,
+   "vram_MB": 666.0,
+   "maior_tira_px": 18432,
+   "por_boneco": {
+    "heroi": {
+     "quadros": 182,
+     "download_MB": 2.693327,
+     "vram_MB": 91.0
+    },
+    "corda_curta": {
+     "quadros": 146,
+     "download_MB": 2.160581,
+     "vram_MB": 73.0
+    },
+    "atirador": {
+     "quadros": 136,
+     "download_MB": 2.012596,
+     "vram_MB": 68.0
+    },
+    "tique": {
+     "quadros": 140,
+     "download_MB": 2.07179,
+     "vram_MB": 70.0
+    },
+    "vigia": {
+     "quadros": 182,
+     "download_MB": 10.773308,
+     "vram_MB": 364.0
+    }
+   }
+  },
+  {
+   "qps": "12 / 24",
+   "relevo": "meia",
+   "cor": "sem perda",
+   "quadros": 786,
+   "download_MB": 13.9485375,
+   "vram_MB": 416.25,
+   "maior_tira_px": 18432,
+   "por_boneco": {
+    "heroi": {
+     "quadros": 182,
+     "download_MB": 1.90588125,
+     "vram_MB": 56.875
+    },
+    "corda_curta": {
+     "quadros": 146,
+     "download_MB": 1.52889375,
+     "vram_MB": 45.625
+    },
+    "atirador": {
+     "quadros": 136,
+     "download_MB": 1.424175,
+     "vram_MB": 42.5
+    },
+    "tique": {
+     "quadros": 140,
+     "download_MB": 1.4660625,
+     "vram_MB": 43.75
+    },
+    "vigia": {
+     "quadros": 182,
+     "download_MB": 7.623525,
+     "vram_MB": 227.5
+    }
+   }
+  },
+  {
+   "qps": "12 / 24",
+   "relevo": "meia",
+   "cor": "com perda",
+   "quadros": 786,
+   "download_MB": 9.840483,
+   "vram_MB": 416.25,
+   "maior_tira_px": 18432,
+   "por_boneco": {
+    "heroi": {
+     "quadros": 182,
+     "download_MB": 1.3445705,
+     "vram_MB": 56.875
+    },
+    "corda_curta": {
+     "quadros": 146,
+     "download_MB": 1.0786115,
+     "vram_MB": 45.625
+    },
+    "atirador": {
+     "quadros": 136,
+     "download_MB": 1.004734,
+     "vram_MB": 42.5
+    },
+    "tique": {
+     "quadros": 140,
+     "download_MB": 1.034285,
+     "vram_MB": 43.75
+    },
+    "vigia": {
+     "quadros": 182,
+     "download_MB": 5.378282,
+     "vram_MB": 227.5
+    }
+   }
+  },
+  {
+   "qps": "16 / 24",
+   "relevo": "não",
+   "cor": "sem perda",
+   "quadros": 836,
+   "download_MB": 9.688175,
+   "vram_MB": 350.0,
+   "maior_tira_px": 18432,
+   "por_boneco": {
+    "heroi": {
+     "quadros": 194,
+     "download_MB": 1.34250425,
+     "vram_MB": 48.5
+    },
+    "corda_curta": {
+     "quadros": 158,
+     "download_MB": 1.09337975,
+     "vram_MB": 39.5
+    },
+    "atirador": {
+     "quadros": 144,
+     "download_MB": 0.996498,
+     "vram_MB": 36.0
+    },
+    "tique": {
+     "quadros": 152,
+     "download_MB": 1.051859,
+     "vram_MB": 38.0
+    },
+    "vigia": {
+     "quadros": 188,
+     "download_MB": 5.203934,
+     "vram_MB": 188.0
+    }
+   }
+  },
+  {
+   "qps": "16 / 24",
+   "relevo": "não",
+   "cor": "com perda",
+   "quadros": 836,
+   "download_MB": 5.3704,
+   "vram_MB": 350.0,
+   "maior_tira_px": 18432,
+   "por_boneco": {
+    "heroi": {
+     "quadros": 194,
+     "download_MB": 0.744184,
+     "vram_MB": 48.5
+    },
+    "corda_curta": {
+     "quadros": 158,
+     "download_MB": 0.606088,
+     "vram_MB": 39.5
+    },
+    "atirador": {
+     "quadros": 144,
+     "download_MB": 0.552384,
+     "vram_MB": 36.0
+    },
+    "tique": {
+     "quadros": 152,
+     "download_MB": 0.583072,
+     "vram_MB": 38.0
+    },
+    "vigia": {
+     "quadros": 188,
+     "download_MB": 2.884672,
+     "vram_MB": 188.0
+    }
+   }
+  },
+  {
+   "qps": "16 / 24",
+   "relevo": "cheio",
+   "cor": "sem perda",
+   "quadros": 836,
+   "download_MB": 25.035675,
+   "vram_MB": 700.0,
+   "maior_tira_px": 18432,
+   "por_boneco": {
+    "heroi": {
+     "quadros": 194,
+     "download_MB": 3.46922925,
+     "vram_MB": 97.0
+    },
+    "corda_curta": {
+     "quadros": 158,
+     "download_MB": 2.82545475,
+     "vram_MB": 79.0
+    },
+    "atirador": {
+     "quadros": 144,
+     "download_MB": 2.575098,
+     "vram_MB": 72.0
+    },
+    "tique": {
+     "quadros": 152,
+     "download_MB": 2.718159,
+     "vram_MB": 76.0
+    },
+    "vigia": {
+     "quadros": 188,
+     "download_MB": 13.447734,
+     "vram_MB": 376.0
+    }
+   }
+  },
+  {
+   "qps": "16 / 24",
+   "relevo": "cheio",
+   "cor": "com perda",
+   "quadros": 836,
+   "download_MB": 20.7179,
+   "vram_MB": 700.0,
+   "maior_tira_px": 18432,
+   "por_boneco": {
+    "heroi": {
+     "quadros": 194,
+     "download_MB": 2.870909,
+     "vram_MB": 97.0
+    },
+    "corda_curta": {
+     "quadros": 158,
+     "download_MB": 2.338163,
+     "vram_MB": 79.0
+    },
+    "atirador": {
+     "quadros": 144,
+     "download_MB": 2.130984,
+     "vram_MB": 72.0
+    },
+    "tique": {
+     "quadros": 152,
+     "download_MB": 2.249372,
+     "vram_MB": 76.0
+    },
+    "vigia": {
+     "quadros": 188,
+     "download_MB": 11.128472,
+     "vram_MB": 376.0
+    }
+   }
+  },
+  {
+   "qps": "16 / 24",
+   "relevo": "meia",
+   "cor": "sem perda",
+   "quadros": 836,
+   "download_MB": 14.660625,
+   "vram_MB": 437.5,
+   "maior_tira_px": 18432,
+   "por_boneco": {
+    "heroi": {
+     "quadros": 194,
+     "download_MB": 2.03154375,
+     "vram_MB": 60.625
+    },
+    "corda_curta": {
+     "quadros": 158,
+     "download_MB": 1.65455625,
+     "vram_MB": 49.375
+    },
+    "atirador": {
+     "quadros": 144,
+     "download_MB": 1.50795,
+     "vram_MB": 45.0
+    },
+    "tique": {
+     "quadros": 152,
+     "download_MB": 1.591725,
+     "vram_MB": 47.5
+    },
+    "vigia": {
+     "quadros": 188,
+     "download_MB": 7.87485,
+     "vram_MB": 235.0
+    }
+   }
+  },
+  {
+   "qps": "16 / 24",
+   "relevo": "meia",
+   "cor": "com perda",
+   "quadros": 836,
+   "download_MB": 10.34285,
+   "vram_MB": 437.5,
+   "maior_tira_px": 18432,
+   "por_boneco": {
+    "heroi": {
+     "quadros": 194,
+     "download_MB": 1.4332235,
+     "vram_MB": 60.625
+    },
+    "corda_curta": {
+     "quadros": 158,
+     "download_MB": 1.1672645,
+     "vram_MB": 49.375
+    },
+    "atirador": {
+     "quadros": 144,
+     "download_MB": 1.063836,
+     "vram_MB": 45.0
+    },
+    "tique": {
+     "quadros": 152,
+     "download_MB": 1.122938,
+     "vram_MB": 47.5
+    },
+    "vigia": {
+     "quadros": 188,
+     "download_MB": 5.555588,
+     "vram_MB": 235.0
+    }
+   }
+  },
+  {
+   "qps": "24 / 24",
+   "relevo": "não",
+   "cor": "sem perda",
+   "quadros": 958,
+   "download_MB": 10.8230755,
+   "vram_MB": 391.0,
+   "maior_tira_px": 18432,
+   "por_boneco": {
+    "heroi": {
+     "quadros": 222,
+     "download_MB": 1.53626775,
+     "vram_MB": 55.5
+    },
+    "corda_curta": {
+     "quadros": 188,
+     "download_MB": 1.3009835,
+     "vram_MB": 47.0
+    },
+    "atirador": {
+     "quadros": 164,
+     "download_MB": 1.1349005,
+     "vram_MB": 41.0
+    },
+    "tique": {
+     "quadros": 182,
+     "download_MB": 1.25946275,
+     "vram_MB": 45.5
+    },
+    "vigia": {
+     "quadros": 202,
+     "download_MB": 5.591461,
+     "vram_MB": 202.0
+    }
+   }
+  },
+  {
+   "qps": "24 / 24",
+   "relevo": "não",
+   "cor": "com perda",
+   "quadros": 958,
+   "download_MB": 5.999504,
+   "vram_MB": 391.0,
+   "maior_tira_px": 18432,
+   "por_boneco": {
+    "heroi": {
+     "quadros": 222,
+     "download_MB": 0.851592,
+     "vram_MB": 55.5
+    },
+    "corda_curta": {
+     "quadros": 188,
+     "download_MB": 0.721168,
+     "vram_MB": 47.0
+    },
+    "atirador": {
+     "quadros": 164,
+     "download_MB": 0.629104,
+     "vram_MB": 41.0
+    },
+    "tique": {
+     "quadros": 182,
+     "download_MB": 0.698152,
+     "vram_MB": 45.5
+    },
+    "vigia": {
+     "quadros": 202,
+     "download_MB": 3.099488,
+     "vram_MB": 202.0
+    }
+   }
+  },
+  {
+   "qps": "24 / 24",
+   "relevo": "cheio",
+   "cor": "sem perda",
+   "quadros": 958,
+   "download_MB": 27.9684255,
+   "vram_MB": 782.0,
+   "maior_tira_px": 18432,
+   "por_boneco": {
+    "heroi": {
+     "quadros": 222,
+     "download_MB": 3.96994275,
+     "vram_MB": 111.0
+    },
+    "corda_curta": {
+     "quadros": 188,
+     "download_MB": 3.3619335,
+     "vram_MB": 94.0
+    },
+    "atirador": {
+     "quadros": 164,
+     "download_MB": 2.9327505,
+     "vram_MB": 82.0
+    },
+    "tique": {
+     "quadros": 182,
+     "download_MB": 3.25463775,
+     "vram_MB": 91.0
+    },
+    "vigia": {
+     "quadros": 202,
+     "download_MB": 14.449161,
+     "vram_MB": 404.0
+    }
+   }
+  },
+  {
+   "qps": "24 / 24",
+   "relevo": "cheio",
+   "cor": "com perda",
+   "quadros": 958,
+   "download_MB": 23.144854,
+   "vram_MB": 782.0,
+   "maior_tira_px": 18432,
+   "por_boneco": {
+    "heroi": {
+     "quadros": 222,
+     "download_MB": 3.285267,
+     "vram_MB": 111.0
+    },
+    "corda_curta": {
+     "quadros": 188,
+     "download_MB": 2.782118,
+     "vram_MB": 94.0
+    },
+    "atirador": {
+     "quadros": 164,
+     "download_MB": 2.426954,
+     "vram_MB": 82.0
+    },
+    "tique": {
+     "quadros": 182,
+     "download_MB": 2.693327,
+     "vram_MB": 91.0
+    },
+    "vigia": {
+     "quadros": 202,
+     "download_MB": 11.957188,
+     "vram_MB": 404.0
+    }
+   }
+  },
+  {
+   "qps": "24 / 24",
+   "relevo": "meia",
+   "cor": "sem perda",
+   "quadros": 958,
+   "download_MB": 16.3780125,
+   "vram_MB": 488.75,
+   "maior_tira_px": 18432,
+   "por_boneco": {
+    "heroi": {
+     "quadros": 222,
+     "download_MB": 2.32475625,
+     "vram_MB": 69.375
+    },
+    "corda_curta": {
+     "quadros": 188,
+     "download_MB": 1.9687125,
+     "vram_MB": 58.75
+    },
+    "atirador": {
+     "quadros": 164,
+     "download_MB": 1.7173875,
+     "vram_MB": 51.25
+    },
+    "tique": {
+     "quadros": 182,
+     "download_MB": 1.90588125,
+     "vram_MB": 56.875
+    },
+    "vigia": {
+     "quadros": 202,
+     "download_MB": 8.461275,
+     "vram_MB": 252.5
+    }
+   }
+  },
+  {
+   "qps": "24 / 24",
+   "relevo": "meia",
+   "cor": "com perda",
+   "quadros": 958,
+   "download_MB": 11.554441,
+   "vram_MB": 488.75,
+   "maior_tira_px": 18432,
+   "por_boneco": {
+    "heroi": {
+     "quadros": 222,
+     "download_MB": 1.6400805,
+     "vram_MB": 69.375
+    },
+    "corda_curta": {
+     "quadros": 188,
+     "download_MB": 1.388897,
+     "vram_MB": 58.75
+    },
+    "atirador": {
+     "quadros": 164,
+     "download_MB": 1.211591,
+     "vram_MB": 51.25
+    },
+    "tique": {
+     "quadros": 182,
+     "download_MB": 1.3445705,
+     "vram_MB": 56.875
+    },
+    "vigia": {
+     "quadros": 202,
+     "download_MB": 5.969302,
+     "vram_MB": 252.5
+    }
+   }
+  }
+ ]
+}

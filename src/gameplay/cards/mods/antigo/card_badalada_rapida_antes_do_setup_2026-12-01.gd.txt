@@ -1,0 +1,24 @@
+extends CombatModifier
+
+# Carta Badalada Rapida (pressa / especial): cada acerto de Ataque real reduz a recarga do Especial uma vez por golpe.
+var _reduction: float = 0.0
+var _once_per_strike: bool = true
+var _last_strike: Strike = null
+
+
+func setup(level: int, cfg: Dictionary) -> void:
+	super.setup(level, cfg)
+	_reduction = float(_at_level(cfg, "cooldown_reduction_per_attack_hit", 0.0))
+	_once_per_strike = bool(cfg.get("once_per_strike", true))
+	_last_strike = null
+
+
+func on_strike_hit(hero: Hero, strike: Strike, victims: Array[Actor]) -> void:
+	if strike.kind != Strike.KIND_ATTACK or strike.is_echo or victims.is_empty():
+		return
+	if hero.world != null and hero.world.time_stop != null and hero.world.time_stop.is_stopped():
+		return
+	if _once_per_strike and strike == _last_strike:
+		return
+	_last_strike = strike
+	hero.reduce_special_cooldown(_reduction)

@@ -1,0 +1,23 @@
+{
+  "fontes": [
+    {
+      "folha": "char_heroi_especial_se_r2.png",
+      "sha256": "af4daa2149682a3c30766161ec7561a7dbb45f88c1c44e56d5bb7ddbd823a7fc",
+      "quadros_saida": [
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "folha": "char_heroi_especial_se_r3.png",
+      "sha256": "8e4654d4a1d0db6f227a2a0b00b6410d5710c403b52b918533da2353c4ab3f72",
+      "quadros_saida": [
+        5,
+        6
+      ]
+    }
+  ],
+  "calibracao": "q5/q6: altura da coroa ao queixo e altura da silhueta comparadas com os quadros 5 e 6 da r2; escalas 144/840 e 144/815."
+}

@@ -1,0 +1,19 @@
+{
+  "modo": "sample",
+  "url": "http://127.0.0.1:8779/index.html?audio=sample",
+  "erros_pagina": [],
+  "erros_console": [],
+  "contexto_estado": "running",
+  "pico_maximo_no_analisador": 1.03,
+  "pico_maximo_dBFS": 0.26,
+  "amostras_acima_de_0dBFS": 8,
+  "fontes_de_amostra_iniciadas": 210,
+  "fontes_simultaneas_maximo": 10,
+  "fontes_ainda_ativas_no_fim": 1,
+  "badalada_rms_antes": 0.06964418272529932,
+  "badalada_rms_depois": 0.12645201382833063,
+  "badalada_queda_dB": 5.18,
+  "contagem_erros_pagina": 0,
+  "contagem_erros_console": 0,
+  "base_mais_saida_ms": 74.0
+}

@@ -44,7 +44,7 @@ class Part:
 	var id: String = ""
 	var relief: WallRelief = null
 	var twin: WallRelief = null
-	var strip: Polygon2D = null
+	var strip: UvQuad = null
 	var rest: Vector2 = Vector2.ZERO
 	var depth: float = 0.0
 	var angle: float = 0.0
@@ -186,7 +186,7 @@ func _make_relief(part: Part, cfg: Dictionary, kit: String, art: Texture2D, brig
 
 
 func _make_strip(part: Part, cfg: Dictionary, art: Texture2D, bright: float) -> void:
-	var strip: Polygon2D = Polygon2D.new()
+	var strip: UvQuad = UvQuad.new()
 	strip.texture = art
 	strip.texture_repeat = CanvasItem.TEXTURE_REPEAT_ENABLED
 	strip.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS

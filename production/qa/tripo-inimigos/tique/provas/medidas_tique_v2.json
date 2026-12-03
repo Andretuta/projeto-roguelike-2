@@ -1,0 +1,24 @@
+{
+ "casco_L_mediana": 43.9,
+ "casco_L_p10": 26.3,
+ "casco_pct_abaixo_L30": 15.6,
+ "quentes_pct_acima_A8803A": 3.3,
+ "patas_L_mediana": 21.9,
+ "azul_vivo_px": 0,
+ "px_acima_L72_6": 0,
+ "vermelho_px_por_quadro": {
+  "aviso_se_q2": 61,
+  "aviso_ne_q2": 57,
+  "ataque_se_q0": 45,
+  "ataque_ne_q0": 34
+ },
+ "alvo_1x": {
+  "casco_L_mediana": 40.9,
+  "casco_L_p10": 30.0,
+  "casco_pct_abaixo_L30": 12.7,
+  "quentes_pct_acima_A8803A": 15.8,
+  "patas_L_mediana": 30.2,
+  "azul_vivo_px": 222,
+  "px_acima_L72_6": 51
+ }
+}
